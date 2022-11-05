@@ -1,0 +1,353 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.ServiceModel;
+using System.ServiceModel.Web;
+using System.Text;
+
+namespace NiyojakProdWeb
+{
+    // NOTE: You can use the "Rename" command on the "Refactor" menu to change the interface name "INiyojakProdMobileApp" in both code and config file together.
+    [ServiceContract]
+    public interface INiyojakProdMobileApp
+    {
+        [WebInvoke(UriTemplate = "FirstThing", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
+        String FirstThing();
+
+        [WebInvoke(UriTemplate = "ValidateAppUser", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        ValidateAppUserResponse ValidateAppUser(ValidateAppUserRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevaksForAppGrid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevaksForAppGridResponse GetSwayamsevaksForAppGrid(GetSwayamsevaksForAppGridRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakDetailsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakDetailsForAppResponse GetSwayamsevakDetailsForApp(GetSwayamsevakDetailsForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteSwayamsevakDataForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSwayamsevakDataForAppResponse DeleteSwayamsevakDataForApp(DeleteSwayamsevakDataForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SwayamsevakExportForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SwayamsevakExportForAppResponse SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj);
+
+        #region Sankalp
+        [WebInvoke(UriTemplate = "GetSankalpForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSankalpForAppResponse GetSankalpForApp(GetSankalpForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetKaaryaSthitiForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetKaaryaSthitiForAppResponse GetKaaryaSthitiForApp(GetKaaryaSthitiForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSankalpAndKaaryaSthitiForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSankalpAndKaaryaSthitiForAppResponse GetSankalpAndKaaryaSthitiForApp(GetSankalpAndKaaryaSthitiForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSankalpForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSankalpForAppResponse SaveSankalpForApp(SaveSankalpForAppRequest reqObj);
+        #endregion
+
+        #region Static / Master data
+        [WebInvoke(UriTemplate = "GetSanghaPreritSansthaaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSanghaPreritSansthaaResponse GetSanghaPreritSansthaaForApp(GetSanghaPreritSansthaaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetEducationUniversitysForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetEducationUniversitysForAppResponse GetEducationUniversitysForApp(GetEducationUniversitysForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetEducationInstitutionsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetEducationInstitutionsForAppResponse GetEducationInstitutionsForApp(GetEducationInstitutionsForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetEducationProgramsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetEducationProgramsForAppResponse GetEducationProgramsForApp(GetEducationProgramsForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetEducationCoursesForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetEducationCoursesForAppResponse GetEducationCoursesForApp(GetEducationCoursesForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetDistrictsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetDistrictsForAppResponse GetDistrictsForApp(GetDistrictsForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetGeoUnitMasterForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetGeoUnitMasterForAppResponse GetGeoUnitMasterForApp(GetGeoUnitMasterForAppRequest reqObj);
+        #endregion
+
+        #region Get Swayamsevak Pages in App
+        [WebInvoke(UriTemplate = "GetSwayamsevakBasicInfoForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakBasicInfoResponse GetSwayamsevakBasicInfoForApp(SwayamsevakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakOtherInfoForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakOtherInfoResponse GetSwayamsevakOtherInfoForApp(GetSwayamsevakOtherInfoRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakSanghaShikshanShaaririkVishayForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakSanghaShikshanShaaririkVishayResponse GetSwayamsevakSanghaShikshanShaaririkVishayForApp(SwayamsevakRequest reqObj);
+
+        //[WebInvoke(UriTemplate = "GetSwayamsevakSanghaShikshanForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        //GetSwayamsevakSanghaShikshanResponse GetSwayamsevakSanghaShikshanForApp(SwayamsevakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakOccupationForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakOccupationResponse GetSwayamsevakOccupationForApp(SwayamsevakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakGhoshForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakGhoshResponse GetSwayamsevakGhoshForApp(SwayamsevakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakShaaririkGhoshForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakShaaririkGhoshResponse GetSwayamsevakShaaririkGhoshForApp(SwayamsevakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakDaayitvaPageData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakDaayitvaPageDataResponse GetSwayamsevakDaayitvaPageData(GetSwayamsevakDaayitvaPageDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakDaayitvaDetailForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakDaayitvaDetailForAppResponse GetSwayamsevakDaayitvaDetailForApp(GetSwayamsevakDaayitvaDetailForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakDaayitvaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakDaayitvaResponse GetSwayamsevakDaayitvaForApp(GetSwayamsevakDaayitvaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakSoochisForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakSoochisResponse GetSwayamsevakSoochisForApp(SwayamsevakRequest reqObj);
+        #endregion
+
+        #region Save Swayamsevak Pages in App
+        [WebInvoke(UriTemplate = "SaveSwayamsevakBasicInfoForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveSwayamsevakBasicInfoForApp(SaveSwayamsevakBasicInfoRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSwayamsevakOtherInfoForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveSwayamsevakOtherInfoForApp(SaveSwayamsevakOtherInfoRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSwayamsevakSanghaShikshanShaaririkVishayForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveSwayamsevakSanghaShikshanShaaririkVishayForApp(SaveSwayamsevakSanghaShikshanShaaririkVishayRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSwayamsevakSanghaShikshanForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveSwayamsevakSanghaShikshanForApp(SaveSwayamsevakSanghaShikshanRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSwayamsevakOccupationForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveSwayamsevakOccupationForApp(SaveSwayamsevakOccupationRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSwayamsevakDaayitvaPageData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveSwayamsevakDaayitvaPageData(SaveSwayamsevakDaayitvaPageDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSwayamsevakDaayitvaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveSwayamsevakDaayitvaForApp(SaveSwayamsevakDaayitvaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteSwayamsevakDaayitvaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse DeleteSwayamsevakDaayitvaForApp(DeleteSwayamsevakDaayitvaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSwayamsevakGhoshForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveSwayamsevakGhoshForApp(SaveSwayamsevakGhoshRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSwayamsevakShaaririkGhoshForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveSwayamsevakShaaririkGhoshForApp(SaveSwayamsevakShaaririkGhoshRequest reqObj);
+        #endregion
+
+        [WebInvoke(UriTemplate = "SaveMyProfileAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveMyProfileAppDataResponse SaveMyProfileAppData(SaveMyProfileAppDataRequest reqObj);
+
+        #region Join RSS
+        [WebInvoke(UriTemplate = "GetJoinRSSGridByStatus", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetJoinRSSGridByStatusResponse GetJoinRSSGridByStatus(GetJoinRSSGridByStatusRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetJoinRSSGridForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetJoinRSSGridForAppResponse GetJoinRSSGridForApp(GetJoinRSSGridForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetJoinRSSDataForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetJoinRSSDataForAppResponse GetJoinRSSDataForApp(GetJoinRSSDataForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveJoinRSSForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveJoinRSSForAppResponse SaveJoinRSSForApp(SaveJoinRSSForAppRequest reqObj);
+        #endregion
+
+        #region Sewa Vasti
+        [WebInvoke(UriTemplate = "GetSewaVastiForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSewaVastiForAppResponse GetSewaVastiForApp(GetSewaVastiForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSewaVastiForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSewaVastiForAppResponse SaveSewaVastiForApp(SaveSewaVastiForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteSewaVastiForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSewaVastiForAppResponse DeleteSewaVastiForApp(DeleteSewaVastiForAppRequest reqObj);
+        #endregion
+
+        #region Shaakhaa Pages
+        [WebInvoke(UriTemplate = "GetShaakhaasForAppGrid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetShaakhaasForAppGridResponse GetShaakhaasForAppGrid(GetShaakhaasForAppGridRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetShaakhaaDetailsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetShaakhaaDetailsForAppResponse GetShaakhaaDetailsForApp(GetShaakhaaDetailsForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetShaakhaaToliSadasyaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetShaakhaaToliSadasyaForAppResponse GetShaakhaaToliSadasyaForApp(GetShaakhaaToliSadasyaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetShaakhaaPatForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetShaakhaaPatForAppResponse GetShaakhaaPatForApp(GetShaakhaaPatForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveShaakhaaAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveShaakhaaAppDataResponse SaveShaakhaaAppData(SaveShaakhaaAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveShaakhaaCoordinatesForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveShaakhaaCoordinatesForAppResponse SaveShaakhaaCoordinatesForApp(SaveShaakhaaCoordinatesForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetShaakhaaVruttaListForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetShaakhaaVruttaListForAppResponse GetShaakhaaVruttaListForApp(GetShaakhaaVruttaListForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveShaakhaaVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveShaakhaaVruttaForAppResponse SaveShaakhaaVruttaForApp(SaveShaakhaaVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteShaakhaaVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteShaakhaaVruttaForAppResponse DeleteShaakhaaVruttaForApp(DeleteShaakhaaVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteShaakhaaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteShaakhaaForAppResponse DeleteShaakhaaForApp(DeleteShaakhaaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetShaakhaaSewaVastiLinksForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetShaakhaaSewaVastiLinksForAppResponse GetShaakhaaSewaVastiLinksForApp(GetShaakhaaSewaVastiLinksForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveShaakhaaSewaVastiLinkForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveShaakhaaSewaVastiLinkForAppResponse SaveShaakhaaSewaVastiLinkForApp(SaveShaakhaaSewaVastiLinkForAppRequest reqObj);
+        #endregion
+
+        #region Soochi Pages
+        [WebInvoke(UriTemplate = "GetSoochisForAppGrid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSoochisForAppGridResponse GetSoochisForAppGrid(GetSoochisForAppGridRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSoochiDetailsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSoochiDetailsForAppResponse GetSoochiDetailsForApp(GetSoochiDetailsForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSoochiMembersForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSoochiMembersForAppResponse GetSoochiMembersForApp(GetSoochiMembersForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSoochiSharingsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSoochiSharingsForAppResponse GetSoochiSharingsForApp(GetSoochiSharingsForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSoochiAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSoochiAppDataResponse SaveSoochiAppData(SaveSoochiAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteSoochiMemberAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSoochiMemberAppDataResponse DeleteSoochiMemberAppData(DeleteSoochiMemberAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSoochiSharingSwayamsevaksForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSoochiSharingSwayamsevaksForAppResponse GetSoochiSharingSwayamsevaksForApp(GetSoochiSharingSwayamsevaksForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSoochiMemberSwayamsevaksForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSoochiMemberSwayamsevaksForAppResponse GetSoochiMemberSwayamsevaksForApp(GetSoochiMemberSwayamsevaksForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSoochiSharingAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSoochiSharingAppDataResponse SaveSoochiSharingAppData(SaveSoochiSharingAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSoochiMemberAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSoochiMemberAppDataResponse SaveSoochiMemberAppData(SaveSoochiMemberAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteSoochiSharingAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSoochiSharingAppDataResponse DeleteSoochiSharingAppData(DeleteSoochiSharingAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteSoochiForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSoochiForAppResponse DeleteSoochiForApp(DeleteSoochiForAppRequest reqObj);
+        #endregion
+
+        #region Event
+        [WebInvoke(UriTemplate = "GetEventListForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetEventListForAppResponse GetEventListForApp(GetEventListForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveEventDataForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveEventDataForAppResponse SaveEventDataForApp(SaveEventDataForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakCalendarForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakCalendarForAppResponse GetSwayamsevakCalendarForApp(GetSwayamsevakCalendarForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetEventApekshitListForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetEventApekshitListForAppResponse GetEventApekshitListForApp(GetEventApekshitListForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveEventApekshitSwayamsevakForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveEventApekshitSwayamsevakForAppResponse SaveEventApekshitSwayamsevakForApp(SaveEventApekshitSwayamsevakForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteEventApekshitSwayamsevakForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteEventApekshitSwayamsevakForAppResponse DeleteEventApekshitSwayamsevakForApp(DeleteEventApekshitSwayamsevakForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "ChangeEventOwnerForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        ChangeEventOwnerForAppResponse ChangeEventOwnerForApp(ChangeEventOwnerForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetEventVruttaListForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetEventVruttaListForAppResponse GetEventVruttaListForApp(GetEventVruttaListForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveEventVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveEventVruttaForAppResponse SaveEventVruttaForApp(SaveEventVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteEventVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteEventVruttaForAppResponse DeleteEventVruttaForApp(DeleteEventVruttaForAppRequest reqObj);
+        #endregion
+
+        #region Swayamsevak Transfer
+        [WebInvoke(UriTemplate = "GetSwayamsevakTransferForAppGrid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakTransferForAppGridResponse GetSwayamsevakTransferForAppGrid(GetSwayamsevakTransferForAppGridRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSwayamsevakTransferDetailsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSwayamsevakTransferDetailsForAppResponse GetSwayamsevakTransferDetailsForApp(GetSwayamsevakTransferDetailsForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteSwayamsevakTransferForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSwayamsevakTransferForAppResponse DeleteSwayamsevakTransferForApp(DeleteSwayamsevakTransferForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveSwayamsevakTransferForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakTransferForAppResponse SaveSwayamsevakTransferForApp(SaveSwayamsevakTransferForAppRequest reqObj);
+
+        #endregion
+
+        #region Nidhi Sankalan Vrutta 
+        [WebInvoke(UriTemplate = "GetNidhiSankalanParticipantVisheshVyaktiForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetNidhiSankalanParticipantVisheshVyaktiForAppResponse GetNidhiSankalanParticipantVisheshVyaktiForApp(GetNidhiSankalanParticipantVisheshVyaktiForAppRequest reqObj);
+        #endregion
+
+        #region Abhiyaan
+        [WebInvoke(UriTemplate = "SaveAbhiyaanVruttaAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveAbhiyaanVruttaAppDataResponse SaveAbhiyaanVruttaAppData(SaveAbhiyaanVruttaAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAbhiyaanVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAbhiyaanVruttaForAppResponse GetAbhiyaanVruttaForApp(GetAbhiyaanVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAbhiyaanVruttaByGeoUnitForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAbhiyaanVruttaByGeoUnitForAppResponse GetAbhiyaanVruttaByGeoUnitForApp(GetAbhiyaanVruttaByGeoUnitForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetVisheshVyaktisAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetVisheshVyaktisAppDataResponse GetVisheshVyaktisAppData(GetVisheshVyaktisAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetVisheshVyaktiDetailsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetVisheshVyaktiDetailsForAppResponse GetVisheshVyaktiDetailsForApp(GetVisheshVyaktiDetailsForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveVisheshVyaktiAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveVisheshVyaktiAppDataResponse SaveVisheshVyaktiAppData(SaveVisheshVyaktiAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAbhiyaanParticipantsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAbhiyaanParticipantsForAppResponse GetAbhiyaanParticipantsForApp(GetAbhiyaanParticipantsForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveAbhiyaanParticipantAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveAbhiyaanParticipantAppDataResponse SaveAbhiyaanParticipantAppData(SaveAbhiyaanParticipantAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAbhiyaanAttendanceGridForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAbhiyaanAttendanceGridForAppResponse GetAbhiyaanAttendanceGridForApp(GetAbhiyaanAttendanceGridForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAbhiyaanAttendanceForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAbhiyaanAttendanceForAppResponse GetAbhiyaanAttendanceForApp(GetAbhiyaanAttendanceForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveAbhiyaanAttendanceAppData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveAbhiyaanAttendanceAppDataResponse SaveAbhiyaanAttendanceAppData(SaveAbhiyaanAttendanceAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAbhiyaanVruttaSummaryByGeoUnitForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAbhiyaanVruttaSummaryByGeoUnitForAppResponse GetAbhiyaanVruttaSummaryByGeoUnitForApp(GetAbhiyaanVruttaSummaryByGeoUnitForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAbhiyaanVruttaGraphByGeoUnitForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAbhiyaanVruttaGraphByGeoUnitForAppResponse GetAbhiyaanVruttaGraphByGeoUnitForApp(GetAbhiyaanVruttaGraphByGeoUnitForAppRequest reqObj);
+        #endregion
+
+
+        [WebInvoke(UriTemplate = "IsVersionCompatibleForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        IsVersionCompatibleForAppResponse IsVersionCompatibleForApp(IsVersionCompatibleForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "ChangePasswordForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        ChangePasswordForAppResponse ChangePasswordForApp(ChangePasswordForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "ResetDataForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        ResetDataForAppResponse ResetDataForApp(ResetDataForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "RefreshHomeScreenForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        RefreshHomeScreenForAppResponse RefreshHomeScreenForApp(RefreshHomeScreenForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "RefreshShaakhaaVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        RefreshShaakhaaVruttaForAppResponse RefreshShaakhaaVruttaForApp(RefreshShaakhaaVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "ResetAppPassword", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        ResetAppPasswordResponse ResetAppPassword(ResetAppPasswordRequest reqObj);
+    }
+}

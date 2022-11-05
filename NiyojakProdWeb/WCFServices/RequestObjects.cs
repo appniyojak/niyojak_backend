@@ -1,0 +1,924 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace NiyojakProdWeb
+{
+    public class RequestObjects
+    {
+    }
+
+    public class ValidateAppUserRequest
+    {
+        #region Properties
+        public String MobileNumber { get; set; }
+        public String Password { get; set; }
+        public String LastSyncTimeStamp { get; set; }
+        #endregion
+    }
+
+    public class GetSwayamsevaksForAppGridRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public String SearchCriteria { get; set; }
+        public Int32? BloodGroupID { get; set; }
+        public Int32? MotherTongueID { get; set; }
+        public Int32? ShaakhaaExperienceYearID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Boolean? IsPratidnyit { get; set; }
+        public Int32? PratidnyaYear { get; set; }
+        public Boolean? IsGanaveshComplete { get; set; }
+        public Boolean? NoCap { get; set; }
+        public Boolean? NoShirt { get; set; }
+        public Boolean? NoPant { get; set; }
+        public Boolean? NoBelt { get; set; }
+        public Boolean? NoShoes { get; set; }
+        public Boolean? NoSocks { get; set; }
+        public Boolean? NoDanda { get; set; }
+        public String VehicleType { get; set; }
+        public Boolean? HasDriver { get; set; }
+        public String SanghaShikshanCode { get; set; }
+        public Int32? SanghaShikshanYearFrom { get; set; }
+        public Int32? SanghaShikshanYearTo { get; set; }
+        public Boolean? HasBeenOTCShikshak { get; set; }
+        public String MukhyaShaaririkVishayCodes { get; set; }
+        public String AnyaShaaririkVishayCodes { get; set; }
+        public String PrathamVaadyaCodes { get; set; }
+        public String DwitiyaVaadyaCodes { get; set; }
+        public String TrutiyaVaadyaCodes { get; set; }
+        public String AnyaVaadyaCodes { get; set; }
+        public Boolean? IsUnderstandLipiPrathamVaadya { get; set; }
+        public Boolean? IsUnderstandLipiDwitiyaVaadya { get; set; }
+        public Boolean? IsUnderstandLipiTrutiyaVaadya { get; set; }
+        public Boolean? IsUnderstandLipiAnyaVaadya { get; set; }
+        public Int32? RachanaaCountPrathamVaadya { get; set; }
+        public Int32? RachanaaCountDwitiyaVaadya { get; set; }
+        public Int32? RachanaaCountTrutiyaVaadya { get; set; }
+        public Int32? RachanaaCountAnyaVaadya { get; set; }
+        public Int32? OccupationCategoryID { get; set; }
+        public Int32? EducationUniversityID { get; set; }
+        public String EducationUniversityName { get; set; }
+        public Int32? EducationInstitutionID { get; set; }
+        public String EducationInstitutionName { get; set; }
+        public Int32? EducationProgramID { get; set; }
+        public String EducationProgramName { get; set; }
+        public Int32? EducationCourseID { get; set; }
+        public String EducationCourseName { get; set; }
+        public Int32? EducationStandardID { get; set; }
+        public String EducationStandardName { get; set; }
+        public String GovernmentDepartment { get; set; }
+        public String Designation { get; set; }
+        public String OfficeLocation { get; set; }
+        public String WeeklyOffDayIDs { get; set; }
+        public String OrganizationName { get; set; }
+        public String IndustryVertical { get; set; }
+        public String OrganizationAtRetirement { get; set; }
+        public String DesignationAtRetirement { get; set; }
+        public String DepartmentAtRetirement { get; set; }
+        public Int32? DaayitvaForID { get; set; }
+        public Int32? DaayitvaID { get; set; }
+        public Int32? DaayitvaLevelID { get; set; }
+        public Int32? DaayitvaGeoUnitID { get; set; }
+        public Boolean? IsNoDaayitva { get; set; }
+        public Boolean? IsPravaasi { get; set; }
+        public Int32? SanghaPreritSansthaaID { get; set; }
+        public String SocialOrganizationName { get; set; }
+        public String SortOrder { get; set; }
+    }
+
+    public class DeleteSwayamsevakDataForAppRequest
+    {
+        public Int32 SwayamsevakID { get; set; }
+    }
+
+    public class SwayamsevakExportForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public String SearchCriteria { get; set; }
+        public Int32? BloodGroupID { get; set; }
+        public Int32? MotherTongueID { get; set; }
+        public Int32? ShaakhaaExperienceYearID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Boolean? IsPratidnyit { get; set; }
+        public Int32? PratidnyaYear { get; set; }
+        public Boolean? IsGanaveshComplete { get; set; }
+        public Boolean? NoCap { get; set; }
+        public Boolean? NoShirt { get; set; }
+        public Boolean? NoPant { get; set; }
+        public Boolean? NoBelt { get; set; }
+        public Boolean? NoShoes { get; set; }
+        public Boolean? NoSocks { get; set; }
+        public Boolean? NoDanda { get; set; }
+        public String VehicleType { get; set; }
+        public Boolean? HasDriver { get; set; }
+        public String SanghaShikshanCode { get; set; }
+        public Int32? SanghaShikshanYearFrom { get; set; }
+        public Int32? SanghaShikshanYearTo { get; set; }
+        public Boolean? HasBeenOTCShikshak { get; set; }
+        public String MukhyaShaaririkVishayCodes { get; set; }
+        public String AnyaShaaririkVishayCodes { get; set; }
+        public String PrathamVaadyaCodes { get; set; }
+        public String DwitiyaVaadyaCodes { get; set; }
+        public String TrutiyaVaadyaCodes { get; set; }
+        public String AnyaVaadyaCodes { get; set; }
+        public Boolean? IsUnderstandLipiPrathamVaadya { get; set; }
+        public Boolean? IsUnderstandLipiDwitiyaVaadya { get; set; }
+        public Boolean? IsUnderstandLipiTrutiyaVaadya { get; set; }
+        public Boolean? IsUnderstandLipiAnyaVaadya { get; set; }
+        public Int32? RachanaaCountPrathamVaadya { get; set; }
+        public Int32? RachanaaCountDwitiyaVaadya { get; set; }
+        public Int32? RachanaaCountTrutiyaVaadya { get; set; }
+        public Int32? RachanaaCountAnyaVaadya { get; set; }
+        public Int32? OccupationCategoryID { get; set; }
+
+        public Int32? EducationUniversityID { get; set; }
+        public String EducationUniversityName { get; set; }
+        public Int32? EducationInstitutionID { get; set; }
+        public String EducationInstitutionName { get; set; }
+        public Int32? EducationProgramID { get; set; }
+        public String EducationProgramName { get; set; }
+        public Int32? EducationCourseID { get; set; }
+        public String EducationCourseName { get; set; }
+        public Int32? EducationStandardID { get; set; }
+        public String EducationStandardName { get; set; }
+
+        public String GovernmentDepartment { get; set; }
+        public String Designation { get; set; }
+        public String OfficeLocation { get; set; }
+        public String WeeklyOffDayIDs { get; set; }
+        public String OrganizationName { get; set; }
+        public String IndustryVertical { get; set; }
+        public String OrganizationAtRetirement { get; set; }
+        public String DesignationAtRetirement { get; set; }
+        public String DepartmentAtRetirement { get; set; }
+        public Int32? DaayitvaForID { get; set; }
+        public Int32? DaayitvaID { get; set; }
+        public Int32? DaayitvaLevelID { get; set; }
+        public Int32? DaayitvaGeoUnitID { get; set; }
+        public Boolean? IsNoDaayitva { get; set; }
+        public Boolean? IsPravaasi { get; set; }
+        public Int32? SanghaPreritSansthaaID { get; set; }
+        public String SocialOrganizationName { get; set; }
+        public String SortOrder { get; set; }
+    }
+
+    public class GetSwayamsevakDetailsForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32 SwayamsevakID { get; set; }
+    }
+
+    public class GetSwayamsevakOtherInfoRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32 SwayamsevakID { get; set; }
+    }
+
+    public class GetSwayamsevakDaayitvaRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32 SwayamsevakID { get; set; }
+    }
+
+    public class SwayamsevakRequest
+    {
+        public Int32 SwayamsevakID { get; set; }
+    }
+
+    public class GetSwayamsevakDaayitvaPageDataRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32 SwayamsevakID { get; set; }
+    }
+
+    public class GetSwayamsevakDaayitvaDetailForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public Int32? DaayitvaForID { get; set; }
+        public String DaayitvaForCode { get; set; }
+        public Int32? SwayamsevakDaayitvaID { get; set; }
+        public Int32? SwayamsevakOtherDaayitvaID { get; set; }
+    }
+
+    #region Sankalp
+    public class GetSankalpAndKaaryaSthitiForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? SankalpYear { get; set; }
+        public Int32? KaaryaSthitiMonth { get; set; }
+    }
+
+    public class GetSankalpForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? SankalpYear { get; set; }
+    }
+
+    public class GetKaaryaSthitiForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? KaaryaSthitiYear { get; set; }
+        public Int32? KaaryaSthitiMonth { get; set; }
+    }
+
+    public class SaveSankalpForAppRequest
+    {
+        public SankalpMasterBALwcf SankalpInfo { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+    #endregion
+
+    #region Static / Master data
+    public class GetSanghaPreritSansthaaRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? SanghaPreritSansthaaID { get; set; }
+        public String SanghaPreritSansthaaName { get; set; }
+    }
+
+    public class GetEducationUniversitysForAppRequest
+    {
+        public Int32 PraantID { get; set; }
+        public Int32? EducationUniversityID { get; set; }
+        public String UniversityName { get; set; }
+        public Boolean? IsForDistanceLearning { get; set; }
+    }
+
+    public class GetEducationInstitutionsForAppRequest
+    {
+        public Int32 PraantID { get; set; }
+        public Int32? EducationUniversityID { get; set; }
+        public Int32? EducationInstitutionID { get; set; }
+        public String InstitutionName { get; set; }
+    }
+
+    public class GetEducationProgramsForAppRequest
+    {
+        public Int32 PraantID { get; set; }
+        public Int32? EducationUniversityID { get; set; }
+        public Int32? EducationProgramID { get; set; }
+        public String ProgramName { get; set; }
+    }
+
+    public class GetEducationCoursesForAppRequest
+    {
+        public Int32 PraantID { get; set; }
+        public Int32? EducationUniversityID { get; set; }
+        public Int32? EducationCourseID { get; set; }
+        public String CourseName { get; set; }
+    }
+
+    public class GetDistrictsForAppRequest
+    {
+        public Int32 PraantID { get; set; }
+        public Int32 AppUserID { get; set; }
+        public Int32? StateID { get; set; }
+        public Int32? DistrictID { get; set; }
+    }
+
+    public class GetGeoUnitMasterForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? PraantID { get; set; } 
+        public String GeoUnitName { get; set; } 
+        public Int32? LevelID { get; set; } 
+        public Int32? ParentMahaanagarID { get; set; }
+        public Int32? ParentVibhaagID { get; set; }
+        public Int32? ParentBhaagID { get; set; }
+        public Int32? ParentShaharID { get; set; }
+        public Int32? ParentNagarID { get; set; }
+        public Int32? ParentMandalID { get; set; }
+        public Int32? ParentGraamID { get; set; }
+        public Int32? ParentVastiID { get; set; }
+    }
+    #endregion
+
+    #region Save Swayamsevak pages in App
+    public class SaveSwayamsevakBasicInfoRequest
+    {
+        public SwayamsevakBasicInfoBALwcf BasicInfo { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class SaveSwayamsevakOtherInfoRequest
+    {
+        public SwayamsevakOtherInfoBALwcf OtherInfo { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class SaveSwayamsevakSanghaShikshanShaaririkVishayRequest
+    {
+        public SwayamsevakSanghaShikshanBALwcf SanghaShikshan { get; set; }
+        public List<SwayamsevakShaaririkVishayBALwcf> ListShaaririkVishay { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+    public class SaveSwayamsevakSanghaShikshanRequest
+    {
+        public SwayamsevakSanghaShikshanBALwcf SanghaShikshan { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class SaveSwayamsevakOccupationRequest
+    {
+        public SwayamsevakOccupationBALwcf Occupation { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class SaveSwayamsevakDaayitvaPageDataRequest
+    {
+        public SwayamsevakDaayitvaPageData PageData { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class SaveSwayamsevakDaayitvaRequest
+    {
+        public Int32 SwayamsevakID { get; set; }
+        public Int32? DaayitvaForID { get; set; }
+        public Int32? LevelID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? DaayitvaID { get; set; }
+        public Int32? StartYear { get; set; }
+        public Int32? EndYear { get; set; }
+        public Int32? GatividhiID { get; set; }
+        public Int32? AayaamID { get; set; }
+        public Int32? SanghaPreritSansthaaID { get; set; }
+        public String SocialOrganizationName { get; set; }
+        public String OtherDesignation { get; set; }
+        public String OtherRemark { get; set; }
+        public Boolean? IsCurrent { get; set; }
+        public String AreaOfOperationIDs { get; set; }
+        public Int32? MainAreaOfOperationID { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class DeleteSwayamsevakDaayitvaRequest
+    {
+        public Int32? SwayamsevakDaayitvaID { get; set; }
+        public Int32? SwayamsevakOtherDaayitvaID { get; set; }
+    }
+
+    public class SaveSwayamsevakGhoshRequest
+    {
+        public List<SwayamsevakGhoshVishayBALwcf> ListGhoshVishay { get; set; }
+        public Int32 ModifiedBy { get; set; }
+
+    }
+
+    public class SaveSwayamsevakShaaririkGhoshRequest
+    {
+        public SwayamsevakShaaririkGhoshBALwcf ShaaririkGhosh { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+    #endregion
+
+    public class SaveMyProfileAppDataRequest
+    {
+        public Int32 SwayamsevakID { get; set; }
+        public String FieldName { get; set; }
+        public String FieldValue { get; set; }
+    }
+
+    #region Join RSS
+    public class GetJoinRSSGridByStatusRequest
+    {
+        public Int32 AppUserID { get; set; }
+    }
+
+    public class GetJoinRSSGridForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public String SearchCriteria { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? StatusID { get; set; }
+        public String JoiningDateFrom { get; set; }  // dd-MM-yyyy format
+        public String JoiningDateTo { get; set; }    // dd-MM-yyyy format
+    }
+
+    public class GetJoinRSSDataForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32 JoinRSSID { get; set; }
+    }
+
+    public class SaveJoinRSSForAppRequest
+    {
+        public JoinRSSBALwcf JoinRSSData { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+    #endregion
+
+    #region Sewa Vasti
+    public class GetSewaVastiForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? BhaagID { get; set; }
+        public Int32? ShaharID { get; set; }
+        public Int32? NagarID { get; set; }
+        public Int32? SewaVastiID { get; set; }
+    }
+
+    public class SaveSewaVastiForAppRequest
+    {
+        public Int32 SewaVastiID { get; set; }
+        public Int32 PraantID { get; set; }
+        public Int32? BhaagID { get; set; }
+        public Int32? ShaharID { get; set; }
+        public Int32? NagarID { get; set; }
+        public String SewaVastiName { get; set; }
+        public String Population { get; set; }
+        public String NecessarySewaTypeIDs { get; set; }
+        public String Remark { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class DeleteSewaVastiForAppRequest
+    {
+        public Int32 SewaVastiID { get; set; }
+    }
+    #endregion
+
+    #region Shaakhaa
+    public class GetShaakhaasForAppGridRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? FrequencyID { get; set; }
+        public Int32? VayogatID { get; set; }
+        public String ShaakhaaName { get; set; }
+    }
+
+    public class GetShaakhaaDetailsForAppRequest
+    {
+        public Int32 ShaakhaaID { get; set; }
+    }
+
+    public class SaveShaakhaaAppDataRequest
+    {
+        public Int32 PraantID { get; set; }
+        public Int32 ParentBhaagID { get; set; }
+        public Int32? ParentShaharID { get; set; }
+        public Int32 ParentNagarID { get; set; }
+        public Int32? ParentMandalID { get; set; }
+        public Int32? ParentGraamID { get; set; }
+        public Int32? ParentVastiID { get; set; }
+        public Int32 ShaakhaaID { get; set; }
+        public String ShaakhaaName { get; set; }
+        public String ShaakhaaNameDevNaagari { get; set; }
+        public Int32 FrequencyID { get; set; }
+        public String DaysOfWeek { get; set; }
+        public String DayOfMonth { get; set; }
+        public Int32 VayogatID { get; set; }
+        public String Location { get; set; }
+        public String StartTimeStr { get; set; }
+        public String EndTimeStr { get; set; }
+        public String Remark { get; set; }
+        public Boolean? IsSankalpit { get; set; }
+        public String SankalpAadhaar { get; set; }
+        public Int32? SankalpAadhaarSwayamsevakID { get; set; }
+        public Int32? SankalpAadhaarShaakhaaID { get; set; }
+        public Int32? SankalpCompletionMonth { get; set; }
+        public Int32? SankalpCompletionYear { get; set; }
+        public Boolean? HasToli { get; set; }
+        public Boolean? HasPaalak { get; set; }
+        public String OtherOptionalVishay { get; set; }
+        public Int32? OptionalShaaririkVishayID {get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class SaveShaakhaaCoordinatesForAppRequest
+    {
+        public Int32? PraantID { get; set; }
+        public Int32? ShaakhaaID { get; set; }
+        public Double? ShaakhaaLatitude { get; set; }
+        public Double? ShaakhaaLongitude { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class GetShaakhaaToliSadasyaForAppRequest
+    {
+        public Int32 ShaakhaaID { get; set; }
+
+    }
+
+    public class GetShaakhaaPatForAppRequest
+    {
+        public Int32 ShaakhaaID { get; set; }
+    }
+
+    public class GetShaakhaaVruttaListForAppRequest
+    {
+        public Int32? ShaakhaaID { get; set; }
+        public Int32? ShaakhaaVruttaID { get; set; }
+    }
+
+    public class SaveShaakhaaVruttaForAppRequest
+    {
+        public Int32? ShaakhaaVruttaID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? ShaakhaaID { get; set; }
+        public String VruttaDateStr { get; set; }  // dd/MM/yyyy
+        public Int32? ShishuCount { get; set; }
+        public Int32? BaalVidyaarthiCount { get; set; }
+        public Int32? TarunVidyaarthiCount { get; set; }
+        public Int32? TarunVyavasaayeeCount { get; set; }
+        public Int32? ProudhaVyavasaayeeCount { get; set; }
+        public Int32? AbhyaagatCount { get; set; }
+        public Boolean? IsDoneDeepBreathing { get; set; }
+        public Boolean? IsDoneDandaPrahaar { get; set; }
+        public Boolean? IsDoneSooryaNamaskaar { get; set; }
+        public Boolean? IsDoneSanchalanAbhyaas { get; set; }
+        public Boolean? IsDoneSaanghikGeet { get; set; }
+        public Boolean? IsDoneAmrutaVachan { get; set; }
+        public Boolean? IsDoneSubhaashit { get; set; }
+        public Boolean? IsOptionalShaaririk { get; set; }
+        public Boolean? IsOptionalOther { get; set; }
+        public String Remark { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class DeleteShaakhaaVruttaForAppRequest
+    {
+        public Int32? ShaakhaaVruttaID { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class DeleteShaakhaaForAppRequest
+    {
+        public Int32 ShaakhaaID { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class GetShaakhaaSewaVastiLinksForAppRequest
+    {
+        public Int32 ShaakhaaID { get; set; }
+    }
+
+    public class SaveShaakhaaSewaVastiLinkForAppRequest
+    {
+        public List<ShaakhaaSewaVastiLinkBALwcf> ShaakhaaSewaVastiLinkList { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+    #endregion
+
+    #region Soochi
+    public class GetSoochisForAppGridRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public String SearchCriteria { get; set; }
+        public Boolean? IncludeOwned { get; set; }
+        public Boolean? IncludeShared { get; set; }
+    }
+
+    public class GetSoochiDetailsForAppRequest
+    {
+        public Int32 SoochiID { get; set; }
+    }
+
+    public class GetSoochiMembersForAppRequest
+    {
+        public Int32 SoochiID { get; set; }
+    }
+
+    public class GetSoochiSharingsForAppRequest
+    {
+        public Int32 SoochiID { get; set; }
+    }
+
+    public class SaveSoochiAppDataRequest
+    {
+        public Int32 SoochiID { get; set; }
+        public Int32 PraantID { get; set; }
+        public Int32 OwnerSwayamsevakID { get; set; }
+        public String SoochiName { get; set; }
+        public String Remark { get; set; }
+        public Int32 StatusID { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class GetSoochiSharingSwayamsevaksForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public String SearchPattern { get; set; }
+    }
+
+    public class GetSoochiMemberSwayamsevaksForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public String SearchPattern { get; set; }
+    }
+
+    public class SaveSoochiSharingAppDataRequest
+    {
+        public Int32 SoochiSharingID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? SoochiID { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public Boolean? CanEdit { get; set; }
+        public Int32? SourceSoochiID { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class SaveSoochiMemberAppDataRequest
+    {
+        public Int32 SoochiMemberID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? SoochiID { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public Int32? SourceSoochiID { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class DeleteSoochiSharingAppDataRequest
+    {
+        public Int32 SoochiID { get; set; }
+        public Int32 SoochiSharingID { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class DeleteSoochiMemberAppDataRequest
+    {
+        public Int32 SoochiID { get; set; }
+        public Int32 SoochiMemberID { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+
+    public class DeleteSoochiForAppRequest
+    {
+        public Int32 SoochiID { get; set; }
+        public Int32 ModifiedBy { get; set; }
+    }
+    #endregion
+
+    #region Events
+    public class GetEventListForAppRequest
+    {
+        public Int32? EventID { get; set; }
+        public Int32? AppUserID { get; set; }
+        public String EventName { get; set; }
+        public String FromDateStr { get; set; }     // Should be in DD-MM-YYYY
+        public String ToDateStr { get; set; }       // Should be in DD-MM-YYYY
+    }
+
+    public class SaveEventDataForAppRequest
+    {
+        public Int32? EventID { get; set; }
+        public Int32? PraantID { get; set; }
+        public String EventName { get; set; }
+        public Int32? OwnerSwayamsevakID { get; set; }
+        public Int32? EventTypeID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public String EventDateStr { get; set; }     // dd-MM-yyyy
+        public String FromTimeStr { get; set; }
+        public String ToTimeStr { get; set; }
+        public String Venue { get; set; }
+        public String PreparationDetail { get; set; }
+        public String Description { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class GetSwayamsevakCalendarForAppRequest
+    {
+        public Int32? SwayamsevakCalendarID { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public Int32? CalendarMonth { get; set; }
+        public Int32? CalendarYear { get; set; }
+    }
+
+    public class GetEventApekshitListForAppRequest
+    {
+        public Int32? EventID { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public String ApekshitOrSharing { get; set; }
+    }
+
+    public class SaveEventApekshitSwayamsevakForAppRequest
+    {
+        public Int32? PraantID { get; set; }
+        public Int32? EventID { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public Int32? SoochiID { get; set; }
+        public String ApekshitOrSharing { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class DeleteEventApekshitSwayamsevakForAppRequest
+    {
+        public Int32? EventID { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public String ApekshitOrSharing { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class ChangeEventOwnerForAppRequest
+    {
+        public Int32? EventID { get; set; }
+        public Int32? NewOwnerSwayamsevakID { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class GetEventVruttaListForAppRequest
+    {
+        public Int32? EventID { get; set; }
+        public Int32? EventVruttaID { get; set; }
+    }
+
+    public class SaveEventVruttaForAppRequest
+    {
+        public List<EventVruttaBALwcf> ListEventVrutta { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class DeleteEventVruttaForAppRequest
+    {
+        public Int32? EventVruttaID { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+    #endregion
+
+    #region Abhiyaan
+    public class SaveAbhiyaanVruttaAppDataRequest
+    {
+        public List<AbhiyaanVruttaBALwcf> AbhiyaanVruttaList { get; set; }
+    }
+
+    public class GetAbhiyaanVruttaForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32 AbhiyaanID { get; set; }
+        public String VruttaDateFrom { get; set; }
+        public String VruttaDateTo { get; set; }
+        public Int32 LastAbhiyaanVruttaID { get; set; }
+    }
+
+    public class GetAbhiyaanVruttaByGeoUnitForAppRequest
+    {
+        public Int32 GeoUnitID { get; set; }
+        public Int32 AbhiyaanID { get; set; }
+        public String VruttaDateFrom { get; set; }  // Expected in dd-MM-yyyy format
+        public String VruttaDateTo { get; set; }  // Expected in dd-MM-yyyy format
+    }
+
+    public class GetAbhiyaanVruttaSummaryByGeoUnitForAppRequest
+    {
+        public Int32 GeoUnitID { get; set; }
+        public Int32 AbhiyaanID { get; set; }
+    }
+
+    public class GetVisheshVyaktisAppDataRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? BhaagID { get; set; }
+        public Int32? ShaharID { get; set; }
+        public Int32? NagarID { get; set; }
+        public Int32? MandalID { get; set; }
+        public Int32? GraamID { get; set; }
+        public Int32? VastiID { get; set; }
+        public Int32? CategoryID { get; set; }
+        public String SearchCriteria { get; set; }
+    }
+
+    public class GetVisheshVyaktiDetailsForAppRequest
+    {
+        public Int32 VisheshVyaktiID { get; set; }
+    }
+
+    public class SaveVisheshVyaktiAppDataRequest
+    {
+        public List<VisheshVyaktiMasterBALwcf> VisheshVyaktiList { get; set; }
+        public Int32 AppUserID { get; set; }
+    }
+
+    public class GetAbhiyaanParticipantsForAppRequest
+    {
+        public Int32? GeoUnitID { get; set; }
+        public String SearchCriteria { get; set; }
+        public Int32? AbhiyaanParticipantID { get; set; }
+    }
+
+    public class SaveAbhiyaanParticipantAppDataRequest
+    {
+        public Int32 AbhiyaanParticipantID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? AbhiyaanID { get; set; }
+        public String ParticipantName { get; set; }
+        public String MobileNumber { get; set; }
+        public Int32? GenderID { get; set; }
+        public Int32? AppUserID { get; set; }
+    }
+
+    public class GetAbhiyaanAttendanceGridForAppRequest
+    {
+        public Int32 GeoUnitID { get; set; }
+    }
+
+    public class GetAbhiyaanAttendanceForAppRequest
+    {
+        public Int32 GeoUnitID { get; set; }
+        public String WorkDateStr { get; set; }
+    }
+
+    public class SaveAbhiyaanAttendanceAppDataRequest
+    {
+        public List<AbhiyaanAttendanceBALwcf> AbhiyaanAttendanceList { get; set; }
+        public Int32? AppUserID { get; set; }
+    }
+
+    public class GetAbhiyaanVruttaGraphByGeoUnitForAppRequest
+    {
+        public Int32 GeoUnitID { get; set; }
+        public Int32 AbhiyaanID { get; set; }
+    }
+
+    #endregion
+
+    #region Swayamsevak Transfer
+    public class GetSwayamsevakTransferForAppGridRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? SourceBhaagID { get; set; }
+        public Int32? DestinationBhaagID { get; set; }
+        public String SearchString { get; set; }
+        public String FromDateStr { get; set; }
+        public String ToDateStr { get; set; }
+    }
+
+    public class GetSwayamsevakTransferDetailsForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? SwayamsevakTransferID { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+    }
+
+    public class DeleteSwayamsevakTransferForAppRequest
+    {
+        public Int32 SwayamsevakTransferID { get; set; }
+    }
+
+    public class SaveSwayamsevakTransferForAppRequest
+    {
+        public Int32? SwayamsevakTransferID { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public Int32? SourceBhaagID { get; set; }
+        public Int32? SourceLinkedGeoUnitID { get; set; }
+        public Int32? DestinationBhaagID { get; set; }
+        public Int32? DestinationLinkedGeoUnitID { get; set; }
+        public Int32? StatusID { get; set; }
+        public String Remark { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    #endregion
+
+    #region Nidhi Sankalan Vrutta
+    public class GetNidhiSankalanParticipantVisheshVyaktiForAppRequest
+    {
+        public Int32? GeoUnitID { get; set; }
+        public String ParticipantOrVisheshVyakti { get; set; }
+        public String SearchString { get; set; }
+    }
+    #endregion
+
+    public class IsVersionCompatibleForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public String ClientAppVersionNumber { get; set; }
+        //public String ClientAppBuildNumber { get; set; }
+    }
+
+    public class ChangePasswordForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32 PraantID { get; set; }
+        public String OldPassword { get; set; }
+        public String NewPassword { get; set; }
+    }
+
+    public class ResetDataForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+    }
+
+    public class RefreshHomeScreenForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? TargetGeoUnitID { get; set; }
+    }
+
+    public class RefreshShaakhaaVruttaForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? TargetGeoUnitID { get; set; }
+    }
+    public class ResetAppPasswordRequest
+    {
+        public Int32 SwayamsevakID { get; set; }
+    }
+}

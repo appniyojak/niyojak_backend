@@ -1,0 +1,309 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Niyojak User Manual</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+
+<body style="font-family: 'Bookman Old Style'">
+    <div class="page-header" style="background-color: #0b2035;">
+        <center>
+            <h4 style="margin-top:20px; color:white;">Niyojak Application User Manual
+            </h4>
+        </center>
+    </div>
+    <div style="padding: 2%;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col" colspan="2" style="text-align: center;color: #0b2035;">
+                        <h5>Table of Content</h5>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row" style="width: 5%;">1.</th>
+                    <th scope="row"> <a href="#HomeScreen">Home Screen</a>
+                        <div>
+                            1.1&nbsp;&nbsp;&nbsp;<a href="#SwayamsevakCount">Swayamsevak Count</a>
+                        </div>
+                        <div>
+                            1.2&nbsp;&nbsp;&nbsp;<a href="#SadyaSthiti">Sadya Sthiti</a>
+                        </div>
+                        <div>
+                            1.3&nbsp;&nbsp;&nbsp;<a href="#SwayamsevakCountByAge">Swayamsevak Count By Age</a>
+                        </div>
+                        <div>
+                            1.4&nbsp;&nbsp;&nbsp;<a href="#ShikshitSwayamsevakCount">Shikshit Swayamsevak Count</a>
+                        </div>
+                        <div>
+                            1.5&nbsp;&nbsp;&nbsp;<a href="#KaaryakartaCountByLevel">Kaaryakarta Count By Level</a>
+                        </div>
+                        <div>
+                            1.6&nbsp;&nbsp;&nbsp;<a href="#GatividhiAayaamSansthaaKaaryakarta">Gatividhi/Aayaam/Sansthaa
+                                Kaaryakarta</a>
+                        </div>
+                    </th>
+                </tr>
+                <tr>
+                    <th scope="row">2.</th>
+                    <th scope="row"><a href="#Swayamsevaks">Swayamsevaks</a>
+                        <div>
+                            2.1&nbsp;&nbsp;&nbsp;<a href="#BasicInfo">Basic Info</a>
+                        </div>
+                        <div>
+                            2.2&nbsp;&nbsp;&nbsp;<a href="#OtherInfo">Other Info</a>
+                        </div>
+                        <div>
+                            2.3&nbsp;&nbsp;&nbsp;<a href="#SanghaShikshanandShaaririkVishay">Sangha Shikshan and
+                                Shaaririk Vishay</a>
+                        </div>
+                        <div>
+                            2.4&nbsp;&nbsp;&nbsp;<a href="#GhoshVishay">Ghosh Vishay</a>
+                        </div>
+                        <div>
+                            2.5&nbsp;&nbsp;&nbsp;<a href="#Occupation">Occupation</a>
+                        </div>
+                        <div>
+                            2.6&nbsp;&nbsp;&nbsp;<a href="#Daayitva">Daayitva</a>
+                        </div>
+                        <div>
+                            2.7&nbsp;&nbsp;&nbsp;<a href="#SwSoochi">Soochi</a>
+                        </div>
+                    </th>
+                </tr>
+                <tr>
+                    <th scope="row">3.</th>
+                    <th scope="row"><a href="#JoinRSS">Join RSS</a></th>
+                </tr>
+                <tr>
+                    <th scope="row">4.</th>
+                    <th scope="row"><a href="#Shaakhaa">Shaakhaa</a>
+                        <div>
+                            4.1&nbsp;&nbsp;&nbsp;<a href="#ShaakhaaPat">Shaakhaa Pat</a>
+                        </div>
+                        <div>
+                            4.2&nbsp;&nbsp;&nbsp;<a href="#ShaakhaaVrutta">Shaakhaa Vrutta</a>
+                        </div>
+                        <div>
+                            4.3&nbsp;&nbsp;&nbsp;<a href="#Location">Record/View Location</a>
+                        </div>
+                        <div>
+                            4.4&nbsp;&nbsp;&nbsp;<a href="#ShaakhaaSewaVasti">Linked Sewa Vasti</a>
+                        </div>
+                        <div>
+                            4.5&nbsp;&nbsp;&nbsp;<a href="#MapView">Map View</a>
+                        </div>
+                        
+                    </th>
+                </tr>
+                <tr>
+                    <th scope="row">5.</th>
+                    <th scope="row"><a href="#Soochi">Soochi</a></th>
+                </tr>
+                <tr>
+                    <th scope="row">6.</th>
+                    <th scope="row"><a href="#Events">Events</a></th>
+                </tr>
+                <tr>
+                    <th scope="row">7.</th>
+                    <th scope="row"><a href="#EventCalendar">Event Calendar</a></th>
+                </tr>
+                <tr>
+                    <th scope="row">8.</th>
+                    <th scope="row"><a href="#SewaVasti">Sewa Vasti</a></th>
+                </tr>
+            </tbody>
+        </table>
+        <br />
+        <div class="page-header" id="HomeScreen" style="color: #0b2035;">
+            <h4>1. Home Screen</h4>
+        </div>
+        <hr />
+        <div>
+            <ol>
+                <li id="SwayamsevakCount">
+                    <h6>Swayamsevak Count:</h6> Demo
+                </li>
+                <li id="SadyaSthiti">
+                    <h6>Sadya Sthiti:</h6> Demo
+                </li>
+                <li id="SwayamsevakCountByAge">
+                    <h6>Swayamsevak Count By Age:</h6>No of Swayamsevaks in the given age Category. Ex (Shishu, Baal,
+                    Tarun Vidhyaarthi, Tarun Vyavasaayee, Proudh Vyavasaayee And Unknown
+                    Age).
+                </li>
+                <li id="ShikshitSwayamsevakCount">
+                    <h6>Shikshit Swayamsevak Count:</h6>No of Swayamsevaks in the given Shikshan Category. Ex
+                    (Prathamik, Pratham Varsha, Dwitiya Varsha, Trutiya Varsha and No
+                    Shikshan).
+                </li>
+                <li id="KaaryakartaCountByLevel">
+                    <h6>Kaaryakarta Count By Level:</h6>No of Swayamsevaks in the given Level. Ex (Shaakhaa, Vasti,
+                    Graaam, Mandal, Nagar/Taluka, Shahar, Bhaag/Jilha, Vibhaag, Mahanagar,
+                    Praant, Kshetra, Pravaasee).
+                </li>
+                <li id="GatividhiAayaamSansthaaKaaryakarta">
+                    <h6>Gatividhi/Aayaam/Sansthaa Kaaryakarta</h6>
+                </li>
+            </ol>
+        </div>
+        <br />
+        <div class="page-header" id="Swayamsevaks" style="color: #0b2035;">
+            <h4>2. Swayamsevaks</h4>
+        </div>
+        <hr />
+        <div>
+            • This screen displays the list of Swayamsevaks as per the Logged in users Geo Unit.
+            • The user can search the swayamsevaks on basis of various filters provided on the
+            screen and the app shall display all the swayamsevaks in the logged in users Geo
+            unit.<br />
+
+            • The user can click on Download and download the list of Swayamsevaks in CSV
+            format.<br />
+            • The Option to Add/Edit Swayamsevak Details & Reset Password is available to
+            Bhaag and Nagar Karyavaah/Saha-Karyavaah/App Sanyojak/Pracharak.<br />
+            • The User can select Multiple Swayamsevaks and send an Email or SMS to the list of
+            Selected Swayamsevaks if required.<br />
+            • The logged in User can also view the details of all the Swayamsevaks pertaining to
+            his/her Geo Unit.<br />
+            • The Details Captured by the Application for a Swayamsevaks are bifurcated into
+            the following tabs.<br />
+            <ol>
+                <li id="BasicInfo">
+                    <h6>Basic Info:</h6> Contains the Basic Information of the Swayamsevaks, Linked
+                    Shaakhaa and Linked geo unit.
+                </li>
+                <li id="OtherInfo">
+                    <h6>Other Info:</h6> Contains the other information of Swayamsevak like Current &
+                    Permanent address, Contact Details, Pratidnya Details, Ganvesh Details,
+                    Vehicle Details, Social Media Handles, Area of Interest & Area of Expertise.
+                </li>
+                <li id="SanghaShikshanandShaaririkVishay">
+                    <h6>Sangha Shikshan and Shaaririk Vishay:</h6>Contains the details pertaining to
+                    Sangha Shikshan and Shaaririk Vishay of the Swayamsevak. If the
+                    Swayamsevak has worked as Shikshak in any Varga then the Shaaririk Vishay tab is available for
+                    further updation.
+                </li>
+                <li id="GhoshVishay">
+                    <h6>Ghosh Vishay:</h6>Contains the details pertaining to Pratham, Dwitiya, Trutiya
+                    an Anya vaadya, rachnaa count and whether understand lipi or no
+                </li>
+                <li id="Occupation">
+                    <h6>Occupation:</h6>Contains the Education as well as Occupation Details of the
+                    Swayamsevak as per the current user Occupation status.
+                </li>
+                <li id="Daayitva">
+                    <h6>Daayitva:</h6>Contains the List of Previous daayitva the user has and can also
+                    provide the Daayitva to the user as per the selected Geo Unit.
+                </li>
+                <li id="SwSoochi">
+                    <h6>Soochi:</h6>Contains the List of Soochi where the user is a Member or Owner or
+                    the soochi is shared with the user.
+                </li>
+            </ol>
+        </div>
+        <br />
+        <div class="page-header" id="JoinRSS" style="color: #0b2035;">
+            <h4>3. Join RSS</h4>
+        </div>
+        <hr />
+        <div>
+            • This screen displays the list of people who are interested to join RSS.<br/>
+            • The user can filter out the request as per the filters provided for the search.<br/>
+            • The screen is only available to Praant/Vibhaag/Bhaag/Shahar/Nagar Level
+            Karyavaah/Saha-karyavaah/Join RSS Sanyojak.Only Praant Level Join RSS Sanyojak can add the New Registration.<br/>
+            • The Edit and View is Visible to the Praant/Vibhaag/Bhaag/Shahar/Nagar Level
+            Karyavaah/Saha-karyavaah. The List of registrations displayed in the screen are
+            the ones which are in the Logged in users Geo Unit. While updating the details the
+            User can only update the status of the request. He/she cannot edit the basic
+            details that are put in by Praant Level Join RSS Sanyojak.<br/>
+            • The user can view the complete audit trail of the list of previous statuses updated
+            in the application.<br/>
+        </div>
+
+        <br />
+        <div class="page-header" id="Shaakhaa" style="color: #0b2035;">
+            <h4>4. Shaakhaa</h4>
+        </div>
+        <hr />
+        <div>
+            • This screen displays the list of Shaakhaa in the Logged in users Geo unit. The user can filter out the shaakhaa as per the filters provided for the search.<br/>
+            • The Add/ Edit and recording Location of the shaakhaa options are only available to the Bhaag/ Nagar Level Karyavaah/Saha-Karyavaah/App-Sanyojak.
+            <br/>
+            <ol>
+                <li id="ShaakhaaPat">
+                    <h6>Shaakhaa Pat:</h6>Contains the List of Swayamsevaks Linked to the Shaakhaa.
+                </li>
+                <li id="ShaakhaaVrutta">
+                    <h6>Shaakhaa Vrutta:</h6>Contains the List of Shaakhaa Vrutta the same can be Edited and deleted.
+                </li>
+                <li id="Location">
+                    <h6>Record/View Location:</h6>User can record the Location of the Shaakhaa by the Record Location option, the current location of user is saved as the Location of the shaakhaa. 
+                    Also, the user can see the Location of shaakhaa on Map View.
+                </li>
+                <li id="ShaakhaaSewaVasti">
+                    <h6>Linked Sewa Vasti:</h6>Contains the List of Sewa Vastis Linked to the Shaakhaa's, User can Remove or add the Sewa Vastis to the Shaakhaa.
+                </li>
+                <li id="MapView">
+                    <h6>Map View:</h6>Displays the Shaakhaa's as per filter on the Map with a Flag symbol.
+                </li>
+            </ol>
+        </div>
+        <br/>
+        <div class="page-header" id="Soochi" style="color: #0b2035;">
+            <h4>5. Soochi</h4>
+        </div>
+        <hr />
+        <div>
+            • This screen displays the list of Soochi in which the Logged in user is tagged as Owner or Member or the Soochi is shared with the user.<br/>
+            • Any user can add an Soochi.<br/>
+            • The User can only edit the Soochi’s where he/she is an owner or the soochi is shared with the user having edit rights.<br/>
+            • Once the soochi is created user can further add the Members and the Sharing for the same. The Updation of members and sharing is based on whether user is an owner or the soochi is shared with the user having edit rights.<br/>
+            • If the user doesn’t have sufficient rights or privileges as defined above he can at least view the soochi details, members and sharing.<br/>
+            • The user can contact the members and sharing users using the Send SMS and Send Email tab.<br/>
+       
+        </div><br/>
+        <div class="page-header" id="Events" style="color: #0b2035;">
+            <h4>6. Events</h4>
+        </div>
+        <hr />
+        <div>
+            • This screen displays the list of Events in which the Logged in user is tagged as Owner or Apekshit or the Event is shared with the user.<br/>
+            • Any user can add an Event and by default the Creator is the Owner.<br/>
+            • The user can filter out the Events based on the various filters provided in the search screen.<br/>
+            • The owner of the Event can Edit/Add Apekshit member/ Add Sharing/ Change Owner/ Update Vrutta.<br/>
+            • Rest of the users can only view the details pertaining to the Event/Apekshit Members/Vrutta. Changes cannot be made by the members and other shared users.<br/>
+        </div>
+        <br/>
+        <div class="page-header" id="EventCalendar" style="color: #0b2035;">
+            <h4>7. Event Calendar</h4>
+        </div>
+        <hr />
+        <div>
+            • This screen displays the list of Events in which the Logged in user is tagged as Owner or Apekshit or the Event is shared with the user is similar to the Events Screen the only difference here is the Screen shall display the List of Events in the Selected Month.Rest of the Functionality is same as the Events screen.
+        </div>
+        <br/>
+        <div class="page-header" id="SewaVasti" style="color: #0b2035;">
+            <h4>8. Sewa Vasti</h4>
+        </div>
+        <hr />
+        <div>
+            • This screen displays the List of Sewa Vasti in the Users Home Geo Unit.<br/>
+            • The user can filter out the Sewa Vasti using the Filters present in search screen.<br/>
+            • Only the users having daayitva above Nagar Level can View/Edit the Sewa Vasti details.<br/>
+        </div>
+        <br/>
+    </div>
+
+
+</body>
+
+</html>

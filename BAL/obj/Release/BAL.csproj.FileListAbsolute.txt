@@ -1,0 +1,6 @@
+D:\ProjectCodes\NiyojakProdPortal\Branch\BAL\bin\Release\BAL.dll
+D:\ProjectCodes\NiyojakProdPortal\Branch\BAL\bin\Release\BAL.pdb
+D:\ProjectCodes\NiyojakProdPortal\Branch\BAL\obj\Release\BAL.csprojAssemblyReference.cache
+D:\ProjectCodes\NiyojakProdPortal\Branch\BAL\obj\Release\BAL.csproj.CoreCompileInputs.cache
+D:\ProjectCodes\NiyojakProdPortal\Branch\BAL\obj\Release\BAL.dll
+D:\ProjectCodes\NiyojakProdPortal\Branch\BAL\obj\Release\BAL.pdb

@@ -1,0 +1,439 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="NiyojakProdWeb.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <script src="./Scripts/jquery-3.4.1.js"></script>
+    <script src="./Scripts/jquery-ui.js"></script>
+    <script src="./Scripts/bootstrap.min.js"></script>
+    <script src="./Scripts/select2.full.min.js"></script>
+    <link runat="server" id="Link1" rel="stylesheet" />
+    <link runat="server" id="Link2" rel="stylesheet" />
+    <link runat="server" id="Link3" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/Images/Logo/favicon.png" />
+
+<%--    <script src="http://code.jquery.com/jquery-2.1.1.js"></script>
+    <script src="http://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>    
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>--%>
+
+    <%--Select2 for DropDownList--%>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/css/select2.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="./Javascript/CommonFunctions.js"></script>
+    <%--aos Sripts for animation--%>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <link runat="server" id="select2" rel="stylesheet" />
+    <link runat="server" id="appTheme" rel="stylesheet" />
+    <link runat="server" id="bootstrap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="/Images/Logo/favicon.png" />
+
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <style type="text/css">
+        html,
+        body {
+            height: 100%;
+        }
+
+        .clockdate-wrapper {
+            background-color: black;
+            padding: 1px;
+            max-width: 250px;
+            width: 100%;
+            text-align: center;
+            border-radius: 5px;
+            margin: 0 auto;
+            float: left;
+        }
+
+        #clock {
+            background-color: black;
+            font-family: calibri, arial, sans-serif;
+            font-size: 14px;
+            text-shadow: 0px 0px 1px #fff;
+            color: #fff;
+        }
+
+            #clock span {
+                color: #888;
+                text-shadow: 0px 0px 1px #333;
+                font-size: 14px;
+                position: relative;
+            }
+
+        #date {
+            font-size: 14px;
+            font-family: calibri, arial, sans-serif;
+            color: #fff;
+        }
+
+        .divExchangeRate {
+            width: auto;
+            height: auto;
+            background: red;
+            margin: 2px;
+            width: auto;
+            display: inline-block;
+            /*background-color: #0198E1;*/
+        }
+
+        .titleBg {
+            font-weight: 100;
+        }
+
+        .popover-content {
+            white-space: pre-wrap;
+        }
+
+        .popover.bottom {
+            margin-top: 1px;
+        }
+
+        .dropdown-header {
+            color: black;
+            padding: 2px 3px !important;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .dropdown-menu > li > a {
+            padding: 5px 3px !important;
+        }
+
+        .arrow {
+            display: none !important;
+        }
+    </style>
+</head>
+<body onload="startTime()">
+    <form id="form1" runat="server" style="min-height: 93.5%">
+        <div>
+            <asp:ScriptManager ID="scrMgr" runat="server" EnablePageMethods="true"></asp:ScriptManager>
+
+<%--            <asp:UpdateProgress ID="updProgress" runat="server" AssociatedUpdatePanelID="updPanel" DynamicLayout="true">
+                <ProgressTemplate>
+                    <div id="dvProgress">
+                    </div>
+                </ProgressTemplate>
+            </asp:UpdateProgress>--%>
+
+            <header>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <section class="headerSection">
+                            <%--<asp:ImageButton ID="btnUserHome" runat="server" AlternateText="Home Page" ToolTip="Home Page" Style="border: none; cursor: pointer; background-color: gray" />--%>
+                            <asp:Image ID="imgLogo" runat="server" Height="100px" ClientIDMode="Static" AlternateText="Logo" onclick="redirectHome();" Style="cursor: pointer; margin-bottom: 5px;" />
+                        </section>
+                    </div>
+                    <div class="col-sm-4">
+                        <center>
+                           <div class="page-header">
+                                <h3 style="color: #0b2035;"><asp:Label runat="server" ID="lblOrganization"></asp:Label></h3>
+                            </div>
+                       </center>
+                    </div>
+                    <div style="width: auto; float: right" class="col-sm-4">
+                        <div class="titleBg" style="width: auto; display: inline-flex">
+                            <div style="line-height: 15px; font-weight: 100" id="clockdate">
+                                <div class="clockdate-wrapper" style="display: inline-block">
+                                    <div id="clock"></div>
+                                    <div id="date"></div>
+                                </div>
+                            </div>
+
+                            <%--<asp:LinkButton ID="lnkInstruction" runat="server" ClientIDMode="Static" title="Exchange Rates" data-toggle="popover" data-trigger="hover" data-html="true" data-placement="left" Text="Exchange Rates" EnableTheming="false" OnClientClick="getProductVisa();return false;"></asp:LinkButton>--%>
+
+                            <div style="font-weight: 100; display: inline-block; padding-left: 6px;" class="dropdown">
+                                <button runat="server" id="abc" class="btn dropdown-toggle  btn-sm btnUser" type="button" data-toggle="dropdown">
+                                    <asp:Label ID="lblLoggedInUserName" runat="server" ClientIDMode="Static" ToolTip="Logged In User Name" class="topmenuarea" Style="font-family: calibri, arial, sans-serif; font-size: 14px; text-decoration: none;"></asp:Label>
+                                    &nbsp&nbsp<span class="caret"></span>
+                                </button>
+                                <ul style="text-align: left" data-html="true" class="dropdown-menu dropdown-menu-right">
+                                    <li>
+                                        <asp:LinkButton ID="lnkChangePassword" runat="server" class="" Text="Change Password" ForeColor="Black" EnableTheming="false" PostBackUrl="~/ChangePassword"></asp:LinkButton></li>
+                                    <li>
+                                        <asp:LinkButton ID="btnLogOut" CssClass="btn btn-danger" runat="server" UseSubmitBehavior="false" OnClick="btnLogOut_Click" class="" Text="Log Out" ForeColor="Black" EnableTheming="false"></asp:LinkButton></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table style="width: 100%;" cellpadding="4" cellspacing="4">
+                    <tr>
+                        <td id="tdError" runat="server" class="errorText"></td>
+                    </tr>
+                </table>
+
+            </header>
+
+            <div class="navbar navbar-default" style="background-color: #293745">
+                <div class="container-fluid">
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"
+                            aria-expanded="false">
+                            <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span><span
+                                class="icon-bar"></span><span class="icon-bar"></span>
+                        </button>
+                        <%--<a class="navbar-brand" href="#">HospitalOPD</a>--%>
+                    </div>
+                    <div class="collapse navbar-collapse" style="background-color: #293745;">
+                        <asp:Menu ID="mnuMain" runat="server" Orientation="Horizontal" RenderingMode="List" CssClass="mnuMain_1"
+                            IncludeStyleBlock="true" StaticSelectedStyle-CssClass="active" SkipLinkText="">
+                        </asp:Menu>
+                    </div>
+                </div>
+            </div>
+
+
+            <asp:UpdatePanel ID="updPanel" runat="server" ChildrenAsTriggers="true" style="margin-top: -14px">
+                <ContentTemplate>
+                    <div id="dvTitle" class="pagetitle" runat="server" style="">
+                    </div>
+                    <%--<div id="divBookmark" class="divBookmark" runat="server" style="">
+                        <i class="fa fa-bookmark" id="dvfav" data-toggle="tooltip" data-placement="left" title="Bookmark" onclick="return updateBookmark();" style="font-size: 25px; color: white; cursor: pointer"></i>
+                    </div>--%>
+                    <div style="clear: both">
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </div>
+
+                    <%--START POP UP DIV --%>
+                    <asp:Button ID="btnShowPopup" runat="server" Style="display: none" />
+                    <ajaxToolkit:ModalPopupExtender ID="ModalPopupExtender1" runat="server" TargetControlID="btnShowPopup" PopupControlID="pnlpopup" CancelControlID="btnOk" BackgroundCssClass="ModalPopupBG">
+                    </ajaxToolkit:ModalPopupExtender>
+                    <asp:Panel ID="pnlPopup" runat="server" CssClass="modalPopup" Style="display: none">
+                        <div class="header" id="popupheader" runat="server">
+                        </div>
+                        <div class="body" id="popupbody" runat="server">
+                        </div>
+                        <div class="footer">
+                            <a class="button" runat="server" id="btnok" href="#">OK</a>
+                        </div>
+                    </asp:Panel>
+                    <%--END POP UP DIV --%>
+                </ContentTemplate>
+            </asp:UpdatePanel>
+
+
+        </div>
+        <%--<asp:HiddenField ID="hdnHomePageURL" runat="server" ClientIDMode="Static" />--%>
+        <asp:HiddenField ID="hdnIsBookmarked" runat="server" ClientIDMode="Static" Value="false" />
+        <asp:HiddenField ID="hdnAsOnDate" runat="server" ClientIDMode="Static" Value="" />
+    </form>
+    <table style="width: 100%; border: none; margin-top: 10px;">
+        <tr>
+            <td class="footerStyle">Copyright<sup><font style="font-size: 8pt">®</font></sup>
+                <asp:Label ID="lblCopyRightName" ClientIDMode="Static" runat="server"></asp:Label>
+                All Rights Reserved
+            </td>
+        </tr>
+    </table>
+    <script type="text/javascript">
+        AOS.init(1000);
+        Sys.Application.add_load(function () {
+            $('[data-toggle=tooltip]').tooltip();
+            $('[data-toggle="popover"]').popover();
+
+        });
+
+        function startTime() {
+            var today = new Date();
+            var hr = today.getHours();
+            var min = today.getMinutes();
+            var sec = today.getSeconds();
+            ap = (hr < 12) ? "<span>AM</span>" : "<span>PM</span>";
+            hr = (hr == 0) ? 12 : hr;
+            hr = (hr > 12) ? hr - 12 : hr;
+            //Add a zero in front of numbers<10
+            hr = checkTime(hr);
+            min = checkTime(min);
+            sec = checkTime(sec);
+            document.getElementById("clock").innerHTML = hr + ":" + min + ":" + sec + " " + ap;
+
+            var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            var curWeekDay = days[today.getDay()];
+            var curDay = today.getDate();
+            var curMonth = months[today.getMonth()];
+            var curYear = today.getFullYear();
+            var date = curWeekDay + ", " + curDay + " " + curMonth + " " + curYear;
+            document.getElementById("date").innerHTML = date;
+
+            var time = setTimeout(function () { startTime() }, 1000);
+        }
+        function checkTime(i) {
+            if (i < 10) {
+                i = "0" + i;
+            }
+            return i;
+        }
+        //function updateBookmark() {
+        //    var data = {};
+        //    data.pageid = $('.divBookmark').attr("pageid");
+        //    data.isbookmarked = $('#hdnIsBookmarked').val().toLowerCase() == "false" ? true : false;
+        //    $('#hdnIsBookmarked').val(data.isbookmarked);
+        //    $.ajax({
+        //        type: "POST",
+        //        url: "./Webservices/SaveService.asmx/SaveToDatabase",
+        //        data: JSON.stringify({ JSON: JSON.stringify(data), DALMethod: 'updateIsBookmarked' }),
+        //        contentType: "application/json; charset=utf-8",
+        //        dataType: "json",
+
+        //        success:
+        //            function (result) {
+        //                var status = ($('#hdnIsBookmarked').val().toLowerCase());
+        //                setBookmark(status, true);
+        //                alert(status == "true" ? "Added Succefully" : "Removed Succefully");
+        //            },
+        //        error:
+        //            function (error) {
+        //                alert(error);
+        //                return false;
+        //            }
+        //    });
+        //}
+        function redirectHome() {
+        <%-- $(location).attr('href', '<%= ResolveUrl(hdnHomePageURL.Value) %>');--%>
+            $(location).attr('href', './Default.aspx');
+            //$(location).attr('href', '/Default.aspx');
+        }
+        function fixShowDialogIssue() {
+            if (!window.showModalDialog) {
+                window.showModalDialog = function (arg1, arg2, arg3) {
+
+                    var w;
+                    var h;
+                    var resizable = "no";
+                    var scroll = "no";
+                    var status = "no";
+
+                    // get the modal specs
+                    var mdattrs = arg3.split(";");
+                    for (i = 0; i < mdattrs.length; i++) {
+                        var mdattr = mdattrs[i].split(":");
+
+                        var n = mdattr[0];
+                        var v = mdattr[1];
+                        if (n) { n = n.trim().toLowerCase(); }
+                        if (v) { v = v.trim().toLowerCase(); }
+
+                        if (n == "dialogheight") {
+                            h = v.replace("px", "");
+                        } else if (n == "dialogwidth") {
+                            w = v.replace("px", "");
+                        } else if (n == "resizable") {
+                            resizable = v;
+                        } else if (n == "scroll") {
+                            scroll = v;
+                        } else if (n == "status") {
+                            status = v;
+                        }
+                    }
+
+                    var left = window.screenX + (window.outerWidth / 2) - (w / 2);
+                    var top = window.screenY + (window.outerHeight / 2) - (h / 2);
+                    var targetWin = window.open(arg1, arg1, 'toolbar=no, location=no, directories=no, status=' + status + ', menubar=no, scrollbars=' + scroll + ', resizable=' + resizable + ', copyhistory=no, width=' + w + ', height=' + h + ', top=' + top + ', left=' + left);
+                    targetWin.focus();
+                };
+            }
+        }
+
+        function initSelect2(select2) {
+            select2.select2({
+                minimumResultsForSearch: 2,
+                //selectOnClose: true,
+                theme: "classic",
+                width: 'resolve'
+            }).on('select2:close', function (evt) {
+                var context = $(evt.target);
+
+                $(document).on('keydown.select2', function (e) {
+                    if (e.which === 9) { // tab
+                        var highlighted = context
+                            .data('select2')
+                            .$dropdown
+                            .find('.select2-results__option--highlighted');
+                        if (highlighted.length > 0) {
+                            var id = highlighted.data('data').id;
+                            if (context.val() != id)
+                                context.val(id).trigger('change');
+                        }
+                    }
+                });
+                // unbind the event again to avoid binding multiple times
+                setTimeout(function () {
+                    $(document).off('keydown.select2');
+                }, 1);
+            });
+            $(document).on('focus', '.select2', function (e) {
+                if (e.originalEvent) {
+                    $(this).siblings('select').select2('open');
+                }
+            }).on('select2:opening.disabled', ':disabled', function () { return false; });
+        }
+        function initDatepicker(datepicker) {
+            datepicker.datepicker({
+                changeMonth: true,
+                changeYear: true,
+                dateFormat: 'dd/mm/yy',
+                //yearRange: '-20:+20',
+                firstDay: 1
+                //minDate: '-12y',
+                //maxDate: '+0d'
+            });
+            datepicker.prop({ 'maxlength': '10', 'placeholder': 'DD/MM/YYYY' });
+            datepicker.each(function () {
+                var cur = $(this);
+                cur.on('blur', function () {
+                    if (cur.val().trim() && !IsValidDate(cur.val().trim())) {
+                        alert('Please enter valid date (DD/MM/YYYY)');
+                        $('#' + cur.prop('id')).val('').focus();
+                        return false;
+                    }
+                });
+            });
+        }
+        //function initBookmark() {
+        //    $('[data-toggle="tooltip"]').tooltip();
+        //    //setBookmark($('#hdnIsBookmarked').val().toLowerCase(), false);
+        //}
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //showClock();
+            fixShowDialogIssue();
+            initSelect2($(".select2"));
+            initDatepicker($('.datepicker'));
+
+        });
+
+        //function pageLoad() {
+        //    initSelect2($(".select2"));
+        //    $('.datepicker').datepicker({
+        //        changeMonth: true,
+        //        changeYear: true,
+        //        dateFormat: 'dd/mm/yy',
+        //        //yearRange: '-20:+20',
+        //        firstDay: 1
+        //        //minDate: '-12y',
+        //        //maxDate: '+0d'
+        //    });
+        //}
+    </script>
+
+    <script type="text/javascript">
+        function blinker() {
+            $('.blinking').fadeOut(500);
+            $('.blinking').fadeIn(500);
+        }
+        setInterval(blinker, 1000);
+    </script>
+</body>
+</html>

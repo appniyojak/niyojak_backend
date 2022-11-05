@@ -1,0 +1,982 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace NiyojakProdWeb
+{
+    public class ResponseObjects
+    {
+    }
+
+    public class LogInData
+    {
+        public PraantMasterBALwcf PraantData { get; set; }
+        public List<StaticMasterBALwcf> StaticMasterList { get; set; }
+        public List<StateMasterBALwcf> StateMasterList { get; set; }
+        public List<LevelMasterBALwcf> LevelMasterList { get; set; }
+        public List<GatividhiMasterBALwcf> GatividhiMasterList { get; set; }
+        public List<AayaamMasterBALwcf> AayaamMasterList { get; set; }
+        public List<DaayitvaMasterBALwcf> DaayitvaMasterList { get; set; }
+        public List<GeoUnitMasterBALwcf> GeoUnitList { get; set; }
+        public UserDetailBALwcf UserData { get; set; }
+        //public AbhiyaanMasterBALwcf AbhiyaanMasterData { get; set; }
+        //public List<AbhiyaanVruttaBALwcf> AbhiyaanVruttaList { get; set; }
+        //public List<AbhiyaanParticipantBALwcf> AbhiyaanParticipantList { get; set; }
+        //public List<AbhiyaanParticipantCountBALwcf> AbhiyaanParticipantCountList { get; set; }
+        //public List<AbhiyaanAttendanceBALwcf> AbhiyaanAttendanceList { get; set; }
+    }
+
+    public class ValidateAppUserResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Boolean? IsValidUser { get; set; }
+        public LogInData LogInData { get; set; }
+
+    }
+
+    public class GetSwayamsevaksForAppGridResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SwayamsevakForAppGridBALwcf> SwayamsevakList { get; set; }
+
+    }
+
+    public class DeleteSwayamsevakDataForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    public class SwayamsevakExportForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SwayamsevakFullDetailBALwcf> SwayamsevakList { get; set; }
+
+    }
+
+    public class SaveSwayamsevakAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputSwayamsevakID { get; set; }
+
+    }
+
+    public class SaveMyProfileAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    #region Sankalp
+    public class GetSankalpForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SankalpMasterBALwcf SankalpInfo { get; set; }
+    }
+
+    public class GetKaaryaSthitiForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public KaaryaSthitiBALwcf KaaryaSthitiInfo { get; set; }
+    }
+
+    public class GetSankalpAndKaaryaSthitiForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SankalpMasterBALwcf SankalpInfo { get; set; }
+        public KaaryaSthitiBALwcf KaaryaSthitiInfo { get; set; }
+    }
+
+    public class SaveSankalpForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputSankalpID { get; set; }
+    }
+    #endregion
+
+    #region Get Swayamsevak Pages
+    public class GetSwayamsevakBasicInfoResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SwayamsevakBasicInfoBALwcf SwayamsevakBasicInfo { get; set; }
+    }
+
+    public class GetSwayamsevakOtherInfoResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SwayamsevakOtherInfoBALwcf SwayamsevakOtherInfo { get; set; }
+    }
+
+    public class SwayamsevakSanghaShikshanShaaririkVishay
+    {
+        public SwayamsevakSanghaShikshanBALwcf SwayamsevakSanghaShikshan { get; set; }
+        public List<SwayamsevakShaaririkVishayBALwcf> ListShaaririkVishay { get; set; }
+    }
+    public class GetSwayamsevakSanghaShikshanShaaririkVishayResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SwayamsevakSanghaShikshanShaaririkVishay SanghaShikshanShaaririk { get; set; }
+    }
+
+    //public class GetSwayamsevakSanghaShikshanResponse
+    //{
+    //    public String Status { get; set; }
+    //    public String Message { get; set; }
+    //    public SwayamsevakSanghaShikshanBALwcf SwayamsevakSanghaShikshan { get; set; }
+    //}
+
+    public class GetSwayamsevakOccupationResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SwayamsevakOccupationBALwcf SwayamsevakOccupation { get; set; }
+    }
+
+    public class GetSwayamsevakGhoshResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SwayamsevakGhoshVishayBALwcf> ListSwayamsevakGhosh { get; set; }
+    }
+
+    public class GetSwayamsevakShaaririkGhoshResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SwayamsevakShaaririkGhoshBALwcf SwayamsevakShaaririkGhosh { get; set; }
+    }
+
+    public class GetSwayamsevakDaayitvaResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SwayamsevakDaayitvaBALwcf> SwayamsevakDaayitvaList { get; set; }
+    }
+
+    public class GetSwayamsevakDaayitvaPageDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SwayamsevakDaayitvaPageData PageData { get; set; }
+    }
+
+    public class GetSwayamsevakDaayitvaDetailForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SwayamsevakDaayitvaBALwcf SwayamsevakDaayitva { get; set; }
+        public SwayamsevakOtherDaayitvaBALwcf SwayamsevakOtherDaayitva { get; set; }
+    }
+
+    public class SwayamsevakSoochis
+    {
+        public List<SoochiMemberBALwcf> TaggedSoochi { get; set; }
+        public List<SoochiSharingBALwcf> SharedSoochi { get; set; }
+    }
+
+    public class GetSwayamsevakSoochisResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SwayamsevakSoochis SwayamsevakSoochis { get; set; }
+    }
+    #endregion
+
+    #region Static / Master data
+    public class GetSanghaPreritSansthaaResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SanghaPreritSansthaaBALwcf> SanghaPreritSansthaaList { get; set; }
+    }
+
+    public class GetEducationUniversitysForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<EducationUniversityBALwcf> EducationUniversityList { get; set; }
+    }
+
+    public class GetEducationInstitutionsForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<EducationInstitutionBALwcf> EducationInstitutionList { get; set; }
+    }
+
+    public class GetEducationProgramsForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<EducationProgramBALwcf> EducationProgramList { get; set; }
+    }
+
+    public class GetEducationCoursesForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<EducationCourseBALwcf> EducationCourseList { get; set; }
+    }
+
+    public class GetDistrictsForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<DistrictMasterBALwcf> DistrictList { get; set; }
+    }
+
+    public class GetGeoUnitMasterForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<GeoUnitMasterBALwcf> GeoUnitMasterList { get; set; }
+    }
+    #endregion
+
+    public class SaveSwayamsevakAppPagesResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputSwayamsevakID { get; set; }
+    }
+
+    #region Join RSS
+    public class JoinRSSByStatus
+    {
+        public Int32? StatusID { get; set; }
+        public String StatusCode { get; set; }
+        public Int32? MaleCountByStatus { get; set; }
+        public Int32? FemaleCountByStatus { get; set; }
+    }
+
+    public class GetJoinRSSGridByStatusResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<JoinRSSByStatus> ListJoinRSSByStatus { get; set; }
+    }
+
+    public class GetJoinRSSGridForAppTrans
+    {
+        public List<JoinRSSBALwcf> ListJoinRSS { get; set; }
+        public List<JoinRSSByStatus> ListJoinRSSByStatus { get; set; }
+    }
+
+    public class GetJoinRSSGridForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<JoinRSSBALwcf> ListJoinRSS { get; set; }
+        public List<JoinRSSByStatus> ListJoinRSSByStatus { get; set; }
+    }
+
+    public class GetJoinRSSDataForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public JoinRSSBALwcf JoinRSSData { get; set; }
+    }
+
+    public class SaveJoinRSSForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32? OutputJoinRSSID { get; set; }
+    }
+    #endregion
+
+    public class GetSwayamsevakDetailsForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SwayamsevakFullDetailBALwcf FullDetail { get; set; }
+        
+    }
+
+    #region Sewa Vasti
+    public class GetSewaVastiForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SewaVastiMasterBALwcf> SewaVastiList { get; set; }
+    }
+
+    public class SaveSewaVastiForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32? SewaVastiID { get; set; }
+    }
+
+    public class DeleteSewaVastiForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+    #endregion
+
+    #region Shaakhaa Pages
+    public class GetShaakhaasForAppGridResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<ShaakhaaMasterBALwcf> ShaakhaaList { get; set; }
+    }
+
+    public class GetShaakhaaDetailsForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public ShaakhaaMasterBALwcf ShaakhaaItem { get; set; }
+    }
+
+    public class GetShaakhaaToliSadasyaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<ShaakhaaToliSadasya> ListToliSadasya { get; set; }
+    }
+
+    public class GetShaakhaaPatForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SwayamsevakBasicInfoBALwcf> ShaakhaaPat { get; set; }
+    }
+
+    public class SaveShaakhaaAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputShaakhaaID { get; set; }
+    }
+
+    public class SaveShaakhaaCoordinatesForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    public class GetShaakhaaVruttaListForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<ShaakhaaVruttaBALwcf> ShaakhaaVruttaList { get; set; }
+    }
+
+    public class SaveShaakhaaVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputShaakhaaVruttaID { get; set; }
+    }
+
+    public class DeleteShaakhaaVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    public class DeleteShaakhaaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    public class GetShaakhaaSewaVastiLinksForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<ShaakhaaSewaVastiLinkBALwcf> ShaakhaaSewaVastiLinkList { get; set; }
+    }
+
+    public class SaveShaakhaaSewaVastiLinkForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputShaakhaaID { get; set; }
+    }
+    #endregion
+
+    #region Soochi Pages
+    public class GetSoochisForAppGridResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SoochiMasterBALwcf> SoochiList { get; set; }
+    }
+
+    public class GetSoochiDetailsForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SoochiMasterBALwcf SoochiItem { get; set; }
+
+    }
+
+    public class GetSoochiMembersForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SoochiMemberBALwcf> MembersList { get; set; }
+    }
+
+    public class GetSoochiSharingsForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SoochiSharingBALwcf> SharingsList { get; set; }
+    }
+
+    public class SaveSoochiAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputSoochiID { get; set; }
+
+    }
+
+    public class GetSoochiSharingSwayamsevaksForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SwayamsevakForAppGridBALwcf> SwayamsevakList { get; set; }
+
+    }
+
+    public class GetSoochiMemberSwayamsevaksForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SwayamsevakForAppGridBALwcf> SwayamsevakList { get; set; }
+
+    }
+
+    public class SaveSoochiSharingAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputSoochiSharingID { get; set; }
+
+    }
+
+    public class SaveSoochiMemberAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputSoochiMemberID { get; set; }
+    }
+
+    public class DeleteSoochiSharingAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+    }
+
+    public class DeleteSoochiMemberAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    public class DeleteSoochiForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+    #endregion
+
+    #region Events
+    public class GetEventListForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<EventMasterBALwcf> ListEventMaster { get; set; }
+    }
+
+    public class SaveEventDataForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputEventID { get; set; }
+    }
+
+    public class GetSwayamsevakCalendarForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SwayamsevakCalendarBALwcf> ListSwayamsevakCalendar { get; set; }
+
+    }
+
+    public class GetEventApekshitListForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<EventApekshitSwayamsevakBALwcf> ListEventApekshitSwayamsevak { get; set; }
+    }
+
+    public class SaveEventApekshitSwayamsevakForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputEventID { get; set; }
+    }
+
+    public class DeleteEventApekshitSwayamsevakForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    public class ChangeEventOwnerForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    public class GetEventVruttaListForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<EventVruttaBALwcf> ListEventVrutta { get; set; }
+    }
+
+    public class SaveEventVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    public class DeleteEventVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+    #endregion
+
+    #region Abhiyaan
+    public class SaveAbhiyaanVruttaAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyaanVruttaBALwcf> AbhiyaanVruttaList { get; set; }
+    }
+
+    public class GetAbhiyaanVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyaanVruttaBALwcf> AbhiyaanVruttaList { get; set; }
+
+    }
+
+    public class GetAbhiyaanVruttaByGeoUnitForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public AbhiyaanVruttaBALwcf AbhiyaanVruttaSummary { get; set; }
+        public List<AbhiyaanVruttaBALwcf> AbhiyaanVruttaList { get; set; }
+        public Int32 MenCount { get; set; }
+        public Int32 WomenCount { get; set; }
+        public Int32 AttendanceMen { get; set; }
+        public Int32 AttendanceWomen { get; set; }
+    }
+
+    public class GetAbhiyaanVruttaSummaryByGeoUnitForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyaanVruttaSummaryByGeoUnit> VruttaList { get; set; }
+        public List<AbhiyaanVruttaDetailByGeoUnit> DetailVruttaList { get; set; }
+    }
+
+    public class GetVisheshVyaktisAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<VisheshVyaktiMasterBALwcf> VisheshVyaktiList { get; set; }
+    }
+
+    public class GetVisheshVyaktiDetailsForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public VisheshVyaktiMasterBALwcf VisheshVyaktiObject { get; set; }
+    }
+
+    public class SaveVisheshVyaktiAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputVisheshVyaktiID { get; set; }
+    }
+
+    public class GetAbhiyaanParticipantsForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyaanParticipantBALwcf> AbhiyaanParticipantList { get; set; }
+    }
+
+    public class SaveAbhiyaanParticipantAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32 OutputAbhiyaanParticipantID { get; set; }
+    }
+
+    public class GetAbhiyaanAttendanceGridForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyaanAttendanceGridBALwcf> AbhiyaanAttendanceGridList { get; set; }
+    }
+
+    public class GetAbhiyaanAttendanceForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyaanAttendanceBALwcf> AbhiyaanAttendanceList { get; set; }
+    }
+
+    public class SaveAbhiyaanAttendanceAppDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyaanAttendanceBALwcf> AbhiyaanAttendanceList { get; set; }
+    }
+
+    public class GetAbhiyaanVruttaGraphByGeoUnitForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyaanVruttaGraphByGeoUnit> VruttaGraphList { get; set; }
+    }
+    #endregion
+
+    #region Swayamsevak Transfer
+    public class GetSwayamsevakTransferForAppGridResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<SwayamsevakTransferBALwcf> SwayamsevakTransferList { get; set; }
+
+    }
+
+    public class GetSwayamsevakTransferDetailsForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SwayamsevakTransferBALwcf SwayamsevakTransferItem { get; set; }
+    }
+    public class DeleteSwayamsevakTransferForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    public class SaveSwayamsevakTransferForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32? OutputSwayamsevakTransferID { get; set; }
+    }
+
+    #endregion
+
+    #region Nidhi Sankalan Vrutta
+    public class NidhiSankalanParticipantVisheshVyakti
+    {
+        public String GeoUnitName { get; set; }
+        public String PersonName { get; set; }
+        public String MobileNumber { get; set; }
+        public Int32? GenderID { get; set; }
+        public String GenderCode { get; set; }
+        public Int32? CategoryID { get; set; }
+        public String CategoryCode { get; set; }
+        public String Remark { get; set; }
+        public String CreatedByName { get; set; }
+    }
+
+    public class GetNidhiSankalanParticipantVisheshVyaktiForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<NidhiSankalanParticipantVisheshVyakti> ListParticipantVisheshVyakti { get; set; }
+    }
+    #endregion
+
+    public class IsVersionCompatibleForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Boolean IsVersionCompatible { get; set; }
+        public Boolean IsDataSyncRequired { get; set; }
+    }
+
+    public class ChangePasswordForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+    public class ResetDataForApp
+    {
+        public List<GeoUnitMasterBALwcf> GeoUnitList { get; set; }
+        public List<StaticMasterBALwcf> StaticMasterList { get; set; }
+    }
+
+    public class ResetDataForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public ResetDataForApp ResetData { get; set; }
+    }
+
+    public class ShaakhaaVruttaDataForApp
+    {
+        public List<ShaakhaaVruttaDetail> ListShaakhaaVruttaDetail { get; set; }
+        public List<ShaakhaaVruttaSummary> ListShaakhaaVruttaSummary { get; set; }
+    }
+
+    public class ShaakhaaVruttaDetail
+    {
+        public Int32? ShaakhaaID { get; set; }
+        public String GeoUnitName { get; set; }
+        public Int32? FrequencyID { get; set; }
+        public String FrequencyCode { get; set; }
+        public Int32? ConductingDaysCount { get; set; }
+    }
+
+    public class ShaakhaaVruttaSummary
+    {
+        public Int32? ShaakhaaEQ0 { get; set; }
+        public Int32? Shaakhaa1To24 { get; set; }
+        public Int32? ShaakhaaGTE25 { get; set; }
+        public Int32? ShaakhaaEQ30 { get; set; }
+        public Int32? SaaptaahikEQ0 { get; set; }
+        public Int32? Saaptaahik1To3 { get; set; }
+        public Int32? SaaptaahikGTE4 { get; set; }
+        public Int32? MaasikEQ0 { get; set; }
+        public Int32? MaasikEQ1 { get; set; }
+    }
+
+    public class BhaugolikVistaar
+    {
+        public Int32? TotalNagarCount { get; set; }
+        public Int32? TotalShaharCount { get; set; }
+        public Int32? TotalMandalCount { get; set; }
+        public Int32? TotalGraamCount { get; set; }
+        public Int32? TotalVastiCount { get; set; }
+        public Int32? TotalShaakhaaCount { get; set; }
+
+        public Int32? ShaakhaaYuktaNagarCount { get; set; }
+        public Int32? SaaptaahikYuktaNagarCount { get; set; }
+        public Int32? MandaliYuktaNagarCount { get; set; }
+        public Int32? GatividhiYuktaNagarCount { get; set; }
+
+        public Int32? ShaakhaaYuktaShaharCount { get; set; }
+        public Int32? SaaptaahikYuktaShaharCount { get; set; }
+        public Int32? MandaliYuktaShaharCount { get; set; }
+        public Int32? GatividhiYuktaShaharCount { get; set; }
+
+        public Int32? ShaakhaaYuktaMandalCount { get; set; }
+        public Int32? SaaptaahikYuktaMandalCount { get; set; }
+        public Int32? MandaliYuktaMandalCount { get; set; }
+        public Int32? GatividhiYuktaMandalCount { get; set; }
+
+        public Int32? ShaakhaaYuktaGraamCount { get; set; }
+        public Int32? SaaptaahikYuktaGraamCount { get; set; }
+        public Int32? MandaliYuktaGraamCount { get; set; }
+        public Int32? GatividhiYuktaGraamCount { get; set; }
+
+        public Int32? ShaakhaaYuktaVastiCount { get; set; }
+        public Int32? SaaptaahikYuktaVastiCount { get; set; }
+        public Int32? MandaliYuktaVastiCount { get; set; }
+        public Int32? GatividhiYuktaVastiCount { get; set; }
+    }
+    public class HomeScreenDataForApp
+    {
+        public Int32? ShishuCount { get; set; }
+        public Int32? BaalCount { get; set; }
+        public Int32? TarunVidyaarthiCount { get; set; }
+        public Int32? TarunVyavasaayeeCount { get; set; }
+        public Int32? ProudhaVyavasaayeeCount { get; set; }
+        public Int32? UnknownAgeCount { get; set; }
+        public Int32? PratidnyitCount { get; set; }
+        public Int32? TrutiyaVarshaShikshitCount { get; set; }
+        public Int32? DwitiyaVarshaShikshitCount { get; set; }
+        public Int32? PrathamVarshaShikshitCount { get; set; }
+        public Int32? PraathamikShikshitCount { get; set; }
+        public Int32? NoShikshanCount { get; set; }
+        public Int32? ShaakhaaKaaryakartaaCount { get; set; }
+        public Int32? DailyShaakhaaKaaryakartaaCount { get; set; }
+        public Int32? SaaptaahikMilanKaaryakartaaCount { get; set; }
+        public Int32? MaasikMilanKaaryakartaaCount { get; set; }
+        public Int32? VastiKaaryakartaaCount { get; set; }
+        public Int32? GraamKaaryakartaaCount { get; set; }
+        public Int32? MandalKaaryakartaaCount { get; set; }
+        public Int32? NagarKaaryakartaaCount { get; set; }
+        public Int32? ShaharKaaryakartaaCount { get; set; }
+        public Int32? BhaagKaaryakartaaCount { get; set; }
+        public Int32? VibhaagKaaryakartaaCount { get; set; }
+        public Int32? MahaanagarKaaryakartaaCount { get; set; }
+        public Int32? PraantKaaryakartaaCount { get; set; }
+        public Int32? KshetraKaaryakartaaCount { get; set; }
+        public Int32? AkhilBhaaratiyaKaaryakartaaCount { get; set; }
+        public Int32? PravaaseeKaaryakartaaCount { get; set; }
+        public Int32? TotalKaaryakartaaCount { get; set; }
+        public Int32? GatividhiKaaryakartaaCount { get; set; }
+        public Int32? AayaamKaaryakartaaCount { get; set; }
+        public Int32? SanghaPreritSansthaaKaaryakartaaCount { get; set; }
+        public Int32? SocialOrganizationKaaryakartaaCount { get; set; }
+        public Int32? TotalStudentCount { get; set; }
+        public Int32? TotalVyavasaayeeCount { get; set; }
+        public Int32? TotalSwayamsevakCount { get; set; }
+        public List<KaaryakartaaCountByGatividhi> ListKaaryakartaaCountByGatividhi { get; set; }
+        public List<KaaryakartaaCountByAayaam> ListKaaryakartaaCountByAayaam { get; set; }
+        public List<SwayamsevakCountByStudentCategory> ListSwayamsevakCountByStudentCategory { get; set; }
+        public List<SwayamsevakCountByVyavasaayeeCategory> ListSwayamsevakCountByVyavasaayeeCategory { get; set; }
+        public List<SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation> ListSanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation { get; set; }
+        public List<SocialOrganizationKaaryakartaaCountByAreaOfOperation> ListSocialOrganizationKaaryakartaaCountByAreaOfOperation { get; set; }
+        public List<ShaakhaaCountByVayogat> ListShaakhaaCountByVayogat { get; set; }
+        public List<ShaakhaaVruttaDetail> ListShaakhaaVruttaDetail { get; set; }
+        public ShaakhaaVruttaSummary ShaakhaaVruttaSummaryData { get; set; }
+        public BhaugolikVistaar BhaugolikVistaarData { get; set; }
+        public List<YesterdayVrutta> ListYesterdayVrutta { get; set; }
+        public List<ShaakhaaCountByVayogat> ListYesterdayPraantShaakhaaCountByVayogat { get; set; }
+        public List<SankalpitShaakhaaBySankalpAadhaar> ListSankalpByAadhaar { get; set; }
+        public Int32? MaasikMilanCount { get; set; }
+        public Int32? SanghaMandaliCount { get; set; }
+        public List<AppVersionBALwcf> AppVersion { get; set; }
+        public List<YesterdayVruttaSummary> ListYesterdayVruttaSummary { get; set; }
+
+    }
+
+    public class YesterdayVruttaSummary
+    {
+        public Int32? GeoUnitID { get; set; }
+        public String GeoUnitName { get; set; }
+        public Int32? VayogatID { get; set; }
+        public String VayogatCode { get; set; }
+        public Int32? ShaakhaaCount { get; set; }
+        public Int32? SaaptaahikCount { get; set; }
+        public Int32? MilanMandaliCount { get; set; }
+    }
+
+    public class YesterdayVrutta
+    {
+        public Int32? GeoUnitID { get; set; }
+        public Int32? ShaakhaaID { get; set; }
+        public String GeoUnitName { get; set; }
+        public Int32? VayogatID { get; set;}
+        public String VayogatCode { get; set; }
+        public Int32? FrequencyID { get; set; }
+        public String FrequencyCode { get; set; }
+        public Int32? ShishuCount { get; set; }
+        public Int32? BaalVidyaarthiCount { get; set; }
+        public Int32? TarunVidyaarthiCount { get; set; }
+        public Int32? TarunVyavasaayeeCount { get; set; }
+        public Int32? ProudhaVyavasaayeeCount { get; set; }
+        public Int32? AbhyaagatCount { get; set; }
+    }
+
+    public class SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation
+    {
+        public Int32? AreaOfOperationID { get; set; }
+        public String AreaOfOperation { get; set; }
+        public Int32? KaaryakartaaCount { get; set; }
+    }
+
+    public class SocialOrganizationKaaryakartaaCountByAreaOfOperation
+    {
+        public Int32? MainAreaOfOperationID { get; set; }
+        public String AreaOfOperation { get; set; }
+        public Int32? KaaryakartaaCount { get; set; }
+    }
+
+    public class SwayamsevakCountByStudentCategory
+    {
+        public Int32? StudentCategoryID { get; set; }
+        public String StudentCategoryName { get; set; }
+        public Int32? CountByStudentCategory { get; set; }
+    }
+
+    public class SwayamsevakCountByVyavasaayeeCategory
+    {
+        public Int32? VyavasaayeeCategoryID { get; set; }
+        public String VyavasaayeeCategoryName { get; set; }
+        public Int32? CountByVyavasaayeeCategory { get; set; }
+    }
+
+    public class KaaryakartaaCountByGatividhi
+    {
+        public Int32? GatividhiID { get; set; }
+        public String GatividhiName { get; set; }
+        public Int32? KaaryakartaaCount { get; set; }
+    }
+
+    public class KaaryakartaaCountByAayaam
+    {
+        public Int32? AayaamID { get; set; }
+        public String AayaamName { get; set; }
+        public Int32? KaaryakartaaCount { get; set; }
+    }
+
+    public class SankalpitShaakhaaBySankalpAadhaar
+    {
+        public Int32? VayogatID { get; set; }
+        public String VayogatCode { get; set; }
+        public String SankalpAadhaar { get; set; }
+        public Int32? SankalpitShaakhaaCount { get; set; }
+        public Int32? SankalpitSaaptaahikCount { get; set; }
+    }
+
+    public class ShaakhaaCountByVayogat
+    {
+        public Int32? VayogatID { get; set; }
+        public String VayogatCode { get; set; }
+        public Int32? ShaakhaaCount { get; set; }
+        public Int32? SankalpitShaakhaaCount { get; set; }
+        public Int32? SaaptaahikCount { get; set; }
+        public Int32? SankalpitSaaptaahikCount { get; set; }
+        public Int32? MaasikMilanCount { get; set; }
+        public Int32? SanghaMandaliCount { get; set; }
+    }
+
+    public class RefreshHomeScreenForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public HomeScreenDataForApp HomeScreenData { get; set; }
+
+    }
+
+    public class RefreshShaakhaaVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public ShaakhaaVruttaDataForApp ShaakhaaVruttaData { get; set; }
+
+    }
+
+    public class ResetAppPasswordResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+}

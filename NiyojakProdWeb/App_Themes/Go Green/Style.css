@@ -1,0 +1,1561 @@
+﻿body {
+    margin-top: 0px;
+    background-color: #e0fde0; /* fallback for old browsers */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    width: 97%;
+    margin: 0px auto;
+    min-height: 200px;
+}
+
+.navbar {
+    min-height: 30px;
+}
+
+.container-fluid {
+    padding: 0px;
+}
+/* fieldset legend css*/
+fieldset {
+    display: block;
+    margin-left: 2px;
+    margin-right: 2px;
+    padding-left: 0.75em;
+    padding-right: 0.75em;
+    border: 1px groove;
+    padding-bottom: 10px;
+}
+
+legend {
+    width: auto;
+    padding: 3px;
+    font-style: italic;
+    text-align: left;
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: black;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+/*end*/
+/*login page css start*/
+
+.divTitle {
+    text-align: center;
+    padding-bottom: 25px;
+    font-family: Verdana;
+    font-weight: bold;
+}
+
+.divLogin {
+    /*position:absolute;*/
+    width: 300px;
+    height: 250px;
+    margin: 0 auto;
+    /*top:50%;left:50%;*/
+    padding: 40px 50px;
+    background-color: white;
+    box-shadow: 2px 2px 20px 2px #888888;
+    margin-top: 10%;
+}
+
+.lblLogin {
+    font-size: large;
+    z-index: 1;
+    position: absolute;
+    padding-top: 25px;
+    padding-left: 4px;
+    transition: padding-top 0.25s;
+    color: #A8A8A8;
+    font-family: "Zetta Ssans";
+}
+
+.txtLogin {
+    height: 30px;
+    line-height: 1.75rem;
+    font-size: 20px;
+    font-family: "Zetta Ssans";
+    border: none;
+    border-bottom: 1px solid #DCDCDC;
+    outline: none;
+}
+
+.btnLogin {
+    color: #ffffff;
+    background-color: #3899ec;
+    border: none;
+    border-radius: 999px;
+    min-width: 100px;
+    height: 35px;
+    cursor: pointer;
+    font-weight: bold;
+    /*position:relative;
+            left:50%;
+            margin-left:-50px;*/
+}
+
+    .btnLogin:hover {
+        opacity: 0.8;
+    }
+
+.focusline {
+    height: 1px;
+    background: #3899ec;
+    width: 0px;
+    transition: width 1s cubic-bezier(0, 1.17, 0.58, 1);
+}
+
+#noti_Counter {
+    display: block;
+    position: absolute;
+    background: #E1141E;
+    color: #FFF;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 1px 4px;
+    margin: 8px 0 0 0;
+    border-radius: 50%;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    z-index: 1;
+}
+
+#dvLogin {
+    background-color: #32CD32;
+    padding: 05px;
+    text-align: right;
+    margin-top: 50px;
+    color: #333333;
+    font-family: Calibri,Arial;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+#dvLoginp {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 30em;
+    height: 18em;
+    margin-top: -9em;
+    margin-left: -15em;
+    color: black;
+    border: solid;
+    border-color: #fff;
+    border-radius: 8px;
+}
+
+#dvPayment {
+    position: fixed;
+    top: 35%;
+    left: 50%;
+    width: 30em;
+    /*height: 18em;*/
+    margin-top: -9em;
+    margin-left: -15em;
+    color: black;
+    border: solid;
+    border-color: #fff;
+    border-radius: 8px;
+}
+
+.payment {
+    /*height: 236px;*/
+    width: 35%;
+    background-color: #449d44;
+    border-radius: 8px;
+}
+
+
+#btnHome {
+    padding: 05px;
+}
+
+.login {
+    height: 236px;
+    width: 35%;
+    background-color: #449d44;
+    border-radius: 8px;
+}
+
+.logo {
+    clear: both;
+    background-color: #FFFFFF;
+    height: 77px;
+    padding: 10px;
+}
+/*login page css start*/
+
+.dynamic {
+    margin-right: 5px;
+}
+
+.form {
+    position: relative;
+    z-index: 1;
+    background: #FFFFFF;
+    max-width: 500px;
+    margin: 0 auto 100px;
+    padding: 45px 70px 45px 70px;
+    text-align: center;
+    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+}
+
+.input {
+    font-family: "Roboto", sans-serif;
+    outline: 0;
+    background: #f2f2f2;
+    width: 100%;
+    border: 0;
+    margin: 0 0 20px;
+    padding: 15px;
+    box-sizing: border-box;
+    font-size: 18px;
+}
+
+.contenar {
+    background-color: #ffffff;
+    box-shadow: 02px 01px 10px 05px #888888;
+    width: 98%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.errorText {
+    font-family: Calibri,Arial,Verdana;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    color: red;
+}
+
+.Logintxt {
+    font-family: Calibri,Arial,Verdana;
+    font-size: 22px;
+    font-weight: bold;
+    color: black;
+    letter-spacing: 0.1em;
+}
+
+.contentLogin {
+    font-family: Calibri,Arial,Verdana;
+    font-size: 12px;
+    font-weight: bold;
+    color: black;
+    letter-spacing: 0.1em;
+    text-align: right;
+}
+
+.login-page {
+    width: 470px;
+    padding: 8% 0 0;
+    margin: auto;
+}
+
+.login-logo {
+    position: relative;
+    z-index: 1;
+    background: #333333;
+    max-width: 470px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+}
+
+.login-line {
+    position: relative;
+    z-index: 1;
+    background: #ffd525;
+    max-width: 470px;
+    height: 3px;
+    text-align: center;
+    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+}
+
+.loginpButton {
+    font-family: Calibri, arial, helvetica;
+    outline: 0;
+    background: #fecd01;
+    border: 0;
+    border-radius: 3px;
+    padding: 5px;
+    color: #333333;
+    font-size: 15px;
+    -webkit-transition: all 0.3 ease;
+    transition: all 0.3 ease;
+    cursor: pointer;
+}
+
+    .loginpButton:hover {
+        background: #ffd525;
+    }
+
+.loginButton {
+    font-family: Calibri, arial, helvetica;
+    outline: 0;
+    background: #fecd01;
+    border: 0;
+    border-radius: 3px;
+    padding: 5px;
+    color: #333333;
+    font-size: 15px;
+    -webkit-transition: all 0.3 ease;
+    transition: all 0.3 ease;
+    cursor: pointer;
+}
+
+    .loginButton:hover {
+        background: #ffd525;
+    }
+
+.addButton {
+    font-family: Calibri, arial, helvetica;
+    outline: 0;
+    background: #fecd01;
+    border: 0;
+    border-radius: 3px;
+    padding: 5px;
+    color: #333333;
+    font-size: 15px;
+    -webkit-transition: all 0.3 ease;
+    transition: all 0.3 ease;
+    cursor: pointer;
+}
+
+    .addButton:hover {
+        background: #ffd525;
+    }
+
+
+.saveButton {
+    font-family: Calibri, arial, helvetica;
+    outline: 0;
+    background: #fecd01;
+    border: 0;
+    border-radius: 3px;
+    padding: 5px;
+    color: #333333;
+    font-size: 15px;
+    -webkit-transition: all 0.3 ease;
+    transition: all 0.3 ease;
+    cursor: pointer;
+}
+
+    .saveButton:hover {
+        background: #ffd525;
+    }
+/*
+.saveButton {
+	/*border: solid 3px #3899ec;*/ /*
+	background-color: #0066CC;
+	-webkit-border-radius: 6px;
+	-moz-border-radius: 6px;
+	border-radius: 6px;
+	display: inline-block;
+	color: white;
+}
+
+	.saveButton:hover {
+		background-color: #CC3300;
+		color: white;
+	}
+*/
+.backButton {
+    font-family: Calibri, arial, helvetica;
+    outline: 0;
+    background: #fecd01;
+    border: 0;
+    border-radius: 3px;
+    padding: 5px;
+    color: #333333;
+    font-size: 15px;
+    -webkit-transition: all 0.3 ease;
+    transition: all 0.3 ease;
+    cursor: pointer;
+}
+
+    .backButton:hover {
+        background: #ffd525;
+    }
+
+.footerStyle {
+    background-color: #449d44;
+    font-family: Calibri,Arial;
+    font-size: 10pt;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    padding: 05px;
+}
+
+.headerSection {
+    /*width: 100%;*/
+    width: auto;
+    /*background-color: floralwhite;*/
+}
+
+.pagetitle {
+    width: 98%;
+    font-family: calibri, arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    padding: 05px 05px 05px 10px;
+    background-color: #449d44;
+    border: 2px;
+    border-color: rgba(50,50,50,1.00);
+    float: left;
+}
+
+.title {
+    width: 100%;
+    font-family: calibri, arial, sans-serif;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: bold;
+    color: #FFFF00;
+    background-color: #808080;
+}
+
+.content {
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: black;
+}
+
+.contentBold {
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: black;
+    font-weight: bold;
+    text-align: right;
+}
+
+.div {
+    font-family: Calibri,Arial,Verdana;
+    font-size: 12px;
+    float: left;
+    color: black;
+    padding: 4px 4px 4px 4px;
+}
+
+.divMain {
+    background-color: #FFFFFF;
+    width: 100%;
+}
+
+.divLeft {
+    float: left;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 4px;
+    padding-bottom: 6px;
+}
+
+.divTextLeft {
+    text-align: left;
+}
+
+.divTextRight {
+    text-align: right;
+}
+
+.dv10 {
+    width: 10%;
+}
+
+.div8 {
+    width: 8%;
+}
+
+.div10 {
+    width: 10%;
+}
+
+.dv15 {
+    width: 15%;
+}
+
+.dv20 {
+    width: 20%;
+}
+
+.dv25 {
+    width: 25%;
+}
+
+.dv100 {
+    width: 100%;
+    height: 100%;
+}
+
+.dv99 {
+    width: 99%;
+}
+
+.dv250 {
+    width: 250px;
+}
+
+.dv350 {
+    width: 350px;
+}
+
+.dv450 {
+    float: left;
+    width: 650px;
+    /*padding-right: 100px;*/
+    text-align: left;
+}
+
+.divCol1 {
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: black;
+    background-color: #FFFFFF;
+    font-weight: bold;
+    text-align: right;
+    float: left;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    width: 125px;
+    height: 25px;
+}
+
+.divCol2 {
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: black;
+    background-color: #FFFFFF;
+    font-weight: bold;
+    text-align: left;
+    float: left;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    width: 187px;
+    height: 25px;
+}
+
+.divNormal {
+    font-family: calibri, arial, sans-serif;
+    font-size: 14px;
+    /*color: #333333;*/
+    font-weight: bold;
+    text-align: right;
+    float: left;
+    width: 100%;
+}
+
+.divAlternate {
+    font-family: calibri, arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+    font-weight: bold;
+    text-align: right;
+    float: left;
+    width: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.divCol1Alternate {
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: black;
+    background-color: #a5b7d3;
+    font-weight: bold;
+    text-align: right;
+    float: left;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 3px;
+    width: 125px;
+    height: 25px;
+}
+
+.divCol2Alternate {
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: black;
+    background-color: #a5b7d3;
+    font-weight: bold;
+    text-align: left;
+    float: left;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 3px;
+    width: 187px;
+    height: 25px;
+}
+
+.divRight {
+    float: right;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.divContentBold {
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: black;
+    font-weight: bold;
+    text-align: right;
+    float: left;
+    width: 150px;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 8px;
+}
+
+.divContentBoldLeft {
+    font-family: calibri, arial, sans-serif;
+    font-size: 14px;
+    color: black;
+    font-weight: bold;
+    text-align: left;
+    vertical-align: middle;
+    float: left;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 8px;
+}
+
+.divBg {
+    background-color: rgb(89,106,114);
+    font-family: calibri, arial, sans-serif;
+    font-size: 14px;
+    color: white;
+    font-weight: bold;
+    text-align: left;
+    padding: 4px 4px 4px 4px;
+}
+
+.divDifferent {
+    /*#B4B6AD
+		#8B8B5C
+		#408080*/
+    background-color: #e1ddcf;
+    font-family: calibri, arial, sans-serif;
+    color: black;
+    text-align: left;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 4px 4px 4px;
+}
+
+.divContentBoldRight {
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: black;
+    font-weight: bold;
+    text-align: right;
+    float: left;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 8px;
+}
+
+.divContent {
+    width: 98%;
+    font-family: calibri, arial, sans-serif;
+    font-size: inherit;
+    text-wrap: normal;
+    word-wrap: normal;
+    background-color: white;
+    font-weight: inherit;
+}
+
+.contentWhite {
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: #333333;
+}
+
+.static {
+    padding-left: 05px;
+}
+
+/*.level1 {
+	height: 18px;
+	margin-top: -10px;
+	padding-top:02px;
+}
+
+.level2 {
+	border-radius: 0px;
+	padding: 02px;
+}
+
+.level3 {
+	border-radius: 05px;
+	margin: -05px;
+}*/
+
+.dynamic {
+    margin-right: 5px;
+    border-radius: 0px;
+    margin: -02px;
+    color: #333;
+    background-color: #32CD32;
+}
+
+.highlighted {
+    color: #333;
+    background-color: #32CD32;
+    padding-top: 10px;
+}
+
+    .highlighted:hover {
+        color: white;
+        background-color: #32CD32;
+        padding-top: 0px;
+    }
+
+/*.menuBackColor {
+	border: #32CD32;
+	border-bottom: solid;
+	background: #333;
+}*/
+
+.divCenterHeader {
+    font-family: calibri, arial, sans-serif;
+    font-size: 16px;
+    color: black;
+    font-weight: bold;
+    float: none;
+    margin: 0 auto;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 4px;
+    padding-bottom: 6px;
+}
+
+.gridWireFrame {
+    border-bottom-style: solid;
+    border-bottom-color: black;
+    border-bottom-width: 1px;
+}
+
+.divNormalCenter {
+    font-family: calibri, arial, sans-serif;
+    color: black;
+    float: none;
+    margin: 0 0 0 180px;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 4px;
+    padding-bottom: 6px;
+}
+
+.divCenter {
+    font-family: calibri, arial, sans-serif;
+    font-size: 16px;
+    color: black;
+    font-weight: bold;
+    float: none;
+    margin: 0 0 0 180px;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 4px;
+    padding-bottom: 6px;
+}
+
+.divCenterSave {
+    width: 50px;
+    margin: 0 auto;
+    padding: 4px 4px 6px 4px;
+}
+
+.divCenterText {
+    float: left;
+    padding: 4px 4px 4px 50px;
+}
+
+.divContentCenter {
+    font-family: calibri, arial, sans-serif;
+    font-size: 12px;
+    color: black;
+    font-weight: bold;
+    text-align: right;
+    float: none;
+    width: 150px;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 8px;
+}
+
+#mnuMain a.popout {
+    background-image: url("http://localhost/TravelWorld/Images/Arrow.png");
+    background-repeat: no-repeat;
+    background-position: right center;
+    padding-right: 14px;
+}
+
+.menuBackColor ul li popout {
+    background-image: url("http://localhost/TravelWorld/Images/Arrow.png");
+    background-repeat: no-repeat;
+    background-position: right center;
+    padding-right: 14px;
+}
+
+.selectedMenuBg {
+    padding-top: 10px;
+    /*background: rgb(167,207,223);  Old browsers */
+    /*background: -moz-linear-gradient(left, rgba(167,207,223,1) 0%, rgba(35,83,138,1) 100%);  FF3.6+ */
+    /*background: -webkit-gradient(linear, left top, right top, color-stop(0%,rgba(167,207,223,1)),*/ /*color-stop(100%,rgba(35,83,138,1)));  Chrome,Safari4+ */
+    /* background: -webkit-linear-gradient(left, rgba(167,207,223,1) 0%,rgba(35,83,138,1) 100%);  Chrome10+,Safari5.1+ */
+    /* background: -o-linear-gradient(left, rgba(167,207,223,1) 0%,rgba(35,83,138,1) 100%);  Opera 11.10+ */
+    /* background: -ms-linear-gradient(left, rgba(167,207,223,1) 0%,rgba(35,83,138,1) 100%);  IE10+ */
+    /* background: linear-gradient(to right, rgba(167,207,223,1) 0%,rgba(35,83,138,1) 100%);  W3C */
+    /* filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#a7cfdf', endColorstr='#23538a',GradientType=1 );  IE6-9 */
+}
+
+.mnuMain_1 {
+    display: table-row-group;
+}
+
+    .mnuMain_1 ul li {
+        z-index: 10;
+    }
+        .mnuMain_1 ul li ul {
+            padding-bottom: 3px !important;
+        }
+
+.titleBg {
+    font-family: calibri, arial, sans-serif;
+    font-size: 14px;
+    font-style: initial;
+    font-weight: bold;
+    color: white;
+    background-color: #32CD32;
+    padding: 05px;
+    border-radius: 0px 0px 8px 8px;
+}
+
+.gridPaging {
+    background: #333333 repeat-x top;
+    /*background: #E2E2E2 url(../../images/pagingbg.png) repeat-x top;*/
+}
+
+    .gridPaging table {
+        margin: 10px 0;
+    }
+
+    .gridPaging td {
+        border-width: 0;
+        padding: 0 6px;
+        border-left: solid 1px #666;
+        font-weight: bold;
+        color: #ffd525;
+        line-height: 12px;
+    }
+
+    .gridPaging a {
+        color: #999;
+        text-decoration: none;
+    }
+
+        .gridPaging a:hover {
+            color: #fff;
+            text-decoration: none;
+        }
+
+/*Gridview Pager CSS*/
+/*	DataPager	*/
+div.DDPager {
+    padding: 0px 6px;
+}
+
+.DDFloatLeft {
+    float: left;
+}
+
+.DDFloatRight {
+    float: right;
+}
+
+/*#dvProgress {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 30em;
+    height: 18em;
+    margin-top: -9em;*/ /*set to a negative number 1/2 of your height*/
+    /*margin-left: -10em;*/ /*set to a negative number 1/2 of your width*/
+    /*color: transparent;
+    background-image: url('images/loader-circle-green.gif');
+    background-repeat: no-repeat;
+}*/
+
+.ListSearchExtenderPrompt {
+    font-style: italic;
+    color: rgba(253,253,253,1.00);
+    background-color: grey;
+    font-size: 12px;
+}
+
+/*AutoComplete flyout */
+
+.autocomplete_completionListElement {
+    font-size: 14px;
+    color: #000;
+    padding: 0 0;
+    border: 1px solid #999;
+    background: #fff;
+    width: auto;
+    float: left;
+    z-index: 9999999999 !important;
+    position: absolute;
+    margin-left: 0px;
+    list-style: none;
+    font-weight: bold;
+    overflow: auto;
+    height: 200px;
+    cursor: pointer;
+}
+
+/* AutoComplete highlighted item */
+
+.autocomplete_highlightedListItem {
+    background-color: #d3d3d3;
+    /*color:rgba(253,253,253,1.00);*/
+    color: #000;
+    padding: 1px;
+}
+
+/* AutoComplete item */
+
+.autocomplete_listItem {
+    background-color: window;
+    color: windowtext;
+    padding: 1px;
+}
+
+/* Accordion */
+.accordionHeader {
+    border: 1px solid #32CD32;
+    color: white;
+    background-color: #32CD32;
+    font-family: Arial, Sans-Serif;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px;
+    margin-top: 5px;
+    cursor: pointer;
+    text-align: left;
+}
+
+    .accordionHeader a {
+        color: #FFFFFF;
+        background: none;
+        text-decoration: none;
+    }
+
+        .accordionHeader a:hover {
+            background: none;
+            text-decoration: underline;
+        }
+
+.accordionHeaderSelected {
+    border: 1px solid #449d44;
+    color: white;
+    background-color: #449d44;
+    font-family: Arial, Sans-Serif;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px;
+    margin-top: 5px;
+    cursor: pointer;
+    text-align: left;
+}
+
+    .accordionHeaderSelected a {
+        color: #FFFFFF;
+        background: none;
+        text-decoration: none;
+    }
+
+        .accordionHeaderSelected a:hover {
+            background: none;
+            text-decoration: underline;
+        }
+
+.accordionContent {
+    background-color: #CCFFCC;
+    border: 1px dashed #449d44;
+    border-top: none;
+    padding: 5px;
+    padding-top: 10px;
+}
+
+.ModalPopupBG {
+    background-color: #808080;
+    filter: alpha(opacity=50);
+    opacity: 0.7;
+}
+
+.modalBackground {
+    background-color: Black;
+    filter: alpha(opacity=40);
+    opacity: 0.4;
+}
+
+.modalPopup {
+    background-color: #FFFFFF;
+    width: 500px;
+    font-family: Calibri;
+    font-size: 10pt;
+}
+
+    .modalPopup .body {
+        min-height: 30px;
+        line-height: 30px;
+        text-align: center;
+        font-weight: bold;
+        height: auto;
+    }
+
+    .modalPopup .header {
+        background-color: #333333;
+        height: 30px;
+        color: White;
+        line-height: 30px;
+        text-align: left;
+        font-weight: bold;
+        padding-left: 10px;
+    }
+
+    .modalPopup .footer {
+        padding: 15px;
+        text-align: center;
+    }
+
+.button {
+    /*-webkit-box-shadow: rgba(0,0,0,0.98) 0 1px 0 0;
+	-moz-box-shadow: rgba(0,0,0,0.98) 0 1px 0 0;
+	background-color: #EEE;
+	border-radius: 0;
+	-webkit-border-radius: 0;
+	-moz-border-radius: 0;
+	border: 1px solid #999;
+	color: #666;
+	font-family: 'Lucida Grande',Tahoma,Verdana,Arial,Sans-serif;
+	font-size: 11px;
+	font-weight: 700;
+	padding: 2px 6px;
+	height: 28px;
+	text-decoration: none;*/
+    border: 1px solid #7d99ca;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: Calibri, arial, helvetica;
+    padding: 04px 10px 04px 10px;
+    text-decoration: none;
+    display: inline-block;
+    text-shadow: -1px -1px 0 rgba(0,0,0,0.3);
+    font-weight: bold;
+    color: #FFFFFF;
+    background-color: #333;
+    cursor: pointer;
+    background-image: linear-gradient(to bottom, #3F76B4, #7089B3);
+}
+
+    .button:hover {
+        /*background-color: #666;
+		color: #EEE;*/
+        cursor: pointer;
+        border: 1px solid #5d7fbc;
+        background-color: #819bcb;
+        background-image: linear-gradient(to bottom, #819bcb, #536f9d);
+    }
+
+.line {
+    background-color: #000;
+    height: 1px;
+    width: 100%;
+}
+
+.textbox {
+    width: 200px;
+}
+
+.frt {
+    float: right;
+}
+
+.flt {
+    float: left;
+}
+
+.menupadd {
+    padding-top: 05px;
+    padding-bottom: -05px;
+}
+
+.crb {
+    clear: both;
+}
+
+.roletop {
+    clear: both;
+    float: left;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.topmenuarea {
+    color: #fff;
+    font-family: Calibri,Arial;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.space {
+    width: 13px;
+    float: left;
+}
+
+.typfld {
+    clear: both;
+    float: left;
+    width: 100%;
+    background-color: #cccccc;
+}
+
+.flightp {
+    clear: both;
+    float: left;
+    padding-left: 2px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.enbqbroc {
+    clear: both;
+    text-align: left;
+    height: 25px;
+    padding-top: 8px;
+}
+
+.enqrbe {
+    clear: both;
+    float: left;
+    padding-top: 4px;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.w100 {
+    width: 100px;
+}
+
+.w250 {
+    width: 250px;
+}
+
+.mvedt {
+    clear: both;
+    float: left;
+    padding-left: 2px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.chartPopupBackground {
+    background-color: #FFFFFF;
+    /*width: 500px;*/
+    font-family: Calibri;
+    font-size: 10pt;
+}
+
+.chartPopup .body {
+    /*min-height: 30px;
+		line-height: 30px;
+		text-align: center;
+		font-weight: bold;
+		height: auto;
+	}
+
+	.chartPopup .header {
+		background-color: #333333;
+		/*height: 30px;*/
+    color: White;
+    line-height: 30px;
+    text-align: left;
+    font-weight: bold;
+    padding-left: 10px;
+}
+
+.chartPopup .footer {
+    padding: 15px;
+    text-align: center;
+}
+
+.deft {
+    font-family: calibri,arial,sans-serif;
+    font-size: 12px;
+    color: #000;
+    font-weight: bold;
+    text-align: right;
+    float: left;
+    width: 100%;
+    clear: both;
+}
+
+@media screen and (max-width: 500px) /* Mobile */ {
+    .login-page {
+        width: 100%;
+    }
+
+    .login-logo {
+        max-width: 100%;
+    }
+
+    .login-line {
+        max-width: 100%;
+    }
+
+    .form {
+        max-width: 100%;
+        padding: 40px 30px 40px 30px;
+    }
+
+    .loginButton {
+        font-family: "Roboto", sans-serif;
+        text-transform: uppercase;
+        outline: 0;
+        background: #fecd01;
+        border: 0;
+        padding: 15px;
+        color: #333333;
+        font-size: 14px;
+        -webkit-transition: all 0.3 ease;
+        transition: all 0.3 ease;
+        cursor: pointer;
+    }
+
+        .loginButton:hover {
+            background: #ffd525;
+        }
+
+    /* start menu */
+    .menuBackColor {
+        border: #fff;
+        border-bottom: solid;
+        background: #333;
+        float: none;
+        Old browsers */;
+    }
+
+    #mnuMain a.popout {
+        background-image: url("http://localhost/TravelWorld/Images/Arrow.png");
+        background-repeat: no-repeat;
+        background-position: right center;
+        padding-right: 14px;
+        float: none;
+    }
+
+    .menuBackColor ul li popout {
+        background-image: url("http://localhost/TravelWorld/Images/Arrow.png");
+        background-repeat: no-repeat;
+        background-position: right center;
+        padding-right: 14px;
+        float: none;
+    }
+
+    .selectedMenuBg {
+        padding-top: 10px;
+        float: none;
+    }
+
+    .mnuMain_1 {
+        display: table-row-group;
+        float: none;
+    }
+}
+
+.datepicker {
+    min-width:100px;
+}
+
+.ui-datepicker {
+    font-size: 10pt !important;
+    border: 1px solid #32CD32;
+}
+
+.ui-datepicker-current-day .ui-state-active {
+    color: white;
+    background: #449d44;
+    font-weight: bold;
+    border: 1px solid #000;
+}
+
+.ui-datepicker .ui-datepicker-header {
+    /*background-image: url("/Images/Cal_Header.png");*/
+    background-color: #449d44;
+}
+
+/*.ui-datepicker .ui-datepicker-prev {
+    background-image: url("/Images/Prev.png");
+}*/
+
+.ui-datepicker .ui-datepicker-prev:hover {
+    cursor: pointer;
+}
+
+/*.ui-datepicker .ui-datepicker-next {
+    background-image: url("/Images/Next.png");
+}*/
+
+.ui-datepicker .ui-datepicker-next:hover {
+    cursor: pointer;
+}
+
+.ui-datepicker-month:hover {
+    cursor: pointer;
+}
+
+.ui-datepicker-year:hover {
+    cursor: pointer;
+}
+
+#ui-datepicker-div {
+    display: none;
+}
+
+.primaryRow {
+    background-color: white;
+    color: black;
+    font-family: Calibri;
+    font-size: 14px;
+}
+
+.alternateRow {
+    background-color: #efefef;
+    color: #333333;
+    font-family: Calibri;
+    font-size: 14px;
+}
+
+.dv30 {
+    width: 30%;
+}
+
+.lblText {
+    font-size: 16px;
+    font-family: calibri, arial, sans-serif;
+}
+
+.linklistFirst {
+    color: #337ab7;
+    text-decoration: none;
+}
+
+    .linklistFirst:hover,
+    .linklistFirst:focus {
+        color: #23527c;
+        text-decoration: underline;
+    }
+
+    .linklistFirst:focus {
+        outline: 5px auto -webkit-focus-ring-color;
+        outline-offset: -2px;
+    }
+
+.linklist {
+    color: #337ab7;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+    .linklist:hover,
+    .linklist:focus {
+        color: #23527c;
+        text-decoration: underline;
+    }
+
+    .linklist:focus {
+        outline: 5px auto -webkit-focus-ring-color;
+        outline-offset: -2px;
+    }
+
+.nav-tabs {
+    border-bottom: 1px solid #00611C;
+    height: 42px;
+}
+
+    .nav-tabs li a {
+        color: black;
+        font-size: 14px;
+        font-family: Calibri, Arial;
+    }
+
+    .nav-tabs > li.active > a,
+    .nav-tabs > li.active > a:hover,
+    .nav-tabs > li.active > a:focus {
+        color: white;
+        cursor: default;
+        font-weight: bold;
+        background-color: #00611C;
+        border: 1px solid #ddd;
+        border-bottom-color: transparent;
+    }
+
+.nav > li > a:focus, .nav > li > a:hover {
+    color: white;
+    background-color: #32CD32;
+}
+
+.form-control:focus {
+    border-color: #32CD32;
+    box-shadow: inset 0px 1px 1px rgba(0,0,0,0.075), 0px 0px 8px rgba(50,205,50,0.6);
+}
+
+.form-control {
+    padding: 3px 5px;
+}
+
+.normalGrid {
+    border-collapse: separate !important;
+    box-shadow: 1px 2px 10px 1.5px #449d44 !important;
+}
+
+    .normalGrid th, .normalGrid td {
+        text-align: center;
+        padding: 5px;
+        border: none;
+    }
+
+.noPagingContainer {
+    clear: both;
+    overflow: auto;
+    padding: 10px;
+    max-height: 300px;
+}
+
+.noPagingGrid {
+    border-collapse: separate !important;
+    box-shadow: 1px 2px 10px 1.5px #449d44 !important;
+    margin-bottom: 10px;
+}
+
+    .noPagingGrid th, .noPagingGrid td {
+        text-align: center;
+        padding: 5px;
+        border: none;
+    }
+
+.select2-container--classic [aria-selected].select2-results__option--highlighted {
+    background-color: #32CD32;
+}
+
+.select2-container--classic .select2-selection--single:focus {
+    box-shadow: 1px 1px 10px 0.5px #32CD32 !important;
+}
+
+/*.select2-container--disabled {
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+}*/
+
+.pad5 {
+    padding: 5px;
+}
+.pad10 {
+    padding: 10px;
+}
+
+.divBookmark {
+    width: 2%;
+    float: right;
+    background-color: #449d44;
+    font-size: 16px;
+    padding-top: 2px;
+    height: 32px;
+}
+
+.fa-bookmark:hover {
+    color: gold !important;
+}
+
+.datalistHeader:hover {
+    background-color: #e0fde0;
+}
+
+.has-feedback .form-control {
+    padding-left: 25px;
+    padding-right: 2px !important;
+}
+
+.form-control-feedback {
+    z-index: 0;
+    top: -2px;
+    right: 3px;
+}
+.TimePicker table tbody tr {
+    display: inline-flex;
+}
+.TimePicker table tbody tr td input {
+    height: 28px !important;
+}
+
+    .TimePicker table tbody tr td input:first-child {
+        padding-left: 7px;
+        width: 25px !important;
+    }
+
+    .TimePicker table tbody tr td input:nth-child(3) {
+        border-right: 1px solid silver !important;
+        padding-left: 7px;
+        width: 25px !important;
+    }
+
+.TimePicker table tbody tr td {
+    vertical-align: middle !important;
+}
+
+    .TimePicker table tbody tr td img {
+        height: 12px !important;
+    }
+
+        .TimePicker table tbody tr td img:first-child {
+            margin-top: 4px;
+        }
+
+        .TimePicker table tbody tr td img:nth-child(3) {
+            margin-top: -13px;
+        }
+
+td span tbody tr td {
+    padding: 0px !important;
+}
+input[type="radio"] {
+    margin-left: 20px !important;
+    margin-right: 5px !important;
+}
+
+.popover-title {
+    background-color: #449d44;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.popover-content {
+    background-color: white;
+    color: black;
+}
+.divExchangeRate {
+    background-color: #32CD32;
+}
+.btnUser {
+    background-color: #449d44;
+}

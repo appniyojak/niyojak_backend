@@ -1,0 +1,89 @@
+﻿<asp:GridView runat="server" CssClass="normalGrid" AllowCustomPaging="true" AllowPaging="true" PageSize="1000" 
+    BackColor="black" BorderStyle="None" BorderWidth="1px" 
+    CellPadding="7" GridLines="Vertical" Width="100%"  EmptyDataText="NO RECORDS FOUND" 
+    EmptyDataRowStyle-BackColor="#333" EmptyDataRowStyle-Font-Bold="true" EmptyDataRowStyle-ForeColor="white"
+    EmptyDataRowStyle-Font-Size="14px" EmptyDataRowStyle-HorizontalAlign="Center" 
+    AutoGenerateColumns="false" PagerSettings-PageButtonCount="20">
+        <AlternatingRowStyle BackColor="#efefef" Font-Names="Calibri" Font-Size="14px" ForeColor="#333333"></AlternatingRowStyle>
+        <FooterStyle BackColor="#ffffff" ForeColor="#333333"></FooterStyle>
+        <HeaderStyle BackColor="#333333" Font-Bold="True" ForeColor="White" Font-Names="Calibri" Font-Size="16px"></HeaderStyle>
+        <PagerStyle CssClass="gridPaging" />
+        <RowStyle BackColor="White" ForeColor="Black" Font-Names="Calibri" Font-Size="14px"></RowStyle>
+        <SelectedRowStyle BackColor="#008A8C" Font-Bold="True" ForeColor="White"></SelectedRowStyle>
+        <SortedAscendingCellStyle BackColor="#F1F1F1"></SortedAscendingCellStyle>
+        <SortedAscendingHeaderStyle BackColor="#0000A9"></SortedAscendingHeaderStyle>
+        <SortedDescendingCellStyle BackColor="#CAC9C9"></SortedDescendingCellStyle>
+        <SortedDescendingHeaderStyle BackColor="#000065"></SortedDescendingHeaderStyle>
+        <PagerSettings Mode="NumericFirstLast" />
+</asp:GridView>
+
+<asp:GridView runat="server" SkinID="grdCustomSize" AllowCustomPaging="true" AllowPaging="true" PageSize="500" 
+    BackColor="White" BorderStyle="None" BorderWidth="1px" 
+    CellPadding="3" GridLines="Vertical"  Width="100%"  EmptyDataText="NO RECORDS FOUND" 
+    EmptyDataRowStyle-BackColor="#FFCC00" EmptyDataRowStyle-Font-Bold="true" EmptyDataRowStyle-ForeColor="Red"
+    EmptyDataRowStyle-Font-Size="14px" EmptyDataRowStyle-HorizontalAlign="Center" 
+    AutoGenerateColumns="false" PagerSettings-PageButtonCount="20">
+        <AlternatingRowStyle BackColor="#999999" Font-Names="Calibri" Font-Size="14px" ForeColor="White"></AlternatingRowStyle>
+        <FooterStyle BackColor="#CCCCCC" ForeColor="white"></FooterStyle>
+        <HeaderStyle BackColor="#666666" Font-Bold="True" ForeColor="White" Font-Names="Calibri" Font-Size="14px"></HeaderStyle>
+        <PagerStyle CssClass="gridPaging" />
+        <RowStyle BackColor="White" ForeColor="Black" Font-Names="Calibri" Font-Size="14px"></RowStyle>
+        <SelectedRowStyle BackColor="#008A8C" Font-Bold="True" ForeColor="White"></SelectedRowStyle>
+        <SortedAscendingCellStyle BackColor="#F1F1F1"></SortedAscendingCellStyle>
+        <SortedAscendingHeaderStyle BackColor="#0000A9"></SortedAscendingHeaderStyle>
+        <SortedDescendingCellStyle BackColor="#CAC9C9"></SortedDescendingCellStyle>
+        <SortedDescendingHeaderStyle BackColor="#000065"></SortedDescendingHeaderStyle>
+</asp:GridView>
+
+<asp:GridView runat="server" SkinID="grdNoPaging" CssClass="noPagingGrid" BackColor="black" BorderStyle="None" BorderWidth="1px" AllowPaging="False"
+    CellPadding="7" GridLines="Vertical"  Width="100%"  EmptyDataText="NO RECORDS FOUND" 
+    EmptyDataRowStyle-BackColor="#333" EmptyDataRowStyle-Font-Bold="true" EmptyDataRowStyle-ForeColor="white"
+    EmptyDataRowStyle-Font-Size="14px" EmptyDataRowStyle-HorizontalAlign="Center" 
+    AutoGenerateColumns="false">
+        <AlternatingRowStyle BackColor="#efefef" Font-Names="Calibri" Font-Size="14px" ForeColor="#333333"></AlternatingRowStyle>
+        <FooterStyle BackColor="#ffffff" ForeColor="#333333"></FooterStyle>
+        <HeaderStyle BackColor="#333333" Font-Bold="True" ForeColor="White" Font-Names="Calibri" Font-Size="16px"></HeaderStyle>
+        <PagerStyle CssClass="gridPaging" />
+        <RowStyle BackColor="White" ForeColor="Black" Font-Names="Calibri" Font-Size="14px"></RowStyle>
+        <SelectedRowStyle BackColor="#008A8C" Font-Bold="True" ForeColor="White"></SelectedRowStyle>
+        <SortedAscendingCellStyle BackColor="#F1F1F1"></SortedAscendingCellStyle>
+        <SortedAscendingHeaderStyle BackColor="#0000A9"></SortedAscendingHeaderStyle>
+        <SortedDescendingCellStyle BackColor="#CAC9C9"></SortedDescendingCellStyle>
+        <SortedDescendingHeaderStyle BackColor="#000065"></SortedDescendingHeaderStyle>
+</asp:GridView>
+
+<asp:Menu runat="server" Orientation="Horizontal" Font-Names="Verdana" Font-Size="13px" CssClass="menuBackColor" DynamicHorizontalOffset="3" ForeColor="#ffffff" StaticSubMenuIndent="20px" Width="100%">
+    <DynamicHoverStyle CssClass="selectedMenuBg" BackColor="#ffd525" ForeColor="#333"></DynamicHoverStyle>	
+    <DynamicMenuItemStyle HorizontalPadding="10px" VerticalPadding="8px" BackColor="#ffffff" ForeColor="#333"></DynamicMenuItemStyle>
+    <DynamicMenuStyle  CssClass="menuBackColor"  HorizontalPadding="5px" VerticalPadding="2px" ></DynamicMenuStyle>
+    <DynamicSelectedStyle CssClass="selectedMenuBg" HorizontalPadding="10px" VerticalPadding="2px" ></DynamicSelectedStyle>
+    <StaticHoverStyle CssClass="selectedMenuBg"  ForeColor="#333333" ></StaticHoverStyle>
+    <StaticMenuItemStyle HorizontalPadding="12px" VerticalPadding="6px" ItemSpacing="2"></StaticMenuItemStyle>
+    <StaticSelectedStyle CssClass="selectedMenuBg"></StaticSelectedStyle>
+</asp:Menu>
+
+<ajaxToolkit:TabContainer runat="server" BackColor="#e1ddcf">
+
+</ajaxToolkit:TabContainer>
+
+
+<asp:TextBox runat="server" Font-Names="Calibri,Arial" Font-Size="10pt"  Width="99%" height="28px" CssClass="form-control"></asp:TextBox>
+<asp:TextBox runat="server" SkinID="datepicker" Font-Names="Calibri,Arial" Font-Size="10pt"  Width="99%" height="28px" CssClass="datepicker form-control"></asp:TextBox>
+<asp:TextBox runat="server" SkinID="MultiLine50" Font-Names="Calibri,Arial" Font-Size="10pt" Width="99%" height="50px" CssClass="form-control"></asp:TextBox>
+<asp:TextBox runat="server" SkinID="MultiLine100" Font-Names="Calibri,Arial" Font-Size="10pt" Width="99%" height="100px" CssClass="form-control"></asp:TextBox>
+<asp:TextBox runat="server" SkinID="normalText" Font-Names="Calibri,Arial" Font-Size="9pt" ></asp:TextBox>
+<asp:Button runat="server" CssClass="loginButton"/>
+<asp:LinkButton runat="server" SkinID="Bookmark"  Font-Size="15px" Font-Names="Trocchi,serif" style="color:#ffd525;"/>
+<asp:LinkButton runat="server" style="color:#003d7a;"/>
+<asp:HyperLink  runat="server" style="color:#ffd525;cursor:pointer"></asp:HyperLink>
+<asp:DropDownList runat="server" Font-Names="Calibri,Arial" Font-Size="10pt" CssClass="select2" Width="99%"></asp:DropDownList>
+<asp:CheckBoxList runat="server" BackColor="White" Font-Names="Caibri,Arial,Verdana" Font-Size="14px"></asp:CheckBoxList>
+<asp:CheckBoxList runat="server" SkinID="CheckBoxList" BackColor="Transparent" Font-Names="Caibri,Arial,Verdana" CssClass="content"></asp:CheckBoxList>
+<asp:CheckBox runat="server" Font-Names="Caibri,Arial,Verdana" Font-Size="14px"></asp:CheckBox>
+
+<asp:TreeView runat="server" ImageSet="Arrows">
+    <HoverNodeStyle Font-Underline="True" ForeColor="#5555DD" />
+    <NodeStyle Font-Names="Verdana" Font-Size="8pt" ForeColor="white" HorizontalPadding="5px" NodeSpacing="0px" VerticalPadding="0px" />
+    <ParentNodeStyle Font-Bold="False" />
+    <SelectedNodeStyle Font-Underline="True" HorizontalPadding="0px" VerticalPadding="0px" ForeColor="#5555DD" />
+</asp:TreeView>

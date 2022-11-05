@@ -1,0 +1,9 @@
+D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\bin\Debug\DAL.dll
+D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\bin\Debug\DAL.pdb
+D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\bin\Debug\BAL.dll
+D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\bin\Debug\BAL.pdb
+D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\obj\Debug\DAL.csprojAssemblyReference.cache
+D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\obj\Debug\DAL.csproj.CoreCompileInputs.cache
+D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\obj\Debug\DAL.csproj.CopyComplete
+D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\obj\Debug\DAL.dll
+D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\obj\Debug\DAL.pdb

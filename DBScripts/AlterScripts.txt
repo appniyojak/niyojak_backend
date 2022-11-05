@@ -1,0 +1,124 @@
+USE [NiyojakProdDB]
+GO
+
+/****** Object:  Table [dbo].[SankalpMaster]    Script Date: 05-03-2022 4:05:16 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[SankalpMaster](
+	[SankalpID] [int] IDENTITY(1,1) NOT NULL,
+	[GeoUnitID] [int] NULL,
+	[SankalpYear] [int] NULL,
+	[VastiHasShaakhaaS] [int] NULL,
+	[VastiHasSaaptaahikS] [int] NULL,
+	[VastiHasMaasikS] [int] NULL,
+	[VastiHasGatividhiS] [int] NULL,
+	[GraamHasShaakhaaS] [int] NULL,
+	[GraamHasSaaptaahikS] [int] NULL,
+	[GraamHasMaasikS] [int] NULL,
+	[GraamHasGatividhiS] [int] NULL,
+	[MandalHasShaakhaaS] [int] NULL,
+	[MandalHasSaaptaahikS] [int] NULL,
+	[MandalHasMaasikS] [int] NULL,
+	[MandalHasGatividhiS] [int] NULL,
+	[SVShaakhaaCountS] [int] NULL,
+	[MVShaakhaaCountS] [int] NULL,
+	[TVShaakhaaCountS] [int] NULL,
+	[PVShaakhaaCountS] [int] NULL,
+	[SVSaaptaahikCountS] [int] NULL,
+	[MVSaaptaahikCountS] [int] NULL,
+	[TVSaaptaahikCountS] [int] NULL,
+	[PVSaaptaahikCountS] [int] NULL,
+	[MaasikCountS] [int] NULL,
+	[MandaliCountS] [int] NULL,
+	[PKAShaakhaaCountS] [int] NULL,
+	[SKAShaakhaaCountS] [int] NULL,
+	[SWAShaakhaaCountS] [int] NULL,
+	[PKASaaptaahikCountS] [int] NULL,
+	[SKASaaptaahikCountS] [int] NULL,
+	[SWASaaptaahikCountS] [int] NULL,
+	[PKAMaasikCountS] [int] NULL,
+	[SKAMaasikCountS] [int] NULL,
+	[SWAMaasikCountS] [int] NULL,
+	[PKAGatividhiCountS] [int] NULL,
+	[SKAGatividhiCountS] [int] NULL,
+	[SWAGatividhiCountS] [int] NULL,
+	[ModifiedBy] [int] NULL,
+	[ModifiedDate] [datetime] NULL,
+ CONSTRAINT [PK_SankalpMaster] PRIMARY KEY CLUSTERED 
+(
+	[SankalpID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+GO
+
+/****** Object:  Table [dbo].[KaaryaSthiti]    Script Date: 05-03-2022 11:00:10 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[KaaryaSthiti](
+	[KaaryaSthitiID] [int] IDENTITY(1,1) NOT NULL,
+	[GeoUnitID] [int] NULL,
+	[KaaryaSthitiYear] [int] NULL,
+	[KaaryaSthitiMonth] [int] NULL,
+	[VastiHasShaakhaaA] [int] NULL,
+	[VastiHasSaaptaahikA] [int] NULL,
+	[VastiHasMaasikA] [int] NULL,
+	[VastiHasGatividhiA] [int] NULL,
+	[GraamHasShaakhaaA] [int] NULL,
+	[GraamHasSaaptaahikA] [int] NULL,
+	[GraamHasMaasikA] [int] NULL,
+	[GraamHasGatividhiA] [int] NULL,
+	[MandalHasShaakhaaA] [int] NULL,
+	[MandalHasSaaptaahikA] [int] NULL,
+	[MandalHasMaasikA] [int] NULL,
+	[MandalHasGatividhiA] [int] NULL,
+	[SVShaakhaaCountA] [int] NULL,
+	[MVShaakhaaCountA] [int] NULL,
+	[TVShaakhaaCountA] [int] NULL,
+	[PVShaakhaacountA] [int] NULL,
+	[SVSaaptaahikCountA] [int] NULL,
+	[MVSaaptaahikCountA] [int] NULL,
+	[TVSaaptaahikCountA] [int] NULL,
+	[PVSaaptaahikCountA] [int] NULL,
+	[MaasikCountA] [int] NULL,
+	[MandaliCountA] [int] NULL,
+	[ModifiedBy] [int] NULL,
+	[ModifiedDate] [datetime] NULL,
+ CONSTRAINT [PK_KaaryaSthiti] PRIMARY KEY CLUSTERED 
+(
+	[KaaryaSthitiID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+GO
+
+/****** Object:  Table [dbo].[SankalpControl]    Script Date: 05-03-2022 11:00:10 AM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[SankalpControl](
+	[SankalpControlID] [int] IDENTITY(1,1) NOT NULL,
+	[SankalpYear] [int] NULL,
+	[SankalpYearForDisplay] [nvarchar](50) NULL,
+	[IsSankalpOpen] [int] NULL,
+	[ModifiedBy] [int] NULL,
+	[ModifiedDate] [datetime] NULL,
+ CONSTRAINT [PK_SankalpControl] PRIMARY KEY CLUSTERED 
+(
+	[SankalpControlID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+
+GO
+
