@@ -21,3 +21,14 @@ D:\ProjectCodes\NiyojakProdPortal\Branch\NiyojakProdControls\obj\Debug\NiyojakPr
 D:\ProjectCodes\NiyojakProdPortal\Branch\NiyojakProdControls\obj\Debug\NiyojakProdControls.csproj.CopyComplete
 D:\ProjectCodes\NiyojakProdPortal\Branch\NiyojakProdControls\obj\Debug\NiyojakProdControls.dll
 D:\ProjectCodes\NiyojakProdPortal\Branch\NiyojakProdControls\obj\Debug\NiyojakProdControls.pdb
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\bin\Debug\NiyojakProdControls.dll
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\bin\Debug\NiyojakProdControls.pdb
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\bin\Debug\BAL.dll
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\bin\Debug\DAL.dll
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\bin\Debug\BAL.pdb
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\bin\Debug\DAL.pdb
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\obj\Debug\NiyojakProdControls.csproj.AssemblyReference.cache
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\obj\Debug\NiyojakProdControls.csproj.CoreCompileInputs.cache
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\obj\Debug\NiyojakProdControls.csproj.CopyComplete
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\obj\Debug\NiyojakProdControls.dll
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdControls\obj\Debug\NiyojakProdControls.pdb

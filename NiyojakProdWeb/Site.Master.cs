@@ -24,11 +24,14 @@ namespace NiyojakProdWeb
                 {
                     populateMenuItems();
                     lblCopyRightName.Text = userDetails.CopyrightName + " " + DateTime.Now.Year;
-                    lblOrganization.Text = userDetails.PraantName;
+                    //lblOrganization.Text = userDetails.PraantName;
                     lblLoggedInUserName.Text = userDetails.FullName;
-                    imgLogo.ImageUrl = userDetails.LogoFilePath;
+                    //imgLogo.ImageUrl = userDetails.LogoFilePath;
                     //hdnHomePageURL.Value = userDetails.HomePageURL;
                     hdnAsOnDate.Value = DateTime.Now.Date.ToShortDateString();
+                }
+                else {
+                    Response.Redirect("~/Login.aspx");
                 }
             }
         }

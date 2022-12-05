@@ -19,7 +19,7 @@ namespace Resources {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option or rebuild the Visual Studio project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Web.Application.StronglyTypedResourceProxyBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Web.Application.StronglyTypedResourceProxyBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class LanguageResource {
@@ -61,6 +61,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Aayaam.
+        /// </summary>
+        internal static string Aayaam {
+            get {
+                return ResourceManager.GetString("Aayaam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add.
         /// </summary>
         internal static string Add {
@@ -97,6 +106,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Swayamsevak.
+        /// </summary>
+        internal static string AddSwayamsevak {
+            get {
+                return ResourceManager.GetString("AddSwayamsevak", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add User.
         /// </summary>
         internal static string AddUser {
@@ -111,6 +129,15 @@ namespace Resources {
         internal static string Add_Edit {
             get {
                 return ResourceManager.GetString("Add/Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area Of Operations.
+        /// </summary>
+        internal static string AreaOfOperations {
+            get {
+                return ResourceManager.GetString("AreaOfOperations", resourceCulture);
             }
         }
         
@@ -151,11 +178,29 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bhaag/Jilha.
+        /// </summary>
+        internal static string Bhaag_Jilha {
+            get {
+                return ResourceManager.GetString("Bhaag/Jilha", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cancel.
         /// </summary>
         internal static string Cancel {
             get {
                 return ResourceManager.GetString("Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can Use App?.
+        /// </summary>
+        internal static string CanUseApp {
+            get {
+                return ResourceManager.GetString("CanUseApp", resourceCulture);
             }
         }
         
@@ -232,6 +277,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Designation.
+        /// </summary>
+        internal static string Designation {
+            get {
+                return ResourceManager.GetString("Designation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Details.
         /// </summary>
         internal static string Details {
@@ -259,6 +313,33 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Edit Swayamsevak.
+        /// </summary>
+        internal static string EditSwayamsevak {
+            get {
+                return ResourceManager.GetString("EditSwayamsevak", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Email-Id.
+        /// </summary>
+        internal static string EmailId {
+            get {
+                return ResourceManager.GetString("EmailId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to End Year.
+        /// </summary>
+        internal static string EndYear {
+            get {
+                return ResourceManager.GetString("EndYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export Enabled.
         /// </summary>
         internal static string ExportEnabled {
@@ -277,11 +358,29 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Gatividhi.
+        /// </summary>
+        internal static string Gatividhi {
+            get {
+                return ResourceManager.GetString("Gatividhi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Geo-Levels.
         /// </summary>
         internal static string Geo_Levels {
             get {
                 return ResourceManager.GetString("Geo-Levels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Graam.
+        /// </summary>
+        internal static string Graam {
+            get {
+                return ResourceManager.GetString("Graam", resourceCulture);
             }
         }
         
@@ -313,6 +412,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Is Current.
+        /// </summary>
+        internal static string IsCurrent {
+            get {
+                return ResourceManager.GetString("IsCurrent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Is Locked.
         /// </summary>
         internal static string IsLocked {
@@ -340,11 +448,47 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Linked Shaakhaa.
+        /// </summary>
+        internal static string LinkedShaakhaa {
+            get {
+                return ResourceManager.GetString("LinkedShaakhaa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mahanagar.
+        /// </summary>
+        internal static string Mahanagar {
+            get {
+                return ResourceManager.GetString("Mahanagar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Manager.
         /// </summary>
         internal static string Manager {
             get {
                 return ResourceManager.GetString("Manager", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mandal.
+        /// </summary>
+        internal static string Mandal {
+            get {
+                return ResourceManager.GetString("Mandal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mobile No..
+        /// </summary>
+        internal static string MobileNumber {
+            get {
+                return ResourceManager.GetString("MobileNumber", resourceCulture);
             }
         }
         
@@ -358,11 +502,38 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Nagar/Taluka.
+        /// </summary>
+        internal static string Nagar_Taluka {
+            get {
+                return ResourceManager.GetString("Nagar/Taluka", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Name.
         /// </summary>
         internal static string Name {
             get {
                 return ResourceManager.GetString("Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Niwas Sthan.
+        /// </summary>
+        internal static string NiwasSthan {
+            get {
+                return ResourceManager.GetString("NiwasSthan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Social Organization Name.
+        /// </summary>
+        internal static string OtherSocialOrgName {
+            get {
+                return ResourceManager.GetString("OtherSocialOrgName", resourceCulture);
             }
         }
         
@@ -430,6 +601,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Remarks.
+        /// </summary>
+        internal static string Remarks {
+            get {
+                return ResourceManager.GetString("Remarks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Role.
         /// </summary>
         internal static string Role {
@@ -457,6 +637,15 @@ namespace Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sangha-Prerit Sangathan/Sansthaa.
+        /// </summary>
+        internal static string SanghaPreritSanstha {
+            get {
+                return ResourceManager.GetString("SanghaPreritSanstha", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Save.
         /// </summary>
         internal static string Save {
@@ -471,6 +660,33 @@ namespace Resources {
         internal static string Search {
             get {
                 return ResourceManager.GetString("Search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shaakhaa Name.
+        /// </summary>
+        internal static string ShaakhaaName {
+            get {
+                return ResourceManager.GetString("ShaakhaaName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shahar.
+        /// </summary>
+        internal static string Shahar {
+            get {
+                return ResourceManager.GetString("Shahar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start Year.
+        /// </summary>
+        internal static string StartYear {
+            get {
+                return ResourceManager.GetString("StartYear", resourceCulture);
             }
         }
         
@@ -498,6 +714,24 @@ namespace Resources {
         internal static string UserName {
             get {
                 return ResourceManager.GetString("UserName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vasti.
+        /// </summary>
+        internal static string Vasti {
+            get {
+                return ResourceManager.GetString("Vasti", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vibhaag.
+        /// </summary>
+        internal static string Vibhaag {
+            get {
+                return ResourceManager.GetString("Vibhaag", resourceCulture);
             }
         }
         

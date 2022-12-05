@@ -20,7 +20,7 @@ namespace NiyojakProdWeb
             {
                 if (Request.QueryString["Reason"] == "SessionExpired")
                 {
-                    dvError.InnerText = "Your Session Expired! Please Login again.";
+                    lblError.Text = "Your Session Expired! Please Login again.";
                 }
                 Session.Abandon();
                 Session.Clear();
@@ -53,7 +53,7 @@ namespace NiyojakProdWeb
             }
             catch (Exception ex)
             {
-                dvError.InnerText = CommonUtils.GetErrorMessage(ex).Replace("<br>", "");
+                lblError.Text = CommonUtils.GetErrorMessage(ex).Replace("<br>", "");
             }
         }
 

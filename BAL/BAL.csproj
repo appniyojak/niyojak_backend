@@ -52,6 +52,7 @@
     <Compile Include="Masters\GeoUnitBAL.cs" />
     <Compile Include="Masters\LevelMasterBAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SwayamsevakBAL.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

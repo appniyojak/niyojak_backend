@@ -36,43 +36,7 @@
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
     <style type="text/css">
-        html,
-        body {
-            height: 100%;
-        }
-
-        .clockdate-wrapper {
-            background-color: black;
-            padding: 1px;
-            max-width: 250px;
-            width: 100%;
-            text-align: center;
-            border-radius: 5px;
-            margin: 0 auto;
-            float: left;
-        }
-
-        #clock {
-            background-color: black;
-            font-family: calibri, arial, sans-serif;
-            font-size: 14px;
-            text-shadow: 0px 0px 1px #fff;
-            color: #fff;
-        }
-
-            #clock span {
-                color: #888;
-                text-shadow: 0px 0px 1px #333;
-                font-size: 14px;
-                position: relative;
-            }
-
-        #date {
-            font-size: 14px;
-            font-family: calibri, arial, sans-serif;
-            color: #fff;
-        }
-
+        
         .divExchangeRate {
             width: auto;
             height: auto;
@@ -112,7 +76,7 @@
     </style>
 </head>
 <body onload="startTime()">
-    <form id="form1" runat="server" style="min-height: 93.5%">
+    <form id="form1" runat="server" style="min-height:100vh;">
         <div>
             <asp:ScriptManager ID="scrMgr" runat="server" EnablePageMethods="true"></asp:ScriptManager>
 
@@ -124,11 +88,47 @@
             </asp:UpdateProgress>--%>
 
             <header>
-                <div class="row">
+                <div class="top-row">
+                    <div class="logo">
+                        <a href="#" onclick="redirectHome()">Niyojak</a>
+                    </div>
+                    <div class="clockdate-wrapper" style="display: inline-block">
+                        <div id="clock"></div>
+                        <div id="date"></div>
+                    </div>
+                    <div id="username-menu">
+                        <ul>
+                            <li>
+                                <asp:Label ID="lblLoggedInUserName" runat="server" CssClass="username" ClientIDMode="Static" ToolTip="Logged In User Name"></asp:Label>
+                                <i class="fa fa-caret-down" aria-hidden="true"></i>
+                                <ul>
+                                    <li><asp:LinkButton ID="lnkChangePassword" runat="server" Text="Change Password" EnableTheming="false" PostBackUrl="~/ChangePassword"></asp:LinkButton></li>
+                                    <li><asp:LinkButton ID="btnLogOut" runat="server" UseSubmitBehavior="false" OnClick="btnLogOut_Click" Text="Log Out" EnableTheming="false"></asp:LinkButton></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bottom-row">
+                    <div class="navbar">
+                        <asp:UpdatePanel ID="mainUpdPnl" runat="server">
+                            <ContentTemplate>
+                                <asp:Menu ID="mnuMain" runat="server" Orientation="Horizontal" RenderingMode="List" CssClass="mnuMain_1"
+                                    IncludeStyleBlock="false" StaticSelectedStyle-CssClass="active" SkipLinkText="">
+                                </asp:Menu>
+                                <div class="mobile-navbar">
+                                    <i id="menu-open" class="fa fa-bars" aria-hidden="true"></i>
+                                    <i id="menu-close" class="fa fa-times" aria-hidden="true"></i>
+                                </div>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </div>
+                </div>
+                <%--<div class="row">
                     <div class="col-sm-4">
                         <section class="headerSection">
                             <%--<asp:ImageButton ID="btnUserHome" runat="server" AlternateText="Home Page" ToolTip="Home Page" Style="border: none; cursor: pointer; background-color: gray" />--%>
-                            <asp:Image ID="imgLogo" runat="server" Height="100px" ClientIDMode="Static" AlternateText="Logo" onclick="redirectHome();" Style="cursor: pointer; margin-bottom: 5px;" />
+                            <%--<asp:Image ID="imgLogo" runat="server" Height="100px" ClientIDMode="Static" AlternateText="Logo" onclick="redirectHome();" Style="cursor: pointer; margin-bottom: 5px;" />
                         </section>
                     </div>
                     <div class="col-sm-4">
@@ -149,7 +149,7 @@
 
                             <%--<asp:LinkButton ID="lnkInstruction" runat="server" ClientIDMode="Static" title="Exchange Rates" data-toggle="popover" data-trigger="hover" data-html="true" data-placement="left" Text="Exchange Rates" EnableTheming="false" OnClientClick="getProductVisa();return false;"></asp:LinkButton>--%>
 
-                            <div style="font-weight: 100; display: inline-block; padding-left: 6px;" class="dropdown">
+                            <%--<div style="font-weight: 100; display: inline-block; padding-left: 6px;" class="dropdown">
                                 <button runat="server" id="abc" class="btn dropdown-toggle  btn-sm btnUser" type="button" data-toggle="dropdown">
                                     <asp:Label ID="lblLoggedInUserName" runat="server" ClientIDMode="Static" ToolTip="Logged In User Name" class="topmenuarea" Style="font-family: calibri, arial, sans-serif; font-size: 14px; text-decoration: none;"></asp:Label>
                                     &nbsp&nbsp<span class="caret"></span>
@@ -168,11 +168,11 @@
                     <tr>
                         <td id="tdError" runat="server" class="errorText"></td>
                     </tr>
-                </table>
+                </table>--%>
 
             </header>
 
-            <div class="navbar navbar-default" style="background-color: #293745">
+            <%--<div class="navbar navbar-default" style="background-color: #293745">
                 <div class="container-fluid">
                     <div class="navbar-header">
                         <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"
@@ -181,24 +181,24 @@
                                 class="icon-bar"></span><span class="icon-bar"></span>
                         </button>
                         <%--<a class="navbar-brand" href="#">HospitalOPD</a>--%>
-                    </div>
+                    <%--</div>
                     <div class="collapse navbar-collapse" style="background-color: #293745;">
                         <asp:Menu ID="mnuMain" runat="server" Orientation="Horizontal" RenderingMode="List" CssClass="mnuMain_1"
                             IncludeStyleBlock="true" StaticSelectedStyle-CssClass="active" SkipLinkText="">
                         </asp:Menu>
                     </div>
                 </div>
-            </div>
+            </div>--%>
 
 
-            <asp:UpdatePanel ID="updPanel" runat="server" ChildrenAsTriggers="true" style="margin-top: -14px">
-                <ContentTemplate>
-                    <div id="dvTitle" class="pagetitle" runat="server" style="">
+            <%--<asp:UpdatePanel ID="updPanel" runat="server" ChildrenAsTriggers="true">
+                <ContentTemplate>--%>
+                    <div id="dvTitle" class="pagetitle" runat="server">
                     </div>
                     <%--<div id="divBookmark" class="divBookmark" runat="server" style="">
                         <i class="fa fa-bookmark" id="dvfav" data-toggle="tooltip" data-placement="left" title="Bookmark" onclick="return updateBookmark();" style="font-size: 25px; color: white; cursor: pointer"></i>
                     </div>--%>
-                    <div style="clear: both">
+                    <div class="container">
                         <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
                         </asp:ContentPlaceHolder>
                     </div>
@@ -217,8 +217,8 @@
                         </div>
                     </asp:Panel>
                     <%--END POP UP DIV --%>
-                </ContentTemplate>
-            </asp:UpdatePanel>
+                <%--</ContentTemplate>
+            </asp:UpdatePanel>--%>
 
 
         </div>
@@ -226,14 +226,12 @@
         <asp:HiddenField ID="hdnIsBookmarked" runat="server" ClientIDMode="Static" Value="false" />
         <asp:HiddenField ID="hdnAsOnDate" runat="server" ClientIDMode="Static" Value="" />
     </form>
-    <table style="width: 100%; border: none; margin-top: 10px;">
-        <tr>
-            <td class="footerStyle">Copyright<sup><font style="font-size: 8pt">®</font></sup>
-                <asp:Label ID="lblCopyRightName" ClientIDMode="Static" runat="server"></asp:Label>
-                All Rights Reserved
-            </td>
-        </tr>
-    </table>
+    <div class="footerStyle">
+        Copyright<sup>®</sup>
+        <asp:Label ID="lblCopyRightName" ClientIDMode="Static" runat="server"></asp:Label>
+        All Rights Reserved
+    </div>
+
     <script type="text/javascript">
         AOS.init(1000);
         Sys.Application.add_load(function () {

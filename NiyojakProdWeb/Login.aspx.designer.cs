@@ -33,22 +33,13 @@ namespace NiyojakProdWeb
         protected global::System.Web.UI.ScriptManager scrMgr;
 
         /// <summary>
-        /// imgLogo control.
+        /// lblError control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Image imgLogo;
-
-        /// <summary>
-        /// dvError control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl dvError;
+        protected global::System.Web.UI.WebControls.Label lblError;
 
         /// <summary>
         /// lblOrgCode control.

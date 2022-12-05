@@ -48,11 +48,11 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\NiyojakProdPortal\Branch\BAL\BAL.csproj">
+    <ProjectReference Include="..\BAL\BAL.csproj">
       <Project>{ab012e9a-463d-453f-9ccc-b1e9206268da}</Project>
       <Name>BAL</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\NiyojakProdPortal\Branch\DAL\DAL.csproj">
+    <ProjectReference Include="..\DAL\DAL.csproj">
       <Project>{b1c08169-8c75-4916-8ff6-e5bfccf6fde6}</Project>
       <Name>DAL</Name>
     </ProjectReference>

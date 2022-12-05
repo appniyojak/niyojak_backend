@@ -247,6 +247,7 @@
     <Content Include="Scripts\ScrollableGridPlugin_ASP.NetAJAX_2.0.js" />
     <Content Include="Scripts\select2.full.min.js" />
     <Content Include="Scripts\select2.min.css" />
+    <Content Include="Swayamsevak.aspx" />
     <Content Include="TestMail.aspx" />
     <Content Include="Webservices\AutoComplete.asmx" />
     <Content Include="Webservices\CommonService.asmx" />
@@ -510,6 +511,13 @@
     </Compile>
     <Compile Include="Site.Mobile.Master.designer.cs">
       <DependentUpon>Site.Mobile.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Swayamsevak.aspx.cs">
+      <DependentUpon>Swayamsevak.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Swayamsevak.aspx.designer.cs">
+      <DependentUpon>Swayamsevak.aspx</DependentUpon>
     </Compile>
     <Compile Include="TermsOfUse.aspx.cs">
       <DependentUpon>TermsOfUse.aspx</DependentUpon>

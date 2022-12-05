@@ -6,6 +6,7 @@ using System.Data;
 using System.Data.SqlClient;
 //using MySql.Data.MySqlClient;
 using BAL;
+using System.Runtime.InteropServices;
 
 namespace DAL
 {
@@ -123,6 +124,107 @@ namespace DAL
 
                 cmd.ExecuteNonQuery();
             }
+        }
+
+        public static List<GatividhiMasterDAL> GetGatividhiMaster(int? PraantID = null, bool? IsActive = null)
+        {
+            List<GatividhiMasterDAL> lstGatividhiMaster = new List<GatividhiMasterDAL>();
+
+            using (SqlConnection con = new SqlConnection(Common.ConnectionString))
+            {
+                con.Open();
+
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandText = "spGetGatividhiMasterList";
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 0;
+                cmd.Connection = con;
+
+                cmd.Parameters.AddWithValue("@I_PraantID", PraantID);
+                cmd.Parameters.AddWithValue("@I_IsActive", IsActive == true ? 1 : 0);
+
+                using (IDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        GatividhiMasterDAL objGatividhiMaster = new GatividhiMasterDAL();
+                        objGatividhiMaster.GatividhiID = Convert.ToInt32(reader["GatividhiID"].ToString());
+                        objGatividhiMaster.GatividhiName = reader["GatividhiName"].ToString();
+                        objGatividhiMaster.IsActive = Convert.ToBoolean(reader["IsActive"]);
+                        lstGatividhiMaster.Add(objGatividhiMaster);
+                    }
+                }
+
+                con.Close();
+            }
+
+            return lstGatividhiMaster;
+        }
+
+        public static List<AayaamMasterDAL> GetAayaamMaster(int? PraantID = null, bool? IsActive = null)
+        {
+            List<AayaamMasterDAL> lstAayaamMaster = new List<AayaamMasterDAL>();
+
+            using (SqlConnection con = new SqlConnection(Common.ConnectionString))
+            {
+                con.Open();
+
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandText = "spGetAayaamMasterList";
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 0;
+                cmd.Connection = con;
+
+                cmd.Parameters.AddWithValue("@I_PraantID", PraantID);
+                cmd.Parameters.AddWithValue("@I_IsActive", IsActive == true ? 1 : 0);
+
+                using (IDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        AayaamMasterDAL objAayaamMaster = new AayaamMasterDAL();
+                        objAayaamMaster.AayaamID = Convert.ToInt32(reader["AayaamID"].ToString());
+                        objAayaamMaster.AayaamName = reader["AayaamName"].ToString();
+                        objAayaamMaster.IsActive = Convert.ToBoolean(reader["IsActive"]);
+                        lstAayaamMaster.Add(objAayaamMaster);
+                    }
+                }
+                con.Close();
+            }
+            return lstAayaamMaster;
+        }
+
+        public static List<SanghaPreritSansthaDAL> GetSanghaPreritSansthaMaster(int? PraantID = null, bool? IsActive = null)
+        {
+            List<SanghaPreritSansthaDAL> lstSanghaPreritSanstha = new List<SanghaPreritSansthaDAL>();
+
+            using (SqlConnection con = new SqlConnection(Common.ConnectionString))
+            {
+                con.Open();
+
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandText = "spGetSanghaPreritSansthaList";
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 0;
+                cmd.Connection = con;
+
+                cmd.Parameters.AddWithValue("@I_PraantID", PraantID);
+                cmd.Parameters.AddWithValue("@I_IsActive", IsActive == true ? 1 : 0);
+
+                using (IDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        SanghaPreritSansthaDAL objSanghaPreritSanstha = new SanghaPreritSansthaDAL();
+                        objSanghaPreritSanstha.SanghaPreritSansthaID = Convert.ToInt32(reader["SanghaPreritSansthaaID"].ToString());
+                        objSanghaPreritSanstha.SansthaaName = reader["SansthaaName"].ToString();
+                        objSanghaPreritSanstha.IsActive = Convert.ToBoolean(reader["IsActive"]);
+                        lstSanghaPreritSanstha.Add(objSanghaPreritSanstha);
+                    }
+                }
+                con.Close();
+            }
+            return lstSanghaPreritSanstha;
         }
     }
 }

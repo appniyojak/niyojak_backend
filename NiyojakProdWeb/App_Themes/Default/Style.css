@@ -1,106 +1,416 @@
-﻿body {
-    margin-top: 0px;
+﻿@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: #000;
+}
+
+    a:hover, a:focus {
+        outline: none;
+        text-decoration: none;
+    }
+
+body {
+    /*margin-top: 0px;*/
     background-color: white; /* fallback for old browsers */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    width: 97%;
-    margin: 0px auto;
-    min-height: 200px;
+    /*width: 97%;*/
+    /*margin: 0px auto;*/
+    /*min-height: 200px;*/
 }
 
-.navbar {
-    min-height: 30px;
+li {
+    list-style: none;
 }
+
+/*------Header section starts------*/
+header {
+    width: 100%;
+}
+
+    header .top-row {
+        margin: 0;
+        padding: 0 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #491353;
+        height: 60px;
+    }
+
+    header .bottom-row {
+        background-color: #9326a6;
+    }
+
+
+.logo a {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFF;
+}
+
+
+.clockdate-wrapper {
+    max-width: 250px;
+    text-align: center;
+    font-size: 12px;
+    color: #FFF;
+}
+
+#username-menu {
+    /*height:inherit;*/
+}
+
+    #username-menu ul {
+        margin: 0;
+        padding: 0;
+        /*height: inherit;*/
+    }
+
+        #username-menu ul li {
+            position: relative;
+            /*height: inherit;*/
+            padding: 15px 0;
+        }
+
+            #username-menu ul li .username,
+            #username-menu ul li i {
+                display: inline-block;
+                font-size: 14px;
+                font-weight: 600;
+                color: #FFF;
+                cursor: pointer;
+            }
+
+            #username-menu ul li ul {
+                display: none;
+                position: absolute;
+                top: 40px;
+                right: 0px;
+                z-index: 3;
+            }
+
+            #username-menu ul li:hover ul {
+                display: block;
+            }
+
+            #username-menu ul li ul li {
+                padding: 10px;
+                background-color: #FFF;
+                min-width: 150px;
+                height: 40px;
+                border-left: 1px solid #491353;
+                border-right: 1px solid #491353;
+                border-bottom: 1px solid #491353;
+            }
+
+                #username-menu ul li ul li:hover {
+                    background-color: #c4c4c4;
+                    cursor: pointer;
+                }
+
+                #username-menu ul li ul li a {
+                    font-size: 14px;
+                    font-weight: 400;
+                    color: #252525;
+                }
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .navbar::before,
+    .navbar::after {
+        display: none;
+    }
+
+#ctl00_mnuMain {
+    width: 100%;
+    height: 50px;
+}
+
+    #ctl00_mnuMain ul {
+        margin: 0;
+        height: 50px;
+        padding-left: 10px
+    }
+
+        #ctl00_mnuMain ul li {
+            margin: 0;
+            padding: 15px 20px;
+        }
+
+            #ctl00_mnuMain ul li:hover {
+                background-color: #c4c4c4;
+            }
+
+            #ctl00_mnuMain ul li a {
+                font-size: 14px;
+                font-weight: 500;
+                color: #FFF;
+            }
+
+            #ctl00_mnuMain ul li:hover a {
+                color: #252525;
+            }
+
+            #ctl00_mnuMain ul li ul {
+                padding: 0;
+                z-index: 3;
+            }
+
+                #ctl00_mnuMain ul li ul li {
+                    min-width: 150px;
+                    height: 40px;
+                    padding: 10px;
+                    background-color: #FFF;
+                    border-left: 1px solid #9326a6;
+                    border-right: 1px solid #9326a6;
+                    border-bottom: 1px solid #9326a6;
+                }
+
+                    #ctl00_mnuMain ul li ul li a {
+                        font-size: 14px;
+                        font-weight: 400;
+                        color: #252525;
+                    }
+
+.mobile-navbar {
+    display: none;
+}
+
+    .mobile-navbar #menu-close {
+        display: none;
+    }
+
+
+
+/*------Header section ends------*/
+/*.navbar {
+        min-height: 30px;
+    }*/
+
+
+.container {
+    width: 100%;
+    padding: 10px;
+    clear: both;
+}
+
 
 .container-fluid {
     padding: 0px;
 }
+
+
 /* fieldset legend css*/
 fieldset {
     display: block;
-    margin-left: 2px;
-    margin-right: 2px;
-    padding-left: 0.75em;
-    padding-right: 0.75em;
+    padding: 10px;
     border: 1px groove;
-    padding-bottom: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
 }
 
 legend {
     width: auto;
-    padding: 3px;
+    margin: 0;
+    padding: 5px;
     font-style: italic;
     text-align: left;
-    font-family: calibri, arial, sans-serif;
-    font-size: 12px;
+    font-size: 14px;
     color: black;
     font-weight: bold;
-    margin-bottom: 2px;
+    background-color: #FFF;
+    border: 0;
+    border-radius: 5px;
+}
+
+.subTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #9326a6;
+    text-align: left;
+    float: left;
+    padding: 10px;
+}
+
+span {
+    /*display: inline-block;*/
+    margin-bottom: 5px;
+    font-weight: 700
 }
 /*end*/
 /*login page css start*/
 
-.divTitle {
-    text-align: center;
-    padding-bottom: 25px;
-    font-family: Verdana;
-    font-weight: bold;
+.login-page {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.divLogin {
-    /*position:absolute;*/
+.login-form {
     width: 300px;
     height: 350px;
-    margin: 0 auto;
-    /*top:50%;left:50%;*/
-    padding: 40px 50px;
     background-color: white;
-    box-shadow: 2px 2px 20px 2px #888888;
-    margin-top: 10%;
+    border: 0;
+    box-shadow: 0 0 5px 0 #9326a6;
 }
 
-.lblLogin {
-    font-size: large;
-    z-index: 1;
-    position: absolute;
-    padding-top: 25px;
-    padding-left: 4px;
-    transition: padding-top 0.25s;
-    color: #A8A8A8;
-    font-family: "Zetta Ssans";
-}
-
-.txtLogin {
-    height: 30px;
-    line-height: 1.75rem;
+.form-title {
+    width: 100%;
+    height: 60px;
+    background-color: #9326a6;
     font-size: 20px;
-    font-family: "Zetta Ssans";
-    border: none;
-    border-bottom: 1px solid #DCDCDC;
-    outline: none;
+    font-weight: 700;
+    color: #FFF;
+    text-align: center;
+    padding: 10px 0;
 }
 
-.btnLogin {
+.form-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+#lblError {
+    font-size: 14px;
+    font-weight: 500;
+    color: red;
+    padding: 10px 0;
+    height: 41px;
+}
+
+.form-inline {
+    position: relative;
+    width: 100%;
+    padding: 10px 0;
+}
+
+    .form-inline .lblLogin {
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+        z-index: 1;
+        font-size: 14px;
+        font-weight: 500;
+        color: #A8A8A8;
+        transition: all 0.25s;
+    }
+
+    .form-inline .fa {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+        padding: 3px 0;
+        color: #A8A8A8
+    }
+
+    .form-inline .txtLogin {
+        width: 100%;
+        line-height: 1.75rem;
+        font-size: 14px;
+        padding-left: 20px;
+        border: none;
+        border-bottom: 1px solid #DCDCDC;
+        outline: none;
+    }
+
+input[type=checkbox], input[type=radio] {
+    margin: 5px !important;
+}
+
+.defaultBtn {
     color: #ffffff;
-    background-color: #3899ec;
+    background-color: #9326a6;
     border: none;
     border-radius: 999px;
-    min-width: 100px;
     height: 35px;
     cursor: pointer;
-    font-weight: bold;
-    /*position:relative;
-            left:50%;
-            margin-left:-50px;*/
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 5px;
+    padding: 0 10px;
 }
 
-    .btnLogin:hover {
+    .defaultbtn:hover {
+        opacity: 0.8;
+    }
+
+.addNewBtn {
+    color: #ffffff;
+    background-color: #9326a6;
+    border: none;
+    border-radius: 999px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 5px;
+    padding: 0 10px;
+}
+
+    .addNewBtn:hover {
+        opacity: 0.8;
+    }
+
+
+.backBtn {
+    color: #9326a6;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    .backBtn:hover {
+        text-decoration: underline 2px #9326a6;
+    }
+
+.cancelBtn {
+    color: #ffffff;
+    background-color: #9326a6;
+    border: none;
+    border-radius: 999px;
+    height: 35px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 5px;
+    padding: 0 10px;
+}
+
+    .cancelBtn:hover {
         opacity: 0.8;
     }
 
 .focusline {
     height: 1px;
-    background: #3899ec;
+    background: #9326a6;
     width: 0px;
     transition: width 1s cubic-bezier(0, 1.17, 0.58, 1);
 }
@@ -178,12 +488,6 @@ legend {
     border-radius: 8px;
 }
 
-.logo {
-    clear: both;
-    background-color: #FFFFFF;
-    height: 77px;
-    padding: 10px;
-}
 /*login page css start*/
 
 .dynamic {
@@ -246,12 +550,6 @@ legend {
     text-align: right;
 }
 
-.login-page {
-    width: 470px;
-    padding: 8% 0 0;
-    margin: auto;
-}
-
 .login-logo {
     position: relative;
     z-index: 1;
@@ -273,121 +571,20 @@ legend {
     box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
 }
 
-.loginpButton {
-    font-family: Calibri, arial, helvetica;
-    outline: 0;
-    background: #fecd01;
-    border: 0;
-    border-radius: 3px;
-    padding: 5px;
-    color: #333333;
-    font-size: 15px;
-    -webkit-transition: all 0.3 ease;
-    transition: all 0.3 ease;
-    cursor: pointer;
-}
-
-    .loginpButton:hover {
-        background: #ffd525;
-    }
-
-.loginButton {
-    font-family: Calibri, arial, helvetica;
-    outline: 0;
-    background: #fecd01;
-    border: 0;
-    border-radius: 3px;
-    padding: 5px;
-    color: #333333;
-    font-size: 15px;
-    -webkit-transition: all 0.3 ease;
-    transition: all 0.3 ease;
-    cursor: pointer;
-}
-
-    .loginButton:hover {
-        background: #ffd525;
-    }
-
-.addButton {
-    font-family: Calibri, arial, helvetica;
-    outline: 0;
-    background: #fecd01;
-    border: 0;
-    border-radius: 3px;
-    padding: 5px;
-    color: #333333;
-    font-size: 15px;
-    -webkit-transition: all 0.3 ease;
-    transition: all 0.3 ease;
-    cursor: pointer;
-}
-
-    .addButton:hover {
-        background: #ffd525;
-    }
-
-
-.saveButton {
-    font-family: Calibri, arial, helvetica;
-    outline: 0;
-    background: #fecd01;
-    border: 0;
-    border-radius: 3px;
-    padding: 5px;
-    color: #333333;
-    font-size: 15px;
-    -webkit-transition: all 0.3 ease;
-    transition: all 0.3 ease;
-    cursor: pointer;
-}
-
-    .saveButton:hover {
-        background: #ffd525;
-    }
-/*
-.saveButton {
-	/*border: solid 3px #FFCC00;*/ /*
-	background-color: #0066CC;
-	-webkit-border-radius: 6px;
-	-moz-border-radius: 6px;
-	border-radius: 6px;
-	display: inline-block;
-	color: white;
-}
-
-	.saveButton:hover {
-		background-color: #CC3300;
-		color: white;
-	}
-*/
-.backButton {
-    font-family: Calibri, arial, helvetica;
-    outline: 0;
-    background: #fecd01;
-    border: 0;
-    border-radius: 3px;
-    padding: 5px;
-    color: #333333;
-    font-size: 15px;
-    -webkit-transition: all 0.3 ease;
-    transition: all 0.3 ease;
-    cursor: pointer;
-}
-
-    .backButton:hover {
-        background: #ffd525;
-    }
-
 .footerStyle {
+    width: 100%;
+    font-size: 9pt;
+    font-weight: 400;
     background-color: #293745;
-    font-family: Calibri,Arial;
-    font-size: 10pt;
-    font-weight: bold;
     color: White;
     text-align: center;
     padding: 05px;
 }
+
+    .footerStyle #lblCopyRightName {
+        font-size: 10pt;
+        font-weight: bold;
+    }
 
 .headerSection {
     /*width: 100%;*/
@@ -396,16 +593,11 @@ legend {
 }
 
 .pagetitle {
-    width: 98%;
-    font-family: calibri, arial, sans-serif;
+    width: 100%;
     font-size: 16px;
-    font-weight: bold;
+    font-weight: 700;
     color: #333;
-    padding: 05px 05px 05px 10px;
-    background-color: #fc0;
-    border: 2px;
-    border-color: rgba(50,50,50,1.00);
-    float: left;
+    padding: 0 20px;
 }
 
 .title {
@@ -447,10 +639,10 @@ legend {
 
 .divLeft {
     float: left;
-    padding-left: 4px;
+    /*padding-left: 4px;
     padding-right: 4px;
     padding-top: 4px;
-    padding-bottom: 6px;
+    padding-bottom: 6px;*/
 }
 
 .divTextLeft {
@@ -464,6 +656,7 @@ legend {
 .dv10 {
     width: 10%;
 }
+
 .dv5 {
     width: 5%;
 }
@@ -508,10 +701,12 @@ legend {
     width: 100%;
     height: 100%;
 }
+
 .dv80 {
     width: 62%;
     height: 62%;
 }
+
 .dv99 {
     width: 99%;
 }
@@ -568,10 +763,6 @@ legend {
 }
 
 .divNormal {
-    font-family: calibri, arial, sans-serif;
-    font-size: 14px;
-    /*color: #333333;*/
-    font-weight: bold;
     text-align: right;
     float: left;
     width: 100%;
@@ -704,52 +895,6 @@ legend {
     color: #333333;
 }
 
-.static {
-    padding-left: 05px;
-}
-
-/*.level1 {
-	height: 18px;
-	margin-top: -10px;
-	padding-top:02px;
-}
-
-.level2 {
-	border-radius: 0px;
-	padding: 02px;
-}
-
-.level3 {
-	border-radius: 05px;
-	margin: -05px;
-}*/
-
-.dynamic {
-    margin-right: 5px;
-    border-radius: 0px;
-    margin: -02px;
-    color: #333;
-    background-color: #ffd525;
-}
-
-.highlighted {
-    color: #333;
-    background-color: #ffd525;
-    padding-top: 10px;
-}
-
-    .highlighted:hover {
-        color: #333;
-        background-color: #ffd525;
-        padding-top: 0px;
-    }
-
-/*.menuBackColor {
-	border: #fc0;
-	border-bottom: solid;
-	background: #333;
-}*/
-
 .divCenterHeader {
     font-family: calibri, arial, sans-serif;
     font-size: 16px;
@@ -852,6 +997,7 @@ legend {
     .mnuMain_1 ul li {
         z-index: 10;
     }
+
 .menuBackColor ul li ul {
     padding-bottom: 3px !important;
 }
@@ -916,8 +1062,8 @@ div.DDPager {
     width: 30em;
     height: 18em;
     margin-top: -9em;*/ /*set to a negative number 1/2 of your height*/
-    /*margin-left: -10em;*/ /*set to a negative number 1/2 of your width*/
-    /*color: transparent;
+/*margin-left: -10em;*/ /*set to a negative number 1/2 of your width*/
+/*color: transparent;
     background-image: url('images/loader-circle-default.gif');
     background-repeat: no-repeat;
 }*/
@@ -1266,8 +1412,8 @@ div.DDPager {
         padding: 15px;
         color: #333333;
         font-size: 14px;
-        -webkit-transition: all 0.3 ease;
-        transition: all 0.3 ease;
+        -webkit-transition: all 0.3s ease;
+        transition: all 0.3s ease;
         cursor: pointer;
     }
 
@@ -1281,7 +1427,7 @@ div.DDPager {
         border-bottom: solid;
         background: #333;
         float: none;
-        Old browsers */;
+        /*Old browsers */
     }
 
     #mnuMain a.popout {
@@ -1314,7 +1460,7 @@ div.DDPager {
 }
 
 .datepicker {
-    min-width:100px;
+    min-width: 100px;
 }
 
 .ui-datepicker {
@@ -1448,17 +1594,20 @@ div.DDPager {
 }
 
 .form-control:focus {
-    border-color: #FFCC00;
+    border-color: #9326a6;
     box-shadow: inset 0px 1px 1px rgba(0,0,0,0.075), 0px 0px 8px rgba(255,204,0,0.6);
 }
 
 .form-control {
-    padding: 3px 5px;
+    padding: 5px;
+    height: 28px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .normalGrid {
     border-collapse: separate !important;
-    box-shadow: 1px 2px 10px 1.5px #FFCC00 !important;
+    box-shadow: 1px 2px 10px 1.5px #9326a6 !important;
 }
 
     .normalGrid th, .normalGrid td {
@@ -1487,11 +1636,11 @@ div.DDPager {
     }
 
 .select2-container--classic [aria-selected].select2-results__option--highlighted {
-    background-color: #FFCC00;
+    background-color: #9326a6;
 }
 
 .select2-container--classic .select2-selection--single:focus {
-    box-shadow: 1px 1px 10px 0.5px #FFCC00 !important;
+    box-shadow: 1px 1px 10px 0.5px #9326a6 !important;
 }
 
 /*.select2-container--disabled {
@@ -1502,6 +1651,7 @@ div.DDPager {
 .pad5 {
     padding: 5px;
 }
+
 .pad10 {
     padding: 10px;
 }
@@ -1533,46 +1683,44 @@ div.DDPager {
     top: -2px;
     right: 3px;
 }
+
 .TimePicker table tbody tr {
     display: inline-flex;
 }
-.TimePicker table tbody tr td input {
-    height: 28px !important;
-}
 
-    .TimePicker table tbody tr td input:first-child {
-        padding-left: 7px;
-        width: 25px !important;
+    .TimePicker table tbody tr td input {
+        height: 28px !important;
     }
 
-    .TimePicker table tbody tr td input:nth-child(3) {
-        border-right: 1px solid silver !important;
-        padding-left: 7px;
-        width: 25px !important;
-    }
-
-.TimePicker table tbody tr td {
-    vertical-align: middle !important;
-}
-
-    .TimePicker table tbody tr td img {
-        height: 12px !important;
-    }
-
-        .TimePicker table tbody tr td img:first-child {
-            margin-top: 4px;
+        .TimePicker table tbody tr td input:first-child {
+            padding-left: 7px;
+            width: 25px !important;
         }
 
-        .TimePicker table tbody tr td img:nth-child(3) {
-            margin-top: -13px;
+        .TimePicker table tbody tr td input:nth-child(3) {
+            border-right: 1px solid silver !important;
+            padding-left: 7px;
+            width: 25px !important;
         }
+
+    .TimePicker table tbody tr td {
+        vertical-align: middle !important;
+    }
+
+        .TimePicker table tbody tr td img {
+            height: 12px !important;
+        }
+
+            .TimePicker table tbody tr td img:first-child {
+                margin-top: 4px;
+            }
+
+            .TimePicker table tbody tr td img:nth-child(3) {
+                margin-top: -13px;
+            }
 
 td span tbody tr td {
     padding: 0px !important;
-}
-input[type="radio"] {
-    margin-left: 20px !important;
-    margin-right: 5px !important;
 }
 
 .popover-title {
@@ -1585,9 +1733,11 @@ input[type="radio"] {
     background-color: white;
     color: black;
 }
+
 .divExchangeRate {
     background-color: #FC0;
 }
+
 .btnUser {
     background-color: #F3C414;
 }

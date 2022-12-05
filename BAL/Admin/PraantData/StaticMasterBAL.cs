@@ -17,4 +17,25 @@ namespace BAL
         public Boolean IsActive { get; set; }
         #endregion
     }
+
+    public class GatividhiMasterDAL
+    {
+        public int GatividhiID { get; set; }
+        public string GatividhiName { get; set; }
+        public bool IsActive { get; set; }
+    }
+
+    public class AayaamMasterDAL
+    {
+        public int AayaamID { get; set; }
+        public string AayaamName { get; set; }
+        public bool IsActive { get; set; }
+    }
+
+    public class SanghaPreritSansthaDAL
+    {
+        public int SanghaPreritSansthaID { get; set; }
+        public string SansthaaName { get; set; }
+        public bool IsActive { get; set; }
+    }
 }

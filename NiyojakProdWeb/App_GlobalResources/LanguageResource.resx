@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Aayaam" xml:space="preserve">
+    <value>Aayaam</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>Add</value>
   </data>
@@ -132,8 +135,14 @@
   <data name="AddRole" xml:space="preserve">
     <value>Add Role</value>
   </data>
+  <data name="AddSwayamsevak" xml:space="preserve">
+    <value>Add Swayamsevak</value>
+  </data>
   <data name="AddUser" xml:space="preserve">
     <value>Add User</value>
+  </data>
+  <data name="AreaOfOperations" xml:space="preserve">
+    <value>Area Of Operations</value>
   </data>
   <data name="Assigned" xml:space="preserve">
     <value>Assigned</value>
@@ -147,8 +156,14 @@
   <data name="Back" xml:space="preserve">
     <value>Back</value>
   </data>
+  <data name="Bhaag/Jilha" xml:space="preserve">
+    <value>Bhaag/Jilha</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
+  </data>
+  <data name="CanUseApp" xml:space="preserve">
+    <value>Can Use App?</value>
   </data>
   <data name="Comment" xml:space="preserve">
     <value>Comment</value>
@@ -177,6 +192,9 @@
   <data name="Description" xml:space="preserve">
     <value>Description</value>
   </data>
+  <data name="Designation" xml:space="preserve">
+    <value>Designation</value>
+  </data>
   <data name="Details" xml:space="preserve">
     <value>Details</value>
   </data>
@@ -186,14 +204,29 @@
   <data name="EditEnabled" xml:space="preserve">
     <value>Edit Enabled</value>
   </data>
+  <data name="EditSwayamsevak" xml:space="preserve">
+    <value>Edit Swayamsevak</value>
+  </data>
+  <data name="EmailId" xml:space="preserve">
+    <value>Email-Id</value>
+  </data>
+  <data name="EndYear" xml:space="preserve">
+    <value>End Year</value>
+  </data>
   <data name="ExportEnabled" xml:space="preserve">
     <value>Export Enabled</value>
   </data>
   <data name="FullName" xml:space="preserve">
     <value>Full Name</value>
   </data>
+  <data name="Gatividhi" xml:space="preserve">
+    <value>Gatividhi</value>
+  </data>
   <data name="Geo-Levels" xml:space="preserve">
     <value>Geo-Levels</value>
+  </data>
+  <data name="Graam" xml:space="preserve">
+    <value>Graam</value>
   </data>
   <data name="Hierarchy" xml:space="preserve">
     <value>Hierarchy</value>
@@ -204,6 +237,9 @@
   <data name="IsBookmarked" xml:space="preserve">
     <value>Is Bookmarked</value>
   </data>
+  <data name="IsCurrent" xml:space="preserve">
+    <value>Is Current</value>
+  </data>
   <data name="IsLocked" xml:space="preserve">
     <value>Is Locked</value>
   </data>
@@ -213,14 +249,35 @@
   <data name="LevelName" xml:space="preserve">
     <value>Level Name</value>
   </data>
+  <data name="LinkedShaakhaa" xml:space="preserve">
+    <value>Linked Shaakhaa</value>
+  </data>
+  <data name="Mahanagar" xml:space="preserve">
+    <value>Mahanagar</value>
+  </data>
   <data name="Manager" xml:space="preserve">
     <value>Manager</value>
+  </data>
+  <data name="Mandal" xml:space="preserve">
+    <value>Mandal</value>
+  </data>
+  <data name="MobileNumber" xml:space="preserve">
+    <value>Mobile No.</value>
   </data>
   <data name="Module" xml:space="preserve">
     <value>Module</value>
   </data>
+  <data name="Nagar/Taluka" xml:space="preserve">
+    <value>Nagar/Taluka</value>
+  </data>
   <data name="Name" xml:space="preserve">
     <value>Name</value>
+  </data>
+  <data name="NiwasSthan" xml:space="preserve">
+    <value>Niwas Sthan</value>
+  </data>
+  <data name="OtherSocialOrgName" xml:space="preserve">
+    <value>Social Organization Name</value>
   </data>
   <data name="Page" xml:space="preserve">
     <value>Page</value>
@@ -243,6 +300,9 @@
   <data name="PrintEnabled" xml:space="preserve">
     <value>Print Enabled</value>
   </data>
+  <data name="Remarks" xml:space="preserve">
+    <value>Remarks</value>
+  </data>
   <data name="Role" xml:space="preserve">
     <value>Role</value>
   </data>
@@ -252,11 +312,23 @@
   <data name="Roles" xml:space="preserve">
     <value>Roles</value>
   </data>
+  <data name="SanghaPreritSanstha" xml:space="preserve">
+    <value>Sangha-Prerit Sangathan/Sansthaa</value>
+  </data>
   <data name="Save" xml:space="preserve">
     <value>Save</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>Search</value>
+  </data>
+  <data name="ShaakhaaName" xml:space="preserve">
+    <value>Shaakhaa Name</value>
+  </data>
+  <data name="Shahar" xml:space="preserve">
+    <value>Shahar</value>
+  </data>
+  <data name="StartYear" xml:space="preserve">
+    <value>Start Year</value>
   </data>
   <data name="UniquePasswordCount" xml:space="preserve">
     <value>Unique Password Count</value>
@@ -266,6 +338,12 @@
   </data>
   <data name="UserName" xml:space="preserve">
     <value>UserName</value>
+  </data>
+  <data name="Vasti" xml:space="preserve">
+    <value>Vasti</value>
+  </data>
+  <data name="Vibhaag" xml:space="preserve">
+    <value>Vibhaag</value>
   </data>
   <data name="View/Edit" xml:space="preserve">
     <value>View/Edit</value>

@@ -67,7 +67,6 @@
 </ajaxToolkit:TabContainer>
 
 
-<asp:TextBox runat="server" Font-Names="Calibri,Arial" Font-Size="10pt"  Width="99%" height="28px" CssClass="form-control"></asp:TextBox>
 <asp:TextBox runat="server" SkinID="datepicker" Font-Names="Calibri,Arial" Font-Size="10pt"  Width="99%" height="28px" CssClass="datepicker form-control"></asp:TextBox>
 <asp:TextBox runat="server" SkinID="MultiLine50" Font-Names="Calibri,Arial" Font-Size="10pt" Width="99%" height="50px" CssClass="form-control"></asp:TextBox>
 <asp:TextBox runat="server" SkinID="MultiLine100" Font-Names="Calibri,Arial" Font-Size="10pt" Width="99%" height="100px" CssClass="form-control"></asp:TextBox>

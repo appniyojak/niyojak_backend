@@ -96,33 +96,6 @@ namespace NiyojakProdWeb
         protected global::System.Web.UI.ScriptManager scrMgr;
 
         /// <summary>
-        /// imgLogo control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Image imgLogo;
-
-        /// <summary>
-        /// lblOrganization control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblOrganization;
-
-        /// <summary>
-        /// abc control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlButton abc;
-
-        /// <summary>
         /// lblLoggedInUserName control.
         /// </summary>
         /// <remarks>
@@ -150,13 +123,13 @@ namespace NiyojakProdWeb
         protected global::System.Web.UI.WebControls.LinkButton btnLogOut;
 
         /// <summary>
-        /// tdError control.
+        /// mainUpdPnl control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlTableCell tdError;
+        protected global::System.Web.UI.UpdatePanel mainUpdPnl;
 
         /// <summary>
         /// mnuMain control.
@@ -166,15 +139,6 @@ namespace NiyojakProdWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Menu mnuMain;
-
-        /// <summary>
-        /// updPanel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel updPanel;
 
         /// <summary>
         /// dvTitle control.
