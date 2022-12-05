@@ -42,6 +42,15 @@ namespace NiyojakProdWeb
         protected global::System.Web.UI.WebControls.Label ltlName;
 
         /// <summary>
+        /// ltlMobile control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label ltlMobile;
+
+        /// <summary>
         /// txtSearchName control.
         /// </summary>
         /// <remarks>
@@ -922,6 +931,15 @@ namespace NiyojakProdWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.HiddenField hdnCurrentSwayamsevakID;
+
+        /// <summary>
+        /// hdnSwayamsevakDaayitvaID control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnSwayamsevakDaayitvaID;
 
         /// <summary>
         /// hdnPageNo control.

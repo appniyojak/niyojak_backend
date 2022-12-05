@@ -9,11 +9,13 @@
                 <fieldset>
                     <legend>Search</legend>
                     <div class="dv100 divNormal">
-                        <div class="dv25 divTextLeft pad5">
+                        <div class="dv40 divTextLeft pad5">
                             <div class="divLeft pad5">
-                                <asp:Label ID="ltlName" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Name %>" />:
+                                <asp:Label ID="ltlName" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Name %>" />
+                                <span style="font-weight:700;">/</span>
+                                <asp:Label ID="ltlMobile" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,MobileNumber %>" />:
                             </div>
-                            <asp:TextBox ID="txtSearchName" runat="server" ClientIDMode="Static" placeholder="Type Names to Search"></asp:TextBox>
+                            <asp:TextBox ID="txtSearchName" runat="server" ClientIDMode="Static" placeholder="Type Name or Mobile no. to Search"></asp:TextBox>
                         </div>
                     </div>
                     <asp:UpdatePanel ID="updPanel1" runat="server" ChildrenAsTriggers="true">
@@ -23,7 +25,6 @@
                             <asp:PostBackTrigger ControlID="ddlMandal" />
                         </Triggers>
                         <ContentTemplate>
-
                             <div class="dv100 subTitle">
                                 <asp:Label ID="ltlTitle" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,NiwasSthan %>"></asp:Label>
                             </div>
@@ -75,7 +76,7 @@
                     </div>
                 </fieldset>
                 <fieldset>
-                    <legend>View/Edit</legend>
+                    <legend>View / Edit</legend>
                     <asp:GridView ID="grdSwayamsevak" DataKeyNames="SwayamsevakID" OnRowCommand="grdSwayamsevak_RowCommand" ClientIDMode="Static" runat="server">
                         <Columns>
                             <%--<asp:TemplateField HeaderText="<%$ resources:LanguageResource,Delete %>">
@@ -426,7 +427,8 @@
         </asp:View>
     </asp:MultiView>
 
-    <asp:HiddenField ID="hdnCurrentSwayamsevakID" ClientIDMode="Static" runat="server" Value="0" />
+    <asp:HiddenField ID="hdnCurrentSwayamsevakID" runat="server" Value="0" />
+    <asp:HiddenField ID="hdnSwayamsevakDaayitvaID" runat="server" Value="0" />
     <asp:HiddenField ID="hdnPageNo" runat="server" Value="0" />
     <asp:HiddenField ID="hdnGeoUnit" runat="server" />
 
