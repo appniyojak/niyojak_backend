@@ -71,12 +71,13 @@ namespace DAL
 
                 NewSwayamsevakID = Convert.ToInt32(cmd.Parameters["@oSwayamsevakID"].Value.ToString());
 
-                if (NewSwayamsevakID != -12 && swayamsevak.objSwayamsevakDaayitva != null && swayamsevak.objSwayamsevakDaayitva.DaayitvaForID != 0)
+                if (NewSwayamsevakID != -12)
                 {
+                    swayamsevak.SwayamsevakID = NewSwayamsevakID;
                     SaveSwayamsevakDaayitva(swayamsevak, con, UserID);
                 }
 
-                con.Close();
+                //con.Close();
             }
 
             return NewSwayamsevakID;

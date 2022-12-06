@@ -1,9 +1,0 @@
-D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\bin\Release\DAL.dll
-D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\bin\Release\DAL.pdb
-D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\bin\Release\BAL.dll
-D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\bin\Release\BAL.pdb
-D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\obj\Release\DAL.csprojAssemblyReference.cache
-D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\obj\Release\DAL.csproj.CoreCompileInputs.cache
-D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\obj\Release\DAL.csproj.CopyComplete
-D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\obj\Release\DAL.dll
-D:\ProjectCodes\NiyojakProdPortal\Branch\DAL\obj\Release\DAL.pdb

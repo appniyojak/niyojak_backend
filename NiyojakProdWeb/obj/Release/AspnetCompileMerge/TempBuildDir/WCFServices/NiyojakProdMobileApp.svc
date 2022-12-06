@@ -1,1 +1,0 @@
-﻿<%@ ServiceHost Language="C#" Debug="true" Service="NiyojakProdWeb.NiyojakProdMobileApp" CodeBehind="NiyojakProdMobileApp.svc.cs" %>
