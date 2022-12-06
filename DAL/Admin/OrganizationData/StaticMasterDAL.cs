@@ -126,9 +126,9 @@ namespace DAL
             }
         }
 
-        public static List<GatividhiMasterDAL> GetGatividhiMaster(int? PraantID = null, bool? IsActive = null)
+        public static List<GatividhiMasterBAL> GetGatividhiMaster(int? PraantID = null, bool? IsActive = null)
         {
-            List<GatividhiMasterDAL> lstGatividhiMaster = new List<GatividhiMasterDAL>();
+            List<GatividhiMasterBAL> lstGatividhiMaster = new List<GatividhiMasterBAL>();
 
             using (SqlConnection con = new SqlConnection(Common.ConnectionString))
             {
@@ -147,7 +147,7 @@ namespace DAL
                 {
                     while (reader.Read())
                     {
-                        GatividhiMasterDAL objGatividhiMaster = new GatividhiMasterDAL();
+                        GatividhiMasterBAL objGatividhiMaster = new GatividhiMasterBAL();
                         objGatividhiMaster.GatividhiID = Convert.ToInt32(reader["GatividhiID"].ToString());
                         objGatividhiMaster.GatividhiName = reader["GatividhiName"].ToString();
                         objGatividhiMaster.IsActive = Convert.ToBoolean(reader["IsActive"]);
@@ -161,9 +161,9 @@ namespace DAL
             return lstGatividhiMaster;
         }
 
-        public static List<AayaamMasterDAL> GetAayaamMaster(int? PraantID = null, bool? IsActive = null)
+        public static List<AayaamMasterBAL> GetAayaamMaster(int? PraantID = null, bool? IsActive = null)
         {
-            List<AayaamMasterDAL> lstAayaamMaster = new List<AayaamMasterDAL>();
+            List<AayaamMasterBAL> lstAayaamMaster = new List<AayaamMasterBAL>();
 
             using (SqlConnection con = new SqlConnection(Common.ConnectionString))
             {
@@ -182,7 +182,7 @@ namespace DAL
                 {
                     while (reader.Read())
                     {
-                        AayaamMasterDAL objAayaamMaster = new AayaamMasterDAL();
+                        AayaamMasterBAL objAayaamMaster = new AayaamMasterBAL();
                         objAayaamMaster.AayaamID = Convert.ToInt32(reader["AayaamID"].ToString());
                         objAayaamMaster.AayaamName = reader["AayaamName"].ToString();
                         objAayaamMaster.IsActive = Convert.ToBoolean(reader["IsActive"]);
@@ -194,9 +194,9 @@ namespace DAL
             return lstAayaamMaster;
         }
 
-        public static List<SanghaPreritSansthaDAL> GetSanghaPreritSansthaMaster(int? PraantID = null, bool? IsActive = null)
+        public static List<SanghaPreritSansthaBAL> GetSanghaPreritSansthaMaster(int? PraantID = null, bool? IsActive = null)
         {
-            List<SanghaPreritSansthaDAL> lstSanghaPreritSanstha = new List<SanghaPreritSansthaDAL>();
+            List<SanghaPreritSansthaBAL> lstSanghaPreritSanstha = new List<SanghaPreritSansthaBAL>();
 
             using (SqlConnection con = new SqlConnection(Common.ConnectionString))
             {
@@ -215,7 +215,7 @@ namespace DAL
                 {
                     while (reader.Read())
                     {
-                        SanghaPreritSansthaDAL objSanghaPreritSanstha = new SanghaPreritSansthaDAL();
+                        SanghaPreritSansthaBAL objSanghaPreritSanstha = new SanghaPreritSansthaBAL();
                         objSanghaPreritSanstha.SanghaPreritSansthaID = Convert.ToInt32(reader["SanghaPreritSansthaaID"].ToString());
                         objSanghaPreritSanstha.SansthaaName = reader["SansthaaName"].ToString();
                         objSanghaPreritSanstha.IsActive = Convert.ToBoolean(reader["IsActive"]);

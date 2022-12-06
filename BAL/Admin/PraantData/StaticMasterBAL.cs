@@ -18,21 +18,21 @@ namespace BAL
         #endregion
     }
 
-    public class GatividhiMasterDAL
+    public class GatividhiMasterBAL
     {
         public int GatividhiID { get; set; }
         public string GatividhiName { get; set; }
         public bool IsActive { get; set; }
     }
 
-    public class AayaamMasterDAL
+    public class AayaamMasterBAL
     {
         public int AayaamID { get; set; }
         public string AayaamName { get; set; }
         public bool IsActive { get; set; }
     }
 
-    public class SanghaPreritSansthaDAL
+    public class SanghaPreritSansthaBAL
     {
         public int SanghaPreritSansthaID { get; set; }
         public string SansthaaName { get; set; }

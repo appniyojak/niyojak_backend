@@ -72,32 +72,42 @@ namespace NiyojakProdWeb
         {
             ddl.Items.Clear();
             ddl.AppendDataBoundItems = true;
-            ddl.Items.Add(new ListItem("Select", "0"));
-            ddl.DataSource = GeoUnitDAL.GetGeoUnitMasterDetails(PraantID: UserDetails.PraantID, LevelName: "Bhaag", isActive: true);
-            ddl.DataTextField = "GeoUnitName";
-            ddl.DataValueField = "GeoUnitID";
-            ddl.DataBind();
+            DataTable dtItems = GeoUnitDAL.GetGeoUnitMasterDetails(PraantID: UserDetails.PraantID, LevelName: "Bhaag", isActive: true);
+
+            if (dtItems.Rows.Count > 0)
+            {
+                ddl.Items.Add(new ListItem("Select", "0"));
+                ddl.DataSource = dtItems;
+                ddl.DataTextField = "GeoUnitName";
+                ddl.DataValueField = "GeoUnitID";
+                ddl.DataBind();
+            }
         }
 
         private void PopulateNagar(int ParentBhaagID, DropDownList ddl)
         {
             ddl.Items.Clear();
             ddl.AppendDataBoundItems = true;
-            ddl.Items.Add(new ListItem("Select", "0"));
-            ddl.DataSource = GeoUnitDAL.GetGeoUnitMasterDetails(PraantID: UserDetails.PraantID, LevelName: "Nagar", ParentBhaagID: ParentBhaagID, isActive: true);
-            ddl.DataTextField = "GeoUnitName";
-            ddl.DataValueField = "GeoUnitID";
-            ddl.DataBind();
+            DataTable dtItems = GeoUnitDAL.GetGeoUnitMasterDetails(PraantID: UserDetails.PraantID, LevelName: "Nagar", ParentBhaagID: ParentBhaagID, isActive: true);
+
+            if (dtItems.Rows.Count > 0)
+            {
+                ddl.Items.Add(new ListItem("Select", "0"));
+                ddl.DataSource = dtItems;
+                ddl.DataTextField = "GeoUnitName";
+                ddl.DataValueField = "GeoUnitID";
+                ddl.DataBind();
+            }
         }
 
         private void PopulateVasti(int ParentNagarID, DropDownList ddl)
         {
+            ddl.Items.Clear();
+            ddl.AppendDataBoundItems = true;
             DataTable dtItems = GeoUnitDAL.GetGeoUnitMasterDetails(PraantID: UserDetails.PraantID, LevelName: "Vasti", ParentNagarID: ParentNagarID, isActive: true);
 
             if (dtItems.Rows.Count > 0)
             {
-                ddl.Items.Clear();
-                ddl.AppendDataBoundItems = true;
                 ddl.Items.Add(new ListItem("Select", "0"));
                 ddl.DataSource = dtItems;
                 ddl.DataTextField = "GeoUnitName";
@@ -108,12 +118,12 @@ namespace NiyojakProdWeb
 
         private void PopulateMandal(int ParentNagarID, DropDownList ddl)
         {
+            ddl.Items.Clear();
+            ddl.AppendDataBoundItems = true;
             DataTable dtItems = GeoUnitDAL.GetGeoUnitMasterDetails(PraantID: UserDetails.PraantID, LevelName: "Mandal", ParentNagarID: ParentNagarID, isActive: true);
 
             if (dtItems.Rows.Count > 0)
             {
-                ddl.Items.Clear();
-                ddl.AppendDataBoundItems = true;
                 ddl.Items.Add(new ListItem("Select", "0"));
                 ddl.DataSource = dtItems;
                 ddl.DataTextField = "GeoUnitName";
@@ -126,98 +136,144 @@ namespace NiyojakProdWeb
         {
             ddl.Items.Clear();
             ddl.AppendDataBoundItems = true;
-            ddl.Items.Add(new ListItem("Select", "0"));
-            ddl.DataSource = GeoUnitDAL.GetGeoUnitMasterDetails(PraantID: UserDetails.PraantID, LevelName: "Graam", ParentMandalID: ParentMandalID, isActive: true);
-            ddl.DataTextField = "GeoUnitName";
-            ddl.DataValueField = "GeoUnitID";
-            ddl.DataBind();
+            DataTable dtItems = GeoUnitDAL.GetGeoUnitMasterDetails(PraantID: UserDetails.PraantID, LevelName: "Graam", ParentMandalID: ParentMandalID, isActive: true);
+
+            if (dtItems.Rows.Count > 0)
+            {
+                ddl.Items.Add(new ListItem("Select", "0"));
+                ddl.DataSource = dtItems;
+                ddl.DataTextField = "GeoUnitName";
+                ddl.DataValueField = "GeoUnitID";
+                ddl.DataBind();
+            }
         }
 
         private void PopulateShaakhaa(DropDownList ddl, int? ParentGraamID = null, int? ParentVastiID = null)
         {
             ddl.Items.Clear();
             ddl.AppendDataBoundItems = true;
-            ddl.Items.Add(new ListItem("Select", "0"));
-            ddl.DataSource = GeoUnitDAL.GetGeoUnitMasterDetails(PraantID: UserDetails.PraantID, LevelName: "Shaakhaa", ParentGraamID: ParentGraamID, ParentVastiID: ParentVastiID, isActive: true);
-            ddl.DataTextField = "GeoUnitName";
-            ddl.DataValueField = "GeoUnitID";
-            ddl.DataBind();
+            DataTable dtItems = GeoUnitDAL.GetGeoUnitMasterDetails(PraantID: UserDetails.PraantID, LevelName: "Shaakhaa", ParentGraamID: ParentGraamID, ParentVastiID: ParentVastiID, isActive: true);
+
+            if (dtItems.Rows.Count > 0)
+            {
+                ddl.Items.Add(new ListItem("Select", "0"));
+                ddl.DataSource = dtItems;
+                ddl.DataTextField = "GeoUnitName";
+                ddl.DataValueField = "GeoUnitID";
+                ddl.DataBind();
+            }
         }
 
         private void PopulateDaayitvaFor()
         {
             ddlDaayitvaFor.Items.Clear();
             ddlDaayitvaFor.AppendDataBoundItems = true;
-            ddlDaayitvaFor.Items.Add(new ListItem("Select", "0"));
-            ddlDaayitvaFor.DataSource = CacheMaster.GetStatics("DaayitvaFor");
-            ddlDaayitvaFor.DataTextField = "CodeForDisplay";
-            ddlDaayitvaFor.DataValueField = "StaticID";
-            ddlDaayitvaFor.DataBind();
+            List<StaticMasterBAL> lstItems = CacheMaster.GetStatics("DaayitvaFor");
+
+            if (lstItems.Count > 0)
+            {
+                ddlDaayitvaFor.Items.Add(new ListItem("Select", "0"));
+                ddlDaayitvaFor.DataSource = lstItems;
+                ddlDaayitvaFor.DataTextField = "CodeForDisplay";
+                ddlDaayitvaFor.DataValueField = "StaticID";
+                ddlDaayitvaFor.DataBind();
+            }
         }
 
         private void PopulateGatividhi()
         {
             ddlGatividhi.Items.Clear();
             ddlGatividhi.AppendDataBoundItems = true;
-            ddlGatividhi.Items.Add(new ListItem("Select", "0"));
-            ddlGatividhi.DataSource = StaticMasterDAL.GetGatividhiMaster(PraantID: UserDetails.PraantID, IsActive: true);
-            ddlGatividhi.DataTextField = "GatividhiName";
-            ddlGatividhi.DataValueField = "GatividhiID";
-            ddlGatividhi.DataBind();
+            List<GatividhiMasterBAL> lstItems = StaticMasterDAL.GetGatividhiMaster(PraantID: UserDetails.PraantID, IsActive: true);
+
+            if (lstItems.Count > 0)
+            {
+                ddlGatividhi.Items.Add(new ListItem("Select", "0"));
+                ddlGatividhi.DataSource = lstItems;
+                ddlGatividhi.DataTextField = "GatividhiName";
+                ddlGatividhi.DataValueField = "GatividhiID";
+                ddlGatividhi.DataBind();
+            }
         }
 
         private void PopulateAayaam()
         {
             ddlAayaam.Items.Clear();
             ddlAayaam.AppendDataBoundItems = true;
-            ddlAayaam.Items.Add(new ListItem("Select", "0"));
-            ddlAayaam.DataSource = StaticMasterDAL.GetAayaamMaster(PraantID: UserDetails.PraantID, IsActive: true);
-            ddlAayaam.DataTextField = "AayaamName";
-            ddlAayaam.DataValueField = "AayaamID";
-            ddlAayaam.DataBind();
+            List<AayaamMasterBAL> lstItems = StaticMasterDAL.GetAayaamMaster(PraantID: UserDetails.PraantID, IsActive: true);
+
+            if (lstItems.Count > 0)
+            {
+                ddlAayaam.Items.Add(new ListItem("Select", "0"));
+                ddlAayaam.DataSource = lstItems;
+                ddlAayaam.DataTextField = "AayaamName";
+                ddlAayaam.DataValueField = "AayaamID";
+                ddlAayaam.DataBind();
+            }
         }
 
         private void PopulateGeoLevels()
         {
             ddlDaayitvaLevel.Items.Clear();
             ddlDaayitvaLevel.AppendDataBoundItems = true;
-            ddlDaayitvaLevel.Items.Add(new ListItem("Select", "0"));
-            ddlDaayitvaLevel.DataSource = LevelMasterDAL.GetGeoLevelDetails((Int32)UserDetails.PraantID, isActive: true);
-            ddlDaayitvaLevel.DataTextField = "LevelName";
-            ddlDaayitvaLevel.DataValueField = "LevelID";
-            ddlDaayitvaLevel.DataBind();
+            DataTable dtItems = LevelMasterDAL.GetGeoLevelDetails((Int32)UserDetails.PraantID, type: "GeoUnit", isActive: true);
+
+            if (dtItems.Rows.Count > 0)
+            {
+                ddlDaayitvaLevel.Items.Add(new ListItem("Select", "0"));
+                ddlDaayitvaLevel.DataSource = dtItems;
+                ddlDaayitvaLevel.DataTextField = "LevelName";
+                ddlDaayitvaLevel.DataValueField = "LevelID";
+                ddlDaayitvaLevel.DataBind();
+            }
         }
+    
         private void PopulateLevelName(int LevelID, int? ParentBhaagID = null, int? ParentNagarID = null, int? ParentMandalID = null, int? ParentGraamID = null, int? ParentVastiID = null)
         {
             ddlDaayitvaLevelName.Items.Clear();
             ddlDaayitvaLevelName.AppendDataBoundItems = true;
-            ddlDaayitvaLevelName.Items.Add(new ListItem("Select", "0"));
-            ddlDaayitvaLevelName.DataSource = GeoUnitDAL.GetGeoUnitMasterDetails(LevelID: LevelID, ParentBhaagID: ParentBhaagID, ParentNagarID: ParentNagarID, ParentMandalID: ParentMandalID, ParentGraamID: ParentGraamID, ParentVastiID: ParentVastiID, isActive: true, PraantID: UserDetails.PraantID);
-            ddlDaayitvaLevelName.DataTextField = "GeoUnitName";
-            ddlDaayitvaLevelName.DataValueField = "GeoUnitID";
-            ddlDaayitvaLevelName.DataBind();
+            DataTable dtItems= GeoUnitDAL.GetGeoUnitMasterDetails(LevelID: LevelID, ParentBhaagID: ParentBhaagID, ParentNagarID: ParentNagarID, ParentMandalID: ParentMandalID, ParentGraamID: ParentGraamID, ParentVastiID: ParentVastiID, isActive: true, PraantID: UserDetails.PraantID);
+
+            if (dtItems.Rows.Count > 0)
+            {
+                ddlDaayitvaLevelName.Items.Add(new ListItem("Select", "0"));
+                ddlDaayitvaLevelName.DataSource = dtItems;
+                ddlDaayitvaLevelName.DataTextField = "GeoUnitName";
+                ddlDaayitvaLevelName.DataValueField = "GeoUnitID";
+                ddlDaayitvaLevelName.DataBind();
+            }
         }
 
         private void PopulateDaayitvaName(int DaayitvaForID)
         {
             ddlDaayitvaName.Items.Clear();
             ddlDaayitvaName.AppendDataBoundItems = true;
-            ddlDaayitvaName.Items.Add(new ListItem("Select", "0"));
-            ddlDaayitvaName.DataSource = DaayitvaMasterDAL.GetDaayitvaMasterDetails((Int32)UserDetails.PraantID, DaayitvaForID: DaayitvaForID, isActive: true);
-            ddlDaayitvaName.DataTextField = "DaayitvaName";
-            ddlDaayitvaName.DataValueField = "DaayitvaID";
-            ddlDaayitvaName.DataBind();
+            DataTable dtItems= DaayitvaMasterDAL.GetDaayitvaMasterDetails((Int32)UserDetails.PraantID, DaayitvaForID: DaayitvaForID, isActive: true);
+
+            if (dtItems.Rows.Count > 0)
+            {
+                ddlDaayitvaName.Items.Add(new ListItem("Select", "0"));
+                ddlDaayitvaName.DataSource = dtItems;
+                ddlDaayitvaName.DataTextField = "DaayitvaName";
+                ddlDaayitvaName.DataValueField = "DaayitvaID";
+                ddlDaayitvaName.DataBind();
+            }
         }
 
         private void PopulateSanghaPreritSansthaa()
         {
             ddlSanghaSanstha.Items.Clear();
             ddlSanghaSanstha.AppendDataBoundItems = true;
-            ddlSanghaSanstha.Items.Add(new ListItem("Select", "0"));
-            ddlSanghaSanstha.DataSource = StaticMasterDAL.GetSanghaPreritSansthaMaster(PraantID: UserDetails.PraantID, IsActive: true);
-            ddlSanghaSanstha.DataTextField = "SansthaaName";
-            ddlSanghaSanstha.DataValueField = "SanghaPreritSansthaID";
-            ddlSanghaSanstha.DataBind();
+            List<SanghaPreritSansthaBAL> lstItems= StaticMasterDAL.GetSanghaPreritSansthaMaster(PraantID: UserDetails.PraantID, IsActive: true);
+
+            if (lstItems.Count > 0)
+            {
+                ddlSanghaSanstha.Items.Add(new ListItem("Select", "0"));
+                ddlSanghaSanstha.DataSource = lstItems;
+                ddlSanghaSanstha.DataTextField = "SansthaaName";
+                ddlSanghaSanstha.DataValueField = "SanghaPreritSansthaID";
+                ddlSanghaSanstha.DataBind();
+            }
         }
 
         private void PopulateAreaOfOperation()
@@ -487,7 +543,6 @@ namespace NiyojakProdWeb
             PopulateLevelName(1, ParentVastiID: ParentVastiID);
         }
 
-
         #endregion
 
         private void PopulateGrid()
@@ -507,7 +562,6 @@ namespace NiyojakProdWeb
 
             grdSwayamsevak.DataSource = dt;
             grdSwayamsevak.DataBind();
-
         }
 
         protected void btnNew_Click(object sender, EventArgs e)
@@ -804,40 +858,41 @@ namespace NiyojakProdWeb
                 swayamsevak.LinkedGeoUnitID = LinkedGeoUnitID;
                 swayamsevak.LinkedShaakhaaID = ddlShakhaName.SelectedValue != null && ddlShakhaName.SelectedValue != "" ? Convert.ToInt32(ddlShakhaName.SelectedValue) : 0;
                 swayamsevak.CanUseApp = chkCanUseApp.Checked;
-                swayamsevak.lstSwayamsevakDaayitva = new List<SwayamsevakDaayitva>();
-                SwayamsevakDaayitva daayitva = new SwayamsevakDaayitva();
-                daayitva.DaayitvaForID = Convert.ToInt32(ddlDaayitvaFor.SelectedValue);
-                daayitva.LevelID = ddlDaayitvaLevel.SelectedValue != null && ddlDaayitvaLevel.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaLevel.SelectedValue) : 0;
-                daayitva.DaayitvaGeoUnitID = ddlDaayitvaLevelName.SelectedValue != null && ddlDaayitvaLevelName.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaLevelName.SelectedValue) : 0;
-                daayitva.DaayitvaID = ddlDaayitvaName.SelectedValue != null && ddlDaayitvaName.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaName.SelectedValue) : 0;
-                daayitva.StartYear = Convert.ToInt32(txtStartYear.Text);
-                daayitva.EndYear = txtEndYear.Text.Trim() == "" ? 0 : Convert.ToInt32(txtEndYear.Text);
-                daayitva.GatividhiID = ddlGatividhi.SelectedValue != null && ddlGatividhi.SelectedValue != "" ? Convert.ToInt32(ddlGatividhi.SelectedValue) : 0;
-                daayitva.AayaamID = ddlAayaam.SelectedValue != null && ddlAayaam.SelectedValue != "" ? Convert.ToInt32(ddlAayaam.SelectedValue) : 0;
-                daayitva.SanghaPreritSansthaaID = ddlSanghaSanstha.SelectedValue != null && ddlSanghaSanstha.SelectedValue != "" ? Convert.ToInt32(ddlSanghaSanstha.SelectedValue) : 0;
-                daayitva.SocialOrganizationName = txtOtherSocialOrg.Text;
-                daayitva.OtherDesignation = txtDesignation.Text;
-                daayitva.OtherRemark = txtRemarks.Text;
-                daayitva.IsCurrent = chkIsCurrent.Checked;
 
-                string strAreaOfOpr = "";
-
-                if (chklstOrgArea.Items.Count > 0)
+                if (ddlDaayitvaFor.SelectedValue != null && ddlDaayitvaFor.SelectedValue != "" && ddlDaayitvaFor.SelectedValue != "0")
                 {
-                    foreach (ListItem li in chklstOrgArea.Items)
+                    swayamsevak.objSwayamsevakDaayitva = new SwayamsevakDaayitva();
+                    swayamsevak.objSwayamsevakDaayitva.DaayitvaForID = Convert.ToInt32(ddlDaayitvaFor.SelectedValue);
+                    swayamsevak.objSwayamsevakDaayitva.LevelID = ddlDaayitvaLevel.SelectedValue != null && ddlDaayitvaLevel.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaLevel.SelectedValue) : 0;
+                    swayamsevak.objSwayamsevakDaayitva.DaayitvaGeoUnitID = ddlDaayitvaLevelName.SelectedValue != null && ddlDaayitvaLevelName.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaLevelName.SelectedValue) : 0;
+                    swayamsevak.objSwayamsevakDaayitva.DaayitvaID = ddlDaayitvaName.SelectedValue != null && ddlDaayitvaName.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaName.SelectedValue) : 0;
+                    swayamsevak.objSwayamsevakDaayitva.StartYear = txtStartYear.Text.Trim() == "" ? 0 : Convert.ToInt32(txtStartYear.Text);
+                    swayamsevak.objSwayamsevakDaayitva.EndYear = txtEndYear.Text.Trim() == "" ? 0 : Convert.ToInt32(txtEndYear.Text);
+                    swayamsevak.objSwayamsevakDaayitva.GatividhiID = ddlGatividhi.SelectedValue != null && ddlGatividhi.SelectedValue != "" ? Convert.ToInt32(ddlGatividhi.SelectedValue) : 0;
+                    swayamsevak.objSwayamsevakDaayitva.AayaamID = ddlAayaam.SelectedValue != null && ddlAayaam.SelectedValue != "" ? Convert.ToInt32(ddlAayaam.SelectedValue) : 0;
+                    swayamsevak.objSwayamsevakDaayitva.SanghaPreritSansthaaID = ddlSanghaSanstha.SelectedValue != null && ddlSanghaSanstha.SelectedValue != "" ? Convert.ToInt32(ddlSanghaSanstha.SelectedValue) : 0;
+                    swayamsevak.objSwayamsevakDaayitva.SocialOrganizationName = txtOtherSocialOrg.Text;
+                    swayamsevak.objSwayamsevakDaayitva.OtherDesignation = txtDesignation.Text;
+                    swayamsevak.objSwayamsevakDaayitva.OtherRemark = txtRemarks.Text;
+                    swayamsevak.objSwayamsevakDaayitva.IsCurrent = chkIsCurrent.Checked;
+
+                    string strAreaOfOpr = "";
+
+                    if (chklstOrgArea.Items.Count > 0)
                     {
-                        if (li.Selected)
+                        foreach (ListItem li in chklstOrgArea.Items)
                         {
-                            strAreaOfOpr += li.Value + ", ";
+                            if (li.Selected)
+                            {
+                                strAreaOfOpr += li.Value + ", ";
+                            }
                         }
+                        strAreaOfOpr = strAreaOfOpr.Trim().Substring(0, strAreaOfOpr.Length - 1);
                     }
-                    strAreaOfOpr = strAreaOfOpr.Trim().Substring(0, strAreaOfOpr.Length - 1);
+
+                    swayamsevak.objSwayamsevakDaayitva.AreaOfOperationIDs = strAreaOfOpr;
+                    swayamsevak.objSwayamsevakDaayitva.MainAreaOfOperationID = 0;
                 }
-
-                daayitva.AreaOfOperationIDs = strAreaOfOpr;
-                daayitva.MainAreaOfOperationID = 0;
-
-                swayamsevak.lstSwayamsevakDaayitva.Add(daayitva);
 
                 int NewSwayamsevakID = SwayamsevakDAL.SaveSwayamsevakBasicInfo(swayamsevak, UserID: UserDetails.UserID);
 

@@ -13,11 +13,11 @@ namespace BAL
         public string Fullname { get; set; }
         public string MobileNumber { get; set; }
         public string EmailID { get; set; }
-        public int PraantID { get; set; }
-        public int LinkedGeoUnitID { get; set; }
+        public int? PraantID { get; set; }
+        public int? LinkedGeoUnitID { get; set; }
         public int? LinkedShaakhaaID { get; set; }
         public bool CanUseApp { get; set; }
-        public List<SwayamsevakDaayitva> lstSwayamsevakDaayitva { get; set; }
+        public SwayamsevakDaayitva objSwayamsevakDaayitva { get; set; }
     }
 
     public class SwayamsevakDaayitva
@@ -26,7 +26,7 @@ namespace BAL
         public int? LevelID { get; set; }
         public int? DaayitvaGeoUnitID { get; set; }
         public int? DaayitvaID { get; set; }
-        public int StartYear { get; set; }
+        public int? StartYear { get; set; }
         public int? EndYear { get; set; }
         public int? GatividhiID { get; set; }
         public int? AayaamID { get; set; }

@@ -94,7 +94,7 @@
                             <asp:BoundField DataField="SwayamsevakID" Visible="false" />
                             <asp:BoundField DataField="FullName" HeaderText="<%$ resources:LanguageResource,FullName %>" />
                             <asp:BoundField DataField="MobileNumber" HeaderText="<%$ resources:LanguageResource,MobileNumber %>" />
-                            <asp:BoundField DataField="Daayitva" HeaderText="<%$ resources:LanguageResource,Daayitva %>" />
+                            <asp:BoundField DataField="Email" HeaderText="<%$ resources:LanguageResource,EmailId %>" />
                         </Columns>
                     </asp:GridView>
                 </fieldset>
@@ -263,14 +263,14 @@
                                 <div class="divNormal dv100">
                                     <div class="dv25 divLeft divTextLeft pad5">
                                         <div class="divLeft pad5">
-                                            <asp:Label ID="ltlDaayitvaFor" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,DaayitvaFor %>" /><span class="errorText">*</span>:
+                                            <asp:Label ID="ltlDaayitvaFor" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,DaayitvaFor %>" />:
                                         </div>
                                         <asp:DropDownList ID="ddlDaayitvaFor" runat="server" ClientIDMode="Static" AppendDataBoundItems="true" OnSelectedIndexChanged="ddlDaayitvaFor_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                     </div>
                                     <div id="divGatividhi">
                                         <div class="dv25 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlGatividhi" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Gatividhi %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlGatividhi" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Gatividhi %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlGatividhi" runat="server" ClientIDMode="Static" AppendDataBoundItems="true"></asp:DropDownList>
                                         </div>
@@ -278,7 +278,7 @@
                                     <div id="divAayaam">
                                         <div class="dv25 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlAayaam" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Aayaam %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlAayaam" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Aayaam %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlAayaam" runat="server" ClientIDMode="Static" AppendDataBoundItems="true"></asp:DropDownList>
                                         </div>
@@ -286,7 +286,7 @@
                                     <div id="divDaayitvaLevel">
                                         <div class="dv25 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlDaayitvaLevel" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Geo-Levels %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlDaayitvaLevel" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Geo-Levels %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlDaayitvaLevel" runat="server" ClientIDMode="Static" AppendDataBoundItems="true" OnSelectedIndexChanged="ddlDaayitvaLevel_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                         </div>
@@ -294,7 +294,7 @@
                                     <div id="divDaayitvaBhaag">
                                         <div class="dv25 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlDaayitvaBhaag" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Bhaag/Jilha %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlDaayitvaBhaag" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Bhaag/Jilha %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlDaayitvaBhaag" runat="server" ClientIDMode="Static" AppendDataBoundItems="true" OnSelectedIndexChanged="ddlDaayitvaBhaag_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                         </div>
@@ -302,7 +302,7 @@
                                     <div id="divDaayitvaNagar">
                                         <div class="dv25 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlDaayitvaNagar" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Nagar/Taluka %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlDaayitvaNagar" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Nagar/Taluka %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlDaayitvaNagar" runat="server" ClientIDMode="Static" AppendDataBoundItems="true" OnSelectedIndexChanged="ddlDaayitvaNagar_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                         </div>
@@ -310,7 +310,7 @@
                                     <div id="divDaayitvaVasti">
                                         <div class="dv25 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlDaayitvaVasti" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Vasti %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlDaayitvaVasti" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Vasti %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlDaayitvaVasti" runat="server" ClientIDMode="Static" AppendDataBoundItems="true" OnSelectedIndexChanged="ddlDaayitvaVasti_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                         </div>
@@ -318,7 +318,7 @@
                                     <div id="divDaayitvaMandal">
                                         <div class="dv25 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlDaayitvaMandal" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Mandal %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlDaayitvaMandal" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Mandal %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlDaayitvaMandal" runat="server" ClientIDMode="Static" AppendDataBoundItems="true" OnSelectedIndexChanged="ddlDaayitvaMandal_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                         </div>
@@ -326,7 +326,7 @@
                                     <div id="divDaayitvaGraam">
                                         <div class="dv25 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlDaayitvaGraam" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Graam %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlDaayitvaGraam" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Graam %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlDaayitvaGraam" runat="server" ClientIDMode="Static" AppendDataBoundItems="true" OnSelectedIndexChanged="ddlDaayitvaGraam_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
                                         </div>
@@ -334,7 +334,7 @@
                                     <div id="divDaayitvaLevelName">
                                         <div class="dv25 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlDaayitvaLevelName" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,LevelName %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlDaayitvaLevelName" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,LevelName %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlDaayitvaLevelName" runat="server" ClientIDMode="Static" AppendDataBoundItems="true"></asp:DropDownList>
                                         </div>
@@ -342,7 +342,7 @@
                                     <div id="divDaayitvaName">
                                         <div class="dv30 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlDaayitvaName" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,DaayitvaName %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlDaayitvaName" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,DaayitvaName %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlDaayitvaName" runat="server" ClientIDMode="Static" AppendDataBoundItems="true"></asp:DropDownList>
                                         </div>
@@ -350,7 +350,7 @@
                                     <div id="divSanghaSanstha">
                                         <div class="dv30 divLeft divTextLeft pad5">
                                             <div class="divLeft pad5">
-                                                <asp:Label ID="ltlSanghaSanstha" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,SanghaPreritSanstha %>" /><span class="errorText">*</span>:
+                                                <asp:Label ID="ltlSanghaSanstha" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,SanghaPreritSanstha %>" />:
                                             </div>
                                             <asp:DropDownList ID="ddlSanghaSanstha" runat="server" ClientIDMode="Static" AppendDataBoundItems="true"></asp:DropDownList>
                                         </div>
@@ -358,7 +358,7 @@
                                     <div id="divOtherSocialOrg" runat="server">
                                 <div class="dv30 divLeft divTextLeft pad5">
                                     <div class="divLeft pad5">
-                                        <asp:Label ID="ltlOtherSocialOrg" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,OtherSocialOrgName  %>"></asp:Label><span class="errorText">*</span>:
+                                        <asp:Label ID="ltlOtherSocialOrg" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,OtherSocialOrgName  %>"></asp:Label>:
                                     </div>
                                     <asp:TextBox ID="txtOtherSocialOrg" runat="server" ClientIDMode="Static"></asp:TextBox>
                                 </div>
@@ -370,7 +370,7 @@
                             <div id="divDesignation" runat="server">
                                 <div class="dv30 divLeft divTextLeft pad5">
                                     <div class="divLeft pad5">
-                                        <asp:Label ID="ltlDesignation" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Designation  %>"></asp:Label><span class="errorText">*</span>:
+                                        <asp:Label ID="ltlDesignation" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Designation  %>"></asp:Label>:
                                     </div>
                                     <asp:TextBox ID="txtDesignation" runat="server" ClientIDMode="Static"></asp:TextBox>
                                 </div>
@@ -378,7 +378,7 @@
                             <div id="divRemarks" runat="server">
                                 <div class="dv25 divLeft divTextLeft pad5">
                                     <div class="divLeft pad5">
-                                        <asp:Label ID="ltlRemarks" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Remarks  %>"></asp:Label><span class="errorText">*</span>:
+                                        <asp:Label ID="ltlRemarks" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,Remarks  %>"></asp:Label>:
                                     </div>
                                     <asp:TextBox ID="txtRemarks" runat="server" ClientIDMode="Static"></asp:TextBox>
                                 </div>
@@ -386,7 +386,7 @@
                             <div id="divOrgArea" runat="server">
                                 <div class="dv50 divLeft divTextLeft pad5">
                                     <div class="divLeft pad5">
-                                        <asp:Label ID="ltlOrgArea" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,AreaOfOperations  %>"></asp:Label><span class="errorText">*</span>
+                                        <asp:Label ID="ltlOrgArea" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,AreaOfOperations  %>"></asp:Label>
                                     </div>
                                     <asp:CheckBoxList ID="chklstOrgArea" runat="server">
                                         
@@ -397,13 +397,13 @@
                                 <div class="divNormal dv100">
                                     <div class="dv25 divLeft divTextLeft pad5">
                                         <div class="divLeft pad5">
-                                            <asp:Label ID="ltlStartYear" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,StartYear %>"><span class="errorText">*</span></asp:Label>:
+                                            <asp:Label ID="ltlStartYear" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,StartYear %>"></asp:Label>:
                                         </div>
                                         <asp:TextBox ID="txtStartYear" runat="server" ClientIDMode="Static"></asp:TextBox>
                                     </div> 
                                     <div class="dv25 divLeft divTextLeft pad5">
                                         <div class="divLeft pad5">
-                                            <asp:Label ID="ltlEndYear" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,EndYear %>"><span class="errorText">*</span></asp:Label>:
+                                            <asp:Label ID="ltlEndYear" runat="server" ClientIDMode="Static" Text="<%$ resources:LanguageResource,EndYear %>"></asp:Label>:
                                         </div>
                                         <asp:TextBox ID="txtEndYear" runat="server" ClientIDMode="Static"></asp:TextBox>
                                     </div> 
