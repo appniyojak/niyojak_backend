@@ -26,7 +26,7 @@ namespace BAL
         public int? LevelID { get; set; }
         public int? DaayitvaGeoUnitID { get; set; }
         public int? DaayitvaID { get; set; }
-        public int StartYear { get; set; }
+        public int? StartYear { get; set; }
         public int? EndYear { get; set; }
         public int? GatividhiID { get; set; }
         public int? AayaamID { get; set; }

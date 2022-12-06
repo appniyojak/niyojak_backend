@@ -182,7 +182,7 @@ namespace NiyojakProdWeb
             ddlDaayitvaLevel.Items.Clear();
             ddlDaayitvaLevel.AppendDataBoundItems = true;
             ddlDaayitvaLevel.Items.Add(new ListItem("Select", "0"));
-            ddlDaayitvaLevel.DataSource = LevelMasterDAL.GetGeoLevelDetails((Int32)UserDetails.PraantID, isActive: true);
+            ddlDaayitvaLevel.DataSource = LevelMasterDAL.GetGeoLevelDetails((Int32)UserDetails.PraantID, type: "GeoUnit", isActive: true);
             ddlDaayitvaLevel.DataTextField = "LevelName";
             ddlDaayitvaLevel.DataValueField = "LevelID";
             ddlDaayitvaLevel.DataBind();
@@ -597,7 +597,7 @@ namespace NiyojakProdWeb
                     txtMobileNo.Text = dr["MobileNumber"].ToString();
                     txtEmailId.Text = dr["Email"].ToString();
 
-                    if (dr["LinkedGeoUnitID"].ToString() != null && dr["LinkedGeoUnitID"].ToString() != "")
+                    if (dr["LinkedGeoUnitID"] != null && dr["LinkedGeoUnitID"].ToString() != "")
                     {
                         int LinkedGeoUnitID = Convert.ToInt32(dr["LinkedGeoUnitID"].ToString());
 
@@ -633,7 +633,7 @@ namespace NiyojakProdWeb
                         }
                     }
 
-                    if (dr["LinkedShaakhaaID"].ToString() != null && dr["LinkedShaakhaaID"].ToString() != "")
+                    if (dr["LinkedShaakhaaID"] != null && dr["LinkedShaakhaaID"].ToString() != "")
                     {
                         int LinkedShaakhaaID = Convert.ToInt32(dr["LinkedShaakhaaID"].ToString());
 
@@ -647,7 +647,7 @@ namespace NiyojakProdWeb
 
                         ddlShakhaNagar.SelectedValue = ParentNagarID.ToString();
 
-                        if (dr["ShaakhaaMandalID"].ToString() != "")
+                        if (dr["ShaakhaaGraamID"] != null)
                         {
                             PopulateMandal(ParentNagarID, ddlShakhaMandal);
 
@@ -664,7 +664,7 @@ namespace NiyojakProdWeb
                             PopulateShaakhaa(ddlShakhaName, ParentGraamID: ParentGraamID);
                         }
 
-                        if (dr["ShaakhaaVastiID"].ToString() != "")
+                        if (dr["ShaakhaaVastiID"] != null)
                         {
                             PopulateVasti(ParentNagarID, ddlShakhaVasti);
 
@@ -681,7 +681,7 @@ namespace NiyojakProdWeb
 
                     chkCanUseApp.Checked = Convert.ToBoolean(dr["CanUseApp"].ToString());
 
-                    if (dr["SwayamsevakDaayitvaID"].ToString() != null && dr["SwayamsevakDaayitvaID"].ToString() != "")
+                    if (dr["SwayamsevakDaayitvaID"] != null && dr["SwayamsevakDaayitvaID"].ToString() != "")
                     {
                         hdnSwayamsevakDaayitvaID.Value = dr["SwayamsevakDaayitvaID"].ToString();
 
@@ -689,14 +689,14 @@ namespace NiyojakProdWeb
 
                         ddlDaayitvaFor.SelectedValue = DaayitvaForID.ToString();
 
-                        if (dr["GatividhiID"].ToString() != null && dr["GatividhiID"].ToString() != "")
+                        if (dr["GatividhiID"] != null && dr["GatividhiID"].ToString() != "")
                         {
                             PopulateGatividhi();
 
                             ddlGatividhi.SelectedValue = dr["GatividhiID"].ToString();
                         }
 
-                        if (dr["AayaamID"].ToString() != null && dr["AayaamID"].ToString() != "")
+                        if (dr["AayaamID"] != null && dr["AayaamID"].ToString() != "")
                         {
                             PopulateAayaam();
 

@@ -1680,7 +1680,7 @@ BEGIN
 	FROM LevelMaster  WITH(NOLOCK) 
 	WHERE (LevelMaster.LevelID = @I_LevelID OR @I_LevelID IS NULL)
 		AND (LevelMaster.IsActive=@I_IsActive OR @I_IsActive IS NULL)
-        AND LevelMaster.Hierarchy < IIF(@I_Type='GeoUnit', (Select Hierarchy FROM LevelMaster WHERE LevelName = 'Praant'),20)
+        AND LevelMaster.Hierarchy < IIF(@I_Type='GeoUnit', (Select Hierarchy FROM LevelMaster WHERE LevelName = 'Akhil Bhaaratiya'),20)
 		AND (LevelMaster.PraantID=@I_PraantID OR @I_PraantID IS NULL);
 
 END
@@ -12993,6 +12993,363 @@ BEGIN
 			ROLLBACK TRANSACTION;
 		THROW
 	END CATCH
+END
+GO
+
+-------------------ManishShankar
+ALTER PROCEDURE [dbo].[spGetSwayamsevaksListForGrid]
+	@I_SwayamsevakName nvarchar(50)=null,
+	@I_ParentBhaagID int=null,
+	@I_ParentNagarID int=null,
+	@I_ParentMandalID int=null,
+	@I_ParentGraamID int=null,
+	@I_ParentVastiID int=null,
+	@I_IsActive bit=null,
+	@I_PageNo int=1,
+	@I_PageSize int=10000,
+	@I_PraantID int=1
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	With CTE as
+	(
+	select 
+SwayamsevakMaster.SwayamsevakID,
+SwayamsevakMaster.FullName,
+SwayamsevakMaster.MobileNumber,
+SwayamsevakMaster.Email,
+DaayitvaGeo.GeoUnitName +' '+LevelMaster.LevelName+' '+DaayitvaMaster.DaayitvaName as Daayitva
+from SwayamsevakMaster with(nolock)
+left outer join GeoUnitMaster as NiwasGeo with(nolock) on SwayamsevakMaster.LinkedGeoUnitID=NiwasGeo.GeoUnitID
+left outer join SwayamsevakDaayitva with(nolock) on SwayamsevakMaster.SwayamsevakID=SwayamsevakDaayitva.SwayamsevakID
+	AND SwayamsevakDaayitva.IsActive=1 AND SwayamsevakDaayitva.IsCurrent=1
+left outer join LevelMaster with(nolock) on SwayamsevakDaayitva.LevelID=LevelMaster.LevelID
+left outer join GeoUnitMaster as DaayitvaGeo with(nolock) on SwayamsevakDaayitva.DaayitvaGeoUnitID=DaayitvaGeo.GeoUnitID
+left outer join DaayitvaMaster with(nolock) on SwayamsevakDaayitva.DaayitvaID=DaayitvaMaster.DaayitvaID
+where SwayamsevakMaster.IsActive=1 
+AND (SwayamsevakMaster.FullName LIKE CONCAT('%', @I_SwayamsevakName ,'%') 
+		OR SwayamsevakMaster.MobileNumber LIKE CONCAT('%', @I_SwayamsevakName ,'%') 
+		OR ISNULL(@I_SwayamsevakName,'')='')
+	AND (NiwasGeo.ParentBhaagID = @I_ParentBhaagID OR @I_ParentBhaagID IS NULL)
+		AND (NiwasGeo.ParentNagarID = @I_ParentNagarID OR @I_ParentNagarID IS NULL)
+		AND (NiwasGeo.ParentMandalID = @I_ParentMandalID OR @I_ParentMandalID IS NULL)
+		AND (NiwasGeo.ParentGraamID = @I_ParentGraamID OR @I_ParentGraamID IS NULL)
+		AND (NiwasGeo.GeoUnitID = @I_ParentVastiID OR @I_ParentVastiID IS NULL)
+		AND (NiwasGeo.IsActive=@I_IsActive OR @I_IsActive IS NULL)
+		AND (NiwasGeo.PraantID=@I_PraantID OR @I_PraantID IS NULL)
+),
+CTECount As
+(
+select count(*) as TotalRows from CTE
+)
+
+select CTE.*,CTECount.TotalRows
+from CTE
+inner join CTECount on 1=1
+order by FullName
+offset (((@I_PageNo * @I_PageSize)- @I_PageSize)) ROWS
+FETCH NEXT @I_PageSize ROWS ONLY
+END
+GO
+
+--------spGetGatividhiMasterList--------
+
+ALTER PROCEDURE [dbo].[spGetGatividhiMasterList]
+	@I_PraantID INT=NULL,
+	@I_IsActive BIT=NULL
+AS
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+    select * 
+	from GatividhiMaster
+	where (IsActive=@I_IsActive OR @I_IsActive IS NULL)
+            AND (PraantID=@I_PraantID OR @I_PraantID IS NULL)
+END
+GO
+
+--------spGetAayaamMasterList--------
+
+ALTER PROCEDURE [dbo].[spGetAayaamMasterList]
+	@I_PraantID INT=NULL,
+	@I_IsActive BIT=NULL
+AS
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+    select * 
+	from AayaamMaster
+	where (IsActive=@I_IsActive OR @I_IsActive IS NULL)
+            AND (PraantID=@I_PraantID OR @I_PraantID IS NULL)
+END
+GO
+
+--------spGetSanghaPreritSansthaList--------
+
+ALTER PROCEDURE [dbo].[spGetSanghaPreritSansthaList]
+	@I_PraantID INT=NULL,
+	@I_IsActive BIT=NULL
+AS
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+		
+    select * 
+	from SanghaPreritSansthaa
+	where (IsActive=@I_IsActive OR @I_IsActive IS NULL)
+            AND (PraantID=@I_PraantID OR @I_PraantID IS NULL)
+END
+GO
+
+--------spGetSwayamsevakDetailsForPortal--------
+
+ALTER PROCEDURE [dbo].[spGetSwayamsevakDetailsForPortal]
+	@iUserID INT
+	,@iSwayamsevakID INT=NULL
+AS
+BEGIN
+	
+	SET NOCOUNT ON;
+
+	DECLARE @PraantID INT, @Marathi INT, @Hindi INT, @PrefLangID INT
+	SELECT @PraantID=PraantID FROM UserMaster WITH(NOLOCK) --@PrefLangID=PreferredLanguageID
+	WHERE UserID=@iUserID;
+	SET @Marathi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Marathi');
+	SET @Hindi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Hindi');
+
+	SELECT DISTINCT 
+		/* Basic INfo */
+		SwayamsevakMaster.SwayamsevakID
+		,SwayamsevakMaster.PraantID
+		,SwayamsevakMaster.FullName
+		,SwayamsevakMaster.MobileNumber
+		,SwayamsevakMaster.Email
+		,SwayamsevakMaster.LinkedGeoUnitID
+		,(CASE WHEN @PrefLangID=@Marathi THEN LinkedGeo.GeoUnitNameMarathi
+			WHEN @PrefLangID=@Hindi THEN LinkedGeo.GeoUnitNameHindi
+			ELSE LinkedGeo.GeoUnitName END) AS LinkedGeoUnitName
+		,LinkedGeo.ParentBhaagID as GeoUnitBhaagID
+		,LinkedGeo.ParentNagarID as GeoUnitNagarID
+		,LinkedGeo.ParentMandalID as GeoUnitMandalID
+		,LinkedGeo.LevelID as GeoUnitLevelID
+		,SwayamsevakMaster.LinkedShaakhaaID
+		,(CASE WHEN @PrefLangID=@Marathi THEN LinkedShaakhaa.GeoUnitNameMarathi
+			WHEN @PrefLangID=@Hindi THEN LinkedShaakhaa.GeoUnitNameHindi
+			ELSE LinkedShaakhaa.GeoUnitName END) AS LinkedShaakhaaName
+		,LinkedShaakhaa.ParentBhaagID as ShaakhaaBhaagID
+		,LinkedShaakhaa.ParentNagarID as ShaakhaaNagarID
+		,LinkedShaakhaa.ParentMandalID as ShaakhaaMandalID
+		,LinkedShaakhaa.ParentGraamID as ShaakhaaGraamID
+		,LinkedShaakhaa.ParentVastiID as ShaakhaaVastiID
+		,SwayamsevakMaster.PreferredLanguageID
+		,(CASE WHEN @PrefLangID=@Marathi THEN PrefLanguage.CodeForDisplayMarathi
+			WHEN @PrefLangID=@Hindi THEN PrefLanguage.CodeForDisplayHindi
+			ELSE PrefLanguage.CodeForDisplay END) AS PreferredLanguageCode
+		,SwayamsevakMaster.CanUseApp
+
+		/* Other Info */
+		,SwayamsevakOtherInfo.SwayamsevakOtherInfoID
+		,SwayamsevakOtherInfo.BloodGroupID
+		,(CASE WHEN @PrefLangID=@Marathi THEN BloodGroup.CodeForDisplayMarathi
+			WHEN @PrefLangID=@Hindi THEN BloodGroup.CodeForDisplayHindi
+			ELSE BloodGroup.CodeForDisplay END) AS BloodGroupCode
+		,SwayamsevakOtherInfo.MotherTongueID
+		,SwayamsevakOtherInfo.MotherTongueCode
+		,SwayamsevakOtherInfo.BirthDate
+		,SwayamsevakOtherInfo.SanghaPraveshYear
+		,SwayamsevakOtherInfo.FacebookUsage
+		,SwayamsevakOtherInfo.TwitterUsage
+		,SwayamsevakOtherInfo.InstagramUsage
+		,SwayamsevakOtherInfo.KooUsage
+		,SwayamsevakOtherInfo.IsPratidnyit
+		,SwayamsevakOtherInfo.PratidnyaYear
+		,SwayamsevakOtherInfo.IsGanaveshComplete
+		,SwayamsevakOtherInfo.HasCap
+		,SwayamsevakOtherInfo.HasShirt
+		,SwayamsevakOtherInfo.HasPant
+		,SwayamsevakOtherInfo.HasBelt
+		,SwayamsevakOtherInfo.HasShoes
+		,SwayamsevakOtherInfo.HasSocks
+		,SwayamsevakOtherInfo.HasDanda
+
+		,SwayamsevakOtherInfo.HasShaakhaaSanchaalanExperience
+		,SwayamsevakOtherInfo.HasBaalShaakhaaExperience
+		,SwayamsevakOtherInfo.HasTarunVidyaarthiShaakhaaExperience
+		,SwayamsevakOtherInfo.HasTarunVyavasaayeeShaakhaaExperience
+		,SwayamsevakOtherInfo.HasProudhaVyavasaayeeShaakhaaExperience
+		,SwayamsevakOtherInfo.ShaakhaaExperienceYearID
+		,Experience.CodeForDisplay AS ShaakhaaExperienceYearCode
+		,SwayamsevakOtherInfo.HasShaakhaaOpeningExperience
+		,SwayamsevakOtherInfo.HasBaalShaakhaaOpeningExperience
+		,SwayamsevakOtherInfo.HasTarunVidyaarthiShaakhaaOpeningExperience
+		,SwayamsevakOtherInfo.HasTarunVyavasaayeeShaakhaaOpeningExperience
+		,SwayamsevakOtherInfo.HasProudhaVyavasaayeeShaakhaaOpeningExperience
+
+		,SwayamsevakOtherInfo.Has2WVehicle
+		,SwayamsevakOtherInfo.Has3WVehicle
+		,SwayamsevakOtherInfo.Has4WVehicle
+		,SwayamsevakOtherInfo.HasVehicleDriver
+		,SwayamsevakOtherInfo.AreaOfInterestIDs
+		,SwayamsevakOtherInfo.AreaOfExpertiseIDs
+		,SwayamsevakOtherInfo.SecondaryMobileNumber
+		,SwayamsevakOtherInfo.OfficePhoneNumber
+		,SwayamsevakOtherInfo.HomePhoneNumber
+		,SwayamsevakOtherInfo.WhatsAppNumber
+		,SwayamsevakOtherInfo.SecondaryEmail
+		,SwayamsevakOtherInfo.FacebookPage
+		,SwayamsevakOtherInfo.TwitterHandle
+		,SwayamsevakOtherInfo.InstagramHandle
+		,SwayamsevakOtherInfo.KooHandle
+
+		,SwayamsevakOtherInfo.MaxDaayitva
+		,SwayamsevakOtherInfo.HasBeenVistaarak
+		,SwayamsevakOtherInfo.HasBeenPrachaarak
+		,SwayamsevakOtherInfo.VistaarakWeekCount
+		,SwayamsevakOtherInfo.VistaarakMonthCount
+		,SwayamsevakOtherInfo.VistaarakYearCount
+		,SwayamsevakOtherInfo.PrachaarakYearCount
+
+		/* Address */
+		,AddressMaster.AddressID
+		,AddressMaster.CurrentAddressLine1
+		,AddressMaster.CurrentAddressLine2
+		,AddressMaster.CurrentGraamName
+		,AddressMaster.CurrentPostOffice
+		,AddressMaster.CurrentDistrictID
+		,(CASE WHEN @PrefLangID=@Marathi THEN CurrentDistrict.DistrictNameMarathi
+			WHEN @PrefLangID=@Hindi THEN CurrentDistrict.DistrictNameHindi
+			ELSE CurrentDistrict.DistrictName END) AS CurrentDistrictName
+		,AddressMaster.CurrentPinCode
+		,AddressMaster.CurrentStateID
+		,(CASE WHEN @PrefLangID=@Marathi THEN CurrentState.StateNameMarathi
+			WHEN @PrefLangID=@Hindi THEN CurrentState.StateNameHindi
+			ELSE CurrentState.StateName END) AS CurrentStateName
+		,AddressMaster.PermanentAddressLine1
+		,AddressMaster.PermanentAddressLine2
+		,AddressMaster.PermanentGraamName
+		,AddressMaster.PermanentPostOffice
+		,AddressMaster.PermanentDistrictID
+		,(CASE WHEN @PrefLangID=@Marathi THEN PermanentDistrict.DistrictNameMarathi
+			WHEN @PrefLangID=@Hindi THEN PermanentDistrict.DistrictNameHindi
+			ELSE PermanentDistrict.DistrictName END) AS PermanentDistrictName
+		,AddressMaster.PermanentPinCode
+		,AddressMaster.PermanentStateID
+		,(CASE WHEN @PrefLangID=@Marathi THEN PermanentState.StateNameMarathi
+			WHEN @PrefLangID=@Hindi THEN PermanentState.StateNameHindi
+			ELSE PermanentState.StateName END) AS PermanentStateName
+
+		/* Sangha Shikshan */
+		,SwayamsevakSanghaShikshan.SwayamsevakSanghaShikshanID
+		,SwayamsevakSanghaShikshan.PraathamikYear
+		,SwayamsevakSanghaShikshan.PrathamVarshaYear
+		,SwayamsevakSanghaShikshan.DwitiyaVarshaYear
+		,SwayamsevakSanghaShikshan.TrutiyaVarshaYear
+		,SwayamsevakSanghaShikshan.YearsAsPraathamikShikshak
+		,SwayamsevakSanghaShikshan.YearsAsPrathamVarshaShikshak
+		,SwayamsevakSanghaShikshan.YearsAsDwitiyaVarshaShikshak
+		,SwayamsevakSanghaShikshan.YearsAsTrutiyaVarshaShikshak
+
+		/* Occupation */
+		,SwayamsevakOccupation.SwayamsevakOccupationID
+		,SwayamsevakOccupation.OccupationCategoryID
+		,OccupationCategory.CodeForDisplay AS OccupationCategoryCode
+		,SwayamsevakOccupation.EducationUniversityID
+		,SwayamsevakOccupation.EducationUniversityName
+		,SwayamsevakOccupation.EducationInstitutionID
+		,SwayamsevakOccupation.EducationInstitutionName
+		,SwayamsevakOccupation.EducationProgramID
+		,SwayamsevakOccupation.EducationProgramName
+		/*,EducationProgram.CodeForDisplay AS EducationProgramName*/
+		,SwayamsevakOccupation.EducationStandardID
+		,SwayamsevakOccupation.EducationStandardName
+		,SwayamsevakOccupation.EducationCourseID
+		,SwayamsevakOccupation.EducationCourseName
+
+		/*,EducationStandard.CodeForDisplay AS EducationStandardCode*/
+		,SwayamsevakOccupation.EducationExpectedCompletionYear
+		,SwayamsevakOccupation.SchoolJuniorCollegeName
+		,SwayamsevakOccupation.JuniorCollegeProgramName
+		,SwayamsevakOccupation.GovernmentDepartment
+		,SwayamsevakOccupation.Designation
+		,SwayamsevakOccupation.OfficeLocation
+		,SwayamsevakOccupation.WeeklyOffDayIDs
+		,SwayamsevakOccupation.WeeklyOffCycleID
+		,SwayamsevakOccupation.IsShiftDuty
+		,SwayamsevakOccupation.OfficeTimingFrom
+		,SwayamsevakOccupation.OfficeTimingTo
+		,SwayamsevakOccupation.IndustryVertical
+		,SwayamsevakOccupation.OrganizationName
+		,SwayamsevakOccupation.OrganizationAtRetirement
+		,SwayamsevakOccupation.DesignationAtRetirement
+		,SwayamsevakOccupation.DepartmentAtRetirement
+		,SwayamsevakOccupation.Education
+
+		/* Current Daayitva */
+		,SwayamsevakDaayitva.SwayamsevakDaayitvaID
+		,SwayamsevakDaayitva.DaayitvaID
+		,(CASE WHEN @PrefLangID=@Marathi THEN DaayitvaMaster.DaayitvaNameMarathi
+			WHEN @PrefLangID=@Hindi THEN DaayitvaMaster.DaayitvaNameHindi
+			ELSE DaayitvaMaster.DaayitvaNameEnglish END) AS DaayitvaName
+		,DaayitvaMaster.DaayitvaForID
+		,SwayamsevakDaayitva.LevelID
+		,(CASE WHEN @PrefLangID=@Marathi THEN LevelMaster.LevelMarathi
+			WHEN @PrefLangID=@Hindi THEN LevelMaster.LevelHindi
+			ELSE LevelMaster.LevelEnglish END) AS LevelName
+		,SwayamsevakDaayitva.DaayitvaGeoUnitID
+		,(CASE WHEN @PrefLangID=@Marathi THEN GeoUnitMaster.GeoUnitNameMarathi
+			WHEN @PrefLangID=@Hindi THEN GeoUnitMaster.GeoUnitNameHindi
+			ELSE GeoUnitMaster.GeoUnitName END) AS DaayitvaGeoUnitName
+		,GeoUnitMaster.ParentBhaagID as DaayitvaBhaagID
+		,GeoUnitMaster.ParentNagarID as DaayitvaNagarID
+		,GeoUnitMaster.ParentMandalID as DaayitvaMandalID
+		,GeoUnitMaster.ParentGraamID as DaayitvaGraamID
+		,GeoUnitMaster.ParentVastiID as DaayitvaVastiID
+		,SwayamsevakDaayitva.GatividhiID
+		,(CASE WHEN @PrefLangID=@Marathi THEN GatividhiMaster.GatividhiNameMarathi
+			WHEN @PrefLangID=@Hindi THEN GatividhiMaster.GatividhiNameHindi
+			ELSE GatividhiMaster.GatividhiNameEnglish END) AS GatividhiName
+		,SwayamsevakDaayitva.AayaamID
+		,(CASE WHEN @PrefLangID=@Marathi THEN AayaamMaster.AayaamNameMarathi
+			WHEN @PrefLangID=@Hindi THEN AayaamMaster.AayaamNameHindi
+			ELSE AayaamMaster.AayaamNameEnglish END) AS AayaamName
+		,SwayamsevakDaayitva.StartYear
+		,SwayamsevakDaayitva.IsCurrent
+
+	FROM SwayamsevakMaster WITH(NOLOCK)
+	LEFT JOIN SwayamsevakOtherInfo WITH(NOLOCK) ON SwayamsevakOtherInfo.SwayamsevakID=SwayamsevakMaster.SwayamsevakID AND SwayamsevakOtherInfo.IsActive=1
+	LEFT JOIN AddressMaster WITH(NOLOCK) ON AddressMaster.SwayamsevakID=SwayamsevakMaster.SwayamsevakID AND AddressMaster.IsActive=1
+	LEFT JOIN SwayamsevakSanghaShikshan WITH(NOLOCK) ON SwayamsevakSanghaShikshan.SwayamsevakID=SwayamsevakMaster.SwayamsevakID AND SwayamsevakSanghaShikshan.IsActive=1
+	LEFT JOIN SwayamsevakOccupation WITH(NOLOCK) ON SwayamsevakOccupation.SwayamsevakID=SwayamsevakMaster.SwayamsevakID AND SwayamsevakOccupation.IsActive=1
+	LEFT JOIN SwayamsevakDaayitva WITH(NOLOCK) ON SwayamsevakDaayitva.SwayamsevakID=SwayamsevakMaster.SwayamsevakID AND SwayamsevakDaayitva.IsCurrent=1
+		AND SwayamsevakDaayitva.IsActive=1
+	LEFT JOIN DaayitvaMaster WITH(NOLOCK) ON DaayitvaMaster.DaayitvaID=SwayamsevakDaayitva.DaayitvaID AND DaayitvaMaster.IsActive=1
+	LEFT JOIN LevelMaster WITH(NOLOCK) ON LevelMaster.LevelID=SwayamsevakDaayitva.LevelID AND LevelMaster.IsActive=1
+	LEFT JOIN GeoUnitMaster WITH(NOLOCK) ON GeoUnitMaster.GeoUnitID=SwayamsevakDaayitva.DaayitvaGeoUnitID
+	LEFT JOIN GatividhiMaster WITH(NOLOCK) ON GatividhiMaster.GatividhiID=SwayamsevakDaayitva.GatividhiID AND GatividhiMaster.IsActive=1
+	LEFT JOIN AayaamMaster WITH(NOLOCK) ON AayaamMaster.AayaamID=SwayamsevakDaayitva.AayaamID AND AayaamMaster.IsActive=1
+	LEFT JOIN StateMaster CurrentState WITH(NOLOCK) ON CurrentState.StateID=AddressMaster.CurrentStateID AND CurrentState.IsActive=1
+	LEFT JOIN StateMaster PermanentState WITH(NOLOCK) ON PermanentState.StateID=AddressMaster.PermanentStateID AND PermanentState.IsActive=1
+	LEFT JOIN DistrictMaster CurrentDistrict WITH(NOLOCK) ON CurrentDistrict.DistrictID=AddressMaster.CurrentDistrictID AND CurrentDistrict.IsActive=1
+	LEFT JOIN DistrictMaster PermanentDistrict WITH(NOLOCK) ON PermanentDistrict.DistrictID=AddressMaster.PermanentDistrictID AND PermanentDistrict.IsActive=1
+
+	LEFT JOIN GeoUnitMaster LinkedGeo WITH(NOLOCK) ON LinkedGeo.GeoUnitID=SwayamsevakMaster.LinkedGeoUnitID
+	LEFT JOIN GeoUnitMaster LinkedShaakhaa WITH(NOLOCK) ON LinkedShaakhaa.GeoUnitID=SwayamsevakMaster.LinkedShaakhaaID
+	LEFT JOIN StaticMaster PrefLanguage WITH(NOLOCK) ON PrefLanguage.StaticID=SwayamsevakMaster.PreferredLanguageID
+	LEFT JOIN StaticMaster BloodGroup WITH(NOLOCK) ON BloodGroup.StaticID=SwayamsevakOtherInfo.BloodGroupID
+	LEFT JOIN StaticMaster Experience WITH(NOLOCK) ON Experience.StaticID=SwayamsevakOtherInfo.ShaakhaaExperienceYearID
+	LEFT JOIN StaticMaster OccupationCategory WITH(NOLOCK) ON OccupationCategory.StaticID=SwayamsevakOccupation.OccupationCategoryID
+	/*LEFT JOIN StaticMaster EducationStandard WITH(NOLOCK) ON EducationStandard.StaticID=SwayamsevakOccupation.EducationStandardID*/
+	/*LEFT JOIN StaticMaster EducationProgram WITH(NOLOCK) ON EducationProgram.StaticID=SwayamsevakOccupation.EducationProgramID*/
+
+	WHERE SwayamsevakMaster.SwayamsevakID=@iSwayamsevakID;
 END
 GO
 

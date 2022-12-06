@@ -62,10 +62,11 @@ namespace DAL
                 cmd.Parameters.AddWithValue("@iMobileNumber", swayamsevak.MobileNumber);
                 cmd.Parameters.AddWithValue("@iEmail", swayamsevak.EmailID);
                 cmd.Parameters.AddWithValue("@iLinkedGeoUnitID", swayamsevak.LinkedGeoUnitID);
-                if (swayamsevak.LinkedShaakhaaID != 0)
-                {
-                    cmd.Parameters.AddWithValue("@iLinkedShaakhaaID", swayamsevak.LinkedShaakhaaID);
-                }
+                cmd.Parameters.AddWithValue("@iLinkedShaakhaaID", swayamsevak.LinkedShaakhaaID);
+                //if (swayamsevak.LinkedShaakhaaID != 0)
+                //{
+                //    cmd.Parameters.AddWithValue("@iLinkedShaakhaaID", swayamsevak.LinkedShaakhaaID);
+                //}
                 cmd.Parameters.AddWithValue("@iCanUseApp", swayamsevak.CanUseApp == true ? 1 : 0);
                 cmd.Parameters.AddWithValue("@iModifiedBy", UserID);
                 cmd.Parameters.AddWithValue("@oSwayamsevakID", 0);
@@ -76,10 +77,11 @@ namespace DAL
 
                 if (NewSwayamsevakID != -12)
                 {
+                    swayamsevak.SwayamsevakID = NewSwayamsevakID;
                     SaveSwayamsevakDaayitva(swayamsevak, con, UserID);
                 }
 
-                con.Close();
+                //con.Close();
             }
 
             return NewSwayamsevakID;
@@ -89,6 +91,10 @@ namespace DAL
         {
             foreach (SwayamsevakDaayitva daayitva in swayamsevak.lstSwayamsevakDaayitva)
             {
+                if (daayitva.DaayitvaForID == 0)
+                {
+                    return;
+                }
                 SqlCommand cmd = new SqlCommand();
                 cmd.CommandText = "spSaveSwayamsevakDaayitva";
                 cmd.CommandTimeout = 0;
@@ -97,44 +103,20 @@ namespace DAL
 
                 cmd.Parameters.AddWithValue("@iSwayamsevakID", swayamsevak.SwayamsevakID);
                 cmd.Parameters.AddWithValue("@iDaayitvaForID", daayitva.DaayitvaForID);
-                if (daayitva.LevelID != 0)
-                {
-                    cmd.Parameters.AddWithValue("@iLevelID", daayitva.LevelID);
-                }
-                if (daayitva.DaayitvaGeoUnitID != 0)
-                {
-                    cmd.Parameters.AddWithValue("@iDaayitvaGeoUnitID", daayitva.DaayitvaGeoUnitID);
-                }
-                if (daayitva.DaayitvaID != 0)
-                {
-                    cmd.Parameters.AddWithValue("@iDaayitvaID", daayitva.DaayitvaID);
-                }
-                cmd.Parameters.AddWithValue("@iStartYear", daayitva.StartYear);
-                if (daayitva.EndYear != 0)
-                {
-                    cmd.Parameters.AddWithValue("@iEndYear", daayitva.EndYear);
-                }
-                if (daayitva.GatividhiID != 0)
-                {
-                    cmd.Parameters.AddWithValue("@iGatividhiID", daayitva.GatividhiID);
-                }
-                if (daayitva.AayaamID != 0)
-                {
-                    cmd.Parameters.AddWithValue("@iAayaamID", daayitva.AayaamID);
-                }
-                if (daayitva.SanghaPreritSansthaaID != 0)
-                {
-                    cmd.Parameters.AddWithValue("@iSanghaPreritSansthaaID", daayitva.SanghaPreritSansthaaID);
-                }
+                cmd.Parameters.AddWithValue("@iLevelID", daayitva.LevelID == 0 ? null : daayitva.LevelID);
+                cmd.Parameters.AddWithValue("@iDaayitvaGeoUnitID", daayitva.DaayitvaGeoUnitID == 0 ? null : daayitva.DaayitvaGeoUnitID);
+                cmd.Parameters.AddWithValue("@iDaayitvaID", daayitva.DaayitvaID == 0 ? null : daayitva.DaayitvaID);
+                cmd.Parameters.AddWithValue("@iStartYear", daayitva.StartYear == 0 ? null : daayitva.StartYear);
+                cmd.Parameters.AddWithValue("@iEndYear", daayitva.EndYear == 0 ? null : daayitva.EndYear);
+                cmd.Parameters.AddWithValue("@iGatividhiID", daayitva.GatividhiID == 0 ? null : daayitva.GatividhiID);
+                cmd.Parameters.AddWithValue("@iAayaamID", daayitva.AayaamID == 0 ? null : daayitva.AayaamID);
+                cmd.Parameters.AddWithValue("@iSanghaPreritSansthaaID", daayitva.SanghaPreritSansthaaID == 0 ? null : daayitva.SanghaPreritSansthaaID);
                 cmd.Parameters.AddWithValue("@iSocialOrganizationName", daayitva.SocialOrganizationName);
                 cmd.Parameters.AddWithValue("@iOtherDesignation", daayitva.OtherDesignation);
                 cmd.Parameters.AddWithValue("@iOtherRemark", daayitva.OtherRemark);
                 cmd.Parameters.AddWithValue("@iIsCurrent", daayitva.IsCurrent == true ? 1 : 0);
                 cmd.Parameters.AddWithValue("@iAreaOfOperationIDs", daayitva.AreaOfOperationIDs);
-                if (daayitva.MainAreaOfOperationID != 0)
-                {
-                    cmd.Parameters.AddWithValue("@iMainAreaOfOperationID", daayitva.MainAreaOfOperationID);
-                }
+                cmd.Parameters.AddWithValue("@iMainAreaOfOperationID", daayitva.MainAreaOfOperationID == 0 ? null : daayitva.MainAreaOfOperationID);
                 cmd.Parameters.AddWithValue("@iModifiedBy", UserID);
                 cmd.Parameters.AddWithValue("@oSwayamsevakID", 0);
                 cmd.Parameters["@oSwayamsevakID"].Direction = ParameterDirection.Output;
