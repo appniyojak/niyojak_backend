@@ -132,6 +132,12 @@
   <data name="AddNew" xml:space="preserve">
     <value>नवीन जोडा</value>
   </data>
+  <data name="AddressLine1" xml:space="preserve">
+    <value>पत्ता ओळ १</value>
+  </data>
+  <data name="AddressLine2" xml:space="preserve">
+    <value>पत्ता ओळ २</value>
+  </data>
   <data name="AddRole" xml:space="preserve">
     <value>भूमिका जोडा</value>
   </data>
@@ -143,6 +149,12 @@
   </data>
   <data name="AreaOfOperations" xml:space="preserve">
     <value>समूह</value>
+  </data>
+  <data name="AreasOfExpertise" xml:space="preserve">
+    <value>कौशल्याचे विषय</value>
+  </data>
+  <data name="AreasOfInterest" xml:space="preserve">
+    <value>आवडीचे विषय</value>
   </data>
   <data name="Assigned" xml:space="preserve">
     <value>नियुक्त केले</value>
@@ -159,6 +171,12 @@
   <data name="Bhaag/Jilha" xml:space="preserve">
     <value>भाग/जिल्हा</value>
   </data>
+  <data name="BirthDate" xml:space="preserve">
+    <value>जन्म तारीख</value>
+  </data>
+  <data name="BloodGroup" xml:space="preserve">
+    <value>रक्तगट</value>
+  </data>
   <data name="Cancel" xml:space="preserve">
     <value>रद्द करा</value>
   </data>
@@ -170,6 +188,9 @@
   </data>
   <data name="Culture" xml:space="preserve">
     <value>भाषा</value>
+  </data>
+  <data name="CurrentAddress" xml:space="preserve">
+    <value>सध्याचा पत्ता</value>
   </data>
   <data name="Daayitva" xml:space="preserve">
     <value>दायित्वा</value>
@@ -198,11 +219,17 @@
   <data name="Details" xml:space="preserve">
     <value>तपशील</value>
   </data>
+  <data name="District" xml:space="preserve">
+    <value>जिल्हा</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>सुधारणे</value>
   </data>
   <data name="EditEnabled" xml:space="preserve">
     <value>सुधारणे सक्षम केले</value>
+  </data>
+  <data name="EditOtherInfo" xml:space="preserve">
+    <value>अन्य माहिती जोडा / संपादित करा</value>
   </data>
   <data name="EditSwayamsevak" xml:space="preserve">
     <value>स्वयंसेवकात सुधारणा करा</value>
@@ -216,8 +243,17 @@
   <data name="ExportEnabled" xml:space="preserve">
     <value>निर्यात सक्षम केले</value>
   </data>
+  <data name="FacebookPage" xml:space="preserve">
+    <value>फेसबूक पेज</value>
+  </data>
+  <data name="FacebookUsage" xml:space="preserve">
+    <value>फेसबूक वापर</value>
+  </data>
   <data name="FullName" xml:space="preserve">
     <value>पूर्ण नाव</value>
+  </data>
+  <data name="GanveshDetails" xml:space="preserve">
+    <value>गणवेश तपशील</value>
   </data>
   <data name="Gatividhi" xml:space="preserve">
     <value>गतिविधी</value>
@@ -228,8 +264,53 @@
   <data name="Graam" xml:space="preserve">
     <value>ग्राम</value>
   </data>
+  <data name="Graam/City" xml:space="preserve">
+    <value>गाव / शहर</value>
+  </data>
+  <data name="Has2Wheeler" xml:space="preserve">
+    <value>दुचाकी आहे?</value>
+  </data>
+  <data name="Has3Wheeler" xml:space="preserve">
+    <value>तीन चाकी आहे?</value>
+  </data>
+  <data name="Has4Wheeler" xml:space="preserve">
+    <value>चार चाकी आहे?</value>
+  </data>
+  <data name="HasBelt" xml:space="preserve">
+    <value>बेल्ट आहे?</value>
+  </data>
+  <data name="HasCap" xml:space="preserve">
+    <value>टोपी आहे?</value>
+  </data>
+  <data name="HasDanda" xml:space="preserve">
+    <value>दंड आहे?</value>
+  </data>
+  <data name="HasPant" xml:space="preserve">
+    <value>पॅंट आहे?</value>
+  </data>
+  <data name="HasShaakhaaSanchalanExp" xml:space="preserve">
+    <value>शाखा संचालनाचा अनुभव आहे का?</value>
+  </data>
+  <data name="HasShirt" xml:space="preserve">
+    <value>शर्ट आहे?</value>
+  </data>
+  <data name="HasShoes" xml:space="preserve">
+    <value>बूट आहे?</value>
+  </data>
+  <data name="HasSocks" xml:space="preserve">
+    <value>सॉक्स आहे?</value>
+  </data>
+  <data name="HasVehicleDriver" xml:space="preserve">
+    <value>वाहन चालक आहे?</value>
+  </data>
   <data name="Hierarchy" xml:space="preserve">
     <value>पदानुक्रम</value>
+  </data>
+  <data name="InstagramHandle" xml:space="preserve">
+    <value>इनस्टाग्राम हॅंडल</value>
+  </data>
+  <data name="InstagramUsage" xml:space="preserve">
+    <value>इनस्टाग्राम वापर</value>
   </data>
   <data name="IsActive" xml:space="preserve">
     <value>सक्रिय आहे</value>
@@ -243,8 +324,17 @@
   <data name="IsLocked" xml:space="preserve">
     <value>कुलूपबंद आहे</value>
   </data>
+  <data name="IsPratidnyit" xml:space="preserve">
+    <value>प्रतिज्ञीत आहे का?</value>
+  </data>
   <data name="IsPravaasiDaayitva" xml:space="preserve">
     <value>प्रवासी दायित्वा आहे</value>
+  </data>
+  <data name="KooHandle" xml:space="preserve">
+    <value>कू हॅंडल</value>
+  </data>
+  <data name="KooUsage" xml:space="preserve">
+    <value>कू वापर</value>
   </data>
   <data name="LevelName" xml:space="preserve">
     <value>स्तर नाव</value>
@@ -267,6 +357,9 @@
   <data name="Module" xml:space="preserve">
     <value>मॉड्यूल</value>
   </data>
+  <data name="MotherTongue" xml:space="preserve">
+    <value>मातृभाषा</value>
+  </data>
   <data name="Nagar/Taluka" xml:space="preserve">
     <value>नगर/तालुका</value>
   </data>
@@ -275,6 +368,18 @@
   </data>
   <data name="NiwasSthan" xml:space="preserve">
     <value>निवास स्थान</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>क्रमांक</value>
+  </data>
+  <data name="OtherContactDetails" xml:space="preserve">
+    <value>अन्य संपर्क तपशील</value>
+  </data>
+  <data name="OtherInfo" xml:space="preserve">
+    <value>अन्य माहिती</value>
+  </data>
+  <data name="OtherPhoneNumbers" xml:space="preserve">
+    <value>अन्य संपर्क क्र.</value>
   </data>
   <data name="OtherSocialOrgName" xml:space="preserve">
     <value>संघटना/संस्थेचे नाव</value>
@@ -291,11 +396,26 @@
   <data name="PasswordExpiryDayCount" xml:space="preserve">
     <value>संकेतशब्द कालावधी समाप्ती दिवस संख्या</value>
   </data>
+  <data name="PermanentAddress" xml:space="preserve">
+    <value>कायमचा पत्ता</value>
+  </data>
+  <data name="Pincode" xml:space="preserve">
+    <value>पिनकोड</value>
+  </data>
+  <data name="PostOffice" xml:space="preserve">
+    <value>टपाल</value>
+  </data>
   <data name="Praant" xml:space="preserve">
     <value>प्रांत</value>
   </data>
   <data name="PraantName" xml:space="preserve">
     <value>प्रांत नाव</value>
+  </data>
+  <data name="PratidnyaDetails" xml:space="preserve">
+    <value>प्रतिज्ञा तपशील</value>
+  </data>
+  <data name="PratidnyaYear" xml:space="preserve">
+    <value>प्रतिज्ञा वर्ष</value>
   </data>
   <data name="PrintEnabled" xml:space="preserve">
     <value>प्रिंट सक्षम केले</value>
@@ -312,6 +432,12 @@
   <data name="Roles" xml:space="preserve">
     <value>भूमिका</value>
   </data>
+  <data name="SameAsCurrentAddress" xml:space="preserve">
+    <value>सध्याच्या पत्त्याप्रमाणेच?</value>
+  </data>
+  <data name="SanghaPraveshYear" xml:space="preserve">
+    <value>संघ प्रवेश वर्ष</value>
+  </data>
   <data name="SanghaPreritSanstha" xml:space="preserve">
     <value>संघप्रेरित संगठन/संस्था</value>
   </data>
@@ -321,14 +447,35 @@
   <data name="Search" xml:space="preserve">
     <value>शोधा</value>
   </data>
+  <data name="SecondaryEmail" xml:space="preserve">
+    <value>द्वितीय ईमेल</value>
+  </data>
   <data name="ShaakhaaName" xml:space="preserve">
     <value>शाखेचे नाव</value>
+  </data>
+  <data name="ShaakhaaSanchalanExp" xml:space="preserve">
+    <value>शाखा संचालनाचा अनुभव</value>
   </data>
   <data name="Shahar" xml:space="preserve">
     <value>शहर</value>
   </data>
+  <data name="SocialMedia" xml:space="preserve">
+    <value>सोशल मीडिया</value>
+  </data>
   <data name="StartYear" xml:space="preserve">
     <value>केव्हा पासून</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>राज्य</value>
+  </data>
+  <data name="TwitterHandle" xml:space="preserve">
+    <value>ट्वीटर हॅंडल</value>
+  </data>
+  <data name="TwitterUsage" xml:space="preserve">
+    <value>ट्वीटर वापर</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>प्रकार</value>
   </data>
   <data name="UniquePasswordCount" xml:space="preserve">
     <value>अनन्य पासवर्ड संख्या</value>
@@ -341,6 +488,9 @@
   </data>
   <data name="Vasti" xml:space="preserve">
     <value>वस्ती</value>
+  </data>
+  <data name="VehicleDetails" xml:space="preserve">
+    <value>वाहन तपशील</value>
   </data>
   <data name="Vibhaag" xml:space="preserve">
     <value>विभाग</value>

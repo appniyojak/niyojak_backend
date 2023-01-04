@@ -228,19 +228,33 @@ fieldset {
     margin-bottom: 10px;
 }
 
-legend {
-    width: auto;
-    margin: 0;
-    padding: 5px;
-    font-style: italic;
-    text-align: left;
-    font-size: 14px;
-    color: black;
-    font-weight: bold;
-    background-color: #FFF;
-    border: 0;
-    border-radius: 5px;
-}
+    /*fieldset.collapsible {
+        overflow: hidden;
+    }
+
+    fieldset.collapsible, .close {
+        height:10px;
+    }
+
+    fieldset.collapsible, .open {
+        height: auto;
+    }
+*/
+
+
+        legend {
+            width: auto;
+            margin: 0;
+            padding: 5px;
+            font-style: italic;
+            text-align: left;
+            font-size: 14px;
+            color: black;
+            font-weight: bold;
+            background-color: #FFF;
+            border: 0;
+            border-radius: 5px;
+        }
 
 .subTitle {
     font-size: 16px;
@@ -340,9 +354,25 @@ span {
         outline: none;
     }
 
+.form-control:focus {
+    border-color: #9326a6;
+    box-shadow: inset 0px 1px 1px rgba(0,0,0,0.075), 0px 0px 8px rgba(255,204,0,0.6);
+}
+
+.form-control {
+    padding: 5px;
+    height: 28px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
 input[type=checkbox], input[type=radio] {
     margin: 5px !important;
 }
+
+/*select {
+    padding: 0 !important;
+}*/
 
 .defaultBtn {
     color: #ffffff;
@@ -1595,18 +1625,6 @@ div.DDPager {
 .nav > li > a:focus, .nav > li > a:hover {
     color: white;
     background-color: #EEE;
-}
-
-.form-control:focus {
-    border-color: #9326a6;
-    box-shadow: inset 0px 1px 1px rgba(0,0,0,0.075), 0px 0px 8px rgba(255,204,0,0.6);
-}
-
-.form-control {
-    padding: 5px;
-    height: 28px;
-    font-size: 14px;
-    font-weight: 600;
 }
 
 .normalGrid {

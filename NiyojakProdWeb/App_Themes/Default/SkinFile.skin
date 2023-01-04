@@ -67,7 +67,7 @@
 </ajaxToolkit:TabContainer>
 
 
-<asp:TextBox runat="server" Width="70%" CssClass="form-control"></asp:TextBox>
+<asp:TextBox runat="server" CssClass="form-control"></asp:TextBox>
 <asp:TextBox runat="server" SkinID="datepicker" Font-Names="Calibri,Arial" Font-Size="10pt"  Width="99%" height="28px" CssClass="datepicker form-control"></asp:TextBox>
 <asp:TextBox runat="server" SkinID="MultiLine50" Font-Names="Calibri,Arial" Font-Size="10pt" Width="99%" height="50px" CssClass="form-control"></asp:TextBox>
 <asp:TextBox runat="server" SkinID="MultiLine100" Font-Names="Calibri,Arial" Font-Size="10pt" Width="99%" height="100px" CssClass="form-control"></asp:TextBox>
@@ -75,7 +75,7 @@
 <asp:LinkButton runat="server" SkinID="Bookmark"  Font-Size="15px" Font-Names="Trocchi,serif" style="color:#ffd525;"/>
 <asp:LinkButton runat="server" style="color:#003d7a;"/>
 <asp:HyperLink  runat="server" style="color:#ffd525;cursor:pointer"></asp:HyperLink>
-<asp:DropDownList runat="server" CssClass="select2" Width="60%"></asp:DropDownList>
+<asp:DropDownList runat="server" CssClass="select2"></asp:DropDownList>
 <asp:CheckBoxList runat="server" BackColor="White" Font-Names="Caibri,Arial,Verdana" Font-Size="14px"></asp:CheckBoxList>
 <asp:CheckBoxList runat="server" SkinID="CheckBoxList" BackColor="Transparent" Font-Names="Caibri,Arial,Verdana" CssClass="content"></asp:CheckBoxList>
 

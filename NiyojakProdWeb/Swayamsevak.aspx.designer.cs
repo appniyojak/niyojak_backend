@@ -222,6 +222,15 @@ namespace NiyojakProdWeb
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl formTitle;
 
         /// <summary>
+        /// updPanel2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.UpdatePanel updPanel2;
+
+        /// <summary>
         /// ltlFullName control.
         /// </summary>
         /// <remarks>
@@ -274,15 +283,6 @@ namespace NiyojakProdWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtEmailId;
-
-        /// <summary>
-        /// updPanel2 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel updPanel2;
 
         /// <summary>
         /// ltlNiwas control.
@@ -382,15 +382,6 @@ namespace NiyojakProdWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlNiwasGraam;
-
-        /// <summary>
-        /// updPanel3 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel updPanel3;
 
         /// <summary>
         /// ltlShakha control.
@@ -517,15 +508,6 @@ namespace NiyojakProdWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkCanUseApp;
-
-        /// <summary>
-        /// UpdatePanel1 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.UpdatePanel UpdatePanel1;
 
         /// <summary>
         /// ltlDaayitva control.
@@ -904,6 +886,15 @@ namespace NiyojakProdWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkIsCurrent;
+
+        /// <summary>
+        /// btnOtherInfo control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnOtherInfo;
 
         /// <summary>
         /// btnSave control.

@@ -303,7 +303,7 @@ namespace NiyojakProdWeb
                     {
                         //add Praant logo at left corner
                         System.Drawing.Image i = System.Drawing.Image.FromFile(HttpContext.Current.Server.MapPath(bc.UserDetails.LogoFilePath));
-                        ExcelPicture pic = sheet.Drawings.AddPicture("OrganizationLogo", i);
+                        ExcelPicture pic = sheet.Drawings.AddPicture("OrganizationLogo", HttpContext.Current.Server.MapPath(bc.UserDetails.LogoFilePath));
                         pic.SetPosition(0, 0);
                         pic.SetSize(240, 60);
 
@@ -384,7 +384,7 @@ namespace NiyojakProdWeb
                     {
                         ExcelWorksheet sheet = pkg.Workbook.Worksheets.Add(data.Key);
                         System.Drawing.Image i = System.Drawing.Image.FromFile(HttpContext.Current.Server.MapPath(bc.UserDetails.LogoFilePath));
-                        ExcelPicture pic = sheet.Drawings.AddPicture("OrganizationLogo", i);
+                        ExcelPicture pic = sheet.Drawings.AddPicture("OrganizationLogo", HttpContext.Current.Server.MapPath(bc.UserDetails.LogoFilePath));
                         pic.SetPosition(0, 0);
                         pic.SetSize(240, 60);
 

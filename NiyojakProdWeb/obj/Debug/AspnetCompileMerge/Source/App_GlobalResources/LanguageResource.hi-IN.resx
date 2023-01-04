@@ -1,0 +1,354 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Aayaam" xml:space="preserve">
+    <value>आयाम</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>जोड़ें</value>
+  </data>
+  <data name="Add/Edit" xml:space="preserve">
+    <value>जोड़ें / संपादित करें</value>
+  </data>
+  <data name="AddEnabled" xml:space="preserve">
+    <value>जोड़ना सक्रिय</value>
+  </data>
+  <data name="AddNew" xml:space="preserve">
+    <value>नया जोड़ें</value>
+  </data>
+  <data name="AddRole" xml:space="preserve">
+    <value>भूमिका जोड़ें</value>
+  </data>
+  <data name="AddSwayamsevak" xml:space="preserve">
+    <value>स्वयंसेवक जोड़ें</value>
+  </data>
+  <data name="AddUser" xml:space="preserve">
+    <value>उपयोगकर्ता जोड़ें</value>
+  </data>
+  <data name="AreaOfOperations" xml:space="preserve">
+    <value>समूह</value>
+  </data>
+  <data name="Assigned" xml:space="preserve">
+    <value>निरुपित</value>
+  </data>
+  <data name="AssignedPages" xml:space="preserve">
+    <value>निरुपित किया पेज</value>
+  </data>
+  <data name="AvailablePages" xml:space="preserve">
+    <value>उपलब्ध पृष्ठ</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>वापस</value>
+  </data>
+  <data name="Bhaag/Jilha" xml:space="preserve">
+    <value>भाग/जिल्हा</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>रद्द करना</value>
+  </data>
+  <data name="CanUseApp" xml:space="preserve">
+    <value>ऐप का उपयोग कर सकते हैं? </value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>टिप्पणी</value>
+  </data>
+  <data name="Culture" xml:space="preserve">
+    <value>भाषा:</value>
+  </data>
+  <data name="Daayitva" xml:space="preserve">
+    <value>दायित्व</value>
+  </data>
+  <data name="DaayitvaFor" xml:space="preserve">
+    <value>दायित्व के लिये</value>
+  </data>
+  <data name="DaayitvaName" xml:space="preserve">
+    <value>दायित्व का नाम</value>
+  </data>
+  <data name="DateFrom" xml:space="preserve">
+    <value>तारीख से</value>
+  </data>
+  <data name="DateTo" xml:space="preserve">
+    <value>तारीख तक</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>हटाएं</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="Designation" xml:space="preserve">
+    <value>पदनाम</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="EditEnabled" xml:space="preserve">
+    <value>संपादित सक्रिय</value>
+  </data>
+  <data name="EditSwayamsevak" xml:space="preserve">
+    <value>स्वयंसेवक संपादित करें</value>
+  </data>
+  <data name="EmailId" xml:space="preserve">
+    <value>ईमेल</value>
+  </data>
+  <data name="EndYear" xml:space="preserve">
+    <value>वर्ष तक</value>
+  </data>
+  <data name="ExportEnabled" xml:space="preserve">
+    <value>निर्यात सक्रिय</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>पूरा नाम</value>
+  </data>
+  <data name="Gatividhi" xml:space="preserve">
+    <value>गतिविधि</value>
+  </data>
+  <data name="Geo-Levels" xml:space="preserve">
+    <value>भू-स्तर</value>
+  </data>
+  <data name="Graam" xml:space="preserve">
+    <value>ग्राम</value>
+  </data>
+  <data name="Hierarchy" xml:space="preserve">
+    <value>अनुक्रम</value>
+  </data>
+  <data name="IsActive" xml:space="preserve">
+    <value>सक्रिय है</value>
+  </data>
+  <data name="IsBookmarked" xml:space="preserve">
+    <value>अंकित है</value>
+  </data>
+  <data name="IsCurrent" xml:space="preserve">
+    <value>अभी हैं</value>
+  </data>
+  <data name="IsLocked" xml:space="preserve">
+    <value>लॉक किया गया है</value>
+  </data>
+  <data name="IsPravaasiDaayitva" xml:space="preserve">
+    <value>प्रवासी दायित्व हे</value>
+  </data>
+  <data name="LevelName" xml:space="preserve">
+    <value>स्तर का नाम</value>
+  </data>
+  <data name="LinkedShaakhaa" xml:space="preserve">
+    <value>कौनसी शाखा का स्वयंसेवक</value>
+  </data>
+  <data name="Mahanagar" xml:space="preserve">
+    <value>महानगर</value>
+  </data>
+  <data name="Manager" xml:space="preserve">
+    <value>व्यवस्थापक</value>
+  </data>
+  <data name="Mandal" xml:space="preserve">
+    <value>मंडल</value>
+  </data>
+  <data name="MobileNumber" xml:space="preserve">
+    <value>दूरभाष क्र. </value>
+  </data>
+  <data name="Module" xml:space="preserve">
+    <value>मापांक</value>
+  </data>
+  <data name="Nagar/Taluka" xml:space="preserve">
+    <value>नगर/तालुका</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="NiwasSthan" xml:space="preserve">
+    <value>निवास स्थान</value>
+  </data>
+  <data name="OtherSocialOrgName" xml:space="preserve">
+    <value>संघटना/संस्था का नाम</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>पृष्ठ</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>पेज</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>कुंजिका</value>
+  </data>
+  <data name="PasswordExpiryDayCount" xml:space="preserve">
+    <value>पासवर्ड समाप्ति दिवस की गणना</value>
+  </data>
+  <data name="Praant" xml:space="preserve">
+    <value>प्रांत</value>
+  </data>
+  <data name="PraantName" xml:space="preserve">
+    <value>प्रांत नाम</value>
+  </data>
+  <data name="PrintEnabled" xml:space="preserve">
+    <value>छाप सक्रिय</value>
+  </data>
+  <data name="Remarks" xml:space="preserve">
+    <value>अन्य माहिती</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>भूमिका</value>
+  </data>
+  <data name="RoleName" xml:space="preserve">
+    <value>भूमिका का नाम</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>भूमिकाएँ</value>
+  </data>
+  <data name="SanghaPreritSanstha" xml:space="preserve">
+    <value>संघप्रेरित संगठन/संस्था</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>सहेजें</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>खोज</value>
+  </data>
+  <data name="ShaakhaaName" xml:space="preserve">
+    <value>शाखा का नाम</value>
+  </data>
+  <data name="Shahar" xml:space="preserve">
+    <value>शहर</value>
+  </data>
+  <data name="StartYear" xml:space="preserve">
+    <value>वर्ष से</value>
+  </data>
+  <data name="UniquePasswordCount" xml:space="preserve">
+    <value>अद्वितीय पासवर्ड गणना</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>उपयोगकर्ता</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>उपयोगकर्ता नाम</value>
+  </data>
+  <data name="Vasti" xml:space="preserve">
+    <value>बस्ती</value>
+  </data>
+  <data name="Vibhaag" xml:space="preserve">
+    <value>विभाग</value>
+  </data>
+  <data name="View/Edit" xml:space="preserve">
+    <value>देखें / सुधारें</value>
+  </data>
+  <data name="ViewEnabled" xml:space="preserve">
+    <value>देखें सक्रिय</value>
+  </data>
+</root>

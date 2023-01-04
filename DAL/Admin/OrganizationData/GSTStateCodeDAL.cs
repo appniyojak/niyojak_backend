@@ -34,5 +34,29 @@ namespace DAL
                 return dtGSTStateCodes;
             }
         }
+
+        public static DataTable GetDistrict(int PraantID, int? UserID = null, int? StateID = null)
+        {
+            DataTable dtDist = new DataTable();
+
+            using (SqlConnection con = new SqlConnection(Common.ConnectionString))
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandText = "spGetDistrictMaster";
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 0;
+                cmd.Connection = con;
+
+                cmd.Parameters.AddWithValue("@iPraantID", PraantID);
+                cmd.Parameters.AddWithValue("@iUserID", UserID);
+                cmd.Parameters.AddWithValue("@iStateID", StateID);
+
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                da.Fill(dtDist);
+            }
+
+            return dtDist;
+        }
     }
 }

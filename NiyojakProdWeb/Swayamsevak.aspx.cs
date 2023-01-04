@@ -292,7 +292,6 @@ namespace NiyojakProdWeb
             }
         }
 
-
         protected void ddlBhaag_SelectedIndexChanged(object sender, EventArgs e)
         {
             int ParentBhaagID = Convert.ToInt32(ddlBhaag.SelectedValue);
@@ -326,6 +325,14 @@ namespace NiyojakProdWeb
             ddlNiwasMandal.Items.Clear();
             ddlNiwasGraam.Items.Clear();
             ddlNiwasVasti.Items.Clear();
+
+            ddlShakhaBhaag.SelectedValue = ParentBhaagID.ToString();
+            PopulateNagar(ParentBhaagID, ddlShakhaNagar);
+
+            ddlShakhaMandal.Items.Clear();
+            ddlShakhaGraam.Items.Clear();
+            ddlShakhaVasti.Items.Clear();
+            ddlShakhaName.Items.Clear();
         }
 
         protected void ddlNiwasNagar_SelectedIndexChanged(object sender, EventArgs e)
@@ -335,12 +342,38 @@ namespace NiyojakProdWeb
             PopulateVasti(ParentNagarID, ddlNiwasVasti);
 
             ddlNiwasGraam.Items.Clear();
+
+            ddlShakhaNagar.SelectedValue = ParentNagarID.ToString();
+            PopulateMandal(ParentNagarID, ddlShakhaMandal);
+            PopulateVasti(ParentNagarID, ddlShakhaVasti);
+
+            ddlShakhaGraam.Items.Clear();
+            ddlShakhaName.Items.Clear();
         }
 
         protected void ddlNiwasMandal_SelectedIndexChanged(object sender, EventArgs e)
         {
             int ParentMandalID = Convert.ToInt32(ddlNiwasMandal.SelectedValue);
             PopulateGraam(ParentMandalID, ddlNiwasGraam);
+
+            ddlShakhaMandal.SelectedValue = ParentMandalID.ToString();
+            PopulateGraam(ParentMandalID, ddlShakhaGraam);
+        }
+
+        protected void ddlNiwasVasti_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int ParentVastiID = Convert.ToInt32(ddlNiwasVasti.SelectedValue);
+
+            ddlShakhaVasti.SelectedValue = ParentVastiID.ToString();
+            PopulateShaakhaa(ddlShakhaName, ParentVastiID: ParentVastiID);
+        }
+
+        protected void ddlNiwasGraam_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            int ParentGraamID = Convert.ToInt32(ddlNiwasGraam.SelectedValue);
+
+            ddlShakhaGraam.SelectedValue = ParentGraamID.ToString();
+            PopulateShaakhaa(ddlShakhaName, ParentGraamID: ParentGraamID);
         }
 
         protected void ddlShakhaBhaag_SelectedIndexChanged(object sender, EventArgs e)
@@ -627,6 +660,7 @@ namespace NiyojakProdWeb
             divRemarks.Style.Add("display", "none");
             divOtherSocialOrg.Style.Add("display", "none");
             divOrgArea.Style.Add("display", "none");
+
         }
 
         private void SetControlsOfForm()
@@ -917,5 +951,9 @@ namespace NiyojakProdWeb
             ResetEditForm();
         }
 
+        protected void btnOtherInfo_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("SwayamsevakOtherInfo");
+        }
     }
 }
