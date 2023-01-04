@@ -651,7 +651,7 @@ namespace NiyojakProdWeb
                     txtMobileNo.Text = dr["MobileNumber"].ToString();
                     txtEmailId.Text = dr["Email"].ToString();
 
-                    if (dr["LinkedGeoUnitID"] != null && dr["LinkedGeoUnitID"].ToString() != "")
+                    if (dr["LinkedGeoUnitID"] != DBNull.Value && dr["LinkedGeoUnitID"].ToString() != "")
                     {
                         int LinkedGeoUnitID = Convert.ToInt32(dr["LinkedGeoUnitID"].ToString());
 
@@ -687,7 +687,7 @@ namespace NiyojakProdWeb
                         }
                     }
 
-                    if (dr["LinkedShaakhaaID"] != null && dr["LinkedShaakhaaID"].ToString() != "")
+                    if (dr["LinkedShaakhaaID"] != DBNull.Value && dr["LinkedShaakhaaID"].ToString() != "")
                     {
                         int LinkedShaakhaaID = Convert.ToInt32(dr["LinkedShaakhaaID"].ToString());
 
@@ -701,7 +701,7 @@ namespace NiyojakProdWeb
 
                         ddlShakhaNagar.SelectedValue = ParentNagarID.ToString();
 
-                        if (dr["ShaakhaaGraamID"] != null)
+                        if (dr["ShaakhaaGraamID"] != DBNull.Value)
                         {
                             PopulateMandal(ParentNagarID, ddlShakhaMandal);
 
@@ -718,7 +718,7 @@ namespace NiyojakProdWeb
                             PopulateShaakhaa(ddlShakhaName, ParentGraamID: ParentGraamID);
                         }
 
-                        if (dr["ShaakhaaVastiID"] != null)
+                        if (dr["ShaakhaaVastiID"] != DBNull.Value)
                         {
                             PopulateVasti(ParentNagarID, ddlShakhaVasti);
 
@@ -735,7 +735,7 @@ namespace NiyojakProdWeb
 
                     chkCanUseApp.Checked = Convert.ToBoolean(dr["CanUseApp"].ToString());
 
-                    if (dr["SwayamsevakDaayitvaID"] != null && dr["SwayamsevakDaayitvaID"].ToString() != "")
+                    if (dr["SwayamsevakDaayitvaID"] != DBNull.Value && dr["SwayamsevakDaayitvaID"].ToString() != "")
                     {
                         hdnSwayamsevakDaayitvaID.Value = dr["SwayamsevakDaayitvaID"].ToString();
 
@@ -743,14 +743,14 @@ namespace NiyojakProdWeb
 
                         ddlDaayitvaFor.SelectedValue = DaayitvaForID.ToString();
 
-                        if (dr["GatividhiID"] != null && dr["GatividhiID"].ToString() != "")
+                        if (dr["GatividhiID"] != DBNull.Value && dr["GatividhiID"].ToString() != "")
                         {
                             PopulateGatividhi();
 
                             ddlGatividhi.SelectedValue = dr["GatividhiID"].ToString();
                         }
 
-                        if (dr["AayaamID"] != null && dr["AayaamID"].ToString() != "")
+                        if (dr["AayaamID"] != DBNull.Value && dr["AayaamID"].ToString() != "")
                         {
                             PopulateAayaam();
 
@@ -821,6 +821,7 @@ namespace NiyojakProdWeb
                         }
 
                         txtStartYear.Text = dr["StartYear"].ToString();
+                        txtEndYear.Text = dr["EndYear"] == DBNull.Value ? "" : dr["EndYear"].ToString();
 
                         chkIsCurrent.Checked = Convert.ToBoolean(dr["IsCurrent"].ToString());
                     }
@@ -859,40 +860,40 @@ namespace NiyojakProdWeb
                 swayamsevak.LinkedShaakhaaID = ddlShakhaName.SelectedValue != null && ddlShakhaName.SelectedValue != "" ? Convert.ToInt32(ddlShakhaName.SelectedValue) : 0;
                 swayamsevak.CanUseApp = chkCanUseApp.Checked;
 
-                if (ddlDaayitvaFor.SelectedValue != null && ddlDaayitvaFor.SelectedValue != "" && ddlDaayitvaFor.SelectedValue != "0")
-                {
-                    swayamsevak.objSwayamsevakDaayitva = new SwayamsevakDaayitva();
-                    swayamsevak.objSwayamsevakDaayitva.DaayitvaForID = Convert.ToInt32(ddlDaayitvaFor.SelectedValue);
-                    swayamsevak.objSwayamsevakDaayitva.LevelID = ddlDaayitvaLevel.SelectedValue != null && ddlDaayitvaLevel.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaLevel.SelectedValue) : 0;
-                    swayamsevak.objSwayamsevakDaayitva.DaayitvaGeoUnitID = ddlDaayitvaLevelName.SelectedValue != null && ddlDaayitvaLevelName.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaLevelName.SelectedValue) : 0;
-                    swayamsevak.objSwayamsevakDaayitva.DaayitvaID = ddlDaayitvaName.SelectedValue != null && ddlDaayitvaName.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaName.SelectedValue) : 0;
-                    swayamsevak.objSwayamsevakDaayitva.StartYear = txtStartYear.Text.Trim() == "" ? 0 : Convert.ToInt32(txtStartYear.Text);
-                    swayamsevak.objSwayamsevakDaayitva.EndYear = txtEndYear.Text.Trim() == "" ? 0 : Convert.ToInt32(txtEndYear.Text);
-                    swayamsevak.objSwayamsevakDaayitva.GatividhiID = ddlGatividhi.SelectedValue != null && ddlGatividhi.SelectedValue != "" ? Convert.ToInt32(ddlGatividhi.SelectedValue) : 0;
-                    swayamsevak.objSwayamsevakDaayitva.AayaamID = ddlAayaam.SelectedValue != null && ddlAayaam.SelectedValue != "" ? Convert.ToInt32(ddlAayaam.SelectedValue) : 0;
-                    swayamsevak.objSwayamsevakDaayitva.SanghaPreritSansthaaID = ddlSanghaSanstha.SelectedValue != null && ddlSanghaSanstha.SelectedValue != "" ? Convert.ToInt32(ddlSanghaSanstha.SelectedValue) : 0;
-                    swayamsevak.objSwayamsevakDaayitva.SocialOrganizationName = txtOtherSocialOrg.Text;
-                    swayamsevak.objSwayamsevakDaayitva.OtherDesignation = txtDesignation.Text;
-                    swayamsevak.objSwayamsevakDaayitva.OtherRemark = txtRemarks.Text;
-                    swayamsevak.objSwayamsevakDaayitva.IsCurrent = chkIsCurrent.Checked;
+                //if (ddlDaayitvaFor.SelectedValue != null && ddlDaayitvaFor.SelectedValue != "" && ddlDaayitvaFor.SelectedValue != "0")
+                //{
+                //    swayamsevak.objSwayamsevakDaayitva = new SwayamsevakDaayitva();
+                //    swayamsevak.objSwayamsevakDaayitva.DaayitvaForID = Convert.ToInt32(ddlDaayitvaFor.SelectedValue);
+                //    swayamsevak.objSwayamsevakDaayitva.LevelID = ddlDaayitvaLevel.SelectedValue != null && ddlDaayitvaLevel.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaLevel.SelectedValue) : 0;
+                //    swayamsevak.objSwayamsevakDaayitva.DaayitvaGeoUnitID = ddlDaayitvaLevelName.SelectedValue != null && ddlDaayitvaLevelName.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaLevelName.SelectedValue) : 0;
+                //    swayamsevak.objSwayamsevakDaayitva.DaayitvaID = ddlDaayitvaName.SelectedValue != null && ddlDaayitvaName.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaName.SelectedValue) : 0;
+                //    swayamsevak.objSwayamsevakDaayitva.StartYear = txtStartYear.Text.Trim() == "" ? null : (Int32?)Convert.ToInt32(txtStartYear.Text);
+                //    swayamsevak.objSwayamsevakDaayitva.EndYear = txtEndYear.Text.Trim() == "" ? null : (Int32?)Convert.ToInt32(txtEndYear.Text);
+                //    swayamsevak.objSwayamsevakDaayitva.GatividhiID = ddlGatividhi.SelectedValue != null && ddlGatividhi.SelectedValue != "" ? Convert.ToInt32(ddlGatividhi.SelectedValue) : 0;
+                //    swayamsevak.objSwayamsevakDaayitva.AayaamID = ddlAayaam.SelectedValue != null && ddlAayaam.SelectedValue != "" ? Convert.ToInt32(ddlAayaam.SelectedValue) : 0;
+                //    swayamsevak.objSwayamsevakDaayitva.SanghaPreritSansthaaID = ddlSanghaSanstha.SelectedValue != null && ddlSanghaSanstha.SelectedValue != "" ? Convert.ToInt32(ddlSanghaSanstha.SelectedValue) : 0;
+                //    swayamsevak.objSwayamsevakDaayitva.SocialOrganizationName = txtOtherSocialOrg.Text;
+                //    swayamsevak.objSwayamsevakDaayitva.OtherDesignation = txtDesignation.Text;
+                //    swayamsevak.objSwayamsevakDaayitva.OtherRemark = txtRemarks.Text;
+                //    swayamsevak.objSwayamsevakDaayitva.IsCurrent = chkIsCurrent.Checked;
 
-                    string strAreaOfOpr = "";
+                //    string strAreaOfOpr = "";
 
-                    if (chklstOrgArea.Items.Count > 0)
-                    {
-                        foreach (ListItem li in chklstOrgArea.Items)
-                        {
-                            if (li.Selected)
-                            {
-                                strAreaOfOpr += li.Value + ", ";
-                            }
-                        }
-                        strAreaOfOpr = strAreaOfOpr.Trim().Substring(0, strAreaOfOpr.Length - 1);
-                    }
+                //    if (chklstOrgArea.Items.Count > 0)
+                //    {
+                //        foreach (ListItem li in chklstOrgArea.Items)
+                //        {
+                //            if (li.Selected)
+                //            {
+                //                strAreaOfOpr += li.Value + ", ";
+                //            }
+                //        }
+                //        strAreaOfOpr = strAreaOfOpr.Trim().Substring(0, strAreaOfOpr.Length - 1);
+                //    }
 
-                    swayamsevak.objSwayamsevakDaayitva.AreaOfOperationIDs = strAreaOfOpr;
-                    swayamsevak.objSwayamsevakDaayitva.MainAreaOfOperationID = 0;
-                }
+                //    swayamsevak.objSwayamsevakDaayitva.AreaOfOperationIDs = strAreaOfOpr;
+                //    swayamsevak.objSwayamsevakDaayitva.MainAreaOfOperationID = 0;
+                //}
 
                 int NewSwayamsevakID = SwayamsevakDAL.SaveSwayamsevakBasicInfo(swayamsevak, UserID: UserDetails.UserID);
 
@@ -902,7 +903,47 @@ namespace NiyojakProdWeb
                 }
                 else
                 {
-                    swayamsevak.SwayamsevakID = NewSwayamsevakID;
+
+                    if (ddlDaayitvaFor.SelectedValue != null && ddlDaayitvaFor.SelectedValue != "" && ddlDaayitvaFor.SelectedValue != "0")
+                    {
+                        SwayamsevakDaayitvaBAL objSwayamsevakDaayitva = new SwayamsevakDaayitvaBAL();
+                        objSwayamsevakDaayitva.SwayamsevakID = NewSwayamsevakID;
+                        objSwayamsevakDaayitva.DaayitvaForID = Convert.ToInt32(ddlDaayitvaFor.SelectedValue);
+                        objSwayamsevakDaayitva.LevelID = ddlDaayitvaLevel.SelectedValue != null && ddlDaayitvaLevel.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaLevel.SelectedValue) : 0;
+                        objSwayamsevakDaayitva.DaayitvaGeoUnitID = ddlDaayitvaLevelName.SelectedValue != null && ddlDaayitvaLevelName.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaLevelName.SelectedValue) : 0;
+                        objSwayamsevakDaayitva.DaayitvaID = ddlDaayitvaName.SelectedValue != null && ddlDaayitvaName.SelectedValue != "" ? Convert.ToInt32(ddlDaayitvaName.SelectedValue) : 0;
+                        objSwayamsevakDaayitva.StartYear = txtStartYear.Text.Trim() == "" ? null : (Int32?)Convert.ToInt32(txtStartYear.Text);
+                        objSwayamsevakDaayitva.EndYear = txtEndYear.Text.Trim() == "" ? null : (Int32?)Convert.ToInt32(txtEndYear.Text);
+                        objSwayamsevakDaayitva.GatividhiID = ddlGatividhi.SelectedValue != null && ddlGatividhi.SelectedValue != "" ? Convert.ToInt32(ddlGatividhi.SelectedValue) : 0;
+                        objSwayamsevakDaayitva.AayaamID = ddlAayaam.SelectedValue != null && ddlAayaam.SelectedValue != "" ? Convert.ToInt32(ddlAayaam.SelectedValue) : 0;
+                        objSwayamsevakDaayitva.SanghaPreritSansthaaID = ddlSanghaSanstha.SelectedValue != null && ddlSanghaSanstha.SelectedValue != "" ? Convert.ToInt32(ddlSanghaSanstha.SelectedValue) : 0;
+                        objSwayamsevakDaayitva.SocialOrganizationName = txtOtherSocialOrg.Text;
+                        objSwayamsevakDaayitva.OtherDesignation = txtDesignation.Text;
+                        objSwayamsevakDaayitva.OtherRemark = txtRemarks.Text;
+                        objSwayamsevakDaayitva.IsCurrent = chkIsCurrent.Checked;
+
+                        string strAreaOfOpr = "";
+
+                        if (chklstOrgArea.Items.Count > 0)
+                        {
+                            foreach (ListItem li in chklstOrgArea.Items)
+                            {
+                                if (li.Selected)
+                                {
+                                    strAreaOfOpr += li.Value + ", ";
+                                }
+                            }
+                            strAreaOfOpr = strAreaOfOpr.Trim().Substring(0, strAreaOfOpr.Length - 1);
+                        }
+
+                        objSwayamsevakDaayitva.AreaOfOperationIDs = strAreaOfOpr;
+                        objSwayamsevakDaayitva.MainAreaOfOperationID = 0;
+
+                        SwayamsevakDAL.SaveSwayamsevakDaayitva(objSwayamsevakDaayitva, UserID: UserDetails.UserID);
+
+                        ErrorMessage = "Data Saved Successfully";
+                    }
+
                 }
 
             }

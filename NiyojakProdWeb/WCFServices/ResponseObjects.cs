@@ -295,6 +295,12 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
         public Int32? OutputJoinRSSID { get; set; }
     }
+
+    public class DeleteJoinRSSForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
     #endregion
 
     public class GetSwayamsevakDetailsForAppResponse
@@ -778,6 +784,8 @@ namespace NiyojakProdWeb
     public class BhaugolikVistaar
     {
         public Int32? TotalNagarCount { get; set; }
+        public Int32? TotalNagarCountGraamin { get; set; }
+        public Int32? TotalNagarCountShahari { get; set; }
         public Int32? TotalShaharCount { get; set; }
         public Int32? TotalMandalCount { get; set; }
         public Int32? TotalGraamCount { get; set; }
@@ -788,6 +796,16 @@ namespace NiyojakProdWeb
         public Int32? SaaptaahikYuktaNagarCount { get; set; }
         public Int32? MandaliYuktaNagarCount { get; set; }
         public Int32? GatividhiYuktaNagarCount { get; set; }
+
+        public Int32? ShaakhaaYuktaNagarCountGraamin { get; set; }
+        public Int32? SaaptaahikYuktaNagarCountGraamin { get; set; }
+        public Int32? MandaliYuktaNagarCountGraamin { get; set; }
+        public Int32? GatividhiYuktaNagarCountGraamin { get; set; }
+
+        public Int32? ShaakhaaYuktaNagarCountShahari { get; set; }
+        public Int32? SaaptaahikYuktaNagarCountShahari { get; set; }
+        public Int32? MandaliYuktaNagarCountShahari { get; set; }
+        public Int32? GatividhiYuktaNagarCountShahari { get; set; }
 
         public Int32? ShaakhaaYuktaShaharCount { get; set; }
         public Int32? SaaptaahikYuktaShaharCount { get; set; }
