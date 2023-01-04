@@ -17,11 +17,12 @@ namespace BAL
         public int? LinkedGeoUnitID { get; set; }
         public int? LinkedShaakhaaID { get; set; }
         public bool CanUseApp { get; set; }
-        public SwayamsevakDaayitva objSwayamsevakDaayitva { get; set; }
+        //public SwayamsevakDaayitva objSwayamsevakDaayitva { get; set; }
     }
 
-    public class SwayamsevakDaayitva
+    public class SwayamsevakDaayitvaBAL
     {
+        public Int32 SwayamsevakID { get; set; }
         public int DaayitvaForID { get; set; }
         public int? LevelID { get; set; }
         public int? DaayitvaGeoUnitID { get; set; }

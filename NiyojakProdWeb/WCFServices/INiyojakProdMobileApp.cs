@@ -149,6 +149,9 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "SaveJoinRSSForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         SaveJoinRSSForAppResponse SaveJoinRSSForApp(SaveJoinRSSForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteJoinRSSForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteJoinRSSForAppResponse DeleteJoinRSSForApp(DeleteJoinRSSForAppRequest reqObj);
         #endregion
 
         #region Sewa Vasti

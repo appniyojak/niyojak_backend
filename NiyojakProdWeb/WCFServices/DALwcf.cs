@@ -3197,6 +3197,35 @@ namespace NiyojakProdWeb
             }
             return oJoinRssID;
         }
+
+        public static void DeleteJoinRSSForApp(Int32? joinRSSID)
+        {
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spDeleteJoinRSSForApp";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@iJoinRSSID", joinRSSID);
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
         #endregion
 
         #region Sewa Vasti
@@ -4541,8 +4570,10 @@ namespace NiyojakProdWeb
                             objEvent.EventTypeCode = drReader["EventTypeCode"].ToString();
                             objEvent.GeoUnitID = (drReader["GeoUnitID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GeoUnitID"]));
                             objEvent.GeoUnitName = drReader["GeoUnitName"].ToString();
-                            objEvent.EventDate = (drReader["EventDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["EventDate"]));
-                            objEvent.EventDateStr = (drReader["EventDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["EventDate"]).ToString("yyyy-MM-dd"));
+                            objEvent.FromDate = (drReader["FromDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["FromDate"]));
+                            objEvent.FromDateStr = (drReader["FromDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["FromDate"]).ToString("yyyy-MM-dd"));
+                            objEvent.ToDate = (drReader["ToDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["ToDate"]));
+                            objEvent.ToDateStr = (drReader["ToDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["ToDate"]).ToString("yyyy-MM-dd"));
                             objEvent.FromTimeStr = drReader["FromTimeStr"].ToString();
                             objEvent.ToTimeStr = drReader["ToTimeStr"].ToString();
                             objEvent.Venue = drReader["Venue"].ToString();
@@ -4564,7 +4595,7 @@ namespace NiyojakProdWeb
 
         public static Int32 SaveEventDataForApp(Int32? eventID, Int32? praantID,
             String eventName, Int32? ownerSwayamsevakID, Int32? eventTypeID, Int32? geoUnitID,
-            String eventDateStr, String fromTimeStr, String toTimeStr, String venue,
+            String fromDateStr, String toDateStr, String fromTimeStr, String toTimeStr, String venue,
             String preparationDetail, String description, Int32? modifiedBy)
         {
             Int32 oEventID = (Int32)eventID;
@@ -4590,7 +4621,8 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iOwnerSwayamsevakID", ownerSwayamsevakID);
                     cmd.Parameters.AddWithValue("@iEventTypeID", eventTypeID);
                     cmd.Parameters.AddWithValue("@iGeoUnitID", geoUnitID);
-                    cmd.Parameters.AddWithValue("@iEventDateStr", eventDateStr);
+                    cmd.Parameters.AddWithValue("@iFromDateStr", fromDateStr);
+                    cmd.Parameters.AddWithValue("@iToDateStr", toDateStr);
                     cmd.Parameters.AddWithValue("@iFromTimeStr", fromTimeStr);
                     cmd.Parameters.AddWithValue("@iToTimeStr", toTimeStr);
                     cmd.Parameters.AddWithValue("@iVenue", venue);
@@ -4647,8 +4679,10 @@ namespace NiyojakProdWeb
                             objCalendar.SwayamsevakID = Convert.ToInt32(drReader["SwayamsevakID"]);
                             objCalendar.EventID = Convert.ToInt32(drReader["EventID"]);
                             objCalendar.EventName = drReader["EventName"].ToString();
-                            objCalendar.EventDate = (drReader["EventDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["EventDate"]));
-                            objCalendar.EventDateStr = (drReader["EventDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["EventDate"]).ToString("yyyy-MM-dd"));
+                            objCalendar.FromDate = (drReader["FromDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["FromDate"]));
+                            objCalendar.FromDateStr = (drReader["FromDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["FromDate"]).ToString("yyyy-MM-dd"));
+                            objCalendar.ToDate = (drReader["ToDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["ToDate"]));
+                            objCalendar.ToDateStr = (drReader["ToDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["ToDate"]).ToString("yyyy-MM-dd"));
                             objCalendar.FromTimeStr = drReader["FromTimeStr"].ToString();
                             objCalendar.ToTimeStr = drReader["ToTimeStr"].ToString();
                             objCalendar.Description = drReader["Description"].ToString();
@@ -6697,6 +6731,8 @@ namespace NiyojakProdWeb
                         while (drReader.Read())
                         {
                             bhVistaar.TotalNagarCount = (drReader["TotalNagarCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalNagarCount"]));
+                            bhVistaar.TotalNagarCountGraamin = (drReader["TotalNagarCountGraamin"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalNagarCountGraamin"]));
+                            bhVistaar.TotalNagarCountShahari = (drReader["TotalNagarCountShahari"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalNagarCountShahari"]));
                             bhVistaar.TotalShaharCount = (drReader["TotalShaharCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalShaharCount"]));
                             bhVistaar.TotalMandalCount = (drReader["TotalMandalCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalMandalCount"]));
                             bhVistaar.TotalGraamCount = (drReader["TotalGraamCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalGraamCount"]));
@@ -6707,6 +6743,16 @@ namespace NiyojakProdWeb
                             bhVistaar.SaaptaahikYuktaNagarCount = (drReader["SaaptaahikYuktaNagarCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SaaptaahikYuktaNagarCount"]));
                             bhVistaar.MandaliYuktaNagarCount = (drReader["MandaliYuktaNagarCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["MandaliYuktaNagarCount"]));
                             bhVistaar.GatividhiYuktaNagarCount = (drReader["GatividhiYuktaNagarCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GatividhiYuktaNagarCount"]));
+
+                            bhVistaar.ShaakhaaYuktaNagarCountGraamin = (drReader["ShaakhaaYuktaNagarCountGraamin"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShaakhaaYuktaNagarCountGraamin"]));
+                            bhVistaar.SaaptaahikYuktaNagarCountGraamin = (drReader["SaaptaahikYuktaNagarCountGraamin"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SaaptaahikYuktaNagarCountGraamin"]));
+                            bhVistaar.MandaliYuktaNagarCountGraamin = (drReader["MandaliYuktaNagarCountGraamin"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["MandaliYuktaNagarCountGraamin"]));
+                            bhVistaar.GatividhiYuktaNagarCountGraamin = (drReader["GatividhiYuktaNagarCountGraamin"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GatividhiYuktaNagarCountGraamin"]));
+
+                            bhVistaar.ShaakhaaYuktaNagarCountShahari = (drReader["ShaakhaaYuktaNagarCountShahari"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShaakhaaYuktaNagarCountShahari"]));
+                            bhVistaar.SaaptaahikYuktaNagarCountShahari = (drReader["SaaptaahikYuktaNagarCountShahari"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SaaptaahikYuktaNagarCountShahari"]));
+                            bhVistaar.MandaliYuktaNagarCountShahari = (drReader["MandaliYuktaNagarCountShahari"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["MandaliYuktaNagarCountShahari"]));
+                            bhVistaar.GatividhiYuktaNagarCountShahari = (drReader["GatividhiYuktaNagarCountShahari"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GatividhiYuktaNagarCountShahari"]));
 
                             bhVistaar.ShaakhaaYuktaShaharCount = (drReader["ShaakhaaYuktaShaharCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShaakhaaYuktaShaharCount"]));
                             bhVistaar.SaaptaahikYuktaShaharCount = (drReader["SaaptaahikYuktaShaharCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SaaptaahikYuktaShaharCount"]));

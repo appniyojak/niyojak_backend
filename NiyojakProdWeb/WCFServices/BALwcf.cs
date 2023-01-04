@@ -732,8 +732,10 @@ namespace NiyojakProdWeb
         public String EventTypeCode { get; set; }
         public Int32? GeoUnitID { get; set; }
         public String GeoUnitName { get; set; }
-        public DateTime? EventDate { get; set; }
-        public String EventDateStr { get; set; }
+        public DateTime? FromDate { get; set; }
+        public String FromDateStr { get; set; }
+        public DateTime? ToDate { get; set; }
+        public String ToDateStr { get; set; }
         public String FromTimeStr { get; set; }
         public String ToTimeStr { get; set; }
         public String Venue { get; set; }
@@ -749,8 +751,10 @@ namespace NiyojakProdWeb
         public Int32? EventID { get; set; }
         public String EventName { get; set; }
         public Int32? EventOwnerSwayamsevakID { get; set; }
-        public DateTime? EventDate { get; set; }
-        public String EventDateStr { get; set; }
+        public DateTime? FromDate { get; set; }
+        public String FromDateStr { get; set; }
+        public DateTime? ToDate { get; set; }
+        public String ToDateStr { get; set; }
         public String FromTimeStr { get; set; }
         public String ToTimeStr { get; set; }
         public String Description { get; set; }

@@ -412,6 +412,12 @@ namespace NiyojakProdWeb
         public JoinRSSBALwcf JoinRSSData { get; set; }
         public Int32 ModifiedBy { get; set; }
     }
+
+    public class DeleteJoinRSSForAppRequest
+    {
+        public Int32 JoinRSSID { get; set; }
+    }
+
     #endregion
 
     #region Sewa Vasti
@@ -674,7 +680,8 @@ namespace NiyojakProdWeb
         public Int32? OwnerSwayamsevakID { get; set; }
         public Int32? EventTypeID { get; set; }
         public Int32? GeoUnitID { get; set; }
-        public String EventDateStr { get; set; }     // dd-MM-yyyy
+        public String FromDateStr { get; set; }     // dd-MM-yyyy
+        public String ToDateStr { get; set; }     // dd-MM-yyyy
         public String FromTimeStr { get; set; }
         public String ToTimeStr { get; set; }
         public String Venue { get; set; }

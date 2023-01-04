@@ -1076,6 +1076,27 @@ namespace NiyojakProdWeb
 
 			return respObj;
 		}
+
+		public DeleteJoinRSSForAppResponse DeleteJoinRSSForApp(DeleteJoinRSSForAppRequest reqObj)
+		{
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+			DeleteJoinRSSForAppResponse respObj = new DeleteJoinRSSForAppResponse();
+			try
+			{
+				DALwcf.DeleteJoinRSSForApp(reqObj.JoinRSSID);
+
+				respObj.Message = "Join RSS Record Deleted Successfully ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+
+			return respObj;
+		}
 		#endregion
 
 		#region Sewa Vasti
@@ -1783,9 +1804,9 @@ namespace NiyojakProdWeb
 			try
 			{
 				Int32 oEventID = DALwcf.SaveEventDataForApp(reqObj.EventID, reqObj.PraantID, reqObj.EventName,
-					reqObj.OwnerSwayamsevakID, reqObj.EventTypeID, reqObj.GeoUnitID, reqObj.EventDateStr,
-					reqObj.FromTimeStr, reqObj.ToTimeStr, reqObj.Venue, reqObj.PreparationDetail,
-					reqObj.Description, reqObj.ModifiedBy);
+					reqObj.OwnerSwayamsevakID, reqObj.EventTypeID, reqObj.GeoUnitID, reqObj.FromDateStr,
+					reqObj.ToDateStr, reqObj.FromTimeStr, reqObj.ToTimeStr, reqObj.Venue, 
+					reqObj.PreparationDetail, reqObj.Description, reqObj.ModifiedBy);
 
 				respObj.OutputEventID = oEventID;
 				respObj.Message = "Event Master Saved Successfully ";

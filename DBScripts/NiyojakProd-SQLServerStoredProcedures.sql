@@ -296,7 +296,7 @@ BEGIN
 		DECLARE @I_AdminRoleID INT,@I_UserID INT
 		SET @I_AdminRoleID = (Select RoleID From RoleMaster WITH(NOLOCK) Where RoleName = 'Admin');
 		SET @I_UserID = (SELECT UserID FROM UserMaster WITH(NOLOCK) WHERE UserName=@I_UserName AND UserMaster.PraantID = @I_PraantID);
-		IF EXISTS(SELECT 1 FROM UserRole WITH(NOLOCK) WHERE UserID = @I_UserID AND RoleID = @I_AdminRoleID) 
+		IF EXISTS(SELECT 1 FROM UserRole WITH(NOLOCK) WHERE UserID = @I_UserID) -- AND RoleID = @I_AdminRoleID) 
 		BEGIN
 			IF @I_Password!='' AND NOT EXISTS(SELECT 1 FROM UserMaster WITH(NOLOCK) WHERE UserName=@I_UserName AND UserMaster.PraantID = @I_PraantID AND Password=@I_Password) 
 			BEGIN
@@ -4941,6 +4941,33 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 -- ======================================================
+-- Author:		Vinay Soman
+-- Create date: 18-12-2022
+-- Description:	For Deleting Join RSS record
+-- ======================================================
+ALTER PROCEDURE [dbo].[spDeleteJoinRSSForApp]
+	@iJoinRSSID INT =NULL
+AS
+BEGIN
+	SET NOCOUNT ON;
+	BEGIN TRY	
+		DELETE FROM JoinRSSMaster WHERE JoinRSSID=@iJoinRSSID;
+
+	END TRY
+
+	BEGIN CATCH
+	IF @@TRANCOUNT>0
+			ROLLBACK TRANSACTION;
+		THROW
+	END CATCH
+END
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
 -- Author:		Amey Karangutkar
 -- Create date: 25-05-2021
 -- Description:	For Saving Swayamsevak Basic Info
@@ -6306,7 +6333,8 @@ BEGIN
 	INNER JOIN GeoUnitMaster ShaakhaaGeoUnit WITH(NOLOCK) ON ShaakhaaGeoUnit.GeoUnitID=ShaakhaaMaster.GeoUnitID
 	WHERE (ShaakhaaVrutta.ShaakhaaID=@iShaakhaaID OR @iShaakhaaID IS NULL)
 		AND (ShaakhaaVrutta.ShaakhaaVruttaID=@iShaakhaaVruttaID OR @iShaakhaaVruttaID IS NULL)
-		AND ShaakhaaVrutta.IsActive=1 ;
+		AND ShaakhaaVrutta.IsActive=1 
+	ORDER BY ShaakhaaVrutta.VruttaDate;
 END
 GO
 SET ANSI_NULLS ON
@@ -9619,7 +9647,8 @@ BEGIN
 			ELSE EventType.CodeForDisplay END) AS EventTypeCode
 		,EventMaster.GeoUnitID
 		,GeoUnitMaster.GeoUnitName
-		,EventMaster.EventDate
+		,EventMaster.FromDate
+		,EventMaster.ToDate
 		,EventMaster.FromTimeStr
 		,EventMaster.ToTimeStr
 		,EventMaster.Venue
@@ -9631,13 +9660,13 @@ BEGIN
 	LEFT JOIN GeoUnitMaster WITH(NOLOCK) ON GeoUnitMaster.GeoUnitID=EventMaster.GeoUnitID
 	WHERE (EventMaster.EventID=@iEventID OR @iEventID IS NULL) 
 		AND (EventMaster.EventName LIKE CONCAT('%',@iEventName,'%') OR ISNULL(@iEventName,'')='')
-		AND (@I_FromDate IS NULL OR @I_FromDate<=EventMaster.EventDate)
-		AND (@I_ToDate IS NULL OR @I_ToDate>=EventMaster.EventDate)
+		AND (@I_FromDate IS NULL OR @I_FromDate<=EventMaster.ToDate)
+		AND (@I_ToDate IS NULL OR @I_ToDate>=EventMaster.FromDate)
 		AND (EventMaster.OwnerSwayamsevakID=@iAppUserID OR 
 			EXISTS(SELECT 1 FROM EventApekshitSwayamsevak EAS WHERE EAS.EventID=EventMaster.EventID AND EAS.SwayamsevakID=@iAppUserID
 				AND (EAS.IsSharing=1 OR @iEventID IS NOT NULL) AND EAS.IsActive=1))
 		AND EventMaster.IsActive=1
-	ORDER BY EventMaster.EventDate;
+	ORDER BY EventMaster.FromDate;
 
 
 END
@@ -9659,7 +9688,8 @@ ALTER PROCEDURE [dbo].[spSaveEventDataForApp]
 	,@iOwnerSwayamsevakID INT
 	,@iEventTypeID INT
     	,@iGeoUnitID INT 
-	,@iEventDateStr NVARCHAR(50)=NULL
+	,@iFromDateStr NVARCHAR(50)=NULL
+	,@iToDateStr NVARCHAR(50)=NULL
 	,@iFromTimeStr NVARCHAR(50) =NULL
 	,@iToTimeStr NVARCHAR(20) =NULL
 	,@iVenue NVARCHAR(20) =NULL
@@ -9671,16 +9701,22 @@ AS
 BEGIN
 	SET NOCOUNT ON;
     
-	DECLARE @I_EventDate DATE;
+	DECLARE @I_FromDate DATE, @I_ToDate DATE;
 	BEGIN TRY
 
 	SET @oEventID=@iEventID;
     
-	IF ISNULL(@iEventDateStr,'')=''
-		SET @I_EventDate=NULL;
+	IF ISNULL(@iFromDateStr,'')=''
+		SET @I_FromDate=NULL;
 	ELSE
-		/* @iEventDateStr should be in DD-MM-YYYY format */
-		SET @I_EventDate=CONVERT(DATE,CONCAT(SUBSTRING(@iEventDateStr,7,4), '-', SUBSTRING(@iEventDateStr,4,2), '-', SUBSTRING(@iEventDateStr,1,2)));
+		/* @iFromDateStr should be in DD-MM-YYYY format */
+		SET @I_FromDate=CONVERT(DATE,CONCAT(SUBSTRING(@iFromDateStr,7,4), '-', SUBSTRING(@iFromDateStr,4,2), '-', SUBSTRING(@iFromDateStr,1,2)));
+
+	IF ISNULL(@iToDateStr,'')=''
+		SET @I_ToDate=NULL;
+	ELSE
+		/* @iToDateStr should be in DD-MM-YYYY format */
+		SET @I_ToDate=CONVERT(DATE,CONCAT(SUBSTRING(@iToDateStr,7,4), '-', SUBSTRING(@iToDateStr,4,2), '-', SUBSTRING(@iToDateStr,1,2)));
 
 	IF EXISTS(SELECT 1 FROM EventMaster WITH(NOLOCK) WHERE EventID=@iEventID)
 	BEGIN
@@ -9688,7 +9724,8 @@ BEGIN
 			EventName=@iEventName
 			,EventTypeID=@iEventTypeID
 			,GeoUnitID=@iGeoUnitID
-			,EventDate=@I_EventDate
+			,FromDate=@I_FromDate
+			,ToDate=@I_ToDate
 			,FromTimeStr=@iFromTimeStr
 			,ToTimeStr=@iToTimeStr
 			,Venue=@iVenue
@@ -9700,20 +9737,23 @@ BEGIN
 
 		/* Update existing SwayamsevakCalendar */
 		UPDATE SwayamsevakCalendar SET
-			EventDate=@I_EventDate
+			FromDate=@I_FromDate
+			,ToDate=@I_ToDate
 			,FromTimeStr=@iFromTimeStr
 			,ToTimeStr=@iToTimeStr
 			,Description=@iDescription
 			,ModifiedBy=@iModifiedBy
 			,ModifiedDate=GETDATE()
 		WHERE EventID=@iEventID
-			AND (EventDate!=@I_EventDate OR FromTimeStr!=@iFromTimeStr OR ToTimeStr!=@iToTimeStr OR Description!=@iDescription);
+			AND (FromDate!=@I_FromDate OR ToDate!=@I_ToDate OR FromTimeStr!=@iFromTimeStr
+				OR ToTimeStr!=@iToTimeStr OR Description!=@iDescription);
 
 		/* Insert, if does not exist */
 		INSERT INTO SwayamsevakCalendar(
 			PraantID
 			,SwayamsevakID
-			,EventDate
+			,FromDate
+			,ToDate
 			,FromTimeStr
 			,ToTimeStr
 			,EventID
@@ -9721,7 +9761,8 @@ BEGIN
 			,ModifiedBy)
 		SELECT @iPraantID
 			,EventApekshitSwayamsevak.SwayamsevakID
-			,@I_EventDate
+			,@I_FromDate
+			,@I_ToDate
 			,@iFromTimeStr
 			,@iToTimeStr
 			,@iEventID
@@ -9743,7 +9784,8 @@ BEGIN
 			INSERT INTO SwayamsevakCalendar(
 				PraantID
 				,SwayamsevakID
-				,EventDate
+				,FromDate
+				,ToDate
 				,FromTimeStr
 				,ToTimeStr
 				,EventID
@@ -9752,7 +9794,8 @@ BEGIN
 			VALUES(
 				@iPraantID
 				,@iOwnerSwayamsevakID
-				,@I_EventDate
+				,@I_FromDate
+				,@I_ToDate
 				,@iFromTimeStr
 				,@iToTimeStr
 				,@iEventID
@@ -9784,7 +9827,8 @@ BEGIN
 			,OwnerSwayamsevakID
 			,EventTypeID
 			,GeoUnitID
-			,EventDate
+			,FromDate
+			,ToDate
 			,FromTimeStr
 			,ToTimeStr
 			,Venue
@@ -9797,7 +9841,8 @@ BEGIN
 			,@iOwnerSwayamsevakID
 			,@iEventTypeID
 			,@iGeoUnitID
-			,@I_EventDate
+			,@I_FromDate
+			,@I_ToDate
 			,@iFromTimeStr
 			,@iToTimeStr
 			,@iVenue
@@ -9811,7 +9856,8 @@ BEGIN
 		INSERT INTO SwayamsevakCalendar(
 			PraantID
 			,SwayamsevakID
-			,EventDate
+			,FromDate
+			,ToDate
 			,FromTimeStr
 			,ToTimeStr
 			,EventID
@@ -9820,7 +9866,8 @@ BEGIN
 		VALUES(
 			@iPraantID
 			,@iOwnerSwayamsevakID
-			,@I_EventDate
+			,@I_FromDate
+			,@I_ToDate
 			,@iFromTimeStr
 			,@iToTimeStr
 			,@oEventID
@@ -9876,7 +9923,8 @@ BEGIN
 		,SwayamsevakCalendar.SwayamsevakID
 		,SwayamsevakCalendar.EventID
 		,EventMaster.EventName
-		,SwayamsevakCalendar.EventDate
+		,SwayamsevakCalendar.FromDate
+		,SwayamsevakCalendar.ToDate
 		,SwayamsevakCalendar.FromTimeStr
 		,SwayamsevakCalendar.ToTimeStr
 		,SwayamsevakCalendar.Description
@@ -9886,8 +9934,9 @@ BEGIN
 	WHERE (SwayamsevakCalendar.SwayamsevakCalendarID=@iSwayamsevakCalendarID OR @iSwayamsevakCalendarID IS NULL) 
 		AND (SwayamsevakCalendar.SwayamsevakID=@iSwayamsevakID OR @iSwayamsevakID IS NULL)
 		AND (@iCalendarMonth IS NULL OR @iCalendarYear IS NULL 
-			OR (MONTH(SwayamsevakCalendar.EventDate)=@iCalendarMonth AND YEAR(SwayamsevakCalendar.EventDate)=@iCalendarYear))
-	ORDER BY SwayamsevakCalendar.EventDate;
+			OR (MONTH(SwayamsevakCalendar.FromDate)=@iCalendarMonth AND YEAR(SwayamsevakCalendar.FromDate)=@iCalendarYear)
+			OR (MONTH(SwayamsevakCalendar.ToDate)=@iCalendarMonth AND YEAR(SwayamsevakCalendar.ToDate)=@iCalendarYear))
+	ORDER BY SwayamsevakCalendar.FromDate;
 
 END
 GO
@@ -9953,7 +10002,7 @@ AS
 BEGIN
 	SET NOCOUNT ON;
     
-	DECLARE @I_EventDate DATE;
+	DECLARE @I_FromDate DATE, @I_ToDate DATE;
 	DECLARE @I_FromTimeStr NVARCHAR(100), @I_ToTimeStr NVARCHAR(100), @I_Description NVARCHAR(100);
 	BEGIN TRY
 
@@ -9990,7 +10039,8 @@ BEGIN
 			INSERT INTO SwayamsevakCalendar(
 				PraantID
 				,SwayamsevakID
-				,EventDate
+				,FromDate
+				,ToDate
 				,FromTimeStr
 				,ToTimeStr
 				,EventID
@@ -9998,7 +10048,8 @@ BEGIN
 				,ModifiedBy)
 			SELECT @iPraantID
 				,@iSwayamsevakID
-				,EventMaster.EventDate
+				,EventMaster.FromDate
+				,EventMaster.ToDate
 				,EventMaster.FromTimeStr
 				,EventMaster.ToTimeStr
 				,@iEventID
@@ -10042,14 +10093,16 @@ BEGIN
 			AND SoochiMember.IsActive=1;
 
 		/* Insert into SwayamsevakCalendar, if required */
-		SET @I_EventDate=(SELECT EventDate FROM EventMaster WITH(NOLOCK) WHERE EventID=@iEventID);
+		SET @I_FromDate=(SELECT FromDate FROM EventMaster WITH(NOLOCK) WHERE EventID=@iEventID);
+		SET @I_ToDate=(SELECT ToDate FROM EventMaster WITH(NOLOCK) WHERE EventID=@iEventID);
 		SET @I_FromTimeStr=(SELECT FromTimeStr FROM EventMaster WITH(NOLOCK) WHERE EventID=@iEventID);
 		SET @I_ToTimeStr=(SELECT ToTimeStr FROM EventMaster WITH(NOLOCK) WHERE EventID=@iEventID);
 		SET @I_Description=(SELECT Description FROM EventMaster WITH(NOLOCK) WHERE EventID=@iEventID);
 		INSERT INTO SwayamsevakCalendar(
 			PraantID
 			,SwayamsevakID
-			,EventDate
+			,FromDate
+			,ToDate
 			,FromTimeStr
 			,ToTimeStr
 			,EventID
@@ -10057,7 +10110,8 @@ BEGIN
 			,ModifiedBy)
 		SELECT @iPraantID
 			,SoochiMember.SwayamsevakID
-			,@I_EventDate
+			,@I_FromDate
+			,@I_ToDate
 			,@I_FromTimeStr
 			,@I_ToTimeStr
 			,@iEventID
@@ -10163,7 +10217,8 @@ BEGIN
 		INSERT INTO SwayamsevakCalendar(
 			PraantID
 			,SwayamsevakID
-			,EventDate
+			,FromDate
+			,ToDate
 			,FromTimeStr
 			,ToTimeStr
 			,EventID
@@ -10171,7 +10226,8 @@ BEGIN
 			,ModifiedBy)
 		SELECT EventMaster.PraantID
 			,@iNewOwnerSwayamsevakID
-			,EventMaster.EventDate
+			,EventMaster.FromDate
+			,EventMaster.ToDate
 			,EventMaster.FromTimeStr
 			,EventMaster.ToTimeStr
 			,EventMaster.EventID
@@ -10740,8 +10796,10 @@ BEGIN
 		,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDDaily AND ISNULL(ShaakhaaMaster.IsSankalpit,0)=1 THEN 1 ELSE 0 END) AS SankalpitDaily
 		,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDWeekly AND ISNULL(ShaakhaaMaster.IsSankalpit,0)=0 THEN 1 ELSE 0 END) AS Weekly
 		,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDWeekly AND ISNULL(ShaakhaaMaster.IsSankalpit,0)=1 THEN 1 ELSE 0 END) AS SankalpitWeekly
-		,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDMonthly AND GeoUnitMaster.ParentMandalID IS NULL THEN 1 ELSE 0 END) AS MaasikMilan
-		,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDMonthly AND GeoUnitMaster.ParentMandalID IS NOT NULL THEN 1 ELSE 0 END) AS SanghaMandali
+		,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDMonthly AND GeoUnitMaster.ParentMandalID IS NULL
+			AND ShaakhaaMaster.IsSankalpit=0 THEN 1 ELSE 0 END) AS MaasikMilan
+		,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDMonthly AND GeoUnitMaster.ParentMandalID IS NOT NULL 
+			AND ShaakhaaMaster.IsSankalpit=0 THEN 1 ELSE 0 END) AS SanghaMandali
 	FROM GeoUnitMaster WITH(NOLOCK)
 	INNER JOIN ShaakhaaMaster WITH(NOLOCK) ON ShaakhaaMaster.GeoUnitID=GeoUnitMaster.GeoUnitID
 	INNER JOIN StaticMaster WITH(NOLOCK) ON StaticMaster.StaticID=ShaakhaaMaster.VayogatID AND StaticMaster.PraantID=@I_PraantID
@@ -10846,6 +10904,8 @@ BEGIN
 
 	/* Bhaugolik Vistaar Vrutta */
 	SELECT SUM(CASE WHEN LevelID=6 THEN 1 ELSE 0 END) AS TotalNagarCount
+		,SUM(CASE WHEN LevelID=6 AND HasGraaminKshetra=1 THEN 1 ELSE 0 END) AS TotalNagarCountGraamin
+		,SUM(CASE WHEN LevelID=6 AND HasGraaminKshetra=0 THEN 1 ELSE 0 END) AS TotalNagarCountShahari
 		,SUM(CASE WHEN LevelID=5 THEN 1 ELSE 0 END) AS TotalShaharCount
 		,SUM(CASE WHEN LevelID=4 THEN 1 ELSE 0 END) AS TotalMandalCount
 		,SUM(CASE WHEN LevelID=3 THEN 1 ELSE 0 END) AS TotalGraamCount
@@ -10858,6 +10918,22 @@ BEGIN
 			THEN 1 ELSE 0 END) AS MandaliYuktaNagarCount
 		,SUM(CASE WHEN LevelID=6 AND ISNULL(IsShaakhaaYukta,0)=0 AND ISNULL(IsSaaptaahikYukta,0)=0 AND ISNULL(IsMandaliYukta,0)=0 AND 
 			ISNULL(IsGatividhiYukta,0)=1 THEN 1 ELSE 0 END) AS GatividhiYuktaNagarCount
+
+		/* Nagar - Graamin */
+		,SUM(CASE WHEN LevelID=6 AND ISNULL(IsShaakhaaYukta,0)=1 AND HasGraaminKshetra=1 THEN 1 ELSE 0 END) AS ShaakhaaYuktaNagarCountGraamin
+		,SUM(CASE WHEN LevelID=6 AND ISNULL(IsShaakhaaYukta,0)=0 AND ISNULL(IsSaaptaahikYukta,0)=1 AND HasGraaminKshetra=1 THEN 1 ELSE 0 END) AS SaaptaahikYuktaNagarCountGraamin
+		,SUM(CASE WHEN LevelID=6 AND ISNULL(IsShaakhaaYukta,0)=0 AND ISNULL(IsSaaptaahikYukta,0)=0 AND ISNULL(IsMandaliYukta,0)=1 
+			AND HasGraaminKshetra=1 THEN 1 ELSE 0 END) AS MandaliYuktaNagarCountGraamin
+		,SUM(CASE WHEN LevelID=6 AND ISNULL(IsShaakhaaYukta,0)=0 AND ISNULL(IsSaaptaahikYukta,0)=0 AND ISNULL(IsMandaliYukta,0)=0 AND 
+			ISNULL(IsGatividhiYukta,0)=1 AND HasGraaminKshetra=1 THEN 1 ELSE 0 END) AS GatividhiYuktaNagarCountGraamin
+
+		/* Nagar - Shahari */
+		,SUM(CASE WHEN LevelID=6 AND ISNULL(IsShaakhaaYukta,0)=1 AND HasGraaminKshetra=0 THEN 1 ELSE 0 END) AS ShaakhaaYuktaNagarCountShahari
+		,SUM(CASE WHEN LevelID=6 AND ISNULL(IsShaakhaaYukta,0)=0 AND ISNULL(IsSaaptaahikYukta,0)=1 AND HasGraaminKshetra=0 THEN 1 ELSE 0 END) AS SaaptaahikYuktaNagarCountShahari
+		,SUM(CASE WHEN LevelID=6 AND ISNULL(IsShaakhaaYukta,0)=0 AND ISNULL(IsSaaptaahikYukta,0)=0 AND ISNULL(IsMandaliYukta,0)=1 
+			AND HasGraaminKshetra=0 THEN 1 ELSE 0 END) AS MandaliYuktaNagarCountShahari
+		,SUM(CASE WHEN LevelID=6 AND ISNULL(IsShaakhaaYukta,0)=0 AND ISNULL(IsSaaptaahikYukta,0)=0 AND ISNULL(IsMandaliYukta,0)=0 AND 
+			ISNULL(IsGatividhiYukta,0)=1 AND HasGraaminKshetra=0 THEN 1 ELSE 0 END) AS GatividhiYuktaNagarCountShahari
 
 		,SUM(CASE WHEN LevelID=5 AND ISNULL(IsShaakhaaYukta,0)=1 THEN 1 ELSE 0 END) AS ShaakhaaYuktaShaharCount
 		,SUM(CASE WHEN LevelID=5 AND ISNULL(IsShaakhaaYukta,0)=0 AND ISNULL(IsSaaptaahikYukta,0)=1 THEN 1 ELSE 0 END) AS SaaptaahikYuktaShaharCount
@@ -10915,15 +10991,53 @@ BEGIN
 	WHERE ShaakhaaVrutta.VruttaDate=@yesterday AND ShaakhaaMaster.IsActive=1 AND GeoUnitMaster.IsActive=1
 	GROUP BY ShaakhaaMaster.VayogatID,vayogat.CodeForDisplay,vayogat.CodeForDisplayMarathi,vayogat.CodeForDisplayHindi
 
+	--/* Sankalp Data */
+	--SELECT ShaakhaaMaster.VayogatID
+	--	,(CASE WHEN @My_PrefLanguageID=@Marathi THEN vayogat.CodeForDisplayMarathi
+	--		WHEN @My_PrefLanguageID=@Hindi THEN vayogat.CodeForDisplayHindi
+	--		ELSE vayogat.CodeForDisplay END) AS VayogatCode 
+	--	,ShaakhaaMaster.SankalpAadhaar
+	--	,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDDaily THEN 1 ELSE 0 END) AS SankalpitShaakhaaCount
+	--	,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDWeekly THEN 1 ELSE 0 END) AS SankalpitSaaptaahikCount
+	--FROM ShaakhaaMaster WITH(NOLOCK)
+	--LEFT JOIN SwayamsevakMaster WITH(NOLOCK) ON SwayamsevakMaster.SwayamsevakID=ShaakhaaMaster.SankalpAadhaarSwayamsevakID
+	--INNER JOIN StaticMaster vayogat WITH(NOLOCK) ON vayogat.StaticID=ShaakhaaMaster.VayogatID
+	--INNER JOIN GeoUnitMaster WITH(NOLOCK) ON GeoUnitMaster.GeoUnitID=ShaakhaaMaster.GeoUnitID
+	--WHERE ShaakhaaMaster.IsSankalpit=1 AND ShaakhaaMaster.IsActive=1 AND GeoUnitMaster.IsActive=1
+	--	AND ((@My_DaayitvaLevelName='AkhilBhaaratiya' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentAkhilBhaaratiyaID) OR
+	--		(@My_DaayitvaLevelName='Kshetra' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentKshetraID) OR
+	--		(@My_DaayitvaLevelName='Praant' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentPraantID) OR
+	--		(@My_DaayitvaLevelName='Mahaanagar' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentMahaanagarID) OR
+	--		(@My_DaayitvaLevelName='Vibhaag' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentVibhaagID) OR
+	--		(@My_DaayitvaLevelName='Bhaag' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentBhaagID) OR
+	--		(@My_DaayitvaLevelName='Shahar' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentShaharID) OR
+	--		(@My_DaayitvaLevelName='Nagar' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentNagarID) OR
+	--		(@My_DaayitvaLevelName='Mandal' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentMandalID) OR
+	--		(@My_DaayitvaLevelName='Graam' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentGraamID) OR
+	--		(@My_DaayitvaLevelName='Vasti' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentVastiID) 
+	--		)
+	--GROUP BY ShaakhaaMaster.SankalpAadhaar, ShaakhaaMaster.VayogatID,vayogat.CodeForDisplay,vayogat.CodeForDisplayMarathi
+	--	,vayogat.CodeForDisplayHindi
+
 	/* Sankalp Data */
 	SELECT ShaakhaaMaster.VayogatID
 		,(CASE WHEN @My_PrefLanguageID=@Marathi THEN vayogat.CodeForDisplayMarathi
 			WHEN @My_PrefLanguageID=@Hindi THEN vayogat.CodeForDisplayHindi
 			ELSE vayogat.CodeForDisplay END) AS VayogatCode 
-		,ShaakhaaMaster.SankalpAadhaar
-		,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDDaily THEN 1 ELSE 0 END) AS SankalpitShaakhaaCount
-		,SUM(CASE WHEN ShaakhaaMaster.FrequencyID=@FrequencyIDWeekly THEN 1 ELSE 0 END) AS SankalpitSaaptaahikCount
+		,ShaakhaaMaster.FrequencyID
+		,(CASE WHEN ShaakhaaMaster.SankalpAadhaar='Kaaryakartaa' THEN 
+			(CASE WHEN EXISTS (SELECT 1 FROM SwayamsevakDaayitva WITH(NOLOCK)
+				INNER JOIN DaayitvaMaster WITH(NOLOCK) ON DaayitvaMaster.DaayitvaID=SwayamsevakDaayitva.DaayitvaID 
+					AND DaayitvaMaster.IsPravaasiDaayitva=1
+				WHERE SwayamsevakDaayitva.SwayamsevakID=ShaakhaaMaster.SankalpAadhaarSwayamsevakID
+				AND SwayamsevakDaayitva.isActive=1
+				AND SwayamsevakDaayitva.IsCurrent=1) 
+				THEN 'PravaasiKaaryakartaa' ELSE 'AnyaKaaryakartaa' END)
+			ELSE ShaakhaaMaster.SankalpAadhaar
+			END) AS SankalpAadhaar
+	INTO #SankalpData
 	FROM ShaakhaaMaster WITH(NOLOCK)
+	LEFT JOIN SwayamsevakMaster WITH(NOLOCK) ON SwayamsevakMaster.SwayamsevakID=ShaakhaaMaster.SankalpAadhaarSwayamsevakID
 	INNER JOIN StaticMaster vayogat WITH(NOLOCK) ON vayogat.StaticID=ShaakhaaMaster.VayogatID
 	INNER JOIN GeoUnitMaster WITH(NOLOCK) ON GeoUnitMaster.GeoUnitID=ShaakhaaMaster.GeoUnitID
 	WHERE ShaakhaaMaster.IsSankalpit=1 AND ShaakhaaMaster.IsActive=1 AND GeoUnitMaster.IsActive=1
@@ -10939,8 +11053,12 @@ BEGIN
 			(@My_DaayitvaLevelName='Graam' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentGraamID) OR
 			(@My_DaayitvaLevelName='Vasti' AND @My_DaayitvaGeoUnitID=GeoUnitMaster.ParentVastiID) 
 			)
-	GROUP BY ShaakhaaMaster.SankalpAadhaar, ShaakhaaMaster.VayogatID,vayogat.CodeForDisplay,vayogat.CodeForDisplayMarathi
-		,vayogat.CodeForDisplayHindi
+
+	SELECT #SankalpData.VayogatID,#SankalpData.VayogatCode,#SankalpData.SankalpAadhaar
+		,SUM(CASE WHEN #SankalpData.FrequencyID=@FrequencyIDDaily THEN 1 ELSE 0 END) AS SankalpitShaakhaaCount
+		,SUM(CASE WHEN #SankalpData.FrequencyID=@FrequencyIDWeekly THEN 1 ELSE 0 END) AS SankalpitSaaptaahikCount
+	FROM #SankalpData
+	GROUP BY  #SankalpData.VayogatID,#SankalpData.VayogatCode,#SankalpData.SankalpAadhaar
 
 	/* AppVersion */
 	SELECT VersionNumber
@@ -10976,6 +11094,7 @@ BEGIN
 	DROP TABLE #ShaakhaaConductingDays
 	DROP TABLE #OtherDaayitva
 	DROP TABLE #MySwayamsevaks
+	DROP TABLE #SankalpData
 END
 GO
 
@@ -13321,6 +13440,7 @@ BEGIN
 			WHEN @PrefLangID=@Hindi THEN AayaamMaster.AayaamNameHindi
 			ELSE AayaamMaster.AayaamNameEnglish END) AS AayaamName
 		,SwayamsevakDaayitva.StartYear
+		,SwayamsevakDaayitva.EndYear
 		,SwayamsevakDaayitva.IsCurrent
 
 	FROM SwayamsevakMaster WITH(NOLOCK)
