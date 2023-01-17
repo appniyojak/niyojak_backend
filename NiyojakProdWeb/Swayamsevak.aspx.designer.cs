@@ -897,6 +897,33 @@ namespace NiyojakProdWeb
         protected global::System.Web.UI.WebControls.Button btnOtherInfo;
 
         /// <summary>
+        /// btnSanghShikshan control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnSanghShikshan;
+
+        /// <summary>
+        /// btnGhoshVishay control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnGhoshVishay;
+
+        /// <summary>
+        /// btnOccupation control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnOccupation;
+
+        /// <summary>
         /// btnSave control.
         /// </summary>
         /// <remarks>

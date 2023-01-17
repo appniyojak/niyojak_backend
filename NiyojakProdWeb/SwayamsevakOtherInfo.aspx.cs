@@ -7,6 +7,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
+using Resources;
 
 namespace NiyojakProdWeb
 {
@@ -14,7 +15,19 @@ namespace NiyojakProdWeb
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            try
+            {
+                if (!IsPostBack)
+                {
+                    formTitle.InnerText = LanguageResource.EditOtherInfo;
+                    ResetEditForm();
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = CommonUtils.GetErrorMessage(ex);
+            }
         }
         protected void btnBack_Click(object sender, EventArgs e)
         {
@@ -152,8 +165,8 @@ namespace NiyojakProdWeb
             PopulateAddrDistrict(ParentStateID, ddlPermDist, false);
         }
 
-        private void ResetEditForm() {
-
+        private void ResetEditForm()
+        {
             PopulateAddrState();
 
             PopulateBloodGroup();
@@ -161,6 +174,16 @@ namespace NiyojakProdWeb
             PopulateShaakhaaExp();
             PopulateAreasOfInterest();
             PopulateAreasOfExpertise();
+        }
+
+        protected void btnSave_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        protected void btnCancel_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

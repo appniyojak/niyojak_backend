@@ -2,7 +2,6 @@ E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\obj\Debug\NiyojakPr
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\obj\Debug\NiyojakProdWeb.csproj.CoreCompileInputs.cache
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\obj\Debug\NiyojakProdWeb.dll
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\obj\Debug\NiyojakProdWeb.pdb
-E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\obj\Debug\NiyojakProdWeb.csproj.ResolveComReference.cache
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\NiyojakProdWeb.dll.config
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\NiyojakProdWeb.dll
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\NiyojakProdWeb.pdb
@@ -62,8 +61,6 @@ E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\EPPlus.System.D
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\Microsoft.AspNet.FriendlyUrls.dll
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\NiyojakProdControls.dll
-E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\System.IO.FileSystem.Primitives.dll
-E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\System.IO.Packaging.dll
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\BAL.pdb
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\DAL.pdb
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\NiyojakProdControls.pdb
@@ -73,3 +70,4 @@ E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\Antlr3.Runtime.
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\Microsoft.AspNet.FriendlyUrls.xml
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
 E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\obj\Debug\NiyojakProdWeb.csproj.CopyComplete
+E:\GitHub Repository\vinaysoman\NiyojakPortal\NiyojakProdWeb\bin\roslyn\System.IO.FileSystem.Primitives.dll

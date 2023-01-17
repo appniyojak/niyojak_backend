@@ -421,6 +421,20 @@ input[type=checkbox], input[type=radio] {
         text-decoration: underline 2px #9326a6;
     }
 
+
+.navBtn {
+    color: #9326a6;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 10px 5px;
+}
+
+    .navBtn:hover {
+        text-decoration: underline 2px #9326a6;
+    }
+
 .cancelBtn {
     color: #ffffff;
     background-color: #9326a6;
@@ -683,27 +697,15 @@ input[type=checkbox], input[type=radio] {
     text-align: right;
 }
 
-.dv10 {
-    width: 10%;
-}
-
 .dv5 {
     width: 5%;
 }
 
-.dv15 {
-    width: 15%;
-}
-
-.div8 {
+.dv8 {
     width: 8%;
 }
 
-.div5 {
-    width: 5%;
-}
-
-.div10 {
+.dv10 {
     width: 10%;
 }
 
@@ -719,30 +721,49 @@ input[type=checkbox], input[type=radio] {
     width: 25%;
 }
 
-.dv55 {
-    width: 55%;
+.dv30 {
+    width: 30%;
+}
+
+.dv35 {
+    width: 35%;
+}
+
+.dv40 {
+    width: 40%;
 }
 
 .dv45 {
     width: 45%;
 }
 
-.dv100 {
-    width: 100%;
-    height: 100%;
+.dv50 {
+    width: 50%;
+}
+
+.dv55 {
+    width: 55%;
+}
+
+.dv75 {
+    width: 75%;
 }
 
 .dv80 {
-    width: 62%;
-    height: 62%;
+    width: 80%;
+}
+
+.dv94 {
+    width: 94%;
 }
 
 .dv99 {
     width: 99%;
 }
 
-.dv94 {
-    width: 94%;
+.dv100 {
+    width: 100%;
+    height: 100%;
 }
 
 .dv250 {
@@ -1548,18 +1569,6 @@ div.DDPager {
     color: #333333;
     font-family: Calibri;
     font-size: 14px;
-}
-
-.dv30 {
-    width: 30%;
-}
-
-.dv40 {
-    width: 40%;
-}
-
-.dv50 {
-    width: 50%;
 }
 
 .lblText {

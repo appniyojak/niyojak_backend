@@ -55,6 +55,10 @@
     <Compile Include="Admin\OrganizationData\StaticMasterDAL.cs" />
     <Compile Include="Admin\User\UserMasterDAL.cs" />
     <Compile Include="Masters\DaayitvaMasterDAL.cs" />
+    <Compile Include="Masters\EducationCourseDAL.cs" />
+    <Compile Include="Masters\EducationInstitutionDAL.cs" />
+    <Compile Include="Masters\EducationProgramDAL.cs" />
+    <Compile Include="Masters\EducationUniversityDAL.cs" />
     <Compile Include="Masters\GeoUnitDAL.cs" />
     <Compile Include="Masters\LevelMasterDAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

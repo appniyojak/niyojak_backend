@@ -49,6 +49,10 @@
     <Compile Include="Admin\PraantData\StaticMasterBAL.cs" />
     <Compile Include="Admin\User\UserMasterBAL.cs" />
     <Compile Include="Masters\DaayitvaMasterBAL.cs" />
+    <Compile Include="Masters\EducationCourseBAL.cs" />
+    <Compile Include="Masters\EducationInstitutionBAL.cs" />
+    <Compile Include="Masters\EducationProgramBAL.cs" />
+    <Compile Include="Masters\EducationUniversityBAL.cs" />
     <Compile Include="Masters\GeoUnitBAL.cs" />
     <Compile Include="Masters\LevelMasterBAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

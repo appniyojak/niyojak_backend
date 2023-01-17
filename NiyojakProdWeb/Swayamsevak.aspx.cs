@@ -7,6 +7,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Data;
+using System.Web.Routing;
 
 namespace NiyojakProdWeb
 {
@@ -425,6 +426,8 @@ namespace NiyojakProdWeb
             ddlDaayitvaMandal.Items.Clear();
             ddlDaayitvaGraam.Items.Clear();
             ddlDaayitvaLevelName.Items.Clear();
+            ddlGatividhi.Items.Clear();
+            ddlAayaam.Items.Clear();
 
             int DaayitvaForID = Convert.ToInt32(ddlDaayitvaFor.SelectedValue);
 
@@ -995,6 +998,21 @@ namespace NiyojakProdWeb
         protected void btnOtherInfo_Click(object sender, EventArgs e)
         {
             Response.Redirect("SwayamsevakOtherInfo");
+        }
+
+        protected void btnSanghShikshan_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("SwayamsevakSanghShikshan");
+        }
+
+        protected void btnGhoshVishay_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("SwayamsevakGhoshVishay");
+        }
+
+        protected void btnOccupation_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("SwayamsevakOccupation");
         }
     }
 }

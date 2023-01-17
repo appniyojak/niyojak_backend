@@ -252,6 +252,10 @@
     <Content Include="Scripts\select2.full.min.js" />
     <Content Include="Scripts\select2.min.css" />
     <Content Include="Swayamsevak.aspx" />
+    <Content Include="SwayamsevakGhoshVishay.aspx" />
+    <Content Include="SwayamsevakOccupation.aspx" />
+    <Content Include="SwayamsevakOtherInfo.aspx" />
+    <Content Include="SwayamsevakSanghShikshan.aspx" />
     <Content Include="TestMail.aspx" />
     <Content Include="Webservices\AutoComplete.asmx" />
     <Content Include="Webservices\CommonService.asmx" />
@@ -522,6 +526,34 @@
     </Compile>
     <Compile Include="Swayamsevak.aspx.designer.cs">
       <DependentUpon>Swayamsevak.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SwayamsevakGhoshVishay.aspx.cs">
+      <DependentUpon>SwayamsevakGhoshVishay.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SwayamsevakGhoshVishay.aspx.designer.cs">
+      <DependentUpon>SwayamsevakGhoshVishay.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SwayamsevakOccupation.aspx.cs">
+      <DependentUpon>SwayamsevakOccupation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SwayamsevakOccupation.aspx.designer.cs">
+      <DependentUpon>SwayamsevakOccupation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SwayamsevakOtherInfo.aspx.cs">
+      <DependentUpon>SwayamsevakOtherInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SwayamsevakOtherInfo.aspx.designer.cs">
+      <DependentUpon>SwayamsevakOtherInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SwayamsevakSanghShikshan.aspx.cs">
+      <DependentUpon>SwayamsevakSanghShikshan.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SwayamsevakSanghShikshan.aspx.designer.cs">
+      <DependentUpon>SwayamsevakSanghShikshan.aspx</DependentUpon>
     </Compile>
     <Compile Include="TermsOfUse.aspx.cs">
       <DependentUpon>TermsOfUse.aspx</DependentUpon>

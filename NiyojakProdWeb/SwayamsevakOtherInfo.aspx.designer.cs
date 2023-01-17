@@ -519,24 +519,6 @@ namespace NiyojakProdWeb
         protected global::System.Web.UI.WebControls.DropDownList ddlBloodGrp;
 
         /// <summary>
-        /// lblMotherTng control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMotherTng;
-
-        /// <summary>
-        /// ddlMotherTng control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlMotherTng;
-
-        /// <summary>
         /// lblBirthDate control.
         /// </summary>
         /// <remarks>
@@ -553,6 +535,24 @@ namespace NiyojakProdWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtBirthDate;
+
+        /// <summary>
+        /// lblMotherTng control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblMotherTng;
+
+        /// <summary>
+        /// ddlMotherTng control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlMotherTng;
 
         /// <summary>
         /// lblSanghaYear control.
@@ -580,6 +580,24 @@ namespace NiyojakProdWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.CheckBox chkShakhaExp;
+
+        /// <summary>
+        /// lblShakhaExp control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblShakhaExp;
+
+        /// <summary>
+        /// ddlShakhaExp control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlShakhaExp;
 
         /// <summary>
         /// chkBaal control.
@@ -627,24 +645,6 @@ namespace NiyojakProdWeb
         protected global::System.Web.UI.WebControls.CheckBox chkNewShakhaExp;
 
         /// <summary>
-        /// lblShakhaExp control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblShakhaExp;
-
-        /// <summary>
-        /// ddlShakhaExp control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlShakhaExp;
-
-        /// <summary>
         /// lblSocialMedia control.
         /// </summary>
         /// <remarks>
@@ -672,60 +672,6 @@ namespace NiyojakProdWeb
         protected global::System.Web.UI.WebControls.TextBox txtFbPage;
 
         /// <summary>
-        /// lblIgHandle control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblIgHandle;
-
-        /// <summary>
-        /// txtIgHandle control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtIgHandle;
-
-        /// <summary>
-        /// lblTwHandle control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblTwHandle;
-
-        /// <summary>
-        /// txtTwHandle control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTwHandle;
-
-        /// <summary>
-        /// lblKooHandle control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblKooHandle;
-
-        /// <summary>
-        /// txtKooHandle control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtKooHandle;
-
-        /// <summary>
         /// lblFbUsage control.
         /// </summary>
         /// <remarks>
@@ -742,6 +688,24 @@ namespace NiyojakProdWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlFbUsage;
+
+        /// <summary>
+        /// lblIgHandle control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblIgHandle;
+
+        /// <summary>
+        /// txtIgHandle control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtIgHandle;
 
         /// <summary>
         /// lblIgUsage control.
@@ -762,6 +726,24 @@ namespace NiyojakProdWeb
         protected global::System.Web.UI.WebControls.DropDownList ddlIgUsage;
 
         /// <summary>
+        /// lblTwHandle control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTwHandle;
+
+        /// <summary>
+        /// txtTwHandle control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTwHandle;
+
+        /// <summary>
         /// lblTwUsage control.
         /// </summary>
         /// <remarks>
@@ -778,6 +760,24 @@ namespace NiyojakProdWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlTwUsage;
+
+        /// <summary>
+        /// lblKooHandle control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblKooHandle;
+
+        /// <summary>
+        /// txtKooHandle control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtKooHandle;
 
         /// <summary>
         /// lblKooUsage control.

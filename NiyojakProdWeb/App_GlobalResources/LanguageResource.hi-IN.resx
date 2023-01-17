@@ -147,6 +147,9 @@
   <data name="AddUser" xml:space="preserve">
     <value>उपयोगकर्ता जोड़ें</value>
   </data>
+  <data name="AnyaShaaririkVishay" xml:space="preserve">
+    <value>अन्य शारीरिक विषय</value>
+  </data>
   <data name="AreaOfOperations" xml:space="preserve">
     <value>समूह</value>
   </data>
@@ -183,8 +186,17 @@
   <data name="CanUseApp" xml:space="preserve">
     <value>ऐप का उपयोग कर सकते हैं? </value>
   </data>
+  <data name="Category" xml:space="preserve">
+    <value>श्रेणी</value>
+  </data>
+  <data name="CollegeName" xml:space="preserve">
+    <value>महाविद्यालय नाम</value>
+  </data>
   <data name="Comment" xml:space="preserve">
     <value>टिप्पणी</value>
+  </data>
+  <data name="CourseName" xml:space="preserve">
+    <value>अभ्यासक्रम</value>
   </data>
   <data name="Culture" xml:space="preserve">
     <value>भाषा:</value>
@@ -222,23 +234,41 @@
   <data name="District" xml:space="preserve">
     <value>जिला</value>
   </data>
+  <data name="DwitiyaVarshaYear" xml:space="preserve">
+    <value>द्वितीय वर्ष साल</value>
+  </data>
   <data name="Edit" xml:space="preserve">
     <value>संपादित करें</value>
   </data>
   <data name="EditEnabled" xml:space="preserve">
     <value>संपादित सक्रिय</value>
   </data>
+  <data name="EditGhoshVishay" xml:space="preserve">
+    <value>घोष विषय जोड़ें / संपादित करें</value>
+  </data>
+  <data name="EditOccupation" xml:space="preserve">
+    <value>व्यवसाय जोड़ें / संपादित करें</value>
+  </data>
   <data name="EditOtherInfo" xml:space="preserve">
     <value>अन्य जानकारी जोड़ें / संपादित करें</value>
   </data>
+  <data name="EditSanghShikshan" xml:space="preserve">
+    <value>संघ शिक्षण जोड़ें / संपादित करें</value>
+  </data>
   <data name="EditSwayamsevak" xml:space="preserve">
     <value>स्वयंसेवक संपादित करें</value>
+  </data>
+  <data name="Education" xml:space="preserve">
+    <value>शिक्षण</value>
   </data>
   <data name="EmailId" xml:space="preserve">
     <value>ईमेल</value>
   </data>
   <data name="EndYear" xml:space="preserve">
     <value>वर्ष तक</value>
+  </data>
+  <data name="ExpCompYear" xml:space="preserve">
+    <value>अपेक्षित पूर्तता वर्ष</value>
   </data>
   <data name="ExportEnabled" xml:space="preserve">
     <value>निर्यात सक्रिय</value>
@@ -248,6 +278,9 @@
   </data>
   <data name="FacebookUsage" xml:space="preserve">
     <value>फेसबूक उपयोग</value>
+  </data>
+  <data name="Friday" xml:space="preserve">
+    <value>शुक्रवार</value>
   </data>
   <data name="FullName" xml:space="preserve">
     <value>पूरा नाम</value>
@@ -260,6 +293,21 @@
   </data>
   <data name="Geo-Levels" xml:space="preserve">
     <value>भू-स्तर</value>
+  </data>
+  <data name="GhoshAnyaVaadya" xml:space="preserve">
+    <value>घोष अन्य वाद्य</value>
+  </data>
+  <data name="GhoshDwitiyaVaadya" xml:space="preserve">
+    <value>घोष द्वितीय वाद्य</value>
+  </data>
+  <data name="GhoshPramukhVaadya" xml:space="preserve">
+    <value>घोष प्रमुख वाद्य</value>
+  </data>
+  <data name="GhoshTrutiyaVaadya" xml:space="preserve">
+    <value>घोष तृतीय वाद्य</value>
+  </data>
+  <data name="GovernmentDept" xml:space="preserve">
+    <value>सरकारी विभाग</value>
   </data>
   <data name="Graam" xml:space="preserve">
     <value>ग्राम</value>
@@ -306,6 +354,9 @@
   <data name="Hierarchy" xml:space="preserve">
     <value>अनुक्रम</value>
   </data>
+  <data name="IndustryVertical" xml:space="preserve">
+    <value>औद्योगिक विस्तार</value>
+  </data>
   <data name="InstagramHandle" xml:space="preserve">
     <value>इनस्टाग्राम हॅंडल</value>
   </data>
@@ -329,6 +380,9 @@
   </data>
   <data name="IsPravaasiDaayitva" xml:space="preserve">
     <value>प्रवासी दायित्व हे</value>
+  </data>
+  <data name="IsShiftDuty" xml:space="preserve">
+    <value>शिफ्ट ड्यूटी हैं क्या?</value>
   </data>
   <data name="KooHandle" xml:space="preserve">
     <value>कू हॅंडल</value>
@@ -357,8 +411,14 @@
   <data name="Module" xml:space="preserve">
     <value>मापांक</value>
   </data>
+  <data name="Monday" xml:space="preserve">
+    <value>सोमवार</value>
+  </data>
   <data name="MotherTongue" xml:space="preserve">
     <value>मातृभाषा</value>
+  </data>
+  <data name="MukhyaShaaririkVishay" xml:space="preserve">
+    <value>मुख्य शारीरिक विषय</value>
   </data>
   <data name="Nagar/Taluka" xml:space="preserve">
     <value>नगर/तालुका</value>
@@ -371,6 +431,12 @@
   </data>
   <data name="Number" xml:space="preserve">
     <value>क्रमांक</value>
+  </data>
+  <data name="OfficeLocation" xml:space="preserve">
+    <value>कार्यालय स्थान</value>
+  </data>
+  <data name="OrganizationName" xml:space="preserve">
+    <value>संस्था नाम</value>
   </data>
   <data name="OtherContactDetails" xml:space="preserve">
     <value>अन्य संपर्क विवरण</value>
@@ -411,6 +477,12 @@
   <data name="PraantName" xml:space="preserve">
     <value>प्रांत नाम</value>
   </data>
+  <data name="PraathamikVargaYear" xml:space="preserve">
+    <value>प्राथमिक वर्ग साल</value>
+  </data>
+  <data name="PrathamVarshaYear" xml:space="preserve">
+    <value>प्रथम वर्ष साल</value>
+  </data>
   <data name="PratidnyaDetails" xml:space="preserve">
     <value>प्रतिज्ञा विवरण</value>
   </data>
@@ -423,6 +495,15 @@
   <data name="Remarks" xml:space="preserve">
     <value>अन्य माहिती</value>
   </data>
+  <data name="RetirementDept" xml:space="preserve">
+    <value>सेवानिवृत्ति विभाग</value>
+  </data>
+  <data name="RetirementDesg" xml:space="preserve">
+    <value>सेवानिवृत्ति पदनाम</value>
+  </data>
+  <data name="RetirementOrg" xml:space="preserve">
+    <value>सेवानिवृत्ति संस्था</value>
+  </data>
   <data name="Role" xml:space="preserve">
     <value>भूमिका</value>
   </data>
@@ -431,6 +512,9 @@
   </data>
   <data name="Roles" xml:space="preserve">
     <value>भूमिकाएँ</value>
+  </data>
+  <data name="Rotating" xml:space="preserve">
+    <value>चक्रीय</value>
   </data>
   <data name="SameAsCurrentAddress" xml:space="preserve">
     <value>मौजूदा पते की तरह?</value>
@@ -441,8 +525,17 @@
   <data name="SanghaPreritSanstha" xml:space="preserve">
     <value>संघप्रेरित संगठन/संस्था</value>
   </data>
+  <data name="Sankhyaa" xml:space="preserve">
+    <value>संख्या</value>
+  </data>
+  <data name="Saturday" xml:space="preserve">
+    <value>शनिवार</value>
+  </data>
   <data name="Save" xml:space="preserve">
     <value>सहेजें</value>
+  </data>
+  <data name="SchoolName" xml:space="preserve">
+    <value>पाठशाला नाम</value>
   </data>
   <data name="Search" xml:space="preserve">
     <value>खोज</value>
@@ -456,17 +549,38 @@
   <data name="ShaakhaaSanchalanExp" xml:space="preserve">
     <value>शाखा संचालन का अनुभव</value>
   </data>
+  <data name="ShaaririkVshay" xml:space="preserve">
+    <value>शारीरिक विषय</value>
+  </data>
   <data name="Shahar" xml:space="preserve">
     <value>शहर</value>
   </data>
   <data name="SocialMedia" xml:space="preserve">
     <value>सोशल मीडिया</value>
   </data>
+  <data name="Standard" xml:space="preserve">
+    <value>कक्षा</value>
+  </data>
   <data name="StartYear" xml:space="preserve">
     <value>वर्ष से</value>
   </data>
   <data name="State" xml:space="preserve">
     <value>राज्य</value>
+  </data>
+  <data name="Stream" xml:space="preserve">
+    <value>विभाग</value>
+  </data>
+  <data name="Sunday" xml:space="preserve">
+    <value>ईतवार</value>
+  </data>
+  <data name="Thursday" xml:space="preserve">
+    <value>बृहस्पतिवार</value>
+  </data>
+  <data name="TrutiyaVarshaYear" xml:space="preserve">
+    <value>तृतीय वर्ष साल</value>
+  </data>
+  <data name="Tuesday" xml:space="preserve">
+    <value>मंगलवार</value>
   </data>
   <data name="TwitterHandle" xml:space="preserve">
     <value>ट्वीटर हॅंडल</value>
@@ -477,8 +591,14 @@
   <data name="Type" xml:space="preserve">
     <value>प्रकार</value>
   </data>
+  <data name="UnderstandsLipi" xml:space="preserve">
+    <value>लिपी जानते हैं?</value>
+  </data>
   <data name="UniquePasswordCount" xml:space="preserve">
     <value>अद्वितीय पासवर्ड गणना</value>
+  </data>
+  <data name="University" xml:space="preserve">
+    <value>विद्यापीठ</value>
   </data>
   <data name="User" xml:space="preserve">
     <value>उपयोगकर्ता</value>
@@ -500,5 +620,20 @@
   </data>
   <data name="ViewEnabled" xml:space="preserve">
     <value>देखें सक्रिय</value>
+  </data>
+  <data name="Wednesday" xml:space="preserve">
+    <value>बुधवार</value>
+  </data>
+  <data name="WeeklyOffCycle" xml:space="preserve">
+    <value>साप्ताहिक छुट्टी दिन</value>
+  </data>
+  <data name="WorkedAsShikshak" xml:space="preserve">
+    <value>वर्ग में शिक्षक रहें हैं?</value>
+  </data>
+  <data name="WorkingHrsFrom" xml:space="preserve">
+    <value>कार्यालय शुरू समय  </value>
+  </data>
+  <data name="WorkingHrsTo" xml:space="preserve">
+    <value>कार्यालय समाप्ति समय</value>
   </data>
 </root>
