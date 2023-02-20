@@ -928,4 +928,161 @@ namespace NiyojakProdWeb
     {
         public Int32 SwayamsevakID { get; set; }
     }
+
+    public class GetAnnualBaithakShaakhaaVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? ShaharID { get; set; }
+        public Int32? NagarID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+    }
+
+    public class SaveAnnualBaithakShaakhaaVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? AnnualBaithakShaakhaaVruttaID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public Int32? ConductingDayCount { get; set; }
+        public Int32? BaalAverage { get; set; }
+        public Int32? TarunVidyaarthiAverage { get; set; }
+        public Int32? TarunVyavasaayeeAverage { get; set; }
+        public Int32? ProudhaVyavasaayeeAverage { get; set; }
+        public Int32? VaarshikotsavMonth { get; set; }
+        public Boolean? IsSewaVastiDefined { get; set; }
+        public Int32? SewaVastiSamparkCount { get; set; }
+        public Boolean? IsSewaKaaryakartaaDefined { get; set; }
+        public Int32? SewaUpakramCount { get; set; }
+        public Int32? AnyaUpakramCount { get; set; }
+        public Int32? PraathamikCount { get; set; }
+        public Int32? PraathamikSakriyaCount { get; set; }
+        public Int32? PrathamGeneralCount { get; set; }
+        public Int32? PrathamGeneralSakriyaCount { get; set; }
+        public Int32? PrathamSpecialCount { get; set; }
+        public Int32? PrathamSpecialSakriyaCount { get; set; }
+        public Int32? DwitiyaGeneralCount { get; set; }
+        public Int32? DwitiyaGeneralSakriyaCount { get; set; }
+        public Int32? DwitiyaSpecialCount { get; set; }
+        public Int32? DwitiyaSpecialSakriyaCount { get; set; }
+        public Int32? TrutiyaGeneralCount { get; set; }
+        public Int32? TrutiyaGeneralSakriyaCount { get; set; }
+        public Int32? TrutiyaSpecialCount { get; set; }
+        public Int32? TrutiyaSpecialSakriyaCount { get; set; }
+        public Boolean? IsShaakhaaToli { get; set; }
+        public Boolean? IsShaakhaaPaalak { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class GetAnnualBaithakShaakhaaViheenVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? ShaharID { get; set; }
+        public Int32? NagarID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+    }
+
+    public class SaveAnnualBaithakShaakhaaViheenVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? AnnualBaithakShaakhaaViheenVruttaID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public Boolean? IsShaakhaaInPast { get; set; }
+        public Boolean? IsSaaptaahikInPast { get; set; }
+        public Boolean? IsMandaliInPast { get; set; }
+        public Int32? PraathamikCount { get; set; }
+        public Int32? PraathamikSakriyaCount { get; set; }
+        public Int32? PrathamGeneralCount { get; set; }
+        public Int32? PrathamGeneralSakriyaCount { get; set; }
+        public Int32? PrathamSpecialCount { get; set; }
+        public Int32? PrathamSpecialSakriyaCount { get; set; }
+        public Int32? DwitiyaGeneralCount { get; set; }
+        public Int32? DwitiyaGeneralSakriyaCount { get; set; }
+        public Int32? DwitiyaSpecialCount { get; set; }
+        public Int32? DwitiyaSpecialSakriyaCount { get; set; }
+        public Int32? TrutiyaGeneralCount { get; set; }
+        public Int32? TrutiyaGeneralSakriyaCount { get; set; }
+        public Int32? TrutiyaSpecialCount { get; set; }
+        public Int32? TrutiyaSpecialSakriyaCount { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class GetAnnualBaithakMukhyaMaargVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? ShaharID { get; set; }
+        public Int32? NagarID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+    }
+
+    public class SaveAnnualBaithakMukhyaMaargVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? AnnualBaithakMukhyaMaargVruttaID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public Int32? ShaakhaaCount { get; set; }
+        public Int32? SaaptaahikCount { get; set; }
+        public Int32? MaasikCount { get; set; }
+        public String GraamPramukhName { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class GetAnnualBaithakGraamVikasVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? ShaharID { get; set; }
+        public Int32? NagarID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+    }
+
+    public class SaveAnnualBaithakGraamVikasVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? AnnualBaithakGraamVikasVruttaID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public Boolean? IsUdayGraam { get; set; }
+        public Boolean? IsPrabhaatGraam { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class GetAnnualBaithakNagarVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? NagarID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+    }
+
+    public class SaveAnnualBaithakNagarVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? AnnualBaithakNagarVruttaID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public Int32? SewaVastiCount { get; set; }
+        public Int32? ShaakhaaYuktaSewaVastiCount { get; set; }
+        public Int32? SewaKaaryaYuktaSewaVastiCount { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class GetAnnualBaithakEkatritVruttaForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+    }
+
+    public class GetHelpVideosForAppRequest
+    {
+        public Int32? AppUserID { get; set; }
+    }
 }

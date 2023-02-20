@@ -581,6 +581,7 @@ namespace NiyojakProdWeb
         public Int32? FrequencyID { get; set; }
         public String FrequencyCode { get; set; }
         public String DaysOfWeek { get; set; }
+        public String DayNamesOfWeek { get; set; }
         public String DayOfMonth { get; set; }
         public Int32? VayogatID { get; set; }
         public String VayogatCode { get; set; }
@@ -1132,4 +1133,261 @@ namespace NiyojakProdWeb
         public KaaryaSthitiBALwcf KaaryaSthitiInfo { get; set; }
     }
 
+    public class AnnualBaithakShaakhaaVruttaBALwcf
+    {
+        public Int32? AnnualBaithakShaakhaaVruttaID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public String GeoUnitName { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public String AnnualBaithakTypeCode { get; set; }
+        public Int32? FrequencyID { get; set; }
+        public String FrequencyCode { get; set; }
+        public Int32? VayogatID { get; set; }
+        public String VayogatCode { get; set; }
+        public Int32? ConductingDayCount { get; set; }
+        public Int32? BaalAverage { get; set; }
+        public Int32? TarunVidyaarthiAverage { get; set; }
+        public Int32? TarunVyavasaayeeAverage { get; set; }
+        public Int32? ProudhVyavasaayeeAverage { get; set; }
+        public Int32? VaarshikotsavMonth { get; set; }
+        public Boolean? IsSewaVastiDefined { get; set; }
+        public Int32? SewaVastiSamparkCount { get; set; }
+        public Boolean? IsSewaKaaryakartaaDefined { get; set; }
+        public Int32? SewaUpakramCount { get; set; }
+        public Int32? AnyaUpakramCount { get; set; }
+        public Int32? PraathamikCount { get; set; }
+        public Int32? PraathamikSakriyaCount { get; set; }
+        public Int32? PrathamGeneralCount { get; set; }
+        public Int32? PrathamGeneralSakriyaCount { get; set; }
+        public Int32? PrathamSpecialCount { get; set; }
+        public Int32? PrathamSpecialSakriyaCount { get; set; }
+        public Int32? DwitiyaGeneralCount { get; set; }
+        public Int32? DwitiyaGeneralSakriyaCount { get; set; }
+        public Int32? DwitiyaSpecialCount { get; set; }
+        public Int32? DwitiyaSpecialSakriyaCount { get; set; }
+        public Int32? TrutiyaGeneralCount { get; set; }
+        public Int32? TrutiyaGeneralSakriyaCount { get; set; }
+        public Int32? TrutiyaSpecialCount { get; set; }
+        public Int32? TrutiyaSpecialSakriyaCount { get; set; }
+        public Boolean? IsShaakhaaToli { get; set; }
+        public Boolean? IsShaakhaaPaalak{ get; set; }
+    }
+
+    public class AnnualBaithakShaakhaaViheenVruttaBALwcf
+    {
+        public Int32? AnnualBaithakShaakhaaViheenVruttaID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public String GeoUnitName { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public String AnnualBaithakTypeCode { get; set; }
+        public Boolean? IsShaakhaaInPast { get; set; }
+        public Boolean? IsSaaptaahikInPast { get; set; }
+        public Boolean? IsMandaliInPast { get; set; }
+        public Int32? PraathamikCount { get; set; }
+        public Int32? PraathamikSakriyaCount { get; set; }
+        public Int32? PrathamGeneralCount { get; set; }
+        public Int32? PrathamGeneralSakriyaCount { get; set; }
+        public Int32? PrathamSpecialCount { get; set; }
+        public Int32? PrathamSpecialSakriyaCount { get; set; }
+        public Int32? DwitiyaGeneralCount { get; set; }
+        public Int32? DwitiyaGeneralSakriyaCount { get; set; }
+        public Int32? DwitiyaSpecialCount { get; set; }
+        public Int32? DwitiyaSpecialSakriyaCount { get; set; }
+        public Int32? TrutiyaGeneralCount { get; set; }
+        public Int32? TrutiyaGeneralSakriyaCount { get; set; }
+        public Int32? TrutiyaSpecialCount { get; set; }
+        public Int32? TrutiyaSpecialSakriyaCount { get; set; }
+    }
+
+    public class AnnualBaithakMukhyaMaargVruttaBALwcf
+    {
+        public Int32? AnnualBaithakMukhyaMaargVruttaID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public String GeoUnitName { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public String AnnualBaithakTypeCode { get; set; }
+        public String MukhyaMaargName { get; set; }
+        public Int32? ShaakhaaCount { get; set; }
+        public Int32? SaaptaahikCount { get; set; }
+        public Int32? MaasikCount { get; set; }
+        public String GraamPramukhName { get; set; }
+    }
+
+    public class AnnualBaithakGraamVikasVruttaBALwcf
+    {
+        public Int32? AnnualBaithakGraamVikasVruttaID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public String GeoUnitName { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public String AnnualBaithakTypeCode { get; set; }
+        public Boolean? IsUdayGraam { get; set; }
+        public Boolean? IsPrabhaatGraam { get; set; }
+    }
+
+    public class AnnualBaithakNagarVruttaBALwcf
+    {
+        public Int32? AnnualBaithakNagarVruttaID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public String GeoUnitName { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public String AnnualBaithakTypeCode { get; set; }
+        public Int32? SewaVastiCount { get; set; }
+        public Int32? ShaakhaaYuktaSewaVastiCount { get; set; }
+        public Int32? SewaKaaryaYuktaSewaVastiCount { get; set; }
+
+    }
+
+    public class AnnualBaithakEkatritVruttaBALwcf
+    {
+        public Int32? SambhagSam { get; set; }
+        public Int32? VibhaagSam { get; set; }
+        public Int32? JilhaSam { get; set; }
+        public Int32? BhaagCount { get; set; }
+        public Int32? NagarCount { get; set; }
+        public Int32? VastiCount { get; set; }
+        public Int32? GraaminVibhaagCount { get; set; }
+        public Int32? GraaminJilhaCount { get; set; }
+        public Int32? GraaminTaalukaaCount { get; set; }
+        public Int32? GraaminMandalCount { get; set; }
+        public Int32? GraaminNagarCount { get; set; }
+        public Int32? GraaminVastiCount { get; set; }
+        public Int32? MahaanagarShaakhaaYuktaNagarCount { get; set; }
+        public Int32? MahaanagarSamparkYuktaNagarCount { get; set; }
+        public Int32? MahaanagarShaakhaaYuktaVastiCount { get; set; }
+        public Int32? MahaanagarSamparkYuktaVastiCount { get; set; }
+        public Int32? AnyaNagarShaakhaaYuktaNagarCount { get; set; }
+        public Int32? AnyaNagarSamparkYuktaNagarCount { get; set; }
+        public Int32? AnyaNagarMinTwoShaakhaaCount { get; set; }
+        public Int32? AnyaNagarShaakhaaYuktaVastiCount { get; set; }
+        public Int32? AnyaNagarSamparkYuktaVastiCount { get; set; }
+        public Int32? ShaakhaaYuktaJilhaCount { get; set; }
+        public Int32? MinFiveShaakhaaJilhaKendraCount { get; set; }
+        public Int32? ShaakhaaYuktaTaalukaaCount { get; set; }
+        public Int32? ShaakhaaYuktaTaalukaaKendraCount { get; set; }
+        public Int32? ShaakhaaYuktaMandalCount { get; set; }
+        public Int32? SaaptaahikYuktaMandalCount { get; set; }
+        public Int32? SamparkYuktaMandalCount { get; set; }
+        public Int32? SewaVastiCount { get; set; }
+        public Int32? ShaakhaaYuktaSewaVastiCount { get; set; }
+        public Int32? SewaKaaryaYuktaSewaVastiCount { get; set; }
+        public Int32? SewaVastiSamparkShaakhaaCount { get; set; }
+        public Int32? SewaUpakramShaakhaaCount { get; set; }
+        public Int32? AnyaUpakramShaakhaaCount { get; set; }
+        public Int32? TotalUpakramShaakhaaCount { get; set; }
+        public Int32? PraathamikPratinidhitShaakhaaCount { get; set; }
+        public Int32? PraathamikPratinidhitAnyaSthaanCount { get; set; }
+        public Int32? PraathamikPratinidhitTotalCount { get; set; }
+        public Int32? PoornaJilhaKendraCount { get; set; }
+        public Int32? PoornaJilhaCount { get; set; }
+        public Int32? PoornaTaalukaaCount { get; set; }
+        public Int32? JilhaWithPoornaTaalukaaCount { get; set; }
+        public Int32? TotalTaalukaaCountOfJilhaWithPoornaTaalukaa { get; set; }
+        public Int32? PoornaMandalCount { get; set; }
+        public Int32? TaalukaaWithPoornaMandalCount { get; set; }
+        public Int32? SankalpaPoornaJilhaKendraCount { get; set; }
+        public Int32? SankalpaPoornaJilhaCount { get; set; }
+        public Int32? SankalpaPoornaTaalukaaCount { get; set; }
+        public Int32? SankalpaJilhaWithPoornaTaalukaaCount { get; set; }
+        public Int32? SankalpaTotalTaalukaaCountOfJilhaWithPoornaTaalukaa { get; set; }
+        public Int32? SankalpaPoornaMandalCount { get; set; }
+        public Int32? SankalpaTaalukaaWithPoornaMandalCount { get; set; }
+        public Int32? MukhyaMaargCount { get; set; }
+        public Int32? MukhyaMaargGraamPramukhCount { get; set; }
+        public Int32? MukhyaMaargGraamCount { get; set; }
+        public Int32? MukhyaMaargShaakhaaYuktaGraamCount { get; set; }
+        public Int32? MukhyaMaargSaaptaahikYuktaGraamCount { get; set; }
+        public Int32? MukhyaMaargKaaryaViheenGraamWithGraamPramukhCount { get; set; }
+        public Int32? MukhyaMaargRemainingGraamCount { get; set; }
+        public Int32? MukhyaMaargPastShaakhaaGraamCount { get; set; }
+
+        public Int32? PrathamGeneralShikshaarthiCount { get; set; }
+        public Int32? PrathamGeneralSthaanCount { get; set; }
+        public Int32? PrathamGeneralTaalukaaCount { get; set; }
+        public Int32? DwitiyaGeneralShikshaarthiCount { get; set; }
+        public Int32? DwitiyaGeneralSthaanCount { get; set; }
+        public Int32? DwitiyaGeneralJilhaCount { get; set; }
+        public Int32? TrutiyaGeneralShikshaarthiCount { get; set; }
+        public Int32? TrutiyaGeneralSthaanCount { get; set; }
+        public Int32? TrutiyaGeneralVibhaagCount { get; set; }
+        public Int32? PrathamSpecialShikshaarthiCount { get; set; }
+        public Int32? PrathamSpecialSthaanCount { get; set; }
+        public Int32? BaalSahaakhaaCount { get; set; }
+        public Int32? TarunVidyaarthiShaakhaaCount { get; set; }
+        public Int32? TarunVyavasaayeeShaakhaaCount { get; set; }
+        public Int32? ProudhShaakhaaCount { get; set; }
+        public Int32? TotalShaakhaaCount { get; set; }
+        public Int32? SankalpaBaalSahaakhaaCount { get; set; }
+        public Int32? SankalpaTarunVidyaarthiShaakhaaCount { get; set; }
+        public Int32? SankalpaTarunVyavasaayeeShaakhaaCount { get; set; }
+        public Int32? SankalpaProudhShaakhaaCount { get; set; }
+        public Int32? SankalpaTotalShaakhaaCount { get; set; }
+        public Int32? BaalAverageShaakhaa { get; set; }
+        public Int32? TarunVidyaarthiAverageShaakhaa { get; set; }
+        public Int32? TarunVyavasaayeeAverageShaakhaa { get; set; }
+        public Int32? ProudhAverageShaakhaa { get; set; }
+        public Int32? TotalAverageShaakhaa { get; set; }
+        public Int32? ShishuAverageShaakhaa { get; set; }
+        public Int32? NagariyaBaalSaaptaahikCount { get; set; }
+        public Int32? NagariyaTarunVidyaarthiSaaptaahikCount { get; set; }
+        public Int32? NagariyaTarunVyavasaayeeSaaptaahikCount { get; set; }
+        public Int32? NagariyaProudhSaaptaahikCount { get; set; }
+        public Int32? NagariyaTotalSaaptaahikCount { get; set; }
+        public Int32? SankalpaNagariyaBaalSaaptaahikCount { get; set; }
+        public Int32? SankalpaNagariyaTarunVidyaarthiSaaptaahikCount { get; set; }
+        public Int32? SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount { get; set; }
+        public Int32? SankalpaNagariyaProudhSaaptaahikCount { get; set; }
+        public Int32? SankalpaNagariyaTotalSaaptaahikCount { get; set; }
+        public Int32? GraaminBaalSaaptaahikCount { get; set; }
+        public Int32? GraaminTarunVidyaarthiSaaptaahikCount { get; set; }
+        public Int32? GraaminTarunVyavasaayeeSaaptaahikCount { get; set; }
+        public Int32? GraaminProudhSaaptaahikCount { get; set; }
+        public Int32? GraaminTotalSaaptaahikCount { get; set; }
+        public Int32? SankalpaGraaminBaalSaaptaahikCount { get; set; }
+        public Int32? SankalpaGraaminTarunVidyaarthiSaaptaahikCount { get; set; }
+        public Int32? SankalpaGraaminTarunVyavasaayeeSaaptaahikCount { get; set; }
+        public Int32? SankalpaGraaminProudhSaaptaahikCount { get; set; }
+        public Int32? SankalpaGraaminTotalSaaptaahikCount { get; set; }
+        public Int32? BaalAverageNagariyaSaaptaahik { get; set; }
+        public Int32? TarunVidyaarthiAverageNagariyaSaaptaahik { get; set; }
+        public Int32? TarunVyavasaayeeAverageNagariyaSaaptaahik { get; set; }
+        public Int32? ProudhAverageNagariyaSaaptaahik { get; set; }
+        public Int32? TotalAverageNagariyaSaaptaahik { get; set; }
+        public Int32? ShishuAverageNagariyaSaaptaahik { get; set; }
+        public Int32? BaalAverageGraaminSaaptaahik { get; set; }
+        public Int32? TarunVidyaarthiAverageGraaminSaaptaahik { get; set; }
+        public Int32? TarunVyavasaayeeAverageGraaminSaaptaahik { get; set; }
+        public Int32? ProudhAverageGraaminSaaptaahik { get; set; }
+        public Int32? TotalAverageGraaminSaaptaahik { get; set; }
+        public Int32? ShishuAverageGraaminSaaptaahik { get; set; }
+        public Int32? VidyaarthiMaasikCount { get; set; }
+        public Int32? VyavasaayeeMaasikCount { get; set; }
+        public Int32? TotalMaasikCount { get; set; }
+        public Int32? SankalpaVidyaarthiMaasikCount { get; set; }
+        public Int32? SankalpaVyavasaayeeMaasikCount { get; set; }
+        public Int32? SankalpaTotalMaasikCount { get; set; }
+        public Int32? BaalShaakhaaToliYuktaCount { get; set; }
+        public Int32? TarunVidyaarthiShaakhaaToliYuktaCount { get; set; }
+        public Int32? TarunVyavasaayeeShaakhaaToliYuktaCount { get; set; }
+        public Int32? ProudhShaakhaaToliYuktaCount { get; set; }
+        public Int32? TotalShaakhaaToliYuktaCount { get; set; }
+        public Int32? BaalShaakhaaPaalakYuktaCount { get; set; }
+        public Int32? VaarshikotsavCount { get; set; }
+        public Int32? SewaVastiIdentifiedShaakhaaCount { get; set; }
+        public Int32? SewaPramukhIdentifiedShaakhaaCount { get; set; }
+        public Int32? SewaUpakramCount { get; set; }
+        public Int32? SewaVastiSampark4Times { get; set; }
+        public Int32? SewaVastiSamparkThrice { get; set; }
+        public Int32? SewaVastiSamparkTwice { get; set; }
+        public Int32? SewaVastiSamparkOnes { get; set; }
+
+    }
+
+    public class HelpVideoBALwcf
+    {
+        public Int32? HelpVideoID { get; set; }
+        public Int32? PraantID { get; set; }
+        public String ResourceLabel { get; set; }
+        public String ButtonLabel { get; set; }
+        public String ResourceLink { get; set; }
+    }
 }

@@ -57,7 +57,11 @@ namespace NiyojakProdWeb
         {
             String name = "vinay";
             //Boolean isValidUser = UserMasterDAL.CheckUsername(1, "Admin");
-            name = UserMasterDAL.ValidateUser("Admin", "", "Konkan");
+            // name = UserMasterDAL.ValidateUser("Admin", "", "Konkan");
+            HomeScreenDataForApp refreshData = DALwcf.RefreshHomeScreenForApp(185,
+                null);
+
+            String sName = "soman";
         }
     }
 }

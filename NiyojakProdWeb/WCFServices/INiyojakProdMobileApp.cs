@@ -352,5 +352,43 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "ResetAppPassword", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         ResetAppPasswordResponse ResetAppPassword(ResetAppPasswordRequest reqObj);
+
+        #region Annual Baithak
+        [WebInvoke(UriTemplate = "GetAnnualBaithakShaakhaaVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAnnualBaithakShaakhaaVruttaForAppResponse GetAnnualBaithakShaakhaaVruttaForApp(GetAnnualBaithakShaakhaaVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveAnnualBaithakShaakhaaVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveAnnualBaithakShaakhaaVruttaForAppResponse SaveAnnualBaithakShaakhaaVruttaForApp(SaveAnnualBaithakShaakhaaVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAnnualBaithakShaakhaaViheenVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAnnualBaithakShaakhaaViheenVruttaForAppResponse GetAnnualBaithakShaakhaaViheenVruttaForApp(GetAnnualBaithakShaakhaaViheenVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveAnnualBaithakShaakhaaViheenVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse SaveAnnualBaithakShaakhaaViheenVruttaForApp(SaveAnnualBaithakShaakhaaViheenVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAnnualBaithakMukhyaMaargVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAnnualBaithakMukhyaMaargVruttaForAppResponse GetAnnualBaithakMukhyaMaargVruttaForApp(GetAnnualBaithakMukhyaMaargVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveAnnualBaithakMukhyaMaargVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveAnnualBaithakMukhyaMaargVruttaForAppResponse SaveAnnualBaithakMukhyaMaargVruttaForApp(SaveAnnualBaithakMukhyaMaargVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAnnualBaithakGraamVikasVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAnnualBaithakGraamVikasVruttaForAppResponse GetAnnualBaithakGraamVikasVruttaForApp(GetAnnualBaithakGraamVikasVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveAnnualBaithakGraamVikasVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveAnnualBaithakGraamVikasVruttaForAppResponse SaveAnnualBaithakGraamVikasVruttaForApp(SaveAnnualBaithakGraamVikasVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAnnualBaithakNagarVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAnnualBaithakNagarVruttaForAppResponse GetAnnualBaithakNagarVruttaForApp(GetAnnualBaithakNagarVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveAnnualBaithakNagarVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveAnnualBaithakNagarVruttaForAppResponse SaveAnnualBaithakNagarVruttaForApp(SaveAnnualBaithakNagarVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAnnualBaithakEkatritVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAnnualBaithakEkatritVruttaForAppResponse GetAnnualBaithakEkatritVruttaForApp(GetAnnualBaithakEkatritVruttaForAppRequest reqObj);
+        #endregion
+
+        [WebInvoke(UriTemplate = "GetHelpVideosForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetHelpVideosForAppResponse GetHelpVideosForApp(GetHelpVideosForAppRequest reqObj);
     }
 }

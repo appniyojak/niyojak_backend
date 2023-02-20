@@ -81,6 +81,13 @@
                     <legend>View / Edit</legend>
                     <asp:GridView ID="grdSwayamsevak" DataKeyNames="SwayamsevakID" OnRowCommand="grdSwayamsevak_RowCommand" ClientIDMode="Static" runat="server">
                         <Columns>
+                            <%--<asp:TemplateField HeaderText="<%$ resources:LanguageResource,Delete %>">
+                                    <ItemTemplate>
+                                        <asp:LinkButton class="fa fa-trash" ID="lnkActive" runat="server" ClientIDMode="Predictable" CommandName="DeleteSwayamsevak"
+                                            OnClientClick="return confirm('Are you sure you want to delete this record?');">
+                                        </asp:LinkButton>
+                                    </ItemTemplate>
+                                </asp:TemplateField>--%>
                             <asp:TemplateField HeaderText="<%$ resources:LanguageResource,Edit %>" ItemStyle-HorizontalAlign="Center" HeaderStyle-HorizontalAlign="Center" HeaderStyle-Width="60px">
                                 <ItemTemplate>
                                     <asp:LinkButton ID="lnkEdit" class="fa fa-edit" runat="server" ClientIDMode="Predictable" CommandName="EditSwayamsevak" />

@@ -2501,6 +2501,7 @@ namespace NiyojakProdWeb
 			}
 			return respObj;
 		}
+
 		public RefreshHomeScreenForAppResponse RefreshHomeScreenForApp(RefreshHomeScreenForAppRequest reqObj)
 		{
 			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
@@ -2536,6 +2537,304 @@ namespace NiyojakProdWeb
 			}
 			catch (Exception e)
 			{
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+			return respObj;
+		}
+
+        #region Annual Baithak Vrutta
+        public GetAnnualBaithakShaakhaaVruttaForAppResponse GetAnnualBaithakShaakhaaVruttaForApp(GetAnnualBaithakShaakhaaVruttaForAppRequest reqObj)
+        {
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+			GetAnnualBaithakShaakhaaVruttaForAppResponse respObj = new GetAnnualBaithakShaakhaaVruttaForAppResponse();
+			try
+			{
+				List<AnnualBaithakShaakhaaVruttaBALwcf> lstShaakhaaVrutta = DALwcf.GetAnnualBaithakShaakhaaVruttaForApp(
+					reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
+					reqObj.GeoUnitID);
+
+				respObj.ListShaakhaaVrutta = lstShaakhaaVrutta;
+				respObj.Message = "Annual Baithak Vrutta Returned ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.ListShaakhaaVrutta = null;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+			return respObj;
+		}
+
+		public SaveAnnualBaithakShaakhaaVruttaForAppResponse SaveAnnualBaithakShaakhaaVruttaForApp(SaveAnnualBaithakShaakhaaVruttaForAppRequest reqObj)
+		{
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+			SaveAnnualBaithakShaakhaaVruttaForAppResponse respObj = new SaveAnnualBaithakShaakhaaVruttaForAppResponse();
+			try
+			{
+				Int32 oAbShaakhaaVruttaID = DALwcf.SaveAnnualBaithakShaakhaaVruttaForApp(reqObj.AppUserID,
+					reqObj.AnnualBaithakShaakhaaVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+					reqObj.ConductingDayCount, reqObj.BaalAverage, reqObj.TarunVidyaarthiAverage, reqObj.TarunVyavasaayeeAverage,
+					reqObj.ProudhaVyavasaayeeAverage, reqObj.VaarshikotsavMonth, reqObj.IsSewaVastiDefined, reqObj.SewaVastiSamparkCount,
+					reqObj.IsSewaKaaryakartaaDefined, reqObj.SewaUpakramCount, reqObj.AnyaUpakramCount, reqObj.PraathamikCount,
+					reqObj.PraathamikSakriyaCount, reqObj.PrathamGeneralCount, reqObj.PrathamGeneralSakriyaCount, reqObj.PrathamSpecialCount,
+					reqObj.PrathamSpecialSakriyaCount, reqObj.DwitiyaGeneralCount, reqObj.DwitiyaGeneralSakriyaCount,
+					reqObj.DwitiyaSpecialCount, reqObj.DwitiyaSpecialSakriyaCount, reqObj.TrutiyaGeneralCount, reqObj.TrutiyaGeneralSakriyaCount,
+					reqObj.TrutiyaSpecialCount, reqObj.TrutiyaSpecialSakriyaCount, reqObj.IsShaakhaaToli,
+					reqObj.IsShaakhaaPaalak, reqObj.ModifiedBy);
+
+				respObj.AnnualBaithakShaakhaaVruttaID = oAbShaakhaaVruttaID;
+				respObj.Message = "Annual Baithak Shaakhaa Vrutta Record Saved Successfully ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.AnnualBaithakShaakhaaVruttaID = -1;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+
+			return respObj;
+		}
+
+		public GetAnnualBaithakShaakhaaViheenVruttaForAppResponse GetAnnualBaithakShaakhaaViheenVruttaForApp(GetAnnualBaithakShaakhaaViheenVruttaForAppRequest reqObj)
+		{
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+			GetAnnualBaithakShaakhaaViheenVruttaForAppResponse respObj = new GetAnnualBaithakShaakhaaViheenVruttaForAppResponse();
+			try
+			{
+				List<AnnualBaithakShaakhaaViheenVruttaBALwcf> lstShaakhaaViheenVrutta = DALwcf.GetAnnualBaithakShaakhaaViheenVruttaForApp(
+					reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
+					reqObj.GeoUnitID);
+
+				respObj.ListShaakhaaViheenVrutta = lstShaakhaaViheenVrutta;
+				respObj.Message = "Annual Baithak Vrutta Returned ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.ListShaakhaaViheenVrutta = null;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+			return respObj;
+		}
+
+		public SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse SaveAnnualBaithakShaakhaaViheenVruttaForApp(SaveAnnualBaithakShaakhaaViheenVruttaForAppRequest reqObj)
+        {
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+			SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse respObj = new SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse();
+			try
+			{
+				Int32 oAbShaakhaaViheenVruttaID = DALwcf.SaveAnnualBaithakShaakhaaViheenVruttaForApp(reqObj.AppUserID,
+					reqObj.AnnualBaithakShaakhaaViheenVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+					reqObj.IsShaakhaaInPast, reqObj.IsSaaptaahikInPast, reqObj.IsMandaliInPast, reqObj.PraathamikCount, 
+					reqObj.PraathamikSakriyaCount, reqObj.PrathamGeneralCount, reqObj.PrathamGeneralSakriyaCount, 
+					reqObj.PrathamSpecialCount, reqObj.PrathamSpecialSakriyaCount, reqObj.DwitiyaGeneralCount, 
+					reqObj.DwitiyaGeneralSakriyaCount, reqObj.DwitiyaSpecialCount, reqObj.DwitiyaSpecialSakriyaCount, 
+					reqObj.TrutiyaGeneralCount, reqObj.TrutiyaGeneralSakriyaCount,reqObj.TrutiyaSpecialCount, 
+					reqObj.TrutiyaSpecialSakriyaCount, reqObj.ModifiedBy);
+
+				respObj.AnnualBaithakShaakhaaViheenVruttaID = oAbShaakhaaViheenVruttaID;
+				respObj.Message = "Annual Baithak Shaakhaa Viheen Vrutta Record Saved Successfully ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.AnnualBaithakShaakhaaViheenVruttaID = -1;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+
+			return respObj;
+		}
+
+		public GetAnnualBaithakMukhyaMaargVruttaForAppResponse GetAnnualBaithakMukhyaMaargVruttaForApp(GetAnnualBaithakMukhyaMaargVruttaForAppRequest reqObj)
+		{
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+			GetAnnualBaithakMukhyaMaargVruttaForAppResponse respObj = new GetAnnualBaithakMukhyaMaargVruttaForAppResponse();
+			try
+			{
+				List<AnnualBaithakMukhyaMaargVruttaBALwcf> lstMukhyaMaargVrutta = DALwcf.GetAnnualBaithakMukhyaMaargVruttaForApp(
+					reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
+					reqObj.GeoUnitID);
+
+				respObj.ListMukhyaMaargVrutta = lstMukhyaMaargVrutta;
+				respObj.Message = "Annual Baithak Mukhya Maarg Vrutta Returned ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.ListMukhyaMaargVrutta = null;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+			return respObj;
+		}
+
+		public SaveAnnualBaithakMukhyaMaargVruttaForAppResponse SaveAnnualBaithakMukhyaMaargVruttaForApp(SaveAnnualBaithakMukhyaMaargVruttaForAppRequest reqObj)
+		{
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+			SaveAnnualBaithakMukhyaMaargVruttaForAppResponse respObj = new SaveAnnualBaithakMukhyaMaargVruttaForAppResponse();
+			try
+			{
+				Int32 oAbMukhyaMaargVruttaID = DALwcf.SaveAnnualBaithakMukhyaMaargVruttaForApp(reqObj.AppUserID,
+					reqObj.AnnualBaithakMukhyaMaargVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+					reqObj.ShaakhaaCount, reqObj.SaaptaahikCount, reqObj.MaasikCount, reqObj.GraamPramukhName,
+					reqObj.ModifiedBy);
+
+				respObj.AnnualBaithakMukhyaMaargVruttaID = oAbMukhyaMaargVruttaID;
+				respObj.Message = "Annual Baithak Mukhya Maarg Vrutta Record Saved Successfully ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.AnnualBaithakMukhyaMaargVruttaID = -1;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+
+			return respObj;
+		}
+
+		public GetAnnualBaithakGraamVikasVruttaForAppResponse GetAnnualBaithakGraamVikasVruttaForApp(GetAnnualBaithakGraamVikasVruttaForAppRequest reqObj)
+		{
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+			GetAnnualBaithakGraamVikasVruttaForAppResponse respObj = new GetAnnualBaithakGraamVikasVruttaForAppResponse();
+			try
+			{
+				List<AnnualBaithakGraamVikasVruttaBALwcf> lstGraamVikasVrutta = DALwcf.GetAnnualBaithakGraamVikasVruttaForApp(
+					reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
+					reqObj.GeoUnitID);
+
+				respObj.ListGraamVikasVrutta = lstGraamVikasVrutta;
+				respObj.Message = "Annual Baithak Graam Vikas Vrutta Returned ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.ListGraamVikasVrutta = null;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+			return respObj;
+		}
+
+		public SaveAnnualBaithakGraamVikasVruttaForAppResponse SaveAnnualBaithakGraamVikasVruttaForApp(SaveAnnualBaithakGraamVikasVruttaForAppRequest reqObj)
+		{
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+			SaveAnnualBaithakGraamVikasVruttaForAppResponse respObj = new SaveAnnualBaithakGraamVikasVruttaForAppResponse();
+			try
+			{
+				Int32 oAbGraamVikasVruttaID = DALwcf.SaveAnnualBaithakGraamVikasVruttaForApp(reqObj.AppUserID,
+					reqObj.AnnualBaithakGraamVikasVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+					reqObj.IsUdayGraam, reqObj.IsPrabhaatGraam, reqObj.ModifiedBy);
+
+				respObj.AnnualBaithakGraamVikasVruttaID = oAbGraamVikasVruttaID;
+				respObj.Message = "Annual Baithak Graam Vikas Vrutta Record Saved Successfully ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.AnnualBaithakGraamVikasVruttaID = -1;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+
+			return respObj;
+		}
+
+		public GetAnnualBaithakNagarVruttaForAppResponse GetAnnualBaithakNagarVruttaForApp(GetAnnualBaithakNagarVruttaForAppRequest reqObj)
+		{
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+			GetAnnualBaithakNagarVruttaForAppResponse respObj = new GetAnnualBaithakNagarVruttaForAppResponse();
+			try
+			{
+				AnnualBaithakNagarVruttaBALwcf nagarVrutta = DALwcf.GetAnnualBaithakNagarVruttaForApp(
+					reqObj.AppUserID, reqObj.NagarID, reqObj.AnnualBaithakTypeID);
+
+				respObj.NagarVrutta = nagarVrutta;
+				respObj.Message = "Annual Baithak Nagar Vrutta Returned ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.NagarVrutta = null;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+			return respObj;
+		}
+
+		public SaveAnnualBaithakNagarVruttaForAppResponse SaveAnnualBaithakNagarVruttaForApp(SaveAnnualBaithakNagarVruttaForAppRequest reqObj)
+		{
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+			SaveAnnualBaithakNagarVruttaForAppResponse respObj = new SaveAnnualBaithakNagarVruttaForAppResponse();
+			try
+			{
+				Int32 oAbNagarVruttaID = DALwcf.SaveAnnualBaithakNagarVruttaForApp(reqObj.AppUserID,
+					reqObj.AnnualBaithakNagarVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+					reqObj.SewaVastiCount, reqObj.ShaakhaaYuktaSewaVastiCount, reqObj.SewaKaaryaYuktaSewaVastiCount, 
+					reqObj.ModifiedBy);
+
+				respObj.AnnualBaithakNagarVruttaID = oAbNagarVruttaID;
+				respObj.Message = "Annual Baithak Nagar Vrutta Record Saved Successfully ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.AnnualBaithakNagarVruttaID = -1;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+
+			return respObj;
+		}
+
+		public GetAnnualBaithakEkatritVruttaForAppResponse GetAnnualBaithakEkatritVruttaForApp(GetAnnualBaithakEkatritVruttaForAppRequest reqObj)
+		{
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+			GetAnnualBaithakEkatritVruttaForAppResponse respObj = new GetAnnualBaithakEkatritVruttaForAppResponse();
+			try
+			{
+				AnnualBaithakEkatritVruttaBALwcf ekatritVrutta = DALwcf.GetAnnualBaithakEkatritVruttaForApp(
+					reqObj.AppUserID, reqObj.AnnualBaithakTypeID);
+
+				respObj.EkatritVrutta = ekatritVrutta;
+				respObj.Message = "Annual Baithak Ekatrit Vrutta Returned ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.EkatritVrutta = null;
+				respObj.Message = "Operation failed - " + e.Message;
+				respObj.Status = "Success";
+			}
+			return respObj;
+		}
+		#endregion
+
+		public GetHelpVideosForAppResponse GetHelpVideosForApp(GetHelpVideosForAppRequest reqObj)
+        {
+			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+			GetHelpVideosForAppResponse respObj = new GetHelpVideosForAppResponse();
+			try
+			{
+				List<HelpVideoBALwcf> lstHelpVide = DALwcf.GetHelpVideosForApp(reqObj.AppUserID);
+
+				respObj.HelpVideoList = lstHelpVide;
+				respObj.Message = "Help Videos List Returned ";
+				respObj.Status = "Success";
+			}
+			catch (Exception e)
+			{
+				respObj.HelpVideoList = null;
 				respObj.Message = "Operation failed - " + e.Message;
 				respObj.Status = "Success";
 			}

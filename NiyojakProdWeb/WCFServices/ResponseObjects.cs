@@ -981,7 +981,6 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public HomeScreenDataForApp HomeScreenData { get; set; }
-
     }
 
     public class RefreshShaakhaaVruttaForAppResponse
@@ -996,5 +995,89 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
+    }
+
+    public class GetAnnualBaithakShaakhaaVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AnnualBaithakShaakhaaVruttaBALwcf> ListShaakhaaVrutta { get; set; }
+    }
+
+    public class GetAnnualBaithakShaakhaaViheenVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AnnualBaithakShaakhaaViheenVruttaBALwcf> ListShaakhaaViheenVrutta { get; set; }
+    }
+
+    public class GetAnnualBaithakMukhyaMaargVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AnnualBaithakMukhyaMaargVruttaBALwcf> ListMukhyaMaargVrutta { get; set; }
+    }
+
+    public class GetAnnualBaithakGraamVikasVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AnnualBaithakGraamVikasVruttaBALwcf> ListGraamVikasVrutta { get; set; }
+    }
+
+    public class GetAnnualBaithakNagarVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public AnnualBaithakNagarVruttaBALwcf NagarVrutta { get; set; }
+    }
+
+    public class GetAnnualBaithakEkatritVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public AnnualBaithakEkatritVruttaBALwcf EkatritVrutta { get; set; }
+    }
+
+    public class SaveAnnualBaithakShaakhaaVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32? AnnualBaithakShaakhaaVruttaID { get; set; }
+    }
+
+    public class SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32? AnnualBaithakShaakhaaViheenVruttaID { get; set; }
+    }
+
+    public class SaveAnnualBaithakMukhyaMaargVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32? AnnualBaithakMukhyaMaargVruttaID { get; set; }
+    }
+
+    public class SaveAnnualBaithakGraamVikasVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32? AnnualBaithakGraamVikasVruttaID { get; set; }
+    }
+
+    public class SaveAnnualBaithakNagarVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32? AnnualBaithakNagarVruttaID { get; set; }
+    }
+
+    public class GetHelpVideosForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<HelpVideoBALwcf> HelpVideoList { get; set; }
     }
 }

@@ -6103,15 +6103,26 @@ AS
 BEGIN
 	
 	SET NOCOUNT ON;
-		DECLARE @iPraantID INT, @iShaakhaaLevelID INT, @iMyDaayitvaGeoUnitID INT, @iKaaryavaahDaayitvaID INT, @iSahaKaaryavaahDaayitvaID INT;
+	DECLARE @iPraantID INT, @iShaakhaaLevelID INT, @iMyDaayitvaGeoUnitID INT, @iKaaryavaahDaayitvaID INT, @iSahaKaaryavaahDaayitvaID INT;
 	DECLARE @iDaayitvaForIDSangha INT;
 	DECLARE @iMyDaayitvaLevelName NVARCHAR(50);
 
-	SET @iPraantID=(SELECT PraantID FROM SwayamsevakMaster WITH(NOLOCK) WHERE SwayamsevakID=@iAppUserID);
+	DECLARE @PrefLangID INT, @Marathi INT, @Hindi INT
+
+	CREATE TABLE #weekDays(WDNumber INT, WDName NVARCHAR(10), WDNameMarathi NVARCHAR(10), WDNameHindi NVARCHAR(10))
+	INSERT INTO #weekDays (WDNumber, WDName, WDNameMarathi, WDNameHindi) VALUES
+	(0,'Sun',N'रवि',N'रवि'),(1,'Mon',N'सोम',N'सोम'),(2,'Tue',N'मंगळ',N'मंगल'),(3,'Wed',N'बुध',N'बुध'),(4,'Thur',N'गुरु',N'गुरु'),(5,'Fri',N'शुक्र',N'शुक्र'),(6,'Sat',N'शनि',N'शनि')
+
+	SELECT @iPraantID=PraantID, @PrefLangID=PreferredLanguageID FROM SwayamsevakMaster WITH(NOLOCK) WHERE SwayamsevakID=@iAppUserID;
 	SET @iShaakhaaLevelID=(SELECT LevelID FROM LevelMaster WITH(NOLOCK) WHERE PraantID=@iPraantID AND LevelName='Shaakhaa');
 	SET @iDaayitvaForIDSangha=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@iPraantID AND EntityType='DaayitvaFor' AND Code='Sangha');
 	SET @iKaaryavaahDaayitvaID=(SELECT DaayitvaID FROM DaayitvaMaster WITH(NOLOCK) WHERE DaayitvaForID=@iDaayitvaForIDSangha AND DaayitvaName='Kaaryvaah');
 	SET @iSahaKaaryavaahDaayitvaID=(SELECT DaayitvaID FROM DaayitvaMaster WITH(NOLOCK) WHERE DaayitvaForID=@iDaayitvaForIDSangha AND DaayitvaName='Saha-Kaaryvaah');
+
+	SET @Marathi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@iPraantID 
+		AND EntityType='PreferredLanguage' AND Code='Marathi');
+	SET @Hindi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@iPraantID 
+		AND EntityType='PreferredLanguage' AND Code='Hindi');
 
 	IF ISNULL(@iGeoUnitID,0)=0 
 	BEGIN
@@ -6162,6 +6173,13 @@ BEGIN
 		,SWKaaryavaah.MobileNumber AS KaaryavaahMobileNumber
 		,SWSahaKaaryavaah.FullName AS SahaKaaryavaahName
 		,SWSahaKaaryavaah.MobileNumber AS SahaKaaryavaahMobileNumber
+		,STUFF((SELECT ',' + (CASE WHEN @PrefLangID=@Marathi THEN #weekDays.WDNameMarathi
+				WHEN @PrefLangID=@Hindi THEN #weekDays.WDNameHindi
+				ELSE #weekDays.WDName END)
+			FROM dbo.Split(ShaakhaaMaster.DaysOfWeek,',') X
+			INNER JOIN #weekDays ON #weekDays.WDNumber=X.items
+			ORDER BY #weekDays.WDNumber FOR XML PATH('')), 1, 1, '') AS DayNamesOfWeek
+
 	FROM GeoUnitMaster WITH(NOLOCK) 
 	INNER JOIN ShaakhaaMaster WITH(NOLOCK) ON ShaakhaaMaster.GeoUnitID=GeoUnitMaster.GeoUnitID
 	LEFT JOIN StaticMaster OptionalShaaririkVishay WITH(NOLOCK) ON OptionalShaaririkVishay.EntityType='ShaaririkVishay'
@@ -6199,6 +6217,8 @@ BEGIN
 			OR (@iMyDaayitvaLevelName='UpaNagar' AND GeoUnitMaster.ParentUpaNagarID=@iMyDaayitvaGeoUnitID)
 
 			OR GeoUnitMaster.GeoUnitID=@iMyDaayitvaGeoUnitID) ;
+
+	DROP TABLE #weekDays
 END
 GO
 
@@ -6334,6 +6354,7 @@ BEGIN
 	WHERE (ShaakhaaVrutta.ShaakhaaID=@iShaakhaaID OR @iShaakhaaID IS NULL)
 		AND (ShaakhaaVrutta.ShaakhaaVruttaID=@iShaakhaaVruttaID OR @iShaakhaaVruttaID IS NULL)
 		AND ShaakhaaVrutta.IsActive=1 
+		AND ShaakhaaVrutta.VruttaDate>=DATEADD(dd,-60,GETDATE())
 	ORDER BY ShaakhaaVrutta.VruttaDate;
 END
 GO
@@ -6386,12 +6407,12 @@ BEGIN
 	IF @iShaakhaaVruttaID!=0 
 	BEGIN
 		UPDATE ShaakhaaVrutta SET
-			ShishuCount=@iShishuCount
-			,BaalVidyaarthiCount=@iBaalVidyaarthiCount
-			,TarunVidyaarthiCount=@iTarunVidyaarthiCount
-			,TarunVyavasaayeeCount=@iTarunVyavasaayeeCount
-			,ProudhaVyavasaayeeCount=@iProudhaVyavasaayeeCount
-			,AbhyaagatCount=@iAbhyaagatCount
+			ShishuCount=ISNULL(@iShishuCount,0)
+			,BaalVidyaarthiCount=ISNULL(@iBaalVidyaarthiCount,0)
+			,TarunVidyaarthiCount=ISNULL(@iTarunVidyaarthiCount,0)
+			,TarunVyavasaayeeCount=ISNULL(@iTarunVyavasaayeeCount,0)
+			,ProudhaVyavasaayeeCount=ISNULL(@iProudhaVyavasaayeeCount,0)
+			,AbhyaagatCount=ISNULL(@iAbhyaagatCount,0)
 			,IsDoneDeepBreathing=@iIsDoneDeepBreathing
 			,IsDoneDandaPrahaar=@iIsDoneDandaPrahaar
 			,IsDoneSooryaNamaskaar=@iIsDoneSooryaNamaskaar
@@ -6431,12 +6452,12 @@ BEGIN
 		VALUES (@iPraantID
 			,@iShaakhaaID
 			,@iiVruttaDate
-			,@iShishuCount
-			,@iBaalVidyaarthiCount
-			,@iTarunVidyaarthiCount
-			,@iTarunVyavasaayeeCount
-			,@iProudhaVyavasaayeeCount
-			,@iAbhyaagatCount
+			,ISNULL(@iShishuCount,0)
+			,ISNULL(@iBaalVidyaarthiCount,0)
+			,ISNULL(@iTarunVidyaarthiCount,0)
+			,ISNULL(@iTarunVyavasaayeeCount,0)
+			,ISNULL(@iProudhaVyavasaayeeCount,0)
+			,ISNULL(@iAbhyaagatCount,0)
 			,@iIsDoneDeepBreathing
 			,@iIsDoneDandaPrahaar
 			,@iIsDoneSooryaNamaskaar
@@ -6807,14 +6828,20 @@ BEGIN
 			WHERE ShaakhaaID=@iShaakhaaID;
         
 			UPDATE GeoUnitMaster SET
-				GeoUnitName=@iShaakhaaName
-				,GeoUnitNameDevNaagari=(CASE WHEN ISNULL(GeoUnitNameDevNaagari,'')='' THEN @iShaakhaaName ELSE GeoUnitNameDevNaagari END)
-				,GeoUnitNameMarathi=(CASE WHEN ISNULL(GeoUnitNameMarathi,'')='' THEN @iShaakhaaName ELSE GeoUnitNameMarathi END)
-				,GeoUnitNameHindi=(CASE WHEN ISNULL(GeoUnitNameHindi,'')='' THEN @iShaakhaaName ELSE GeoUnitNameHindi END)
+				GeoUnitName=RTRIM(LTRIM(@iShaakhaaName))
+				,GeoUnitNameDevNaagari=RTRIM(LTRIM(@iShaakhaaName))
+				,GeoUnitNameMarathi=RTRIM(LTRIM(@iShaakhaaName))
+				,GeoUnitNameHindi=RTRIM(LTRIM(@iShaakhaaName))
+				,ParentBhaagID=@iParentBhaagID
+				,ParentShaharID=@iParentShaharID
+				,ParentNagarID=@iParentNagarID
+				,ParentMandalID=@iParentMandalID
+				,ParentGraamID=@iParentGraamID
+				,ParentVastiID=@iParentVastiID
 				,ModifiedBy=@iModifiedBy
 				,ModifiedDate=GETDATE()
 			WHERE GeoUnitID=@iGeoUnitID
-				AND (GeoUnitName!=@iShaakhaaName OR GeoUnitNameDevNaagari!=@iShaakhaaNameDevNaagari);
+				--AND (GeoUnitName!=@iShaakhaaName OR GeoUnitNameDevNaagari!=@iShaakhaaNameDevNaagari);
 
 		END
 		ELSE
@@ -6845,10 +6872,10 @@ BEGIN
 				,HasGraaminKshetra
 				,ModifiedBy) 
 			SELECT @iPraantID
-				,@iShaakhaaName
-				,@iShaakhaaName
-				,@iShaakhaaName
-				,@iShaakhaaName
+				,RTRIM(LTRIM(@iShaakhaaName))
+				,RTRIM(LTRIM(@iShaakhaaName))
+				,RTRIM(LTRIM(@iShaakhaaName))
+				,RTRIM(LTRIM(@iShaakhaaName))
 				,@iShaakhaaLevelID
 				,@iDisplaySequence
 				,GeoUnitMaster.ParentKshetraID
@@ -13473,5 +13500,1119 @@ BEGIN
 END
 GO
 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 05-01-2023
+-- Description:	Getting Annual Baithak Shaakhaa Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spGetAnnualBaithakShaakhaaVruttaForApp]
+	@iAppUserID INT
+	,@iShaharID INT=NULL
+	,@iNagarID INT=NULL
+	,@iBaithakTypeID INT=NULL
+	,@iGeoUnitID INT=NULL
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+
+	DECLARE @PraantID INT, @Marathi INT, @Hindi INT, @PrefLangID INT
+	SELECT @PraantID=PraantID,@PrefLangID=PreferredLanguageID 
+		FROM SwayamsevakMaster WITH(NOLOCK)
+		WHERE SwayamsevakID=@iAppUserID;
+	SET @Marathi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Marathi');
+	SET @Hindi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Hindi');
+	IF @PrefLangID IS NULL
+		SET @PrefLangID=@Marathi;
+
+	SELECT AnnualBaithakShaakhaaVrutta.AnnualBaithakShaakhaaVruttaID
+		,GeoUnitMaster.GeoUnitID
+		,GeoUnitMaster.GeoUnitName
+		,@iBaithakTypeID AS AnnualBaithakTypeID
+		,AnnualBaithakShaakhaaVrutta.ConductingDayCount
+		,AnnualBaithakShaakhaaVrutta.BaalAverage
+		,AnnualBaithakShaakhaaVrutta.TarunVidyaarthiAverage
+		,AnnualBaithakShaakhaaVrutta.TarunVyavasaayeeAverage
+		,AnnualBaithakShaakhaaVrutta.ProudhVyavasaayeeAverage
+		,AnnualBaithakShaakhaaVrutta.VaarshikotsavMonth
+		,AnnualBaithakShaakhaaVrutta.IsSewaVastiDefined
+		,AnnualBaithakShaakhaaVrutta.SewaVastiSamparkCount
+		,AnnualBaithakShaakhaaVrutta.IsSewaKaaryakartaaDefined
+		,AnnualBaithakShaakhaaVrutta.SewaUpakramCount
+		,AnnualBaithakShaakhaaVrutta.AnyaUpakramCount
+		,AnnualBaithakShaakhaaVrutta.PraathamikCount
+		,AnnualBaithakShaakhaaVrutta.PraathamikSakriyaCount
+		,AnnualBaithakShaakhaaVrutta.PrathamGeneralCount
+		,AnnualBaithakShaakhaaVrutta.PrathamGeneralSakriyaCount
+		,AnnualBaithakShaakhaaVrutta.PrathamSpecialCount
+		,AnnualBaithakShaakhaaVrutta.PrathamSpecialSakriyaCount
+		,AnnualBaithakShaakhaaVrutta.DwitiyaGeneralCount
+		,AnnualBaithakShaakhaaVrutta.DwitiyaGeneralSakriyaCount
+		,AnnualBaithakShaakhaaVrutta.DwitiyaSpecialCount
+		,AnnualBaithakShaakhaaVrutta.DwitiyaSpecialSakriyaCount
+		,AnnualBaithakShaakhaaVrutta.TrutiyaGeneralCount
+		,AnnualBaithakShaakhaaVrutta.TrutiyaGeneralSakriyaCount
+		,AnnualBaithakShaakhaaVrutta.TrutiyaSpecialCount
+		,AnnualBaithakShaakhaaVrutta.TrutiyaSpecialSakriyaCount
+		,AnnualBaithakShaakhaaVrutta.IsShaakhaaToli
+		,AnnualBaithakShaakhaaVrutta.IsShaakhaaPaalak
+		,AnnualBaithakShaakhaaVrutta.IsActive
+		,(CASE WHEN @PrefLangID=@Marathi THEN baithakType.CodeForDisplayMarathi
+			WHEN @PrefLangID=@Hindi THEN baithakType.CodeForDisplayHindi
+			ELSE baithakType.CodeForDisplay END) AS AnnualBaithakTypeCode
+		,ShaakhaaMaster.FrequencyID
+		,(CASE WHEN @PrefLangID=@Marathi THEN freq.CodeForDisplayMarathi
+			WHEN @PrefLangID=@Hindi THEN freq.CodeForDisplayHindi
+			ELSE freq.CodeForDisplay END) AS FrequencyCode
+		,ShaakhaaMaster.VayogatID
+		,(CASE WHEN @PrefLangID=@Marathi THEN vayogat.CodeForDisplayMarathi
+			WHEN @PrefLangID=@Hindi THEN vayogat.CodeForDisplayHindi
+			ELSE vayogat.CodeForDisplay END) AS VayogatCode
+	FROM GeoUnitMaster WITH(NOLOCK)
+	INNER JOIN ShaakhaaMaster WITH(NOLOCK) ON ShaakhaaMaster.GeoUnitID=GeoUnitMaster.GeoUnitID
+		AND ShaakhaaMaster.IsActive=1 AND ISNULL(ShaakhaaMaster.IsSankalpit,0)=0
+	LEFT JOIN AnnualBaithakShaakhaaVrutta WITH(NOLOCK) ON 
+		AnnualBaithakShaakhaaVrutta.GeoUnitID=GeoUnitMaster.GeoUnitID
+		AND AnnualBaithakShaakhaaVrutta.AnnualBaithakTypeID=@iBaithakTypeID
+		AND AnnualBaithakShaakhaaVrutta.IsActive=1
+	LEFT JOIN StaticMaster baithakType WITH(NOLOCK) ON baithakType.StaticID=@iBaithakTypeID
+	LEFT JOIN StaticMaster freq WITH(NOLOCK) ON freq.StaticID=ShaakhaaMaster.FrequencyID
+	LEFT JOIN StaticMaster vayogat WITH(NOLOCK) ON vayogat.StaticID=ShaakhaaMaster.VayogatID
+	WHERE GeoUnitMaster.LevelID=1
+		AND (GeoUnitMaster.ParentShaharID=@iShaharID 
+			OR GeoUnitMaster.ParentNagarID=@iNagarID 
+			OR GeoUnitMaster.GeoUnitID=@iGeoUnitID)
+	ORDER BY GeoUnitMaster.DisplaySequence;
+
+END
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 13-01-2023
+-- Description:	Saving Annual Baithak Shaakhaa Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spSaveAnnualBaithakShaakhaaVruttaForApp]
+	@iAppUserID INT
+	,@iAnnualBaithakShaakhaaVruttaID INT=NULL
+	,@iGeoUnitID INT=NULL
+	,@iAnnualBaithakTypeID INT=NULL
+	,@iConductingDayCount INT=NULL
+	,@iBaalAverage INT=NULL
+	,@iTarunVidyaarthiAverage INT=NULL
+	,@iTarunVyavasaayeeAverage INT=NULL
+	,@iProudhVyavasaayeeAverage INT=NULL
+	,@iVaarshikotsavMonth INT=NULL
+	,@iIsSewaVastiDefined BIT=NULL
+	,@iSewaVastiSamparkCount INT=NULL
+	,@iIsSewaKaaryakartaaDefined BIT=NULL
+	,@iSewaUpakramCount INT=NULL
+	,@iAnyaUpakramCount INT=NULL
+	,@iPraathamikCount INT=NULL
+	,@iPraathamikSakriyaCount INT=NULL
+	,@iPrathamGeneralCount INT=NULL
+	,@iPrathamGeneralSakriyaCount INT=NULL
+	,@iPrathamSpecialCount INT=NULL
+	,@iPrathamSpecialSakriyaCount INT=NULL
+	,@iDwitiyaGeneralCount INT=NULL
+	,@iDwitiyaGeneralSakriyaCount INT=NULL
+	,@iDwitiyaSpecialCount INT=NULL
+	,@iDwitiyaSpecialSakriyaCount INT=NULL
+	,@iTrutiyaGeneralCount INT=NULL
+	,@iTrutiyaGeneralSakriyaCount INT=NULL
+	,@iTrutiyaSpecialCount INT=NULL
+	,@iTrutiyaSpecialSakriyaCount INT=NULL
+	,@iIsShaakhaaToli BIT=NULL
+	,@iIsShaakhaaPaalak BIT=NULL
+	,@iModifiedBy INT
+	,@oAbShaakhaaVruttaID INT OUTPUT
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+	DECLARE @id INT=NULL, @iPraantID INT
+	SET @id=(SELECT AnnualBaithakShaakhaaVruttaID FROM AnnualBaithakShaakhaaVrutta WITH(NOLOCK)
+		WHERE GeoUnitID=@iGeoUnitID AND AnnualBaithakTypeID=@iAnnualBaithakTypeID);
+	SET @iPraantID=(SELECT PraantID FROM GeoUnitMaster WITH(NOLOCK)
+		WHERE GeoUnitMaster.GeoUnitID=@iGeoUnitID);
+	BEGIN TRY	
+
+	IF(@id IS NOT NULL) 
+	BEGIN
+		UPDATE AnnualBaithakShaakhaaVrutta SET
+			ConductingDayCount=@iConductingDayCount
+			,BaalAverage=@iBaalAverage
+			,TarunVidyaarthiAverage=@iTarunVidyaarthiAverage
+			,TarunVyavasaayeeAverage=@iTarunVyavasaayeeAverage
+			,ProudhVyavasaayeeAverage=@iProudhVyavasaayeeAverage
+			,VaarshikotsavMonth=@iVaarshikotsavMonth
+			,IsSewaVastiDefined=@iIsSewaVastiDefined
+			,SewaVastiSamparkCount=@iSewaVastiSamparkCount
+			,IsSewaKaaryakartaaDefined=@iIsSewaKaaryakartaaDefined
+			,SewaUpakramCount=@iSewaUpakramCount
+			,AnyaUpakramCount=@iAnyaUpakramCount
+			,PraathamikCount=@iPraathamikCount
+			,PraathamikSakriyaCount=@iPraathamikSakriyaCount
+			,PrathamGeneralCount=@iPrathamGeneralCount
+			,PrathamGeneralSakriyaCount=@iPrathamGeneralSakriyaCount
+			,PrathamSpecialCount=@iPrathamSpecialCount
+			,PrathamSpecialSakriyaCount=@iPrathamSpecialSakriyaCount
+			,DwitiyaGeneralCount=@iDwitiyaGeneralCount
+			,DwitiyaGeneralSakriyaCount=@iDwitiyaGeneralSakriyaCount
+			,DwitiyaSpecialCount=@iDwitiyaSpecialCount
+			,DwitiyaSpecialSakriyaCount=@iDwitiyaSpecialSakriyaCount
+			,TrutiyaGeneralCount=@iTrutiyaGeneralCount
+			,TrutiyaGeneralSakriyaCount=@iTrutiyaGeneralSakriyaCount
+			,TrutiyaSpecialCount=@iTrutiyaSpecialCount
+			,TrutiyaSpecialSakriyaCount=@iTrutiyaSpecialSakriyaCount
+			,IsShaakhaaToli=@iIsShaakhaaToli
+			,IsShaakhaaPaalak=@iIsShaakhaaPaalak
+			,ModifiedDate=GETDATE()
+			,ModifiedBy=@iModifiedBy
+		WHERE AnnualBaithakShaakhaaVruttaID=@id;
+
+		SET @oAbShaakhaaVruttaID=@id;
+	END
+	ELSE
+	BEGIN
+
+		INSERT INTO AnnualBaithakShaakhaaVrutta(
+			PraantID
+			,GeoUnitID
+			,AnnualBaithakTypeID
+			,ConductingDayCount
+			,BaalAverage
+			,TarunVidyaarthiAverage
+			,TarunVyavasaayeeAverage
+			,ProudhVyavasaayeeAverage
+			,VaarshikotsavMonth
+			,IsSewaVastiDefined
+			,SewaVastiSamparkCount
+			,IsSewaKaaryakartaaDefined
+			,SewaUpakramCount
+			,AnyaUpakramCount
+			,PraathamikCount
+			,PraathamikSakriyaCount
+			,PrathamGeneralCount
+			,PrathamGeneralSakriyaCount
+			,PrathamSpecialCount
+			,PrathamSpecialSakriyaCount
+			,DwitiyaGeneralCount
+			,DwitiyaGeneralSakriyaCount
+			,DwitiyaSpecialCount
+			,DwitiyaSpecialSakriyaCount
+			,TrutiyaGeneralCount
+			,TrutiyaGeneralSakriyaCount
+			,TrutiyaSpecialCount
+			,TrutiyaSpecialSakriyaCount
+			,IsShaakhaaToli
+			,IsShaakhaaPaalak
+			,ModifiedDate
+			,ModifiedBy            
+		)
+		VALUES(@iPraantID
+			,@iGeoUnitID
+			,@iAnnualBaithakTypeID
+			,@iConductingDayCount
+			,@iBaalAverage
+			,@iTarunVidyaarthiAverage
+			,@iTarunVyavasaayeeAverage
+			,@iProudhVyavasaayeeAverage
+			,@iVaarshikotsavMonth
+			,@iIsSewaVastiDefined
+			,@iSewaVastiSamparkCount
+			,@iIsSewaKaaryakartaaDefined
+			,@iSewaUpakramCount
+			,@iAnyaUpakramCount
+			,@iPraathamikCount
+			,@iPraathamikSakriyaCount
+			,@iPrathamGeneralCount
+			,@iPrathamGeneralSakriyaCount
+			,@iPrathamSpecialCount
+			,@iPrathamSpecialSakriyaCount
+			,@iDwitiyaGeneralCount
+			,@iDwitiyaGeneralSakriyaCount
+			,@iDwitiyaSpecialCount
+			,@iDwitiyaSpecialSakriyaCount
+			,@iTrutiyaGeneralCount
+			,@iTrutiyaGeneralSakriyaCount
+			,@iTrutiyaSpecialCount
+			,@iTrutiyaSpecialSakriyaCount
+			,@iIsShaakhaaToli
+			,@iIsShaakhaaPaalak
+			,GETDATE()
+			,@iModifiedBy            
+		);
+        
+		SET @oAbShaakhaaVruttaID=SCOPE_IDENTITY();
+	END
+	END TRY
+
+	BEGIN CATCH
+	IF @@TRANCOUNT>0
+			ROLLBACK TRANSACTION;
+		THROW
+	END CATCH
+
+END
+GO
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 15-01-2023
+-- Description:	Getting Annual Baithak Shaakhaa Viheen Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spGetAnnualBaithakShaakhaaViheenVruttaForApp]
+	@iAppUserID INT
+	,@iShaharID INT=NULL
+	,@iNagarID INT=NULL
+	,@iBaithakTypeID INT=NULL
+	,@iGeoUnitID INT=NULL
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+
+	DECLARE @PraantID INT, @Marathi INT, @Hindi INT, @PrefLangID INT
+	SELECT @PraantID=PraantID,@PrefLangID=PreferredLanguageID 
+		FROM SwayamsevakMaster WITH(NOLOCK)
+		WHERE SwayamsevakID=@iAppUserID;
+	SET @Marathi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Marathi');
+	SET @Hindi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Hindi');
+	IF @PrefLangID IS NULL
+		SET @PrefLangID=@Marathi;
+
+	SELECT AnnualBaithakShaakhaaViheenVrutta.AnnualBaithakShaakhaaViheenVruttaID
+		,@iBaithakTypeID AS AnnualBaithakTypeID
+		,(CASE WHEN @PrefLangID=@Marathi THEN baithakType.CodeForDisplayMarathi
+			WHEN @PrefLangID=@Hindi THEN baithakType.CodeForDisplayHindi
+			ELSE baithakType.CodeForDisplay END) AS AnnualBaithakTypeCode
+		,GeoUnitMaster.GeoUnitID
+		,GeoUnitMaster.GeoUnitName
+
+		,AnnualBaithakShaakhaaViheenVrutta.IsShaakhaaInPast
+		,AnnualBaithakShaakhaaViheenVrutta.IsSaaptaahikInPast
+		,AnnualBaithakShaakhaaViheenVrutta.IsMandaliInPast
+		,AnnualBaithakShaakhaaViheenVrutta.PraathamikCount
+		,AnnualBaithakShaakhaaViheenVrutta.PraathamikSakriyaCount
+		,AnnualBaithakShaakhaaViheenVrutta.PrathamGeneralCount
+		,AnnualBaithakShaakhaaViheenVrutta.PrathamGeneralSakriyaCount
+		,AnnualBaithakShaakhaaViheenVrutta.PrathamSpecialCount
+		,AnnualBaithakShaakhaaViheenVrutta.PrathamSpecialSakriyaCount
+		,AnnualBaithakShaakhaaViheenVrutta.DwitiyaGeneralCount
+		,AnnualBaithakShaakhaaViheenVrutta.DwitiyaGeneralSakriyaCount
+		,AnnualBaithakShaakhaaViheenVrutta.DwitiyaSpecialCount
+		,AnnualBaithakShaakhaaViheenVrutta.DwitiyaSpecialSakriyaCount
+		,AnnualBaithakShaakhaaViheenVrutta.TrutiyaGeneralCount
+		,AnnualBaithakShaakhaaViheenVrutta.TrutiyaGeneralSakriyaCount
+		,AnnualBaithakShaakhaaViheenVrutta.TrutiyaSpecialCount
+		,AnnualBaithakShaakhaaViheenVrutta.TrutiyaSpecialSakriyaCount
+		,AnnualBaithakShaakhaaViheenVrutta.IsActive
+	FROM GeoUnitMaster WITH(NOLOCK)
+	LEFT JOIN AnnualBaithakShaakhaaViheenVrutta WITH(NOLOCK) ON 
+		AnnualBaithakShaakhaaViheenVrutta.GeoUnitID=GeoUnitMaster.GeoUnitID
+		AND AnnualBaithakShaakhaaViheenVrutta.AnnualBaithakTypeID=@iBaithakTypeID
+		AND AnnualBaithakShaakhaaViheenVrutta.IsActive=1
+	LEFT JOIN StaticMaster baithakType WITH(NOLOCK) ON baithakType.StaticID=@iBaithakTypeID
+	WHERE GeoUnitMaster.LevelID IN (2,3)
+		AND NOT EXISTS(SELECT 1 FROM ShaakhaaMaster WITH(NOLOCK) 
+			INNER JOIN GeoUnitMaster shaakhaa ON shaakhaa.GeoUnitID=ShaakhaaMaster.GeoUnitID
+				AND (shaakhaa.ParentVastiID=GeoUnitMaster.GeoUnitID OR shaakhaa.ParentGraamID=GeoUnitMaster.GeoUnitID)
+			WHERE ShaakhaaMaster.IsActive=1 AND ISNULL(ShaakhaaMaster.IsSankalpit,0)=0)
+		AND (GeoUnitMaster.ParentShaharID=@iShaharID 
+			OR GeoUnitMaster.ParentNagarID=@iNagarID 
+			OR GeoUnitMaster.GeoUnitID=@iGeoUnitID)
+	ORDER BY GeoUnitMaster.DisplaySequence;
+
+END
+GO
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 15-01-2023
+-- Description:	Saving Annual Baithak Shaakhaa Viheen Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spSaveAnnualBaithakShaakhaaViheenVruttaForApp]
+	@iAppUserID INT
+	,@iAnnualBaithakShaakhaaViheenVruttaID INT=NULL
+	,@iGeoUnitID INT=NULL
+	,@iAnnualBaithakTypeID INT=NULL
+	,@iIsShaakhaaInPast BIT=NULL
+	,@iIsSaaptaahikInPast BIT=NULL
+	,@iIsMandaliInPast BIT=NULL
+	,@iPraathamikCount INT=NULL
+	,@iPraathamikSakriyaCount INT=NULL
+	,@iPrathamGeneralCount INT=NULL
+	,@iPrathamGeneralSakriyaCount INT=NULL
+	,@iPrathamSpecialCount INT=NULL
+	,@iPrathamSpecialSakriyaCount INT=NULL
+	,@iDwitiyaGeneralCount INT=NULL
+	,@iDwitiyaGeneralSakriyaCount INT=NULL
+	,@iDwitiyaSpecialCount INT=NULL
+	,@iDwitiyaSpecialSakriyaCount INT=NULL
+	,@iTrutiyaGeneralCount INT=NULL
+	,@iTrutiyaGeneralSakriyaCount INT=NULL
+	,@iTrutiyaSpecialCount INT=NULL
+	,@iTrutiyaSpecialSakriyaCount INT=NULL
+	,@iModifiedBy INT
+	,@oAbShaakhaaViheenVruttaID INT OUTPUT
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+	DECLARE @id INT=NULL, @iPraantID INT
+	SET @id=(SELECT AnnualBaithakShaakhaaViheenVruttaID FROM AnnualBaithakShaakhaaViheenVrutta WITH(NOLOCK)
+		WHERE GeoUnitID=@iGeoUnitID AND AnnualBaithakTypeID=@iAnnualBaithakTypeID);
+	SET @iPraantID=(SELECT PraantID FROM GeoUnitMaster WITH(NOLOCK)
+		WHERE GeoUnitMaster.GeoUnitID=@iGeoUnitID);
+	BEGIN TRY	
+
+	IF(@id IS NOT NULL) 
+	BEGIN
+		UPDATE AnnualBaithakShaakhaaViheenVrutta SET
+			IsShaakhaaInPast=@iIsShaakhaaInPast
+			,IsSaaptaahikInPast=@iIsSaaptaahikInPast
+			,IsMandaliInPast=@iIsMandaliInPast
+			,PraathamikCount=@iPraathamikCount
+			,PraathamikSakriyaCount=@iPraathamikSakriyaCount
+			,PrathamGeneralCount=@iPrathamGeneralCount
+			,PrathamGeneralSakriyaCount=@iPrathamGeneralSakriyaCount
+			,PrathamSpecialCount=@iPrathamSpecialCount
+			,PrathamSpecialSakriyaCount=@iPrathamSpecialSakriyaCount
+			,DwitiyaGeneralCount=@iDwitiyaGeneralCount
+			,DwitiyaGeneralSakriyaCount=@iDwitiyaGeneralSakriyaCount
+			,DwitiyaSpecialCount=@iDwitiyaSpecialCount
+			,DwitiyaSpecialSakriyaCount=@iDwitiyaSpecialSakriyaCount
+			,TrutiyaGeneralCount=@iTrutiyaGeneralCount
+			,TrutiyaGeneralSakriyaCount=@iTrutiyaGeneralSakriyaCount
+			,TrutiyaSpecialCount=@iTrutiyaSpecialCount
+			,TrutiyaSpecialSakriyaCount=@iTrutiyaSpecialSakriyaCount
+			,ModifiedDate=GETDATE()
+			,ModifiedBy=@iModifiedBy
+		WHERE AnnualBaithakShaakhaaViheenVruttaID=@id;
+
+		SET @oAbShaakhaaViheenVruttaID=@id;
+	END
+	ELSE
+	BEGIN
+
+		INSERT INTO AnnualBaithakShaakhaaViheenVrutta(
+			PraantID
+			,GeoUnitID
+			,AnnualBaithakTypeID
+			,IsShaakhaaInPast
+			,IsSaaptaahikInPast
+			,IsMandaliInPast
+			,PraathamikCount
+			,PraathamikSakriyaCount
+			,PrathamGeneralCount
+			,PrathamGeneralSakriyaCount
+			,PrathamSpecialCount
+			,PrathamSpecialSakriyaCount
+			,DwitiyaGeneralCount
+			,DwitiyaGeneralSakriyaCount
+			,DwitiyaSpecialCount
+			,DwitiyaSpecialSakriyaCount
+			,TrutiyaGeneralCount
+			,TrutiyaGeneralSakriyaCount
+			,TrutiyaSpecialCount
+			,TrutiyaSpecialSakriyaCount
+			,ModifiedDate
+			,ModifiedBy            
+		)
+		VALUES(@iPraantID
+			,@iGeoUnitID
+			,@iAnnualBaithakTypeID
+			,@iIsShaakhaaInPast
+			,@iIsSaaptaahikInPast
+			,@iIsMandaliInPast
+			,@iPraathamikCount
+			,@iPraathamikSakriyaCount
+			,@iPrathamGeneralCount
+			,@iPrathamGeneralSakriyaCount
+			,@iPrathamSpecialCount
+			,@iPrathamSpecialSakriyaCount
+			,@iDwitiyaGeneralCount
+			,@iDwitiyaGeneralSakriyaCount
+			,@iDwitiyaSpecialCount
+			,@iDwitiyaSpecialSakriyaCount
+			,@iTrutiyaGeneralCount
+			,@iTrutiyaGeneralSakriyaCount
+			,@iTrutiyaSpecialCount
+			,@iTrutiyaSpecialSakriyaCount
+			,GETDATE()
+			,@iModifiedBy            
+		);
+        
+		SET @oAbShaakhaaViheenVruttaID=SCOPE_IDENTITY();
+	END
+	END TRY
+
+	BEGIN CATCH
+	IF @@TRANCOUNT>0
+			ROLLBACK TRANSACTION;
+		THROW
+	END CATCH
+
+END
+GO
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 16-01-2023
+-- Description:	Getting Annual Baithak Mukhya Maarg Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spGetAnnualBaithakMukhyaMaargVruttaForApp]
+	@iAppUserID INT
+	,@iShaharID INT=NULL
+	,@iNagarID INT=NULL
+	,@iBaithakTypeID INT=NULL
+	,@iGeoUnitID INT=NULL
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+
+	DECLARE @PraantID INT, @Marathi INT, @Hindi INT, @PrefLangID INT
+	SELECT @PraantID=PraantID,@PrefLangID=PreferredLanguageID 
+		FROM SwayamsevakMaster WITH(NOLOCK)
+		WHERE SwayamsevakID=@iAppUserID;
+	SET @Marathi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Marathi');
+	SET @Hindi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Hindi');
+	IF @PrefLangID IS NULL
+		SET @PrefLangID=@Marathi;
+
+	SELECT AnnualBaithakMukhyaMaargVrutta.AnnualBaithakMukhyaMaargVruttaID
+		,@iBaithakTypeID AS AnnualBaithakTypeID
+		,(CASE WHEN @PrefLangID=@Marathi THEN baithakType.CodeForDisplayMarathi
+			WHEN @PrefLangID=@Hindi THEN baithakType.CodeForDisplayHindi
+			ELSE baithakType.CodeForDisplay END) AS AnnualBaithakTypeCode
+		,GeoUnitMaster.GeoUnitID
+		,GeoUnitMaster.GeoUnitName
+		,(CASE WHEN @PrefLangID=@Marathi THEN MukhyaMaargMaster.MukhyaMaargNameMarathi
+			WHEN @PrefLangID=@Hindi THEN MukhyaMaargMaster.MukhyaMaargNameHindi
+			ELSE MukhyaMaargMaster.MukhyaMaargName END) AS MukhyaMaargName
+
+		,AnnualBaithakMukhyaMaargVrutta.ShaakhaaCount
+		,AnnualBaithakMukhyaMaargVrutta.SaaptaahikCount
+		,AnnualBaithakMukhyaMaargVrutta.MaasikCount
+		,AnnualBaithakMukhyaMaargVrutta.GraamPramukhName
+	FROM GeoUnitMaster WITH(NOLOCK)
+	LEFT JOIN AnnualBaithakMukhyaMaargVrutta WITH(NOLOCK) ON 
+		AnnualBaithakMukhyaMaargVrutta.GeoUnitID=GeoUnitMaster.GeoUnitID
+		AND AnnualBaithakMukhyaMaargVrutta.AnnualBaithakTypeID=@iBaithakTypeID
+		AND AnnualBaithakMukhyaMaargVrutta.IsActive=1
+	LEFT JOIN StaticMaster baithakType WITH(NOLOCK) ON baithakType.StaticID=@iBaithakTypeID
+	LEFT JOIN MukhyaMaargMaster WITH(NOLOCK) ON MukhyaMaargMaster.MukhyaMaargID=GeoUnitMaster.MukhyaMaargID
+	WHERE GeoUnitMaster.LevelID IN (3)
+		AND GeoUnitMaster.MukhyaMaargID IS NOT NULL
+		AND (GeoUnitMaster.ParentShaharID=@iShaharID 
+			OR GeoUnitMaster.ParentNagarID=@iNagarID 
+			OR GeoUnitMaster.GeoUnitID=@iGeoUnitID)
+	ORDER BY GeoUnitMaster.DisplaySequence;
+
+END
+GO
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 16-01-2023
+-- Description:	Saving Annual Baithak Mukhya Maarg Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spSaveAnnualBaithakMukhyaMaargVruttaForApp]
+	@iAppUserID INT
+	,@iAnnualBaithakMukhyaMaargVruttaID INT=NULL
+	,@iGeoUnitID INT=NULL
+	,@iAnnualBaithakTypeID INT=NULL
+	,@iShaakhaaCount INT=NULL
+	,@iSaaptaahikCount INT=NULL
+	,@iMaasikCount INT=NULL
+	,@iGraamPramukhName NVARCHAR(100)=NULL
+	,@iModifiedBy INT
+	,@oAbMukhyaMaargVruttaID INT OUTPUT
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+	DECLARE @id INT=NULL, @iPraantID INT
+	SET @id=(SELECT AnnualBaithakMukhyaMaargVruttaID FROM AnnualBaithakMukhyaMaargVrutta WITH(NOLOCK)
+		WHERE GeoUnitID=@iGeoUnitID AND AnnualBaithakTypeID=@iAnnualBaithakTypeID);
+	SET @iPraantID=(SELECT PraantID FROM GeoUnitMaster WITH(NOLOCK)
+		WHERE GeoUnitMaster.GeoUnitID=@iGeoUnitID);
+	BEGIN TRY	
+
+	IF(@id IS NOT NULL) 
+	BEGIN
+		UPDATE AnnualBaithakMukhyaMaargVrutta SET
+			ShaakhaaCount=@iShaakhaaCount
+			,SaaptaahikCount=@iSaaptaahikCount
+			,MaasikCount=@iMaasikCount
+			,GraamPramukhName=@iGraamPramukhName
+			,ModifiedDate=GETDATE()
+			,ModifiedBy=@iModifiedBy
+		WHERE AnnualBaithakMukhyaMaargVruttaID=@id;
+
+		SET @oAbMukhyaMaargVruttaID=@id;
+	END
+	ELSE
+	BEGIN
+
+		INSERT INTO AnnualBaithakMukhyaMaargVrutta(
+			PraantID
+			,GeoUnitID
+			,AnnualBaithakTypeID
+			,ShaakhaaCount
+			,SaaptaahikCount
+			,MaasikCount
+			,GraamPramukhName
+			,ModifiedDate
+			,ModifiedBy            
+		)
+		VALUES(@iPraantID
+			,@iGeoUnitID
+			,@iAnnualBaithakTypeID
+			,@iShaakhaaCount
+			,@iSaaptaahikCount
+			,@iMaasikCount
+			,@iGraamPramukhName
+			,GETDATE()
+			,@iModifiedBy            
+		);
+        
+		SET @oAbMukhyaMaargVruttaID=SCOPE_IDENTITY();
+	END
+	END TRY
+
+	BEGIN CATCH
+	IF @@TRANCOUNT>0
+			ROLLBACK TRANSACTION;
+		THROW
+	END CATCH
+
+END
+GO
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 20-01-2023
+-- Description:	Getting Annual Baithak Graam Vikas Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spGetAnnualBaithakGraamVikasVruttaForApp]
+	@iAppUserID INT
+	,@iShaharID INT=NULL
+	,@iNagarID INT=NULL
+	,@iBaithakTypeID INT=NULL
+	,@iGeoUnitID INT=NULL
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+
+	DECLARE @PraantID INT, @Marathi INT, @Hindi INT, @PrefLangID INT
+	SELECT @PraantID=PraantID,@PrefLangID=PreferredLanguageID 
+		FROM SwayamsevakMaster WITH(NOLOCK)
+		WHERE SwayamsevakID=@iAppUserID;
+	SET @Marathi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Marathi');
+	SET @Hindi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Hindi');
+	IF @PrefLangID IS NULL
+		SET @PrefLangID=@Marathi;
+
+	SELECT AnnualBaithakGraamVikasVrutta.AnnualBaithakGraamVikasVruttaID
+		,@iBaithakTypeID AS AnnualBaithakTypeID
+		,(CASE WHEN @PrefLangID=@Marathi THEN baithakType.CodeForDisplayMarathi
+			WHEN @PrefLangID=@Hindi THEN baithakType.CodeForDisplayHindi
+			ELSE baithakType.CodeForDisplay END) AS AnnualBaithakTypeCode
+		,GeoUnitMaster.GeoUnitID
+		,CONCAT(mandal.GeoUnitName,'/',GeoUnitMaster.GeoUnitName) AS GeoUnitName
+
+		,AnnualBaithakGraamVikasVrutta.IsUdayGraam
+		,AnnualBaithakGraamVikasVrutta.IsPrabhaatGraam
+	FROM GeoUnitMaster WITH(NOLOCK)
+	INNER JOIN GeoUnitMaster mandal ON mandal.GeoUnitID=GeoUnitMaster.ParentMandalID
+	LEFT JOIN AnnualBaithakGraamVikasVrutta WITH(NOLOCK) ON 
+		AnnualBaithakGraamVikasVrutta.GeoUnitID=GeoUnitMaster.GeoUnitID
+		AND AnnualBaithakGraamVikasVrutta.AnnualBaithakTypeID=@iBaithakTypeID
+		AND AnnualBaithakGraamVikasVrutta.IsActive=1
+	LEFT JOIN StaticMaster baithakType WITH(NOLOCK) ON baithakType.StaticID=@iBaithakTypeID
+	WHERE GeoUnitMaster.LevelID IN (3)
+		AND ISNULL(GeoUnitMaster.IsForGraamVikas,0)=1
+		AND (GeoUnitMaster.ParentShaharID=@iShaharID 
+			OR GeoUnitMaster.ParentNagarID=@iNagarID 
+			OR GeoUnitMaster.GeoUnitID=@iGeoUnitID)
+	ORDER BY mandal.DisplaySequence,GeoUnitMaster.DisplaySequence;
+
+END
+GO
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 20-01-2023
+-- Description:	Saving Annual Baithak Graam Vikas Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spSaveAnnualBaithakGraamVikasVruttaForApp]
+	@iAppUserID INT
+	,@iAnnualBaithakGraamVikasVruttaID INT=NULL
+	,@iGeoUnitID INT=NULL
+	,@iAnnualBaithakTypeID INT=NULL
+	,@iIsUdayGraam BIT=NULL
+	,@iIsPrabhaatGraam BIT=NULL
+	,@iModifiedBy INT
+	,@oAbGraamVikasVruttaID INT OUTPUT
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+	DECLARE @id INT=NULL, @iPraantID INT
+	SET @id=(SELECT AnnualBaithakGraamVikasVruttaID FROM AnnualBaithakGraamVikasVrutta WITH(NOLOCK)
+		WHERE GeoUnitID=@iGeoUnitID AND AnnualBaithakTypeID=@iAnnualBaithakTypeID);
+	SET @iPraantID=(SELECT PraantID FROM GeoUnitMaster WITH(NOLOCK)
+		WHERE GeoUnitMaster.GeoUnitID=@iGeoUnitID);
+	BEGIN TRY	
+
+	IF(@id IS NOT NULL) 
+	BEGIN
+		UPDATE AnnualBaithakGraamVikasVrutta SET
+			IsUdayGraam=@iIsUdayGraam
+			,IsPrabhaatGraam=@iIsPrabhaatGraam
+			,ModifiedDate=GETDATE()
+			,ModifiedBy=@iModifiedBy
+		WHERE AnnualBaithakGraamVikasVruttaID=@id;
+
+		SET @oAbGraamVikasVruttaID=@id;
+	END
+	ELSE
+	BEGIN
+
+		INSERT INTO AnnualBaithakGraamVikasVrutta(
+			PraantID
+			,GeoUnitID
+			,AnnualBaithakTypeID
+			,IsUdayGraam
+			,IsPrabhaatGraam
+			,ModifiedDate
+			,ModifiedBy            
+		)
+		VALUES(@iPraantID
+			,@iGeoUnitID
+			,@iAnnualBaithakTypeID
+			,@iIsUdayGraam
+			,@iIsPrabhaatGraam
+			,GETDATE()
+			,@iModifiedBy            
+		);
+        
+		SET @oAbGraamVikasVruttaID=SCOPE_IDENTITY();
+	END
+	END TRY
+
+	BEGIN CATCH
+	IF @@TRANCOUNT>0
+			ROLLBACK TRANSACTION;
+		THROW
+	END CATCH
+
+END
+GO
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 26-01-2023
+-- Description:	Getting Annual Baithak Nagar Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spGetAnnualBaithakNagarVruttaForApp]
+	@iAppUserID INT
+	,@iNagarID INT=NULL
+	,@iBaithakTypeID INT=NULL
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+
+	--declare 	@iAppUserID INT=185	,@iNagarID INT=365,@iBaithakTypeID INT=233    --258,13849
+	DECLARE @PraantID INT, @Marathi INT, @Hindi INT, @PrefLangID INT
+	SELECT @PraantID=PraantID,@PrefLangID=PreferredLanguageID 
+		FROM SwayamsevakMaster WITH(NOLOCK)
+		WHERE SwayamsevakID=@iAppUserID;
+	SET @Marathi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Marathi');
+	SET @Hindi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Hindi');
+	IF @PrefLangID IS NULL
+		SET @PrefLangID=@Marathi;
+
+	SELECT AnnualBaithakNagarVrutta.AnnualBaithakNagarVruttaID
+		,@iBaithakTypeID AS AnnualBaithakTypeID
+		,(CASE WHEN @PrefLangID=@Marathi THEN baithakType.CodeForDisplayMarathi
+			WHEN @PrefLangID=@Hindi THEN baithakType.CodeForDisplayHindi
+			ELSE baithakType.CodeForDisplay END) AS AnnualBaithakTypeCode
+		,GeoUnitMaster.GeoUnitID
+		,GeoUnitMaster.GeoUnitName
+
+		,AnnualBaithakNagarVrutta.SewaVastiCount
+		,AnnualBaithakNagarVrutta.ShaakhaaYuktaSewaVastiCount
+		,AnnualBaithakNagarVrutta.SewaKaaryaYuktaSewaVastiCount
+	FROM GeoUnitMaster WITH(NOLOCK)
+	LEFT JOIN AnnualBaithakNagarVrutta WITH(NOLOCK) ON 
+		AnnualBaithakNagarVrutta.GeoUnitID=GeoUnitMaster.GeoUnitID
+		AND AnnualBaithakNagarVrutta.AnnualBaithakTypeID=@iBaithakTypeID
+		AND AnnualBaithakNagarVrutta.IsActive=1
+	LEFT JOIN StaticMaster baithakType WITH(NOLOCK) ON baithakType.StaticID=@iBaithakTypeID
+	WHERE GeoUnitMaster.GeoUnitID=@iNagarID
+		AND GeoUnitMaster.HasGraaminKshetra=0
+
+END
+GO
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 26-01-2023
+-- Description:	Saving Annual Baithak Nagar Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spSaveAnnualBaithakNagarVruttaForApp]
+	@iAppUserID INT
+	,@iAnnualBaithakNagarVruttaID INT=NULL
+	,@iGeoUnitID INT=NULL
+	,@iAnnualBaithakTypeID INT=NULL
+	,@iSewaVastiCount INT=NULL
+	,@iShaakhaaYuktaSewaVastiCount INT=NULL
+	,@iSewaKaaryaYuktaSewaVastiCount INT=NULL
+	,@iModifiedBy INT
+	,@oAbNagarVruttaID INT OUTPUT
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+	DECLARE @id INT=NULL, @iPraantID INT
+	SET @id=(SELECT AnnualBaithakNagarVruttaID FROM AnnualBaithakNagarVrutta WITH(NOLOCK)
+		WHERE GeoUnitID=@iGeoUnitID AND AnnualBaithakTypeID=@iAnnualBaithakTypeID);
+	SET @iPraantID=(SELECT PraantID FROM GeoUnitMaster WITH(NOLOCK)
+		WHERE GeoUnitMaster.GeoUnitID=@iGeoUnitID);
+	BEGIN TRY	
+
+	IF(@id IS NOT NULL) 
+	BEGIN
+		UPDATE AnnualBaithakNagarVrutta SET
+			SewaVastiCount=@iSewaVastiCount
+			,ShaakhaaYuktaSewaVastiCount=@iShaakhaaYuktaSewaVastiCount
+			,SewaKaaryaYuktaSewaVastiCount=@iSewaKaaryaYuktaSewaVastiCount
+			,ModifiedDate=GETDATE()
+			,ModifiedBy=@iModifiedBy
+		WHERE AnnualBaithakNagarVruttaID=@id;
+
+		SET @oAbNagarVruttaID=@id;
+	END
+	ELSE
+	BEGIN
+
+		INSERT INTO AnnualBaithakNagarVrutta(
+			PraantID
+			,GeoUnitID
+			,AnnualBaithakTypeID
+			,SewaVastiCount
+			,ShaakhaaYuktaSewaVastiCount
+			,SewaKaaryaYuktaSewaVastiCount
+			,ModifiedDate
+			,ModifiedBy            
+		)
+		VALUES(@iPraantID
+			,@iGeoUnitID
+			,@iAnnualBaithakTypeID
+			,@iSewaVastiCount
+			,@iShaakhaaYuktaSewaVastiCount
+			,@iSewaKaaryaYuktaSewaVastiCount
+			,GETDATE()
+			,@iModifiedBy            
+		);
+        
+		SET @oAbNagarVruttaID=SCOPE_IDENTITY();
+	END
+	END TRY
+
+	BEGIN CATCH
+	IF @@TRANCOUNT>0
+			ROLLBACK TRANSACTION;
+		THROW
+	END CATCH
+
+END
+GO
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 26-01-2023
+-- Description:	Getting Annual Baithak Ekatrit Vrutta for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spGetAnnualBaithakEkatritVruttaForApp]
+	@iAppUserID INT
+	,@iBaithakTypeID INT=NULL
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+
+	DECLARE @PraantID INT, @Marathi INT, @Hindi INT, @PrefLangID INT
+	SELECT @PraantID=PraantID,@PrefLangID=PreferredLanguageID 
+		FROM SwayamsevakMaster WITH(NOLOCK)
+		WHERE SwayamsevakID=@iAppUserID;
+	SET @Marathi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Marathi');
+	SET @Hindi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Hindi');
+	IF @PrefLangID IS NULL
+		SET @PrefLangID=@Marathi;
+
+	SELECT 1 AS SambhagSam
+		,0 AS VibhaagSam
+		,SUM(CASE WHEN LevelID=7 AND IsMahaanagar=1 THEN 1 ELSE 0 END) AS JilhaSam
+		,SUM(CASE WHEN LevelID=7 AND ParentMahaanagarID IS NOT NULL THEN 1 ELSE 0 END) AS BhaagCount
+		,SUM(CASE WHEN LevelID=6 AND (ParentMahaanagarID IS NOT NULL OR IsMahaanagar=1) THEN 1 ELSE 0 END) AS NagarCount
+		,SUM(CASE WHEN LevelID=2 AND (ParentMahaanagarID IS NOT NULL OR IsMahaanagar=1) THEN 1 ELSE 0 END) AS VastiCount
+		,SUM(CASE WHEN LevelID=8 AND ParentMahaanagarID IS NULL THEN 1 ELSE 0 END) AS GraaminVibhaagCount
+		,SUM(CASE WHEN LevelID=7 AND ParentMahaanagarID IS NULL AND ISNULL(IsMahaanagar,0)=0 THEN 1 ELSE 0 END) AS GraaminJilhaCount
+		,SUM(CASE WHEN LevelID=6 AND ParentMahaanagarID IS NULL AND ISNULL(IsMahaanagar,0)=0 THEN 1 ELSE 0 END) AS GraaminTaalukaaCount
+		,SUM(CASE WHEN LevelID=4 AND ParentMahaanagarID IS NULL AND ISNULL(IsMahaanagar,0)=0 THEN 1 ELSE 0 END) AS GraaminMandalCount
+		,-3 AS GraaminNagarCount
+		,SUM(CASE WHEN LevelID=2 AND ParentMahaanagarID IS NULL AND ISNULL(IsMahaanagar,0)=0 THEN 1 ELSE 0 END) AS GraaminVastiCount
+	FROM GeoUnitMaster WITH(NOLOCK)
+	WHERE GeoUnitMaster.PraantID=@PraantID
+		AND GeoUnitMaster.IsActive=1
+
+	SELECT -2 AS MahaanagarShaakhaaYuktaNagarCount
+		,-2 AS MahaanagarSamparkYuktaNagarCount
+		,-2 AS MahaanagarShaakhaaYuktaVastiCount
+		,-2 AS MahaanagarSamparkYuktaVastiCount
+		,-2 AS AnyaNagarShaakhaaYuktaNagarCount
+		,-2 AS AnyaNagarSamparkYuktaNagarCount
+		,-2 AS AnyaNagarMinTwoShaakhaaCount
+		,-2 AS AnyaNagarShaakhaaYuktaVastiCount
+		,-2 AS AnyaNagarSamparkYuktaVastiCount
+		,-2 AS ShaakhaaYuktaJilhaCount
+		,-2 AS MinFiveShaakhaaJilhaKendraCount
+		,-2 AS ShaakhaaYuktaTaalukaaCount
+		,-2 AS ShaakhaaYuktaTaalukaaKendraCount
+		,-2 AS ShaakhaaYuktaMandalCount
+		,-2 AS SaaptaahikYuktaMandalCount
+		,-2 AS SamparkYuktaMandalCount
+		,-2 AS SewaVastiCount
+		,-2 AS ShaakhaaYuktaSewaVastiCount
+		,-2 AS SewaKaaryaYuktaSewaVastiCount
+		,-2 AS SewaVastiSamparkShaakhaaCount
+		,-2 AS SewaUpakramShaakhaaCount
+		,-2 AS AnyaUpakramShaakhaaCount
+		,-2 AS TotalUpakramShaakhaaCount
+		,-2 AS PraathamikPratinidhitShaakhaaCount
+		,-2 AS PraathamikPratinidhitAnyaSthaanCount
+		,-2 AS PraathamikPratinidhitTotalCount
+		,-2 AS PoornaJilhaKendraCount
+		,-2 AS PoornaJilhaCount
+		,-2 AS PoornaTaalukaaCount
+		,-2 AS JilhaWithPoornaTaalukaaCount
+		,-2 AS TotalTaalukaaCountOfJilhaWithPoornaTaalukaa
+		,-2 AS PoornaMandalCount
+		,-2 AS TaalukaaWithPoornaMandalCount
+		,-2 AS SankalpaPoornaJilhaKendraCount
+		,-2 AS SankalpaPoornaJilhaCount
+		,-2 AS SankalpaPoornaTaalukaaCount
+		,-2 AS SankalpaJilhaWithPoornaTaalukaaCount
+		,-2 AS SankalpaTotalTaalukaaCountOfJilhaWithPoornaTaalukaa
+		,-2 AS SankalpaPoornaMandalCount
+		,-2 AS SankalpaTaalukaaWithPoornaMandalCount
+		,-2 AS MukhyaMaargCount
+		,-2 AS MukhyaMaargGraamPramukhCount
+		,-2 AS MukhyaMaargGraamCount
+		,-2 AS MukhyaMaargShaakhaaYuktaGraamCount
+		,-2 AS MukhyaMaargSaaptaahikYuktaGraamCount
+		,-2 AS MukhyaMaargKaaryaViheenGraamWithGraamPramukhCount
+		,-2 AS MukhyaMaargRemainingGraamCount
+		,-2 AS MukhyaMaargPastShaakhaaGraamCount
+
+		,-2 AS PrathamGeneralShikshaarthiCount
+		,-2 AS PrathamGeneralSthaanCount
+		,-2 AS PrathamGeneralTaalukaaCount
+		,-2 AS DwitiyaGeneralShikshaarthiCount
+		,-2 AS DwitiyaGeneralSthaanCount
+		,-2 AS DwitiyaGeneralJilhaCount
+		,-2 AS TrutiyaGeneralShikshaarthiCount
+		,-2 AS TrutiyaGeneralSthaanCount
+		,-2 AS TrutiyaGeneralVibhaagCount
+		,-2 AS PrathamSpecialShikshaarthiCount
+		,-2 AS PrathamSpecialSthaanCount
+		,-2 AS BaalSahaakhaaCount
+		,-2 AS TarunVidyaarthiShaakhaaCount
+		,-2 AS TarunVyavasaayeeShaakhaaCount
+		,-2 AS ProudhShaakhaaCount
+		,-2 AS TotalShaakhaaCount
+		,-2 AS SankalpaBaalSahaakhaaCount
+		,-2 AS SankalpaTarunVidyaarthiShaakhaaCount
+		,-2 AS SankalpaTarunVyavasaayeeShaakhaaCount
+		,-2 AS SankalpaProudhShaakhaaCount
+		,-2 AS SankalpaTotalShaakhaaCount
+		,-2 AS BaalAverageShaakhaa
+		,-2 AS TarunVidyaarthiAverageShaakhaa
+		,-2 AS TarunVyavasaayeeAverageShaakhaa
+		,-2 AS ProudhAverageShaakhaa
+		,-2 AS TotalAverageShaakhaa
+		,-2 AS ShishuAverageShaakhaa
+		,-2 AS NagariyaBaalSaaptaahikCount
+		,-2 AS NagariyaTarunVidyaarthiSaaptaahikCount
+		,-2 AS NagariyaTarunVyavasaayeeSaaptaahikCount
+		,-2 AS NagariyaProudhSaaptaahikCount
+		,-2 AS NagariyaTotalSaaptaahikCount
+		,-2 AS SankalpaNagariyaBaalSaaptaahikCount
+		,-2 AS SankalpaNagariyaTarunVidyaarthiSaaptaahikCount
+		,-2 AS SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount
+		,-2 AS SankalpaNagariyaProudhSaaptaahikCount
+		,-2 AS SankalpaNagariyaTotalSaaptaahikCount
+		,-2 AS GraaminBaalSaaptaahikCount
+		,-2 AS GraaminTarunVidyaarthiSaaptaahikCount
+		,-2 AS GraaminTarunVyavasaayeeSaaptaahikCount
+		,-2 AS GraaminProudhSaaptaahikCount
+		,-2 AS GraaminTotalSaaptaahikCount
+		,-2 AS SankalpaGraaminBaalSaaptaahikCount
+		,-2 AS SankalpaGraaminTarunVidyaarthiSaaptaahikCount
+		,-2 AS SankalpaGraaminTarunVyavasaayeeSaaptaahikCount
+		,-2 AS SankalpaGraaminProudhSaaptaahikCount
+		,-2 AS SankalpaGraaminTotalSaaptaahikCount
+		,-2 AS BaalAverageNagariyaSaaptaahik
+		,-2 AS TarunVidyaarthiAverageNagariyaSaaptaahik
+		,-2 AS TarunVyavasaayeeAverageNagariyaSaaptaahik
+		,-2 AS ProudhAverageNagariyaSaaptaahik
+		,-2 AS TotalAverageNagariyaSaaptaahik
+		,-2 AS ShishuAverageNagariyaSaaptaahik
+		,-2 AS BaalAverageGraaminSaaptaahik
+		,-2 AS TarunVidyaarthiAverageGraaminSaaptaahik
+		,-2 AS TarunVyavasaayeeAverageGraaminSaaptaahik
+		,-2 AS ProudhAverageGraaminSaaptaahik
+		,-2 AS TotalAverageGraaminSaaptaahik
+		,-2 AS ShishuAverageGraaminSaaptaahik
+		,-2 AS VidyaarthiMaasikCount
+		,-2 AS VyavasaayeeMaasikCount
+		,-2 AS TotalMaasikCount
+		,-2 AS SankalpaVidyaarthiMaasikCount
+		,-2 AS SankalpaVyavasaayeeMaasikCount
+		,-2 AS SankalpaTotalMaasikCount
+		,-2 AS BaalShaakhaaToliYuktaCount
+		,-2 AS TarunVidyaarthiShaakhaaToliYuktaCount
+		,-2 AS TarunVyavasaayeeShaakhaaToliYuktaCount
+		,-2 AS ProudhShaakhaaToliYuktaCount
+		,-2 AS TotalShaakhaaToliYuktaCount
+		,-2 AS BaalShaakhaaPaalakYuktaCount
+		,-2 AS VaarshikotsavCount
+		,-2 AS SewaVastiIdentifiedShaakhaaCount
+		,-2 AS SewaPramukhIdentifiedShaakhaaCount
+		,-2 AS SewaUpakramCount
+		,-2 AS SewaVastiSampark4Times
+		,-2 AS SewaVastiSamparkThrice
+		,-2 AS SewaVastiSamparkTwice
+		,-2 AS SewaVastiSamparkOnes
+
+END
+GO
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- ======================================================
+-- Author:	Vinay Soman
+-- Create date: 31-01-2023
+-- Description:	Getting Help Video List for APP
+-- ======================================================
+ALTER PROCEDURE [dbo].[spGetHelpVideosForApp]
+	@iAppUserID INT
+AS
+BEGIN
+
+	SET NOCOUNT ON;
+
+	DECLARE @PraantID INT, @Marathi INT, @Hindi INT, @PrefLangID INT
+	SELECT @PraantID=PraantID,@PrefLangID=PreferredLanguageID 
+		FROM SwayamsevakMaster WITH(NOLOCK)
+		WHERE SwayamsevakID=@iAppUserID;
+	SET @Marathi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Marathi');
+	SET @Hindi=(SELECT StaticID FROM StaticMaster WITH(NOLOCK) WHERE PraantID=@PraantID 
+		AND EntityType='PreferredLanguage' AND Code='Hindi');
+	IF @PrefLangID IS NULL
+		SET @PrefLangID=@Marathi;
+
+	SELECT HelpVideoMaster.HelpVideoID
+		,(CASE WHEN @PrefLangID=@Marathi THEN HelpVideoMaster.ResourceLabelMarathi
+			WHEN @PrefLangID=@Hindi THEN HelpVideoMaster.ResourceLabelHindi
+			ELSE HelpVideoMaster.ResourceLabel END) AS ResourceLabel
+		,(CASE WHEN @PrefLangID=@Marathi THEN HelpVideoMaster.ButtonLabelMarathi
+			WHEN @PrefLangID=@Hindi THEN HelpVideoMaster.ButtonLabelHindi
+			ELSE HelpVideoMaster.ButtonLabel END) AS ButtonLabel
+		,HelpVideoMaster.ResourceLink
+		,HelpVideoMaster.DisplaySequence
+	FROM HelpVideoMaster WITH(NOLOCK)
+	WHERE HelpVideoMaster.IsActive=1 AND HelpVideoMaster.PraantID=@PraantID
+	ORDER BY HelpVideoMaster.DisplaySequence
+
+END
+GO
+
 --insert into SwayamsevakTransfer(SwayamsevakID,SourceBhaagID,SourceLinkedGeoUnitID,DestinationBhaagID,StatusID,TransferInitiatedDate)
 --values(71,91,10788,89,218,'2021-11-10')
+
