@@ -7,6 +7,7 @@ using System.ServiceModel.Web;
 using System.Net;
 using System.IO;
 using System.Text;
+using System.Data;
 
 namespace NiyojakProdWeb
 {
@@ -15,2830 +16,2926 @@ namespace NiyojakProdWeb
     public class NiyojakProdMobileApp : INiyojakProdMobileApp
     {
 
-		protected void SetResponseHttpStatus(HttpStatusCode statusCode, string Description)
-		{
-			var context = WebOperationContext.Current;
-			context.OutgoingResponse.StatusDescription = Description;
-			context.OutgoingResponse.StatusCode = statusCode;
-		}
-
-		protected void LogRequest(String svcName, String objType, Type classType, String userID, Object obj)
+        protected void SetResponseHttpStatus(HttpStatusCode statusCode, string Description)
         {
-			System.Xml.Serialization.XmlSerializer xmlWriter = new System.Xml.Serialization.XmlSerializer(classType);
-			FileStream logFile = File.OpenWrite("C:/NiyojakProdPublish/logs/" + userID + ".xml");
-			byte[] bytes = Encoding.ASCII.GetBytes(svcName);
-			logFile.Write(bytes,0,bytes.Length);
-			xmlWriter.Serialize(logFile, obj);
-			logFile.Close();
-		}
-		public String FirstThing()
-		{
-			String connectionString = CommonUtils.ConnectionString;
-			return "First things first ->" + connectionString;
-		}
-
-		public ValidateAppUserResponse ValidateAppUser(ValidateAppUserRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			ValidateAppUserResponse respObj = new ValidateAppUserResponse();
-			try
-			{
-				LogInData logInData = DALwcf.ValidateAppUser(reqObj.MobileNumber, reqObj.Password, reqObj.LastSyncTimeStamp);
-
-				respObj.LogInData = logInData;
-				respObj.IsValidUser = true;
-				respObj.Message = "User Validated - " + reqObj.MobileNumber;
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.LogInData = null;
-				respObj.IsValidUser = false;
-				respObj.Message = "Invalid User " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetSwayamsevaksForAppGridResponse GetSwayamsevaksForAppGrid(GetSwayamsevaksForAppGridRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevaksForAppGridResponse respObj = new GetSwayamsevaksForAppGridResponse();
-			try
-			{
-				List<SwayamsevakForAppGridBALwcf> swList = DALwcf.GetSwayamsevaksForAppGrid(reqObj);
-
-				respObj.SwayamsevakList = swList;
-				respObj.Message = "Swayamsevak List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public DeleteSwayamsevakDataForAppResponse DeleteSwayamsevakDataForApp(DeleteSwayamsevakDataForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
-			try
-			{
-				DALwcf.DeleteSwayamsevakDataForApp(reqObj.SwayamsevakID);
-
-				respObj.Message = "Swayamsevak Record Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SwayamsevakExportForAppResponse SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SwayamsevakExportForAppResponse respObj = new SwayamsevakExportForAppResponse();
-			try
-			{
-				List<SwayamsevakFullDetailBALwcf> swList = DALwcf.SwayamsevakExportForApp(reqObj);
-
-				respObj.SwayamsevakList = swList;
-				respObj.Message = "Swayamsevak List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public GetSwayamsevakDetailsForAppResponse GetSwayamsevakDetailsForApp(GetSwayamsevakDetailsForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakDetailsForAppResponse respObj = new GetSwayamsevakDetailsForAppResponse();
-			try
-			{
-				SwayamsevakFullDetailBALwcf swFull = DALwcf.GetSwayamsevakDetailsForApp(reqObj.AppUserID, reqObj.SwayamsevakID);
-
-				respObj.FullDetail = swFull;
-				respObj.Message = "Swayamsevak Full Data Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.FullDetail = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		#region Sankalp
-		public GetSankalpAndKaaryaSthitiForAppResponse GetSankalpAndKaaryaSthitiForApp(GetSankalpAndKaaryaSthitiForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSankalpAndKaaryaSthitiForAppResponse respObj = new GetSankalpAndKaaryaSthitiForAppResponse();
-			try
-			{
-				SankalpAndKaaryaSthiti skObject = DALwcf.GetSankalpAndKaaryaSthitiForApp(reqObj.AppUserID, reqObj.GeoUnitID, reqObj.SankalpYear, reqObj.KaaryaSthitiMonth);
-
-				respObj.SankalpInfo = skObject.SankalpInfo;
-				respObj.KaaryaSthitiInfo = skObject.KaaryaSthitiInfo;
-				respObj.Message = "Sankalp and Kaaryasthiti Data Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SankalpInfo = null;
-				respObj.KaaryaSthitiInfo = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetSankalpForAppResponse GetSankalpForApp(GetSankalpForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSankalpForAppResponse respObj = new GetSankalpForAppResponse();
-			try
-			{
-				SankalpMasterBALwcf sankalp = DALwcf.GetSankalpMasterForApp(reqObj.AppUserID, reqObj.GeoUnitID, reqObj.SankalpYear);
-
-				respObj.SankalpInfo = sankalp;
-				respObj.Message = "Sankalp Data Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SankalpInfo = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetKaaryaSthitiForAppResponse GetKaaryaSthitiForApp(GetKaaryaSthitiForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetKaaryaSthitiForAppResponse respObj = new GetKaaryaSthitiForAppResponse();
-			try
-			{
-				KaaryaSthitiBALwcf kSthiti = DALwcf.GetKaaryaSthitiForApp(reqObj.AppUserID, reqObj.GeoUnitID, reqObj.KaaryaSthitiYear, reqObj.KaaryaSthitiMonth);
-
-				respObj.KaaryaSthitiInfo = kSthiti;
-				respObj.Message = "Kaaryasthiti Data Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.KaaryaSthitiInfo = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSankalpForAppResponse SaveSankalpForApp(SaveSankalpForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSankalpForAppResponse respObj = new SaveSankalpForAppResponse();
-			try
-			{
-				Int32 osID = DALwcf.SaveSankalpForApp(reqObj.SankalpInfo, reqObj.ModifiedBy);
-
-				respObj.OutputSankalpID = osID;
-				respObj.Message = "Sankalp Info Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSankalpID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-		#endregion
-
-		#region Get Swayamsevak methods in App
-		public GetSwayamsevakBasicInfoResponse GetSwayamsevakBasicInfoForApp(SwayamsevakRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakBasicInfoResponse respObj = new GetSwayamsevakBasicInfoResponse();
-			try
-			{
-				SwayamsevakBasicInfoBALwcf swBasic = DALwcf.GetSwayamsevakBasicInfoForApp(reqObj.SwayamsevakID);
-
-				respObj.SwayamsevakBasicInfo = swBasic;
-				respObj.Message = "Swayamsevak Basic Info Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakBasicInfo = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public GetSwayamsevakOtherInfoResponse GetSwayamsevakOtherInfoForApp(GetSwayamsevakOtherInfoRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakOtherInfoResponse respObj = new GetSwayamsevakOtherInfoResponse();
-			try
-			{
-				SwayamsevakOtherInfoBALwcf swOther = DALwcf.GetSwayamsevakOtherInfoForApp(reqObj.AppUserID,
-					reqObj.SwayamsevakID);
-
-				respObj.SwayamsevakOtherInfo = swOther;
-				respObj.Message = "Swayamsevak Other Info Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakOtherInfo = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public GetSwayamsevakSanghaShikshanShaaririkVishayResponse GetSwayamsevakSanghaShikshanShaaririkVishayForApp(SwayamsevakRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakSanghaShikshanShaaririkVishayResponse respObj = new GetSwayamsevakSanghaShikshanShaaririkVishayResponse();
-			try
-			{
-				SwayamsevakSanghaShikshanShaaririkVishay swSanghaShikshanShaaririk = DALwcf.GetSwayamsevakSanghaShikshanShaaririkVishay(reqObj.SwayamsevakID);
-
-				respObj.SanghaShikshanShaaririk = swSanghaShikshanShaaririk;
-				respObj.Message = "Swayamsevak Sangha Shikshan And Shaaririk Vishay Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SanghaShikshanShaaririk = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		//public GetSwayamsevakSanghaShikshanResponse GetSwayamsevakSanghaShikshanForApp(SwayamsevakRequest reqObj)
-		//{
-		//	SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-		//	GetSwayamsevakSanghaShikshanResponse respObj = new GetSwayamsevakSanghaShikshanResponse();
-		//	try
-		//	{
-		//		SwayamsevakSanghaShikshanBALwcf swShikshan = DALwcf.GetSwayamsevakSanghaShikshanForApp(reqObj.SwayamsevakID);
-
-		//		respObj.SwayamsevakSanghaShikshan = swShikshan;
-		//		respObj.Message = "Swayamsevak Sangha Shikshan Returned ";
-		//		respObj.Status = "Success";
-		//	}
-		//	catch (Exception e)
-		//	{
-		//		respObj.SwayamsevakSanghaShikshan = null;
-		//		respObj.Message = "Operation failed - " + e.Message;
-		//		respObj.Status = "Success";
-		//	}
-
-		//	return respObj;
-
-		//}
-
-		public GetSwayamsevakOccupationResponse GetSwayamsevakOccupationForApp(SwayamsevakRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakOccupationResponse respObj = new GetSwayamsevakOccupationResponse();
-			try
-			{
-				SwayamsevakOccupationBALwcf swOccupation = DALwcf.GetSwayamsevakOccupationForApp(reqObj.SwayamsevakID);
-
-				respObj.SwayamsevakOccupation = swOccupation;
-				respObj.Message = "Swayamsevak Occupation Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakOccupation = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public GetSwayamsevakDaayitvaPageDataResponse GetSwayamsevakDaayitvaPageData(GetSwayamsevakDaayitvaPageDataRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakDaayitvaPageDataResponse respObj = new GetSwayamsevakDaayitvaPageDataResponse();
-			try
-			{
-				SwayamsevakDaayitvaPageData pageData = DALwcf.GetSwayamsevakDaayitvaPageData(reqObj.AppUserID, reqObj.SwayamsevakID);
-
-				respObj.PageData = pageData;
-				respObj.Message = "Swayamsevak Daayitva Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.PageData = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetSwayamsevakDaayitvaDetailForAppResponse GetSwayamsevakDaayitvaDetailForApp(GetSwayamsevakDaayitvaDetailForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakDaayitvaDetailForAppResponse respObj = new GetSwayamsevakDaayitvaDetailForAppResponse();
-			try
-			{
-				respObj.SwayamsevakDaayitva = null;
-				respObj.SwayamsevakOtherDaayitva = null;
-
-				if (reqObj.DaayitvaForCode.Equals("SanghaPreritSansthaa") ||
-					reqObj.DaayitvaForCode.Equals("OtherSocialOrganization"))
-				{
-					List<SwayamsevakOtherDaayitvaBALwcf> lstOtherDaayitva = DALwcf.GetSwayamsevakOtherDaayitvaForApp(reqObj.AppUserID, reqObj.SwayamsevakID, reqObj.SwayamsevakOtherDaayitvaID);
-					if (lstOtherDaayitva.Count > 0)
-					{
-						respObj.SwayamsevakOtherDaayitva = lstOtherDaayitva[0];
-					}
-				}
-				if (reqObj.DaayitvaForCode.Equals("Sangha") ||
-					reqObj.DaayitvaForCode.Equals("Gatividhi") ||
-					reqObj.DaayitvaForCode.Equals("Aayaam"))
-				{
-					List<SwayamsevakDaayitvaBALwcf> lstDaayitva = DALwcf.GetSwayamsevakDaayitvaForApp(reqObj.AppUserID, reqObj.SwayamsevakID, reqObj.SwayamsevakDaayitvaID);
-					if (lstDaayitva.Count > 0)
-					{
-						respObj.SwayamsevakDaayitva = lstDaayitva[0];
-					}
-				}
-
-				respObj.Message = "Swayamsevak Daayitva / Other Daayitva Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakDaayitva = null;
-				respObj.SwayamsevakOtherDaayitva = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetSwayamsevakDaayitvaResponse GetSwayamsevakDaayitvaForApp(GetSwayamsevakDaayitvaRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakDaayitvaResponse respObj = new GetSwayamsevakDaayitvaResponse();
-			try
-			{
-				List<SwayamsevakDaayitvaBALwcf> lstDaayitva = DALwcf.GetSwayamsevakDaayitvaForApp(reqObj.AppUserID, reqObj.SwayamsevakID, null);
-
-				respObj.SwayamsevakDaayitvaList = lstDaayitva;
-				respObj.Message = "Swayamsevak Daayitva List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakDaayitvaList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public GetSwayamsevakGhoshResponse GetSwayamsevakGhoshForApp(SwayamsevakRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakGhoshResponse respObj = new GetSwayamsevakGhoshResponse();
-			try
-			{
-				List<SwayamsevakGhoshVishayBALwcf> lstGhosh = DALwcf.GetSwayamsevakGhoshForApp(reqObj.SwayamsevakID);
-
-				respObj.ListSwayamsevakGhosh = lstGhosh;
-				respObj.Message = "Swayamsevak Ghosh Vishay Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListSwayamsevakGhosh = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public GetSwayamsevakShaaririkGhoshResponse GetSwayamsevakShaaririkGhoshForApp(SwayamsevakRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakShaaririkGhoshResponse respObj = new GetSwayamsevakShaaririkGhoshResponse();
-			try
-			{
-				SwayamsevakShaaririkGhoshBALwcf swShaaririkGhosh = DALwcf.GetSwayamsevakShaaririkGhoshForApp(reqObj.SwayamsevakID);
-
-				respObj.SwayamsevakShaaririkGhosh = swShaaririkGhosh;
-				respObj.Message = "Swayamsevak Shaaririk and Ghosh Vishay Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakShaaririkGhosh = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public GetSwayamsevakSoochisResponse GetSwayamsevakSoochisForApp(SwayamsevakRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakSoochisResponse respObj = new GetSwayamsevakSoochisResponse();
-			try
-			{
-				SwayamsevakSoochis soochis = DALwcf.GetSwayamsevakSoochisForApp(reqObj.SwayamsevakID);
-
-				respObj.SwayamsevakSoochis = soochis;
-				respObj.Message = "Swayamsevak Soochis Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakSoochis = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-		#endregion
-
-		#region Save Swayamsevak methods in App
-		public SaveSwayamsevakAppPagesResponse SaveSwayamsevakBasicInfoForApp(SaveSwayamsevakBasicInfoRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			//LogRequest("SaveSwayamsevakBasicInfoForApp", "Request", typeof(SaveSwayamsevakBasicInfoRequest), "User185", reqObj);
-
-			SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
-			//using (StreamWriter writer = new StreamWriter("C:/NiyojakProdPublish/logs/SaveSwayamsevakBasicInfoForApp.txt"))
-			//{
-				//System.Xml.Serialization.XmlSerializer xmlWriter = new System.Xml.Serialization.XmlSerializer(typeof(SaveSwayamsevakBasicInfoRequest));
-				//System.IO.FileStream file = System.IO.File.Create("C:/NiyojakProdPublish/logs/SaveSwayamsevakBasicInfoForApp.xml");
-				//xmlWriter.Serialize(file, reqObj);
-				//file.Close();
-				//writer.WriteLine("Swayamsevak - " + reqObj.BasicInfo.FullName + "," + reqObj.BasicInfo.MobileNumber +
-				//	"," + reqObj.BasicInfo.LinkedGeoUnitID + "," + reqObj.BasicInfo.Email + 
-				//	"," + reqObj.BasicInfo.CanUseApp + "," + reqObj.BasicInfo.PreferredLanguageID +
-				//	"," + reqObj.BasicInfo.SwayamsevakID);
-				//writer.WriteLine("Modified By - " + reqObj.ModifiedBy);
-				try
-				{
-					Int32 swID = DALwcf.SaveSwayamsevakBasicInfo(reqObj.BasicInfo, reqObj.ModifiedBy);
-
-					respObj.OutputSwayamsevakID = swID;
-					respObj.Message = "Swayamsevak Basic Info Saved Successfully ";
-					respObj.Status = "Success";
-				}
-				catch (Exception e)
-				{
-					//writer.WriteLine("Error - " + e.Message);
-					respObj.OutputSwayamsevakID = (e.Message.Contains("Mobile Number Must Be Unique") ? -12 : -11);
-					respObj.Message = "Operation failed - " + e.Message;
-					respObj.Status = "Success";
-				}
-			//}
-
-			return respObj;
-		}
-
-		public SaveSwayamsevakAppPagesResponse SaveSwayamsevakOtherInfoForApp(SaveSwayamsevakOtherInfoRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
-			try
-			{
-				Int32 swID = DALwcf.SaveSwayamsevakOtherInfo(reqObj.OtherInfo, reqObj.ModifiedBy);
-
-				respObj.OutputSwayamsevakID = swID;
-				respObj.Message = "Swayamsevak Other Info Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSwayamsevakID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSwayamsevakAppPagesResponse SaveSwayamsevakSanghaShikshanShaaririkVishayForApp(SaveSwayamsevakSanghaShikshanShaaririkVishayRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
-			try
-			{
-				Int32 swID = DALwcf.SaveSwayamsevakSanghaShikshanShaaririkVishay(reqObj.SanghaShikshan,
-					reqObj.ListShaaririkVishay, reqObj.ModifiedBy);
-
-				respObj.OutputSwayamsevakID = swID;
-				respObj.Message = "Swayamsevak Sangha Shikshan And Shaaririk Vishay Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSwayamsevakID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSwayamsevakAppPagesResponse SaveSwayamsevakSanghaShikshanForApp(SaveSwayamsevakSanghaShikshanRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
-			try
-			{
-				Int32 swID = DALwcf.SaveSwayamsevakSanghaShikshan(reqObj.SanghaShikshan, reqObj.ModifiedBy);
-
-				respObj.OutputSwayamsevakID = swID;
-				respObj.Message = "Swayamsevak Sangha Shikshan Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSwayamsevakID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSwayamsevakAppPagesResponse SaveSwayamsevakOccupationForApp(SaveSwayamsevakOccupationRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
-			try
-			{
-				Int32 swID = DALwcf.SaveSwayamsevakOccupation(reqObj.Occupation, reqObj.ModifiedBy);
-
-				respObj.OutputSwayamsevakID = swID;
-				respObj.Message = "Swayamsevak Occupation Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSwayamsevakID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSwayamsevakAppPagesResponse SaveSwayamsevakDaayitvaPageData(SaveSwayamsevakDaayitvaPageDataRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
-			try
-			{
-				Int32 swID = DALwcf.SaveSwayamsevakDaayitvaPageData(reqObj.PageData, reqObj.ModifiedBy);
-
-				respObj.OutputSwayamsevakID = swID;
-				respObj.Message = "Swayamsevak Daayitva Page Data Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSwayamsevakID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSwayamsevakAppPagesResponse SaveSwayamsevakDaayitvaForApp(SaveSwayamsevakDaayitvaRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
-			try
-			{
-				Int32 swID = DALwcf.SaveSwayamsevakDaayitva(reqObj.SwayamsevakID, reqObj.DaayitvaForID, reqObj.LevelID,
-					reqObj.GeoUnitID, reqObj.DaayitvaID, reqObj.StartYear, reqObj.EndYear, reqObj.GatividhiID,
-					reqObj.AayaamID, reqObj.SanghaPreritSansthaaID, reqObj.SocialOrganizationName, reqObj.OtherDesignation,
-					reqObj.OtherRemark, reqObj.IsCurrent, reqObj.AreaOfOperationIDs, reqObj.MainAreaOfOperationID, reqObj.ModifiedBy);
-
-				respObj.OutputSwayamsevakID = swID;
-				respObj.Message = "Swayamsevak Daayitva / Other Daayitva Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSwayamsevakID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSwayamsevakAppPagesResponse DeleteSwayamsevakDaayitvaForApp(DeleteSwayamsevakDaayitvaRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
-			try
-			{
-				Int32 swID = DALwcf.DeleteSwayamsevakDaayitva(reqObj.SwayamsevakDaayitvaID, reqObj.SwayamsevakOtherDaayitvaID);
-
-				respObj.OutputSwayamsevakID = swID;
-				respObj.Message = "Swayamsevak Daayitva / Other Daayitva Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSwayamsevakID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSwayamsevakAppPagesResponse SaveSwayamsevakGhoshForApp(SaveSwayamsevakGhoshRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
-			try
-			{
-				Int32 swID = DALwcf.SaveSwayamsevakGhosh(reqObj.ListGhoshVishay, reqObj.ModifiedBy);
-
-				respObj.OutputSwayamsevakID = swID;
-				respObj.Message = "Swayamsevak Ghosh Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSwayamsevakID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSwayamsevakAppPagesResponse SaveSwayamsevakShaaririkGhoshForApp(SaveSwayamsevakShaaririkGhoshRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
-			try
-			{
-				Int32 swID = DALwcf.SaveSwayamsevakShaaririkGhosh(reqObj.ShaaririkGhosh.ListShaaririkVishay,
-					reqObj.ShaaririkGhosh.ListGhoshVishay, reqObj.ModifiedBy);
-
-				respObj.OutputSwayamsevakID = swID;
-				respObj.Message = "Swayamsevak Shaaririk and Ghosh Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSwayamsevakID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-		#endregion
-
-		#region Static / Master data
-		public GetSanghaPreritSansthaaResponse GetSanghaPreritSansthaaForApp(GetSanghaPreritSansthaaRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSanghaPreritSansthaaResponse respObj = new GetSanghaPreritSansthaaResponse();
-			try
-			{
-				List<SanghaPreritSansthaaBALwcf> spsList = DALwcf.GetSanghaPreritSansthaaListForApp(reqObj.AppUserID,
-					reqObj.PraantID, reqObj.SanghaPreritSansthaaID, reqObj.SanghaPreritSansthaaName);
-
-				respObj.SanghaPreritSansthaaList = spsList;
-				respObj.Message = "Sangha Prerit Sansthaa List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SanghaPreritSansthaaList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetEducationUniversitysForAppResponse GetEducationUniversitysForApp(GetEducationUniversitysForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetEducationUniversitysForAppResponse respObj = new GetEducationUniversitysForAppResponse();
-			try
-			{
-				List<EducationUniversityBALwcf> univList = DALwcf.GetEducationUniversitysForApp(reqObj.PraantID,
-					reqObj.EducationUniversityID, reqObj.UniversityName, reqObj.IsForDistanceLearning);
-
-				respObj.EducationUniversityList = univList;
-				respObj.Message = "University List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.EducationUniversityList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetEducationInstitutionsForAppResponse GetEducationInstitutionsForApp(GetEducationInstitutionsForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetEducationInstitutionsForAppResponse respObj = new GetEducationInstitutionsForAppResponse();
-			try
-			{
-				List<EducationInstitutionBALwcf> instList = DALwcf.GetEducationInstitutionsForApp(reqObj.PraantID,
-					reqObj.EducationUniversityID, reqObj.EducationInstitutionID, reqObj.InstitutionName);
-
-				respObj.EducationInstitutionList = instList;
-				respObj.Message = "Education Institution List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.EducationInstitutionList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetEducationProgramsForAppResponse GetEducationProgramsForApp(GetEducationProgramsForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetEducationProgramsForAppResponse respObj = new GetEducationProgramsForAppResponse();
-			try
-			{
-				List<EducationProgramBALwcf> programList = DALwcf.GetEducationProgramsForApp(reqObj.PraantID,
-					reqObj.EducationUniversityID, reqObj.EducationProgramID, reqObj.ProgramName);
-
-				respObj.EducationProgramList = programList;
-				respObj.Message = "Education Program List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.EducationProgramList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetEducationCoursesForAppResponse GetEducationCoursesForApp(GetEducationCoursesForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetEducationCoursesForAppResponse respObj = new GetEducationCoursesForAppResponse();
-			try
-			{
-				List<EducationCourseBALwcf> courseList = DALwcf.GetEducationCoursesForApp(reqObj.PraantID,
-					reqObj.EducationUniversityID, reqObj.EducationCourseID, reqObj.CourseName);
-
-				respObj.EducationCourseList = courseList;
-				respObj.Message = "Education Course List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.EducationCourseList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetDistrictsForAppResponse GetDistrictsForApp(GetDistrictsForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetDistrictsForAppResponse respObj = new GetDistrictsForAppResponse();
-			try
-			{
-				List<DistrictMasterBALwcf> districtList = DALwcf.GetDistrictsForApp(reqObj.PraantID,
-					reqObj.AppUserID, reqObj.StateID, reqObj.DistrictID);
-
-				respObj.DistrictList = districtList;
-				respObj.Message = "District List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.DistrictList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetGeoUnitMasterForAppResponse GetGeoUnitMasterForApp(GetGeoUnitMasterForAppRequest reqObj)
+            var context = WebOperationContext.Current;
+            context.OutgoingResponse.StatusDescription = Description;
+            context.OutgoingResponse.StatusCode = statusCode;
+        }
+
+        protected void LogRequest(String svcName, String objType, Type classType, String userID, Object obj)
         {
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetGeoUnitMasterForAppResponse respObj = new GetGeoUnitMasterForAppResponse();
-			try
-			{
-				List<GeoUnitMasterBALwcf> geoUnitList = DALwcf.GetGeoUnitMasterForApp(reqObj.AppUserID,reqObj.GeoUnitID,
-					reqObj.PraantID, reqObj.GeoUnitName, reqObj.LevelID, reqObj.ParentMahaanagarID, reqObj.ParentVibhaagID,
-					reqObj.ParentBhaagID, reqObj.ParentShaharID, reqObj.ParentNagarID, reqObj.ParentMandalID,
-					reqObj.ParentGraamID, reqObj.ParentVastiID);
-
-				respObj.GeoUnitMasterList = geoUnitList;
-				respObj.Message = "Geo Units List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.GeoUnitMasterList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-		#endregion
-
-		public SaveMyProfileAppDataResponse SaveMyProfileAppData(SaveMyProfileAppDataRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveMyProfileAppDataResponse respObj = new SaveMyProfileAppDataResponse();
-			try
-			{
-				DALwcf.SaveMyProfileAppData(reqObj.SwayamsevakID, reqObj.FieldName,
-					reqObj.FieldValue);
-
-				respObj.Message = "My Profile Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		#region Join RSS
-		public GetJoinRSSGridByStatusResponse GetJoinRSSGridByStatus(GetJoinRSSGridByStatusRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetJoinRSSGridByStatusResponse respObj = new GetJoinRSSGridByStatusResponse();
-			try
-			{
-				List<JoinRSSByStatus> jrList = DALwcf.GetJoinRSSGridByStatus(reqObj.AppUserID);
-
-				respObj.ListJoinRSSByStatus = jrList;
-				respObj.Message = "Join RSS List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListJoinRSSByStatus = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetJoinRSSGridForAppResponse GetJoinRSSGridForApp(GetJoinRSSGridForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetJoinRSSGridForAppResponse respObj = new GetJoinRSSGridForAppResponse();
-			try
-			{
-				GetJoinRSSGridForAppTrans transObj = DALwcf.GetJoinRSSGridForApp(reqObj.AppUserID, reqObj.SearchCriteria,
-					reqObj.GeoUnitID, reqObj.StatusID, reqObj.JoiningDateFrom, reqObj.JoiningDateTo);
-
-				respObj.ListJoinRSS = transObj.ListJoinRSS;
-				respObj.ListJoinRSSByStatus = transObj.ListJoinRSSByStatus;
-				respObj.Message = "Join RSS List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListJoinRSS = null;
-				respObj.ListJoinRSSByStatus = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetJoinRSSDataForAppResponse GetJoinRSSDataForApp(GetJoinRSSDataForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetJoinRSSDataForAppResponse respObj = new GetJoinRSSDataForAppResponse();
-			try
-			{
-				JoinRSSBALwcf jrData = DALwcf.GetJoinRSSDataForApp(reqObj.AppUserID, reqObj.JoinRSSID);
-
-				respObj.JoinRSSData = jrData;
-				respObj.Message = "Join RSS Data Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.JoinRSSData = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveJoinRSSForAppResponse SaveJoinRSSForApp(SaveJoinRSSForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveJoinRSSForAppResponse respObj = new SaveJoinRSSForAppResponse();
-			try
-			{
-				Int32 oJoinRSSID = DALwcf.SaveJoinRSSForApp(reqObj.JoinRSSData, reqObj.ModifiedBy);
-
-				respObj.OutputJoinRSSID = oJoinRSSID;
-				respObj.Message = "Join RSS Record Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public DeleteJoinRSSForAppResponse DeleteJoinRSSForApp(DeleteJoinRSSForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			DeleteJoinRSSForAppResponse respObj = new DeleteJoinRSSForAppResponse();
-			try
-			{
-				DALwcf.DeleteJoinRSSForApp(reqObj.JoinRSSID);
-
-				respObj.Message = "Join RSS Record Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-		#endregion
-
-		#region Sewa Vasti
-		public GetSewaVastiForAppResponse GetSewaVastiForApp(GetSewaVastiForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSewaVastiForAppResponse respObj = new GetSewaVastiForAppResponse();
-			try
-			{
-				List<SewaVastiMasterBALwcf> svList = DALwcf.GetSewaVastiForApp(reqObj.AppUserID, reqObj.BhaagID,
-					reqObj.ShaharID, reqObj.NagarID, reqObj.SewaVastiID);
-
-				respObj.SewaVastiList = svList;
-				respObj.Message = "Sewa Vasti List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SewaVastiList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSewaVastiForAppResponse SaveSewaVastiForApp(SaveSewaVastiForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSewaVastiForAppResponse respObj = new SaveSewaVastiForAppResponse();
-			try
-			{
-				Int32 oSewaVastiID = DALwcf.SaveSewaVastiForApp(reqObj.SewaVastiID, reqObj.PraantID,
-					reqObj.BhaagID, reqObj.ShaharID, reqObj.NagarID, reqObj.SewaVastiName,
-					reqObj.Population, reqObj.NecessarySewaTypeIDs, reqObj.Remark, reqObj.ModifiedBy);
-
-				respObj.SewaVastiID = oSewaVastiID;
-				respObj.Message = "Sewa Vasti Record Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public DeleteSewaVastiForAppResponse DeleteSewaVastiForApp(DeleteSewaVastiForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			DeleteSewaVastiForAppResponse respObj = new DeleteSewaVastiForAppResponse();
-			try
-			{
-				DALwcf.DeleteSewaVastiForApp(reqObj.SewaVastiID);
-
-				respObj.Message = "Sewa Vasti Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-		#endregion
-
-		#region Nidhi Sanklan Vrutta
-		public GetNidhiSankalanParticipantVisheshVyaktiForAppResponse GetNidhiSankalanParticipantVisheshVyaktiForApp(GetNidhiSankalanParticipantVisheshVyaktiForAppRequest reqObj)
+            System.Xml.Serialization.XmlSerializer xmlWriter = new System.Xml.Serialization.XmlSerializer(classType);
+            FileStream logFile = File.OpenWrite("C:/NiyojakProdPublish/logs/" + userID + ".xml");
+            byte[] bytes = Encoding.ASCII.GetBytes(svcName);
+            logFile.Write(bytes, 0, bytes.Length);
+            xmlWriter.Serialize(logFile, obj);
+            logFile.Close();
+        }
+        public String FirstThing()
         {
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            String connectionString = CommonUtils.ConnectionString;
+            return "First things first ->" + connectionString;
+        }
 
-			GetNidhiSankalanParticipantVisheshVyaktiForAppResponse respObj = new GetNidhiSankalanParticipantVisheshVyaktiForAppResponse();
-			try
-			{
-				List<NidhiSankalanParticipantVisheshVyakti> pvList = DALwcf.GetNidhiSankalanParticipantVisheshVyaktiForApp(reqObj.GeoUnitID,
-					reqObj.ParticipantOrVisheshVyakti, reqObj.SearchString); 
-
-				respObj.ListParticipantVisheshVyakti = pvList;
-				respObj.Message = "Participant Or Vishesh Vyakti List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListParticipantVisheshVyakti = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-		#endregion
-
-		#region Shaakhaa Pages
-		public GetShaakhaasForAppGridResponse GetShaakhaasForAppGrid(GetShaakhaasForAppGridRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetShaakhaasForAppGridResponse respObj = new GetShaakhaasForAppGridResponse();
-			try
-			{
-				List<ShaakhaaMasterBALwcf> skList = DALwcf.GetShaakhaasForAppGrid(reqObj.AppUserID, reqObj.GeoUnitID,
-					reqObj.FrequencyID, reqObj.VayogatID, reqObj.ShaakhaaName);
-
-				respObj.ShaakhaaList = skList;
-				respObj.Message = "Shaakhaa List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ShaakhaaList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public GetShaakhaaDetailsForAppResponse GetShaakhaaDetailsForApp(GetShaakhaaDetailsForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetShaakhaaDetailsForAppResponse respObj = new GetShaakhaaDetailsForAppResponse();
-			try
-			{
-				ShaakhaaMasterBALwcf shaakhaaObject = DALwcf.GetShaakhaaDetailsForApp(reqObj.ShaakhaaID);
-
-				respObj.ShaakhaaItem = shaakhaaObject;
-				respObj.Message = "Shaakhaa Details Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ShaakhaaItem = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetShaakhaaToliSadasyaForAppResponse GetShaakhaaToliSadasyaForApp(GetShaakhaaToliSadasyaForAppRequest reqObj)
+        public ValidateAppUserResponse ValidateAppUser(ValidateAppUserRequest reqObj)
         {
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetShaakhaaToliSadasyaForAppResponse respObj = new GetShaakhaaToliSadasyaForAppResponse();
-			try
-			{
-				List<ShaakhaaToliSadasya> listSadasya = DALwcf.GetShaakhaaToliSadasyaForApp(reqObj.ShaakhaaID);
-
-				respObj.ListToliSadasya = listSadasya;
-				respObj.Message = "Shaakhaa Toli Data Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListToliSadasya = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetShaakhaaPatForAppResponse GetShaakhaaPatForApp(GetShaakhaaPatForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetShaakhaaPatForAppResponse respObj = new GetShaakhaaPatForAppResponse();
-			try
-			{
-				List<SwayamsevakBasicInfoBALwcf> shaakhaaPat = DALwcf.GetShaakhaaPatForApp(reqObj.ShaakhaaID);
-
-				respObj.ShaakhaaPat = shaakhaaPat;
-				respObj.Message = "Shaakhaa Pat Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ShaakhaaPat = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveShaakhaaAppDataResponse SaveShaakhaaAppData(SaveShaakhaaAppDataRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveShaakhaaAppDataResponse respObj = new SaveShaakhaaAppDataResponse();
-			try
-			{
-				Int32 oShaakhaakID = DALwcf.SaveShaakhaaAppData(reqObj.PraantID, reqObj.ParentBhaagID, reqObj.ParentShaharID,
-					reqObj.ParentNagarID, reqObj.ParentMandalID, reqObj.ParentGraamID, reqObj.ParentVastiID, reqObj.ShaakhaaID,
-					reqObj.ShaakhaaName, reqObj.ShaakhaaNameDevNaagari, reqObj.FrequencyID, reqObj.DaysOfWeek, reqObj.DayOfMonth,
-					reqObj.VayogatID, reqObj.Location, reqObj.StartTimeStr, reqObj.EndTimeStr, reqObj.Remark,
-					reqObj.IsSankalpit, reqObj.SankalpAadhaar, reqObj.SankalpAadhaarSwayamsevakID,
-					reqObj.SankalpAadhaarShaakhaaID, reqObj.SankalpCompletionMonth,
-					reqObj.SankalpCompletionYear, reqObj.HasToli, reqObj.HasPaalak, reqObj.OtherOptionalVishay,
-					reqObj.OptionalShaaririkVishayID, reqObj.ModifiedBy);
-
-				respObj.OutputShaakhaaID = oShaakhaakID;
-				respObj.Message = "Shaakhaa Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputShaakhaaID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public SaveShaakhaaCoordinatesForAppResponse SaveShaakhaaCoordinatesForApp(SaveShaakhaaCoordinatesForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveShaakhaaCoordinatesForAppResponse respObj = new SaveShaakhaaCoordinatesForAppResponse();
-			try
-			{
-				DALwcf.SaveShaakhaaCoordinatesForApp(reqObj.PraantID, reqObj.ShaakhaaID,
-					reqObj.ShaakhaaLatitude, reqObj.ShaakhaaLongitude, reqObj.ModifiedBy);
-
-				respObj.Message = "Shaakhaa Coordinates Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetShaakhaaVruttaListForAppResponse GetShaakhaaVruttaListForApp(GetShaakhaaVruttaListForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetShaakhaaVruttaListForAppResponse respObj = new GetShaakhaaVruttaListForAppResponse();
-			try
-			{
-				List<ShaakhaaVruttaBALwcf> svList = DALwcf.GetShaakhaaVruttaListForApp(reqObj.ShaakhaaID, reqObj.ShaakhaaVruttaID);
-
-				respObj.ShaakhaaVruttaList = svList;
-				respObj.Message = "Shaakhaa Vrutta List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ShaakhaaVruttaList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveShaakhaaVruttaForAppResponse SaveShaakhaaVruttaForApp(SaveShaakhaaVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveShaakhaaVruttaForAppResponse respObj = new SaveShaakhaaVruttaForAppResponse();
-			try
-			{
-				Int32 oShaakhaakVruttaID = DALwcf.SaveShaakhaaVruttaForApp(reqObj.ShaakhaaVruttaID, reqObj.PraantID,
-					reqObj.ShaakhaaID, reqObj.VruttaDateStr, reqObj.ShishuCount, reqObj.BaalVidyaarthiCount,
-					reqObj.TarunVidyaarthiCount, reqObj.TarunVyavasaayeeCount, reqObj.ProudhaVyavasaayeeCount,
-					reqObj.AbhyaagatCount, reqObj.IsDoneDeepBreathing, reqObj.IsDoneDandaPrahaar,
-					reqObj.IsDoneSooryaNamaskaar, reqObj.IsDoneSanchalanAbhyaas, reqObj.IsDoneSaanghikGeet,
-					reqObj.IsDoneAmrutaVachan, reqObj.IsDoneSubhaashit, reqObj.IsOptionalShaaririk,
-					reqObj.IsOptionalOther, reqObj.Remark, reqObj.ModifiedBy);
-
-				respObj.OutputShaakhaaVruttaID = oShaakhaakVruttaID;
-				respObj.Message = "Shaakhaa Vrutta Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputShaakhaaVruttaID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public DeleteShaakhaaVruttaForAppResponse DeleteShaakhaaVruttaForApp(DeleteShaakhaaVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			DeleteShaakhaaVruttaForAppResponse respObj = new DeleteShaakhaaVruttaForAppResponse();
-			try
-			{
-				DALwcf.DeleteShaakhaaVruttaForApp(reqObj.ShaakhaaVruttaID, reqObj.ModifiedBy);
-
-				respObj.Message = "Shaakhaa Vrutta Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public DeleteShaakhaaForAppResponse DeleteShaakhaaForApp(DeleteShaakhaaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			DeleteShaakhaaForAppResponse respObj = new DeleteShaakhaaForAppResponse();
-			try
-			{
-				DALwcf.DeleteShaakhaaForApp(reqObj.ShaakhaaID, reqObj.ModifiedBy);
-
-				respObj.Message = "Shaakhaa Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetShaakhaaSewaVastiLinksForAppResponse GetShaakhaaSewaVastiLinksForApp(GetShaakhaaSewaVastiLinksForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetShaakhaaSewaVastiLinksForAppResponse respObj = new GetShaakhaaSewaVastiLinksForAppResponse();
-			try
-			{
-				List<ShaakhaaSewaVastiLinkBALwcf> lstShaakhaa = DALwcf.GetShaakhaaSewaVastiLinksForApp(reqObj.ShaakhaaID);
-
-				respObj.ShaakhaaSewaVastiLinkList = lstShaakhaa;
-				respObj.Message = "Shaakhaa Sewa Vasti Links Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ShaakhaaSewaVastiLinkList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveShaakhaaSewaVastiLinkForAppResponse SaveShaakhaaSewaVastiLinkForApp(SaveShaakhaaSewaVastiLinkForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveShaakhaaSewaVastiLinkForAppResponse respObj = new SaveShaakhaaSewaVastiLinkForAppResponse();
-			try
-			{
-				Int32 oShaakhaaID = DALwcf.SaveShaakhaaSewaVastiLinkForApp(reqObj.ShaakhaaSewaVastiLinkList,
-					reqObj.ModifiedBy);
-
-				respObj.OutputShaakhaaID = oShaakhaaID;
-				respObj.Message = "Shaakhaa Sewa Vasti Link Saved Successfully";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputShaakhaaID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-		#endregion
-
-		#region Soochi Pages
-		public GetSoochisForAppGridResponse GetSoochisForAppGrid(GetSoochisForAppGridRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSoochisForAppGridResponse respObj = new GetSoochisForAppGridResponse();
-			try
-			{
-				List<SoochiMasterBALwcf> soochiList = DALwcf.GetSoochisForAppGrid(reqObj.AppUserID, reqObj.SearchCriteria,
-					reqObj.IncludeOwned, reqObj.IncludeShared);
-
-				respObj.SoochiList = soochiList;
-				respObj.Message = "Soochi List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SoochiList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public GetSoochiDetailsForAppResponse GetSoochiDetailsForApp(GetSoochiDetailsForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSoochiDetailsForAppResponse respObj = new GetSoochiDetailsForAppResponse();
-			try
-			{
-				SoochiMasterBALwcf soochiObject = DALwcf.GetSoochiDetailsForApp(reqObj.SoochiID);
-
-				respObj.SoochiItem = soochiObject;
-				respObj.Message = "Soochi Details Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SoochiItem = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-
-		}
-
-		public GetSoochiMembersForAppResponse GetSoochiMembersForApp(GetSoochiMembersForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSoochiMembersForAppResponse respObj = new GetSoochiMembersForAppResponse();
-			try
-			{
-				List<SoochiMemberBALwcf> membersList = DALwcf.GetSoochiMembersForApp(reqObj.SoochiID);
-
-				respObj.MembersList = membersList;
-				respObj.Message = "Soochi Members List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.MembersList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetSoochiSharingsForAppResponse GetSoochiSharingsForApp(GetSoochiSharingsForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSoochiSharingsForAppResponse respObj = new GetSoochiSharingsForAppResponse();
-			try
-			{
-				List<SoochiSharingBALwcf> sharingsList = DALwcf.GetSoochiSharingsForApp(reqObj.SoochiID);
-
-				respObj.SharingsList = sharingsList;
-				respObj.Message = "Soochi Sharing List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SharingsList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSoochiAppDataResponse SaveSoochiAppData(SaveSoochiAppDataRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSoochiAppDataResponse respObj = new SaveSoochiAppDataResponse();
-			try
-			{
-				Int32 oSoochiID = DALwcf.SaveSoochiAppData(reqObj.SoochiID, reqObj.PraantID, reqObj.OwnerSwayamsevakID,
-					reqObj.SoochiName, reqObj.Remark, reqObj.StatusID, reqObj.ModifiedBy);
-
-				respObj.OutputSoochiID = oSoochiID;
-				respObj.Message = "Soochi Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSoochiID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-
-		public DeleteSoochiMemberAppDataResponse DeleteSoochiMemberAppData(DeleteSoochiMemberAppDataRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			DeleteSoochiMemberAppDataResponse respObj = new DeleteSoochiMemberAppDataResponse();
-			try
-			{
-				DALwcf.DeleteSoochiMemberAppData(reqObj.SoochiID, reqObj.SoochiMemberID, reqObj.ModifiedBy);
-
-				respObj.Message = "Soochi Member Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public DeleteSoochiSharingAppDataResponse DeleteSoochiSharingAppData(DeleteSoochiSharingAppDataRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			DeleteSoochiSharingAppDataResponse respObj = new DeleteSoochiSharingAppDataResponse();
-			try
-			{
-				DALwcf.DeleteSoochiSharingAppData(reqObj.SoochiID, reqObj.SoochiSharingID, reqObj.ModifiedBy);
-
-				respObj.Message = "Soochi Sharing Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public DeleteSoochiForAppResponse DeleteSoochiForApp(DeleteSoochiForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			DeleteSoochiForAppResponse respObj = new DeleteSoochiForAppResponse();
-			try
-			{
-				DALwcf.DeleteSoochiForApp(reqObj.SoochiID, reqObj.ModifiedBy);
-
-				respObj.Message = "Soochi Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetSoochiMemberSwayamsevaksForAppResponse GetSoochiMemberSwayamsevaksForApp(GetSoochiMemberSwayamsevaksForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSoochiMemberSwayamsevaksForAppResponse respObj = new GetSoochiMemberSwayamsevaksForAppResponse();
-			try
-			{
-				List<SwayamsevakForAppGridBALwcf> swList = DALwcf.GetSwayamsevaksByHierarchyForApp(reqObj.AppUserID,
-					reqObj.SearchPattern, false, true);
-
-				respObj.SwayamsevakList = swList;
-				respObj.Message = "Swayamsevak List Returned";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetSoochiSharingSwayamsevaksForAppResponse GetSoochiSharingSwayamsevaksForApp(GetSoochiSharingSwayamsevaksForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSoochiSharingSwayamsevaksForAppResponse respObj = new GetSoochiSharingSwayamsevaksForAppResponse();
-			try
-			{
-				List<SwayamsevakForAppGridBALwcf> swList = DALwcf.GetSwayamsevaksByHierarchyForApp(reqObj.AppUserID,
-					reqObj.SearchPattern, true, false);
-
-				respObj.SwayamsevakList = swList;
-				respObj.Message = "Swayamsevak List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSoochiMemberAppDataResponse SaveSoochiMemberAppData(SaveSoochiMemberAppDataRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSoochiMemberAppDataResponse respObj = new SaveSoochiMemberAppDataResponse();
-			try
-			{
-				Int32 oSoochiMemberID = DALwcf.SaveSoochiMemberAppData(reqObj.SoochiMemberID, reqObj.PraantID,
-					reqObj.SoochiID, reqObj.SwayamsevakID, reqObj.SourceSoochiID, reqObj.ModifiedBy);
-
-				respObj.OutputSoochiMemberID = oSoochiMemberID;
-				respObj.Message = "Soochi Member Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSoochiMemberID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveSoochiSharingAppDataResponse SaveSoochiSharingAppData(SaveSoochiSharingAppDataRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveSoochiSharingAppDataResponse respObj = new SaveSoochiSharingAppDataResponse();
-			try
-			{
-				Int32 oSoochiSharingID = DALwcf.SaveSoochiSharingAppData(reqObj.SoochiSharingID, reqObj.PraantID,
-					reqObj.SoochiID, reqObj.SwayamsevakID, reqObj.CanEdit, reqObj.SourceSoochiID,
-					reqObj.ModifiedBy);
-
-				respObj.OutputSoochiSharingID = oSoochiSharingID;
-				respObj.Message = "Soochi Sharing Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSoochiSharingID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-
-		}
-		#endregion
-
-		#region Events
-		public GetEventListForAppResponse GetEventListForApp(GetEventListForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetEventListForAppResponse respObj = new GetEventListForAppResponse();
-			try
-			{
-				List<EventMasterBALwcf> emList = DALwcf.GetEventListForApp(reqObj.EventID, reqObj.AppUserID,
-					reqObj.EventName, reqObj.FromDateStr, reqObj.ToDateStr);
-
-				respObj.ListEventMaster = emList;
-				respObj.Message = "Event List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListEventMaster = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveEventDataForAppResponse SaveEventDataForApp(SaveEventDataForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveEventDataForAppResponse respObj = new SaveEventDataForAppResponse();
-			try
-			{
-				Int32 oEventID = DALwcf.SaveEventDataForApp(reqObj.EventID, reqObj.PraantID, reqObj.EventName,
-					reqObj.OwnerSwayamsevakID, reqObj.EventTypeID, reqObj.GeoUnitID, reqObj.FromDateStr,
-					reqObj.ToDateStr, reqObj.FromTimeStr, reqObj.ToTimeStr, reqObj.Venue, 
-					reqObj.PreparationDetail, reqObj.Description, reqObj.ModifiedBy);
-
-				respObj.OutputEventID = oEventID;
-				respObj.Message = "Event Master Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputEventID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetSwayamsevakCalendarForAppResponse GetSwayamsevakCalendarForApp(GetSwayamsevakCalendarForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakCalendarForAppResponse respObj = new GetSwayamsevakCalendarForAppResponse();
-			try
-			{
-				List<SwayamsevakCalendarBALwcf> scList = DALwcf.GetSwayamsevakCalendarForApp(reqObj.SwayamsevakCalendarID,
-					reqObj.SwayamsevakID, reqObj.CalendarMonth, reqObj.CalendarYear);
-
-				respObj.ListSwayamsevakCalendar = scList;
-				respObj.Message = "Swayamsevak Calendar List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListSwayamsevakCalendar = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetEventApekshitListForAppResponse GetEventApekshitListForApp(GetEventApekshitListForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetEventApekshitListForAppResponse respObj = new GetEventApekshitListForAppResponse();
-			try
-			{
-				List<EventApekshitSwayamsevakBALwcf> eaList = DALwcf.GetEventApekshitListForApp(reqObj.EventID,
-					reqObj.SwayamsevakID, reqObj.ApekshitOrSharing);
-
-				respObj.ListEventApekshitSwayamsevak = eaList;
-				respObj.Message = "Event Apekshit/Sharing List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListEventApekshitSwayamsevak = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveEventApekshitSwayamsevakForAppResponse SaveEventApekshitSwayamsevakForApp(SaveEventApekshitSwayamsevakForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveEventApekshitSwayamsevakForAppResponse respObj = new SaveEventApekshitSwayamsevakForAppResponse();
-			try
-			{
-				Int32 oEventID = DALwcf.SaveEventApekshitSwayamsevakForApp(reqObj.PraantID, reqObj.EventID,
-					reqObj.SwayamsevakID, reqObj.SoochiID, reqObj.ApekshitOrSharing, reqObj.ModifiedBy);
-
-				respObj.OutputEventID = oEventID;
-				respObj.Message = "Event Apekshit/Sharing Swayamsevak Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputEventID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public DeleteEventApekshitSwayamsevakForAppResponse DeleteEventApekshitSwayamsevakForApp(DeleteEventApekshitSwayamsevakForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			DeleteEventApekshitSwayamsevakForAppResponse respObj = new DeleteEventApekshitSwayamsevakForAppResponse();
-			try
-			{
-				DALwcf.DeleteEventApekshitSwayamsevakForApp(reqObj.EventID, reqObj.SwayamsevakID, reqObj.ApekshitOrSharing, reqObj.ModifiedBy);
-
-				respObj.Message = "Event Apekshit/Sharing Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public ChangeEventOwnerForAppResponse ChangeEventOwnerForApp(ChangeEventOwnerForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			ChangeEventOwnerForAppResponse respObj = new ChangeEventOwnerForAppResponse();
-			try
-			{
-				DALwcf.ChangeEventOwnerForApp(reqObj.EventID, reqObj.NewOwnerSwayamsevakID, reqObj.ModifiedBy);
-
-				respObj.Message = "Event Owner Changed Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetEventVruttaListForAppResponse GetEventVruttaListForApp(GetEventVruttaListForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetEventVruttaListForAppResponse respObj = new GetEventVruttaListForAppResponse();
-			try
-			{
-				List<EventVruttaBALwcf> eaList = DALwcf.GetEventVruttaListForApp(reqObj.EventID,
-					reqObj.EventVruttaID);
-
-				respObj.ListEventVrutta = eaList;
-				respObj.Message = "Event Vrutta List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListEventVrutta = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveEventVruttaForAppResponse SaveEventVruttaForApp(SaveEventVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveEventVruttaForAppResponse respObj = new SaveEventVruttaForAppResponse();
-			try
-			{
-				DALwcf.SaveEventVruttaForApp(reqObj.ListEventVrutta, reqObj.ModifiedBy);
-
-				respObj.Message = "Event Vrutta Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public DeleteEventVruttaForAppResponse DeleteEventVruttaForApp(DeleteEventVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			DeleteEventVruttaForAppResponse respObj = new DeleteEventVruttaForAppResponse();
-			try
-			{
-				DALwcf.DeleteEventVruttaForApp(reqObj.EventVruttaID, reqObj.ModifiedBy);
-
-				respObj.Message = "Event Vrutta Deleted Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-		#endregion
-
-		#region Swayamsevak Transfer
-		public GetSwayamsevakTransferForAppGridResponse GetSwayamsevakTransferForAppGrid(GetSwayamsevakTransferForAppGridRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetSwayamsevakTransferForAppGridResponse respObj = new GetSwayamsevakTransferForAppGridResponse();
-			try
-			{
-				List<SwayamsevakTransferBALwcf> swTransferList = DALwcf.GetSwayamsevakTransferForAppGrid(reqObj.AppUserID,
-					reqObj.SourceBhaagID, reqObj.DestinationBhaagID, reqObj.SearchString, reqObj.FromDateStr,
-					reqObj.ToDateStr);
-
-				respObj.SwayamsevakTransferList = swTransferList;
-				respObj.Message = "Swayamsevak Transfer List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakTransferList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetSwayamsevakTransferDetailsForAppResponse GetSwayamsevakTransferDetailsForApp(GetSwayamsevakTransferDetailsForAppRequest reqObj)
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            ValidateAppUserResponse respObj = new ValidateAppUserResponse();
+            try
+            {
+                LogInData logInData = DALwcf.ValidateAppUser(reqObj.MobileNumber, reqObj.Password, reqObj.LastSyncTimeStamp);
+
+                respObj.LogInData = logInData;
+                respObj.IsValidUser = true;
+                respObj.Message = "User Validated - " + reqObj.MobileNumber;
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.LogInData = null;
+                respObj.IsValidUser = false;
+                respObj.Message = "Invalid User " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetSwayamsevaksForAppGridResponse GetSwayamsevaksForAppGrid(GetSwayamsevaksForAppGridRequest reqObj)
         {
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-			GetSwayamsevakTransferDetailsForAppResponse respObj = new GetSwayamsevakTransferDetailsForAppResponse();
-			try
-			{
-				SwayamsevakTransferBALwcf swTransfer = DALwcf.GetSwayamsevakTransferDetailsForApp(reqObj.AppUserID,
-					reqObj.SwayamsevakTransferID, reqObj.SwayamsevakID);
+            GetSwayamsevaksForAppGridResponse respObj = new GetSwayamsevaksForAppGridResponse();
+            try
+            {
+                List<SwayamsevakForAppGridBALwcf> swList = DALwcf.GetSwayamsevaksForAppGrid(reqObj);
 
-				respObj.SwayamsevakTransferItem = swTransfer;
-				respObj.Message = "Swayamsevak Transfer Record Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.SwayamsevakTransferItem = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
+                respObj.SwayamsevakList = swList;
+                respObj.Message = "Swayamsevak List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
 
-			return respObj;
-		}
+            return respObj;
 
-		public DeleteSwayamsevakTransferForAppResponse DeleteSwayamsevakTransferForApp(DeleteSwayamsevakTransferForAppRequest reqObj)
+        }
+
+        public DeleteSwayamsevakDataForAppResponse DeleteSwayamsevakDataForApp(DeleteSwayamsevakDataForAppRequest reqObj)
         {
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-			DeleteSwayamsevakTransferForAppResponse respObj = new DeleteSwayamsevakTransferForAppResponse();
-			try
-			{
-				DALwcf.DeleteSwayamsevakTransferForApp(reqObj.SwayamsevakTransferID);
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                DALwcf.DeleteSwayamsevakDataForApp(reqObj.SwayamsevakID);
 
-				respObj.Message = "Swayamsevak Transfer Deleted Successfully";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
+                respObj.Message = "Swayamsevak Record Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
 
-			return respObj;
-		}
+            return respObj;
+        }
 
-		public SaveSwayamsevakTransferForAppResponse SaveSwayamsevakTransferForApp(SaveSwayamsevakTransferForAppRequest reqObj)
+        public SwayamsevakExportForAppResponse SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj)
         {
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-			SaveSwayamsevakTransferForAppResponse respObj = new SaveSwayamsevakTransferForAppResponse();
-			try
-			{
-				Int32 oTransferID = DALwcf.SaveSwayamsevakTransferForApp(reqObj.SwayamsevakTransferID, reqObj.SwayamsevakID, 
-					reqObj.SourceBhaagID, reqObj.SourceLinkedGeoUnitID, reqObj.DestinationBhaagID, reqObj.DestinationLinkedGeoUnitID, 
-					reqObj.StatusID, reqObj.Remark, reqObj.ModifiedBy);
+            SwayamsevakExportForAppResponse respObj = new SwayamsevakExportForAppResponse();
+            try
+            {
+                List<SwayamsevakFullDetailBALwcf> swList = DALwcf.SwayamsevakExportForApp(reqObj);
 
-				respObj.OutputSwayamsevakTransferID = oTransferID;
-				respObj.Message = "Swayamsevak Transfer Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputSwayamsevakTransferID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
+                respObj.SwayamsevakList = swList;
+                respObj.Message = "Swayamsevak List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
 
-			return respObj;
+            return respObj;
 
-		}
-		#endregion
+        }
 
-		#region Abhiyaan
-		public SaveAbhiyaanVruttaAppDataResponse SaveAbhiyaanVruttaAppData(SaveAbhiyaanVruttaAppDataRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveAbhiyaanVruttaAppDataResponse respObj = new SaveAbhiyaanVruttaAppDataResponse();
-			try
-			{
-				List<AbhiyaanVruttaBALwcf> outputList = DALwcf.SaveAbhiyaanVruttaAppData(reqObj.AbhiyaanVruttaList);
-				respObj.AbhiyaanVruttaList = outputList;
-				respObj.Message = "Abhiyaan Vrutta Data Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AbhiyaanVruttaList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetAbhiyaanVruttaForAppResponse GetAbhiyaanVruttaForApp(GetAbhiyaanVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetAbhiyaanVruttaForAppResponse respObj = new GetAbhiyaanVruttaForAppResponse();
-			try
-			{
-				List<AbhiyaanVruttaBALwcf> awList = DALwcf.GetAbhiyaanVruttaForApp(reqObj.AppUserID,
-					reqObj.AbhiyaanID, reqObj.VruttaDateFrom, reqObj.VruttaDateTo, reqObj.LastAbhiyaanVruttaID);
-
-				respObj.AbhiyaanVruttaList = awList;
-				respObj.Message = "Abhiyaan Vrutta List Returned " + reqObj.LastAbhiyaanVruttaID;
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AbhiyaanVruttaList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetAbhiyaanVruttaByGeoUnitForAppResponse GetAbhiyaanVruttaByGeoUnitForApp(GetAbhiyaanVruttaByGeoUnitForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetAbhiyaanVruttaByGeoUnitForAppResponse respObj = new GetAbhiyaanVruttaByGeoUnitForAppResponse();
-			try
-			{
-				AbhiyaanVruttaByGeoUnit avByGeoUnit = DALwcf.GetAbhiyaanVruttaByGeoUnitForApp(reqObj.GeoUnitID,
-					reqObj.AbhiyaanID, reqObj.VruttaDateFrom, reqObj.VruttaDateTo);
-
-				respObj.MenCount = avByGeoUnit.MenCount;
-				respObj.WomenCount = avByGeoUnit.WomenCount;
-				respObj.AbhiyaanVruttaList = avByGeoUnit.AbhiyaanVruttaList;
-				respObj.AbhiyaanVruttaSummary = avByGeoUnit.AbhiyaanVruttaSummary;
-				respObj.AttendanceMen = avByGeoUnit.AttendanceMen;
-				respObj.AttendanceWomen = avByGeoUnit.AttendanceWomen;
-				respObj.Message = "Abhiyaan Vrutta Summary and List Returned";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AbhiyaanVruttaList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetAbhiyaanVruttaSummaryByGeoUnitForAppResponse GetAbhiyaanVruttaSummaryByGeoUnitForApp(GetAbhiyaanVruttaSummaryByGeoUnitForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			GetAbhiyaanVruttaSummaryByGeoUnitForAppResponse respObj = new GetAbhiyaanVruttaSummaryByGeoUnitForAppResponse();
-			try
-			{
-				AbhiyaanVruttaSmmaryDetailByGeoUnit summaryAndDetail = DALwcf.GetAbhiyaanVruttaSummaryByGeoUnitForApp(
-					reqObj.GeoUnitID, reqObj.AbhiyaanID);
-				//List<AbhiyaanVruttaSummaryByGeoUnit> avsByGeoUnitList = DALwcf.GetAbhiyaanVruttaSummaryByGeoUnitForApp(
-				//	reqObj.GeoUnitID, reqObj.AbhiyaanID);
-
-				respObj.VruttaList = summaryAndDetail.VruttaSummaryList;
-				respObj.DetailVruttaList = summaryAndDetail.VruttaDetailList;
-				respObj.Message = "Abhiyaan Vrutta Summary And Detail Report Returned";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.VruttaList = null;
-				respObj.DetailVruttaList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-
-		}
-
-		public GetVisheshVyaktisAppDataResponse GetVisheshVyaktisAppData(GetVisheshVyaktisAppDataRequest reqObj)
-		{
-			GetVisheshVyaktisAppDataResponse respObj = new GetVisheshVyaktisAppDataResponse();
-			try
-			{
-				SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-				List<VisheshVyaktiMasterBALwcf> lstVishesh = DALwcf.GetVisheshVyaktisAppData(reqObj.AppUserID,
-					reqObj.BhaagID, reqObj.ShaharID, reqObj.NagarID, reqObj.MandalID, reqObj.GraamID, reqObj.VastiID,
-					reqObj.CategoryID, reqObj.SearchCriteria);
-
-				respObj.VisheshVyaktiList = lstVishesh;
-				respObj.Message = "Vishesh Vyakti List Returned Successfully";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.VisheshVyaktiList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-
-		public GetVisheshVyaktiDetailsForAppResponse GetVisheshVyaktiDetailsForApp(GetVisheshVyaktiDetailsForAppRequest reqObj)
-		{
-			GetVisheshVyaktiDetailsForAppResponse respObj = new GetVisheshVyaktiDetailsForAppResponse();
-			try
-			{
-				SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-				VisheshVyaktiMasterBALwcf visheshVyakti = DALwcf.GetVisheshVyaktiDetailsForApp(reqObj.VisheshVyaktiID);
-
-				respObj.VisheshVyaktiObject = visheshVyakti;
-				respObj.Message = "Vishesh Vyakti Returned Successfully";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.VisheshVyaktiObject = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-
-		public SaveVisheshVyaktiAppDataResponse SaveVisheshVyaktiAppData(SaveVisheshVyaktiAppDataRequest reqObj)
-		{
-			SaveVisheshVyaktiAppDataResponse respObj = new SaveVisheshVyaktiAppDataResponse();
-			try
-			{
-				SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-				Int32 oVisheshVyaktiID = DALwcf.SaveVisheshVyaktiAppData(reqObj.VisheshVyaktiList, reqObj.AppUserID);
-
-				respObj.OutputVisheshVyaktiID = oVisheshVyaktiID;
-				respObj.Message = "Vishesh Vyakti Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputVisheshVyaktiID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-
-		public GetAbhiyaanParticipantsForAppResponse GetAbhiyaanParticipantsForApp(GetAbhiyaanParticipantsForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetAbhiyaanParticipantsForAppResponse respObj = new GetAbhiyaanParticipantsForAppResponse();
-			try
-			{
-				List<AbhiyaanParticipantBALwcf> apList = DALwcf.GetAbhiyaanParticipantsForApp(reqObj.GeoUnitID,
-					reqObj.SearchCriteria, reqObj.AbhiyaanParticipantID);
-
-				respObj.AbhiyaanParticipantList = apList;
-				respObj.Message = "Abhiyaan Participant List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AbhiyaanParticipantList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveAbhiyaanParticipantAppDataResponse SaveAbhiyaanParticipantAppData(SaveAbhiyaanParticipantAppDataRequest reqObj)
-		{
-			SaveAbhiyaanParticipantAppDataResponse respObj = new SaveAbhiyaanParticipantAppDataResponse();
-			try
-			{
-				SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-				Int32 oParticipantID = DALwcf.SaveAbhiyaanParticipantAppData(reqObj.AbhiyaanParticipantID,
-					reqObj.PraantID, reqObj.GeoUnitID, reqObj.AbhiyaanID, reqObj.ParticipantName,
-					reqObj.MobileNumber, reqObj.GenderID, reqObj.AppUserID);
-
-				respObj.OutputAbhiyaanParticipantID = oParticipantID;
-				respObj.Message = "Abhiyaan Participant Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.OutputAbhiyaanParticipantID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-
-		public GetAbhiyaanAttendanceGridForAppResponse GetAbhiyaanAttendanceGridForApp(GetAbhiyaanAttendanceGridForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetAbhiyaanAttendanceGridForAppResponse respObj = new GetAbhiyaanAttendanceGridForAppResponse();
-			try
-			{
-				List<AbhiyaanAttendanceGridBALwcf> aagList = DALwcf.GetAbhiyaanAttendanceGridForApp(reqObj.GeoUnitID);
-
-				respObj.AbhiyaanAttendanceGridList = aagList;
-				respObj.Message = "Abhiyaan Attendance Grid List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AbhiyaanAttendanceGridList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetAbhiyaanAttendanceForAppResponse GetAbhiyaanAttendanceForApp(GetAbhiyaanAttendanceForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			GetAbhiyaanAttendanceForAppResponse respObj = new GetAbhiyaanAttendanceForAppResponse();
-			try
-			{
-				List<AbhiyaanAttendanceBALwcf> aaList = DALwcf.GetAbhiyaanAttendanceForApp(reqObj.GeoUnitID,
-					reqObj.WorkDateStr);
-
-				respObj.AbhiyaanAttendanceList = aaList;
-				respObj.Message = "Abhiyaan Attendance List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AbhiyaanAttendanceList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public SaveAbhiyaanAttendanceAppDataResponse SaveAbhiyaanAttendanceAppData(SaveAbhiyaanAttendanceAppDataRequest reqObj)
-		{
-			List<AbhiyaanAttendanceBALwcf> oList = new List<AbhiyaanAttendanceBALwcf>();
-			SaveAbhiyaanAttendanceAppDataResponse respObj = new SaveAbhiyaanAttendanceAppDataResponse();
-			try
-			{
-				SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-				//List<AbhiyaanAttendanceBALwcf> oList = DALwcf.SaveAbhiyaanAttendanceAppData(reqObj.AbhiyaanAttendnaceList,
-				//	reqObj.AppUserID);
-				oList = DALwcf.SaveAbhiyaanAttendanceAppData(reqObj.AbhiyaanAttendanceList,
-					reqObj.AppUserID);
-
-				respObj.AbhiyaanAttendanceList = oList;
-				respObj.Message = "Abhiyaan Attendance Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AbhiyaanAttendanceList = null;
-				respObj.Message = "Operation failed - " + reqObj.AbhiyaanAttendanceList + " # " + reqObj.AppUserID + " # " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-
-		public GetAbhiyaanVruttaGraphByGeoUnitForAppResponse GetAbhiyaanVruttaGraphByGeoUnitForApp(GetAbhiyaanVruttaGraphByGeoUnitForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			GetAbhiyaanVruttaGraphByGeoUnitForAppResponse respObj = new GetAbhiyaanVruttaGraphByGeoUnitForAppResponse();
-			try
-			{
-				List<AbhiyaanVruttaGraphByGeoUnit> avgByGeoUnitList = DALwcf.GetAbhiyaanVruttaGraphByGeoUnitForApp(
-					reqObj.GeoUnitID, reqObj.AbhiyaanID);
-
-				respObj.VruttaGraphList = avgByGeoUnitList;
-				respObj.Message = "Abhiyaan Vrutta Graph Data Returned";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.VruttaGraphList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-
-		}
-		#endregion
-
-		public IsVersionCompatibleForAppResponse IsVersionCompatibleForApp(IsVersionCompatibleForAppRequest reqObj)
-		{
-
-			IsVersionCompatibleForAppResponse respObj = new IsVersionCompatibleForAppResponse();
-			try
-			{
-				SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-				//Boolean retVal = DALwcf.IsVersionCompatibleForApp(reqObj.ClientAppVersionNumber);
-				VersionCompatibilityReturnValue retVal = DALwcf.IsVersionCompatibleForApp(reqObj.AppUserID, reqObj.ClientAppVersionNumber);
-
-				respObj.IsVersionCompatible = retVal.IsVersionCompatible;
-				respObj.IsDataSyncRequired = retVal.IsDataSyncRequired;
-				respObj.Message = "App Version Returned";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.IsVersionCompatible = false;
-				respObj.IsDataSyncRequired = false;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public ChangePasswordForAppResponse ChangePasswordForApp(ChangePasswordForAppRequest reqObj)
-		{
-			ChangePasswordForAppResponse respObj = new ChangePasswordForAppResponse();
-			try
-			{
-				SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-				DALwcf.ChangePasswordForApp(reqObj.AppUserID, reqObj.PraantID, reqObj.OldPassword
-					, reqObj.NewPassword);
-
-				respObj.Message = "Password Changed Successfully";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-
-		}
-
-		public ResetDataForAppResponse ResetDataForApp(ResetDataForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			ResetDataForAppResponse respObj = new ResetDataForAppResponse();
-			try
-			{
-				ResetDataForApp resetData = DALwcf.ResetDataForApp(reqObj.AppUserID);
-
-				respObj.ResetData = resetData;
-				respObj.Message = "Data Returned";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ResetData = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-
-		public RefreshShaakhaaVruttaForAppResponse RefreshShaakhaaVruttaForApp(RefreshShaakhaaVruttaForAppRequest reqObj)
+        public GetSwayamsevakDetailsForAppResponse GetSwayamsevakDetailsForApp(GetSwayamsevakDetailsForAppRequest reqObj)
         {
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			RefreshShaakhaaVruttaForAppResponse respObj = new RefreshShaakhaaVruttaForAppResponse();
-			try
-			{
-				ShaakhaaVruttaDataForApp shaakhaaData = DALwcf.RefreshShaakhaaVruttaForApp(reqObj.AppUserID,
-					reqObj.TargetGeoUnitID);
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-				respObj.ShaakhaaVruttaData = shaakhaaData;
-				respObj.Message = "Shaakhaa Vrutta Data Returned";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ShaakhaaVruttaData = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
+            GetSwayamsevakDetailsForAppResponse respObj = new GetSwayamsevakDetailsForAppResponse();
+            try
+            {
+                SwayamsevakFullDetailBALwcf swFull = DALwcf.GetSwayamsevakDetailsForApp(reqObj.AppUserID, reqObj.SwayamsevakID);
 
-		public RefreshHomeScreenForAppResponse RefreshHomeScreenForApp(RefreshHomeScreenForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			RefreshHomeScreenForAppResponse respObj = new RefreshHomeScreenForAppResponse();
-			try
-			{
-				HomeScreenDataForApp refreshData = DALwcf.RefreshHomeScreenForApp(reqObj.AppUserID,
-					reqObj.TargetGeoUnitID);
+                respObj.FullDetail = swFull;
+                respObj.Message = "Swayamsevak Full Data Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.FullDetail = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
 
-				respObj.HomeScreenData = refreshData;
-				respObj.Message = "Home Screen Data Returned";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.HomeScreenData = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
+            return respObj;
 
-		public ResetAppPasswordResponse ResetAppPassword(ResetAppPasswordRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			ResetAppPasswordResponse respObj = new ResetAppPasswordResponse();
-			try
-			{
-				DALwcf.ResetAppPassword(reqObj.SwayamsevakID);
+        }
 
-				respObj.Message = "Password Reset Successfully";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
+        #region Sankalp
+        public GetSankalpAndKaaryaSthitiForAppResponse GetSankalpAndKaaryaSthitiForApp(GetSankalpAndKaaryaSthitiForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
+            GetSankalpAndKaaryaSthitiForAppResponse respObj = new GetSankalpAndKaaryaSthitiForAppResponse();
+            try
+            {
+                SankalpAndKaaryaSthiti skObject = DALwcf.GetSankalpAndKaaryaSthitiForApp(reqObj.AppUserID, reqObj.GeoUnitID, reqObj.SankalpYear, reqObj.KaaryaSthitiMonth);
+
+                respObj.SankalpInfo = skObject.SankalpInfo;
+                respObj.KaaryaSthitiInfo = skObject.KaaryaSthitiInfo;
+                respObj.Message = "Sankalp and Kaaryasthiti Data Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SankalpInfo = null;
+                respObj.KaaryaSthitiInfo = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetSankalpForAppResponse GetSankalpForApp(GetSankalpForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSankalpForAppResponse respObj = new GetSankalpForAppResponse();
+            try
+            {
+                SankalpMasterBALwcf sankalp = DALwcf.GetSankalpMasterForApp(reqObj.AppUserID, reqObj.GeoUnitID, reqObj.SankalpYear);
+
+                respObj.SankalpInfo = sankalp;
+                respObj.Message = "Sankalp Data Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SankalpInfo = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetKaaryaSthitiForAppResponse GetKaaryaSthitiForApp(GetKaaryaSthitiForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetKaaryaSthitiForAppResponse respObj = new GetKaaryaSthitiForAppResponse();
+            try
+            {
+                KaaryaSthitiBALwcf kSthiti = DALwcf.GetKaaryaSthitiForApp(reqObj.AppUserID, reqObj.GeoUnitID, reqObj.KaaryaSthitiYear, reqObj.KaaryaSthitiMonth);
+
+                respObj.KaaryaSthitiInfo = kSthiti;
+                respObj.Message = "Kaaryasthiti Data Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.KaaryaSthitiInfo = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSankalpForAppResponse SaveSankalpForApp(SaveSankalpForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSankalpForAppResponse respObj = new SaveSankalpForAppResponse();
+            try
+            {
+                Int32 osID = DALwcf.SaveSankalpForApp(reqObj.SankalpInfo, reqObj.ModifiedBy);
+
+                respObj.OutputSankalpID = osID;
+                respObj.Message = "Sankalp Info Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSankalpID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+        #endregion
+
+        #region Get Swayamsevak methods in App
+        public GetSwayamsevakBasicInfoResponse GetSwayamsevakBasicInfoForApp(SwayamsevakRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakBasicInfoResponse respObj = new GetSwayamsevakBasicInfoResponse();
+            try
+            {
+                SwayamsevakBasicInfoBALwcf swBasic = DALwcf.GetSwayamsevakBasicInfoForApp(reqObj.SwayamsevakID);
+
+                respObj.SwayamsevakBasicInfo = swBasic;
+                respObj.Message = "Swayamsevak Basic Info Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakBasicInfo = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public GetSwayamsevakOtherInfoResponse GetSwayamsevakOtherInfoForApp(GetSwayamsevakOtherInfoRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakOtherInfoResponse respObj = new GetSwayamsevakOtherInfoResponse();
+            try
+            {
+                SwayamsevakOtherInfoBALwcf swOther = DALwcf.GetSwayamsevakOtherInfoForApp(reqObj.AppUserID,
+                        reqObj.SwayamsevakID);
+
+                respObj.SwayamsevakOtherInfo = swOther;
+                respObj.Message = "Swayamsevak Other Info Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakOtherInfo = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public GetSwayamsevakSanghaShikshanShaaririkVishayResponse GetSwayamsevakSanghaShikshanShaaririkVishayForApp(SwayamsevakRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakSanghaShikshanShaaririkVishayResponse respObj = new GetSwayamsevakSanghaShikshanShaaririkVishayResponse();
+            try
+            {
+                SwayamsevakSanghaShikshanShaaririkVishay swSanghaShikshanShaaririk = DALwcf.GetSwayamsevakSanghaShikshanShaaririkVishay(reqObj.SwayamsevakID);
+
+                respObj.SanghaShikshanShaaririk = swSanghaShikshanShaaririk;
+                respObj.Message = "Swayamsevak Sangha Shikshan And Shaaririk Vishay Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SanghaShikshanShaaririk = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        //public GetSwayamsevakSanghaShikshanResponse GetSwayamsevakSanghaShikshanForApp(SwayamsevakRequest reqObj)
+        //{
+        //	SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+        //	GetSwayamsevakSanghaShikshanResponse respObj = new GetSwayamsevakSanghaShikshanResponse();
+        //	try
+        //	{
+        //		SwayamsevakSanghaShikshanBALwcf swShikshan = DALwcf.GetSwayamsevakSanghaShikshanForApp(reqObj.SwayamsevakID);
+
+        //		respObj.SwayamsevakSanghaShikshan = swShikshan;
+        //		respObj.Message = "Swayamsevak Sangha Shikshan Returned ";
+        //		respObj.Status = "Success";
+        //	}
+        //	catch (Exception e)
+        //	{
+        //		respObj.SwayamsevakSanghaShikshan = null;
+        //		respObj.Message = "Operation failed - " + e.Message;
+        //		respObj.Status = "Success";
+        //	}
+
+        //	return respObj;
+
+        //}
+
+        public GetSwayamsevakOccupationResponse GetSwayamsevakOccupationForApp(SwayamsevakRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakOccupationResponse respObj = new GetSwayamsevakOccupationResponse();
+            try
+            {
+                SwayamsevakOccupationBALwcf swOccupation = DALwcf.GetSwayamsevakOccupationForApp(reqObj.SwayamsevakID);
+
+                respObj.SwayamsevakOccupation = swOccupation;
+                respObj.Message = "Swayamsevak Occupation Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakOccupation = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public GetSwayamsevakDaayitvaPageDataResponse GetSwayamsevakDaayitvaPageData(GetSwayamsevakDaayitvaPageDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakDaayitvaPageDataResponse respObj = new GetSwayamsevakDaayitvaPageDataResponse();
+            try
+            {
+                SwayamsevakDaayitvaPageData pageData = DALwcf.GetSwayamsevakDaayitvaPageData(reqObj.AppUserID, reqObj.SwayamsevakID);
+
+                respObj.PageData = pageData;
+                respObj.Message = "Swayamsevak Daayitva Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.PageData = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetSwayamsevakDaayitvaDetailForAppResponse GetSwayamsevakDaayitvaDetailForApp(GetSwayamsevakDaayitvaDetailForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakDaayitvaDetailForAppResponse respObj = new GetSwayamsevakDaayitvaDetailForAppResponse();
+            try
+            {
+                respObj.SwayamsevakDaayitva = null;
+                respObj.SwayamsevakOtherDaayitva = null;
+
+                if (reqObj.DaayitvaForCode.Equals("SanghaPreritSansthaa") ||
+                        reqObj.DaayitvaForCode.Equals("OtherSocialOrganization"))
+                {
+                    List<SwayamsevakOtherDaayitvaBALwcf> lstOtherDaayitva = DALwcf.GetSwayamsevakOtherDaayitvaForApp(reqObj.AppUserID, reqObj.SwayamsevakID, reqObj.SwayamsevakOtherDaayitvaID);
+                    if (lstOtherDaayitva.Count > 0)
+                    {
+                        respObj.SwayamsevakOtherDaayitva = lstOtherDaayitva[0];
+                    }
+                }
+                if (reqObj.DaayitvaForCode.Equals("Sangha") ||
+                        reqObj.DaayitvaForCode.Equals("Gatividhi") ||
+                        reqObj.DaayitvaForCode.Equals("Aayaam"))
+                {
+                    List<SwayamsevakDaayitvaBALwcf> lstDaayitva = DALwcf.GetSwayamsevakDaayitvaForApp(reqObj.AppUserID, reqObj.SwayamsevakID, reqObj.SwayamsevakDaayitvaID);
+                    if (lstDaayitva.Count > 0)
+                    {
+                        respObj.SwayamsevakDaayitva = lstDaayitva[0];
+                    }
+                }
+
+                respObj.Message = "Swayamsevak Daayitva / Other Daayitva Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakDaayitva = null;
+                respObj.SwayamsevakOtherDaayitva = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetSwayamsevakDaayitvaResponse GetSwayamsevakDaayitvaForApp(GetSwayamsevakDaayitvaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakDaayitvaResponse respObj = new GetSwayamsevakDaayitvaResponse();
+            try
+            {
+                List<SwayamsevakDaayitvaBALwcf> lstDaayitva = DALwcf.GetSwayamsevakDaayitvaForApp(reqObj.AppUserID, reqObj.SwayamsevakID, null);
+
+                respObj.SwayamsevakDaayitvaList = lstDaayitva;
+                respObj.Message = "Swayamsevak Daayitva List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakDaayitvaList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public GetSwayamsevakGhoshResponse GetSwayamsevakGhoshForApp(SwayamsevakRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakGhoshResponse respObj = new GetSwayamsevakGhoshResponse();
+            try
+            {
+                List<SwayamsevakGhoshVishayBALwcf> lstGhosh = DALwcf.GetSwayamsevakGhoshForApp(reqObj.SwayamsevakID);
+
+                respObj.ListSwayamsevakGhosh = lstGhosh;
+                respObj.Message = "Swayamsevak Ghosh Vishay Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListSwayamsevakGhosh = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public GetSwayamsevakShaaririkGhoshResponse GetSwayamsevakShaaririkGhoshForApp(SwayamsevakRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakShaaririkGhoshResponse respObj = new GetSwayamsevakShaaririkGhoshResponse();
+            try
+            {
+                SwayamsevakShaaririkGhoshBALwcf swShaaririkGhosh = DALwcf.GetSwayamsevakShaaririkGhoshForApp(reqObj.SwayamsevakID);
+
+                respObj.SwayamsevakShaaririkGhosh = swShaaririkGhosh;
+                respObj.Message = "Swayamsevak Shaaririk and Ghosh Vishay Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakShaaririkGhosh = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public GetSwayamsevakSoochisResponse GetSwayamsevakSoochisForApp(SwayamsevakRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakSoochisResponse respObj = new GetSwayamsevakSoochisResponse();
+            try
+            {
+                SwayamsevakSoochis soochis = DALwcf.GetSwayamsevakSoochisForApp(reqObj.SwayamsevakID);
+
+                respObj.SwayamsevakSoochis = soochis;
+                respObj.Message = "Swayamsevak Soochis Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakSoochis = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+        #endregion
+
+        #region Save Swayamsevak methods in App
+        public SaveSwayamsevakAppPagesResponse SaveSwayamsevakBasicInfoForApp(SaveSwayamsevakBasicInfoRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            //LogRequest("SaveSwayamsevakBasicInfoForApp", "Request", typeof(SaveSwayamsevakBasicInfoRequest), "User185", reqObj);
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            //using (StreamWriter writer = new StreamWriter("C:/NiyojakProdPublish/logs/SaveSwayamsevakBasicInfoForApp.txt"))
+            //{
+            //System.Xml.Serialization.XmlSerializer xmlWriter = new System.Xml.Serialization.XmlSerializer(typeof(SaveSwayamsevakBasicInfoRequest));
+            //System.IO.FileStream file = System.IO.File.Create("C:/NiyojakProdPublish/logs/SaveSwayamsevakBasicInfoForApp.xml");
+            //xmlWriter.Serialize(file, reqObj);
+            //file.Close();
+            //writer.WriteLine("Swayamsevak - " + reqObj.BasicInfo.FullName + "," + reqObj.BasicInfo.MobileNumber +
+            //	"," + reqObj.BasicInfo.LinkedGeoUnitID + "," + reqObj.BasicInfo.Email + 
+            //	"," + reqObj.BasicInfo.CanUseApp + "," + reqObj.BasicInfo.PreferredLanguageID +
+            //	"," + reqObj.BasicInfo.SwayamsevakID);
+            //writer.WriteLine("Modified By - " + reqObj.ModifiedBy);
+            try
+            {
+                Int32 swID = DALwcf.SaveSwayamsevakBasicInfo(reqObj.BasicInfo, reqObj.ModifiedBy);
+
+                respObj.OutputSwayamsevakID = swID;
+                respObj.Message = "Swayamsevak Basic Info Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                //writer.WriteLine("Error - " + e.Message);
+                respObj.OutputSwayamsevakID = (e.Message.Contains("Mobile Number Must Be Unique") ? -12 : -11);
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            //}
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse SaveSwayamsevakOtherInfoForApp(SaveSwayamsevakOtherInfoRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                Int32 swID = DALwcf.SaveSwayamsevakOtherInfo(reqObj.OtherInfo, reqObj.ModifiedBy);
+
+                respObj.OutputSwayamsevakID = swID;
+                respObj.Message = "Swayamsevak Other Info Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSwayamsevakID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse SaveSwayamsevakSanghaShikshanShaaririkVishayForApp(SaveSwayamsevakSanghaShikshanShaaririkVishayRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                Int32 swID = DALwcf.SaveSwayamsevakSanghaShikshanShaaririkVishay(reqObj.SanghaShikshan,
+                        reqObj.ListShaaririkVishay, reqObj.ModifiedBy);
+
+                respObj.OutputSwayamsevakID = swID;
+                respObj.Message = "Swayamsevak Sangha Shikshan And Shaaririk Vishay Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSwayamsevakID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse SaveSwayamsevakSanghaShikshanForApp(SaveSwayamsevakSanghaShikshanRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                Int32 swID = DALwcf.SaveSwayamsevakSanghaShikshan(reqObj.SanghaShikshan, reqObj.ModifiedBy);
+
+                respObj.OutputSwayamsevakID = swID;
+                respObj.Message = "Swayamsevak Sangha Shikshan Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSwayamsevakID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse SaveSwayamsevakOccupationForApp(SaveSwayamsevakOccupationRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                Int32 swID = DALwcf.SaveSwayamsevakOccupation(reqObj.Occupation, reqObj.ModifiedBy);
+
+                respObj.OutputSwayamsevakID = swID;
+                respObj.Message = "Swayamsevak Occupation Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSwayamsevakID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse SaveSwayamsevakDaayitvaPageData(SaveSwayamsevakDaayitvaPageDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                Int32 swID = DALwcf.SaveSwayamsevakDaayitvaPageData(reqObj.PageData, reqObj.ModifiedBy);
+
+                respObj.OutputSwayamsevakID = swID;
+                respObj.Message = "Swayamsevak Daayitva Page Data Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSwayamsevakID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse SaveSwayamsevakDaayitvaForApp(SaveSwayamsevakDaayitvaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                Int32 swID = DALwcf.SaveSwayamsevakDaayitva(reqObj.SwayamsevakID, reqObj.DaayitvaForID, reqObj.LevelID,
+                        reqObj.GeoUnitID, reqObj.DaayitvaID, reqObj.StartYear, reqObj.EndYear, reqObj.GatividhiID,
+                        reqObj.AayaamID, reqObj.SanghaPreritSansthaaID, reqObj.SocialOrganizationName, reqObj.OtherDesignation,
+                        reqObj.OtherRemark, reqObj.IsCurrent, reqObj.AreaOfOperationIDs, reqObj.MainAreaOfOperationID, reqObj.ModifiedBy);
+
+                respObj.OutputSwayamsevakID = swID;
+                respObj.Message = "Swayamsevak Daayitva / Other Daayitva Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSwayamsevakID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse DeleteSwayamsevakDaayitvaForApp(DeleteSwayamsevakDaayitvaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                Int32 swID = DALwcf.DeleteSwayamsevakDaayitva(reqObj.SwayamsevakDaayitvaID, reqObj.SwayamsevakOtherDaayitvaID);
+
+                respObj.OutputSwayamsevakID = swID;
+                respObj.Message = "Swayamsevak Daayitva / Other Daayitva Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSwayamsevakID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse SaveSwayamsevakGhoshForApp(SaveSwayamsevakGhoshRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                Int32 swID = DALwcf.SaveSwayamsevakGhosh(reqObj.ListGhoshVishay, reqObj.ModifiedBy);
+
+                respObj.OutputSwayamsevakID = swID;
+                respObj.Message = "Swayamsevak Ghosh Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSwayamsevakID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse SaveSwayamsevakShaaririkGhoshForApp(SaveSwayamsevakShaaririkGhoshRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                Int32 swID = DALwcf.SaveSwayamsevakShaaririkGhosh(reqObj.ShaaririkGhosh.ListShaaririkVishay,
+                        reqObj.ShaaririkGhosh.ListGhoshVishay, reqObj.ModifiedBy);
+
+                respObj.OutputSwayamsevakID = swID;
+                respObj.Message = "Swayamsevak Shaaririk and Ghosh Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSwayamsevakID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+        #endregion
+
+        #region Static / Master data
+        public GetSanghaPreritSansthaaResponse GetSanghaPreritSansthaaForApp(GetSanghaPreritSansthaaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSanghaPreritSansthaaResponse respObj = new GetSanghaPreritSansthaaResponse();
+            try
+            {
+                List<SanghaPreritSansthaaBALwcf> spsList = DALwcf.GetSanghaPreritSansthaaListForApp(reqObj.AppUserID,
+                        reqObj.PraantID, reqObj.SanghaPreritSansthaaID, reqObj.SanghaPreritSansthaaName);
+
+                respObj.SanghaPreritSansthaaList = spsList;
+                respObj.Message = "Sangha Prerit Sansthaa List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SanghaPreritSansthaaList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetEducationUniversitysForAppResponse GetEducationUniversitysForApp(GetEducationUniversitysForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetEducationUniversitysForAppResponse respObj = new GetEducationUniversitysForAppResponse();
+            try
+            {
+                List<EducationUniversityBALwcf> univList = DALwcf.GetEducationUniversitysForApp(reqObj.PraantID,
+                        reqObj.EducationUniversityID, reqObj.UniversityName, reqObj.IsForDistanceLearning);
+
+                respObj.EducationUniversityList = univList;
+                respObj.Message = "University List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.EducationUniversityList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetEducationInstitutionsForAppResponse GetEducationInstitutionsForApp(GetEducationInstitutionsForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetEducationInstitutionsForAppResponse respObj = new GetEducationInstitutionsForAppResponse();
+            try
+            {
+                List<EducationInstitutionBALwcf> instList = DALwcf.GetEducationInstitutionsForApp(reqObj.PraantID,
+                        reqObj.EducationUniversityID, reqObj.EducationInstitutionID, reqObj.InstitutionName);
+
+                respObj.EducationInstitutionList = instList;
+                respObj.Message = "Education Institution List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.EducationInstitutionList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetEducationProgramsForAppResponse GetEducationProgramsForApp(GetEducationProgramsForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetEducationProgramsForAppResponse respObj = new GetEducationProgramsForAppResponse();
+            try
+            {
+                List<EducationProgramBALwcf> programList = DALwcf.GetEducationProgramsForApp(reqObj.PraantID,
+                        reqObj.EducationUniversityID, reqObj.EducationProgramID, reqObj.ProgramName);
+
+                respObj.EducationProgramList = programList;
+                respObj.Message = "Education Program List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.EducationProgramList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetEducationCoursesForAppResponse GetEducationCoursesForApp(GetEducationCoursesForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetEducationCoursesForAppResponse respObj = new GetEducationCoursesForAppResponse();
+            try
+            {
+                List<EducationCourseBALwcf> courseList = DALwcf.GetEducationCoursesForApp(reqObj.PraantID,
+                        reqObj.EducationUniversityID, reqObj.EducationCourseID, reqObj.CourseName);
+
+                respObj.EducationCourseList = courseList;
+                respObj.Message = "Education Course List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.EducationCourseList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetDistrictsForAppResponse GetDistrictsForApp(GetDistrictsForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetDistrictsForAppResponse respObj = new GetDistrictsForAppResponse();
+            try
+            {
+                List<DistrictMasterBALwcf> districtList = DALwcf.GetDistrictsForApp(reqObj.PraantID,
+                        reqObj.AppUserID, reqObj.StateID, reqObj.DistrictID);
+
+                respObj.DistrictList = districtList;
+                respObj.Message = "District List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.DistrictList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetGeoUnitMasterForAppResponse GetGeoUnitMasterForApp(GetGeoUnitMasterForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetGeoUnitMasterForAppResponse respObj = new GetGeoUnitMasterForAppResponse();
+            try
+            {
+                List<GeoUnitMasterBALwcf> geoUnitList = DALwcf.GetGeoUnitMasterForApp(reqObj.AppUserID, reqObj.GeoUnitID,
+                        reqObj.PraantID, reqObj.GeoUnitName, reqObj.LevelID, reqObj.ParentMahaanagarID, reqObj.ParentVibhaagID,
+                        reqObj.ParentBhaagID, reqObj.ParentShaharID, reqObj.ParentNagarID, reqObj.ParentMandalID,
+                        reqObj.ParentGraamID, reqObj.ParentVastiID);
+
+                respObj.GeoUnitMasterList = geoUnitList;
+                respObj.Message = "Geo Units List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.GeoUnitMasterList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+        #endregion
+
+        public SaveMyProfileAppDataResponse SaveMyProfileAppData(SaveMyProfileAppDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveMyProfileAppDataResponse respObj = new SaveMyProfileAppDataResponse();
+            try
+            {
+                DALwcf.SaveMyProfileAppData(reqObj.SwayamsevakID, reqObj.FieldName,
+                        reqObj.FieldValue);
+
+                respObj.Message = "My Profile Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        #region Join RSS
+        public GetJoinRSSGridByStatusResponse GetJoinRSSGridByStatus(GetJoinRSSGridByStatusRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetJoinRSSGridByStatusResponse respObj = new GetJoinRSSGridByStatusResponse();
+            try
+            {
+                List<JoinRSSByStatus> jrList = DALwcf.GetJoinRSSGridByStatus(reqObj.AppUserID);
+
+                respObj.ListJoinRSSByStatus = jrList;
+                respObj.Message = "Join RSS List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListJoinRSSByStatus = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetJoinRSSGridForAppResponse GetJoinRSSGridForApp(GetJoinRSSGridForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetJoinRSSGridForAppResponse respObj = new GetJoinRSSGridForAppResponse();
+            try
+            {
+                GetJoinRSSGridForAppTrans transObj = DALwcf.GetJoinRSSGridForApp(reqObj.AppUserID, reqObj.SearchCriteria,
+                        reqObj.GeoUnitID, reqObj.StatusID, reqObj.JoiningDateFrom, reqObj.JoiningDateTo);
+
+                respObj.ListJoinRSS = transObj.ListJoinRSS;
+                respObj.ListJoinRSSByStatus = transObj.ListJoinRSSByStatus;
+                respObj.Message = "Join RSS List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListJoinRSS = null;
+                respObj.ListJoinRSSByStatus = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetJoinRSSDataForAppResponse GetJoinRSSDataForApp(GetJoinRSSDataForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetJoinRSSDataForAppResponse respObj = new GetJoinRSSDataForAppResponse();
+            try
+            {
+                JoinRSSBALwcf jrData = DALwcf.GetJoinRSSDataForApp(reqObj.AppUserID, reqObj.JoinRSSID);
+
+                respObj.JoinRSSData = jrData;
+                respObj.Message = "Join RSS Data Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.JoinRSSData = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveJoinRSSForAppResponse SaveJoinRSSForApp(SaveJoinRSSForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveJoinRSSForAppResponse respObj = new SaveJoinRSSForAppResponse();
+            try
+            {
+                Int32 oJoinRSSID = DALwcf.SaveJoinRSSForApp(reqObj.JoinRSSData, reqObj.ModifiedBy);
+
+                respObj.OutputJoinRSSID = oJoinRSSID;
+                respObj.Message = "Join RSS Record Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+        #endregion
+
+        #region Sewa Vasti
+        public GetSewaVastiForAppResponse GetSewaVastiForApp(GetSewaVastiForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSewaVastiForAppResponse respObj = new GetSewaVastiForAppResponse();
+            try
+            {
+                List<SewaVastiMasterBALwcf> svList = DALwcf.GetSewaVastiForApp(reqObj.AppUserID, reqObj.BhaagID,
+                        reqObj.ShaharID, reqObj.NagarID, reqObj.SewaVastiID);
+
+                respObj.SewaVastiList = svList;
+                respObj.Message = "Sewa Vasti List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SewaVastiList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSewaVastiForAppResponse SaveSewaVastiForApp(SaveSewaVastiForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSewaVastiForAppResponse respObj = new SaveSewaVastiForAppResponse();
+            try
+            {
+                Int32 oSewaVastiID = DALwcf.SaveSewaVastiForApp(reqObj.SewaVastiID, reqObj.PraantID,
+                        reqObj.BhaagID, reqObj.ShaharID, reqObj.NagarID, reqObj.SewaVastiName,
+                        reqObj.Population, reqObj.NecessarySewaTypeIDs, reqObj.Remark, reqObj.ModifiedBy);
+
+                respObj.SewaVastiID = oSewaVastiID;
+                respObj.Message = "Sewa Vasti Record Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public DeleteSewaVastiForAppResponse DeleteSewaVastiForApp(DeleteSewaVastiForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteSewaVastiForAppResponse respObj = new DeleteSewaVastiForAppResponse();
+            try
+            {
+                DALwcf.DeleteSewaVastiForApp(reqObj.SewaVastiID);
+
+                respObj.Message = "Sewa Vasti Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+        #endregion
+
+        #region Nidhi Sanklan Vrutta
+        public GetNidhiSankalanParticipantVisheshVyaktiForAppResponse GetNidhiSankalanParticipantVisheshVyaktiForApp(GetNidhiSankalanParticipantVisheshVyaktiForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetNidhiSankalanParticipantVisheshVyaktiForAppResponse respObj = new GetNidhiSankalanParticipantVisheshVyaktiForAppResponse();
+            try
+            {
+                List<NidhiSankalanParticipantVisheshVyakti> pvList = DALwcf.GetNidhiSankalanParticipantVisheshVyaktiForApp(reqObj.GeoUnitID,
+                        reqObj.ParticipantOrVisheshVyakti, reqObj.SearchString);
+
+                respObj.ListParticipantVisheshVyakti = pvList;
+                respObj.Message = "Participant Or Vishesh Vyakti List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListParticipantVisheshVyakti = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+        #endregion
+
+        #region Shaakhaa Pages
+        public GetShaakhaasForAppGridResponse GetShaakhaasForAppGrid(GetShaakhaasForAppGridRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetShaakhaasForAppGridResponse respObj = new GetShaakhaasForAppGridResponse();
+            try
+            {
+                List<ShaakhaaMasterBALwcf> skList = DALwcf.GetShaakhaasForAppGrid(reqObj.AppUserID, reqObj.GeoUnitID,
+                        reqObj.FrequencyID, reqObj.VayogatID, reqObj.ShaakhaaName);
+
+                respObj.ShaakhaaList = skList;
+                respObj.Message = "Shaakhaa List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ShaakhaaList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public GetShaakhaaDetailsForAppResponse GetShaakhaaDetailsForApp(GetShaakhaaDetailsForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetShaakhaaDetailsForAppResponse respObj = new GetShaakhaaDetailsForAppResponse();
+            try
+            {
+                ShaakhaaMasterBALwcf shaakhaaObject = DALwcf.GetShaakhaaDetailsForApp(reqObj.ShaakhaaID);
+
+                respObj.ShaakhaaItem = shaakhaaObject;
+                respObj.Message = "Shaakhaa Details Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ShaakhaaItem = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetShaakhaaToliSadasyaForAppResponse GetShaakhaaToliSadasyaForApp(GetShaakhaaToliSadasyaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetShaakhaaToliSadasyaForAppResponse respObj = new GetShaakhaaToliSadasyaForAppResponse();
+            try
+            {
+                List<ShaakhaaToliSadasya> listSadasya = DALwcf.GetShaakhaaToliSadasyaForApp(reqObj.ShaakhaaID);
+
+                respObj.ListToliSadasya = listSadasya;
+                respObj.Message = "Shaakhaa Toli Data Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListToliSadasya = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetShaakhaaPatForAppResponse GetShaakhaaPatForApp(GetShaakhaaPatForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetShaakhaaPatForAppResponse respObj = new GetShaakhaaPatForAppResponse();
+            try
+            {
+                List<SwayamsevakBasicInfoBALwcf> shaakhaaPat = DALwcf.GetShaakhaaPatForApp(reqObj.ShaakhaaID);
+
+                respObj.ShaakhaaPat = shaakhaaPat;
+                respObj.Message = "Shaakhaa Pat Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ShaakhaaPat = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveShaakhaaAppDataResponse SaveShaakhaaAppData(SaveShaakhaaAppDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveShaakhaaAppDataResponse respObj = new SaveShaakhaaAppDataResponse();
+            try
+            {
+                Int32 oShaakhaakID = DALwcf.SaveShaakhaaAppData(reqObj.PraantID, reqObj.ParentBhaagID, reqObj.ParentShaharID,
+                        reqObj.ParentNagarID, reqObj.ParentMandalID, reqObj.ParentGraamID, reqObj.ParentVastiID, reqObj.ShaakhaaID,
+                        reqObj.ShaakhaaName, reqObj.ShaakhaaNameDevNaagari, reqObj.FrequencyID, reqObj.DaysOfWeek, reqObj.DayOfMonth,
+                        reqObj.VayogatID, reqObj.Location, reqObj.StartTimeStr, reqObj.EndTimeStr, reqObj.Remark,
+                        reqObj.IsSankalpit, reqObj.SankalpAadhaar, reqObj.SankalpAadhaarSwayamsevakID,
+                        reqObj.SankalpAadhaarShaakhaaID, reqObj.SankalpCompletionMonth,
+                        reqObj.SankalpCompletionYear, reqObj.HasToli, reqObj.HasPaalak, reqObj.OtherOptionalVishay,
+                        reqObj.OptionalShaaririkVishayID, reqObj.ModifiedBy);
+
+                respObj.OutputShaakhaaID = oShaakhaakID;
+                respObj.Message = "Shaakhaa Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputShaakhaaID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public SaveShaakhaaCoordinatesForAppResponse SaveShaakhaaCoordinatesForApp(SaveShaakhaaCoordinatesForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveShaakhaaCoordinatesForAppResponse respObj = new SaveShaakhaaCoordinatesForAppResponse();
+            try
+            {
+                DALwcf.SaveShaakhaaCoordinatesForApp(reqObj.PraantID, reqObj.ShaakhaaID,
+                        reqObj.ShaakhaaLatitude, reqObj.ShaakhaaLongitude, reqObj.ModifiedBy);
+
+                respObj.Message = "Shaakhaa Coordinates Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetShaakhaaVruttaListForAppResponse GetShaakhaaVruttaListForApp(GetShaakhaaVruttaListForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetShaakhaaVruttaListForAppResponse respObj = new GetShaakhaaVruttaListForAppResponse();
+            try
+            {
+                List<ShaakhaaVruttaBALwcf> svList = DALwcf.GetShaakhaaVruttaListForApp(reqObj.ShaakhaaID, reqObj.ShaakhaaVruttaID);
+
+                respObj.ShaakhaaVruttaList = svList;
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ShaakhaaVruttaList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveShaakhaaVruttaForAppResponse SaveShaakhaaVruttaForApp(SaveShaakhaaVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveShaakhaaVruttaForAppResponse respObj = new SaveShaakhaaVruttaForAppResponse();
+            try
+            {
+                Int32 oShaakhaakVruttaID = DALwcf.SaveShaakhaaVruttaForApp(reqObj.ShaakhaaVruttaID, reqObj.PraantID,
+                        reqObj.ShaakhaaID, reqObj.VruttaDateStr, reqObj.ShishuCount, reqObj.BaalVidyaarthiCount,
+                        reqObj.TarunVidyaarthiCount, reqObj.TarunVyavasaayeeCount, reqObj.ProudhaVyavasaayeeCount,
+                        reqObj.AbhyaagatCount, reqObj.IsDoneDeepBreathing, reqObj.IsDoneDandaPrahaar,
+                        reqObj.IsDoneSooryaNamaskaar, reqObj.IsDoneSanchalanAbhyaas, reqObj.IsDoneSaanghikGeet,
+                        reqObj.IsDoneAmrutaVachan, reqObj.IsDoneSubhaashit, reqObj.IsOptionalShaaririk,
+                        reqObj.IsOptionalOther, reqObj.Remark, reqObj.ModifiedBy);
+
+                respObj.OutputShaakhaaVruttaID = oShaakhaakVruttaID;
+                respObj.Message = "Shaakhaa Vrutta Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputShaakhaaVruttaID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public DeleteShaakhaaVruttaForAppResponse DeleteShaakhaaVruttaForApp(DeleteShaakhaaVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteShaakhaaVruttaForAppResponse respObj = new DeleteShaakhaaVruttaForAppResponse();
+            try
+            {
+                DALwcf.DeleteShaakhaaVruttaForApp(reqObj.ShaakhaaVruttaID, reqObj.ModifiedBy);
+
+                respObj.Message = "Shaakhaa Vrutta Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public DeleteShaakhaaForAppResponse DeleteShaakhaaForApp(DeleteShaakhaaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteShaakhaaForAppResponse respObj = new DeleteShaakhaaForAppResponse();
+            try
+            {
+                DALwcf.DeleteShaakhaaForApp(reqObj.ShaakhaaID, reqObj.ModifiedBy);
+
+                respObj.Message = "Shaakhaa Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetShaakhaaSewaVastiLinksForAppResponse GetShaakhaaSewaVastiLinksForApp(GetShaakhaaSewaVastiLinksForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetShaakhaaSewaVastiLinksForAppResponse respObj = new GetShaakhaaSewaVastiLinksForAppResponse();
+            try
+            {
+                List<ShaakhaaSewaVastiLinkBALwcf> lstShaakhaa = DALwcf.GetShaakhaaSewaVastiLinksForApp(reqObj.ShaakhaaID);
+
+                respObj.ShaakhaaSewaVastiLinkList = lstShaakhaa;
+                respObj.Message = "Shaakhaa Sewa Vasti Links Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ShaakhaaSewaVastiLinkList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveShaakhaaSewaVastiLinkForAppResponse SaveShaakhaaSewaVastiLinkForApp(SaveShaakhaaSewaVastiLinkForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveShaakhaaSewaVastiLinkForAppResponse respObj = new SaveShaakhaaSewaVastiLinkForAppResponse();
+            try
+            {
+                Int32 oShaakhaaID = DALwcf.SaveShaakhaaSewaVastiLinkForApp(reqObj.ShaakhaaSewaVastiLinkList,
+                        reqObj.ModifiedBy);
+
+                respObj.OutputShaakhaaID = oShaakhaaID;
+                respObj.Message = "Shaakhaa Sewa Vasti Link Saved Successfully";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputShaakhaaID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+        #endregion
+
+        #region Soochi Pages
+        public GetSoochisForAppGridResponse GetSoochisForAppGrid(GetSoochisForAppGridRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSoochisForAppGridResponse respObj = new GetSoochisForAppGridResponse();
+            try
+            {
+                List<SoochiMasterBALwcf> soochiList = DALwcf.GetSoochisForAppGrid(reqObj.AppUserID, reqObj.SearchCriteria,
+                        reqObj.IncludeOwned, reqObj.IncludeShared);
+
+                respObj.SoochiList = soochiList;
+                respObj.Message = "Soochi List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SoochiList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public GetSoochiDetailsForAppResponse GetSoochiDetailsForApp(GetSoochiDetailsForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSoochiDetailsForAppResponse respObj = new GetSoochiDetailsForAppResponse();
+            try
+            {
+                SoochiMasterBALwcf soochiObject = DALwcf.GetSoochiDetailsForApp(reqObj.SoochiID);
+
+                respObj.SoochiItem = soochiObject;
+                respObj.Message = "Soochi Details Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SoochiItem = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+
+        }
+
+        public GetSoochiMembersForAppResponse GetSoochiMembersForApp(GetSoochiMembersForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSoochiMembersForAppResponse respObj = new GetSoochiMembersForAppResponse();
+            try
+            {
+                List<SoochiMemberBALwcf> membersList = DALwcf.GetSoochiMembersForApp(reqObj.SoochiID);
+
+                respObj.MembersList = membersList;
+                respObj.Message = "Soochi Members List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.MembersList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetSoochiSharingsForAppResponse GetSoochiSharingsForApp(GetSoochiSharingsForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSoochiSharingsForAppResponse respObj = new GetSoochiSharingsForAppResponse();
+            try
+            {
+                List<SoochiSharingBALwcf> sharingsList = DALwcf.GetSoochiSharingsForApp(reqObj.SoochiID);
+
+                respObj.SharingsList = sharingsList;
+                respObj.Message = "Soochi Sharing List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SharingsList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSoochiAppDataResponse SaveSoochiAppData(SaveSoochiAppDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSoochiAppDataResponse respObj = new SaveSoochiAppDataResponse();
+            try
+            {
+                Int32 oSoochiID = DALwcf.SaveSoochiAppData(reqObj.SoochiID, reqObj.PraantID, reqObj.OwnerSwayamsevakID,
+                        reqObj.SoochiName, reqObj.Remark, reqObj.StatusID, reqObj.ModifiedBy);
+
+                respObj.OutputSoochiID = oSoochiID;
+                respObj.Message = "Soochi Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSoochiID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public DeleteSoochiMemberAppDataResponse DeleteSoochiMemberAppData(DeleteSoochiMemberAppDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteSoochiMemberAppDataResponse respObj = new DeleteSoochiMemberAppDataResponse();
+            try
+            {
+                DALwcf.DeleteSoochiMemberAppData(reqObj.SoochiID, reqObj.SoochiMemberID, reqObj.ModifiedBy);
+
+                respObj.Message = "Soochi Member Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public DeleteSoochiSharingAppDataResponse DeleteSoochiSharingAppData(DeleteSoochiSharingAppDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteSoochiSharingAppDataResponse respObj = new DeleteSoochiSharingAppDataResponse();
+            try
+            {
+                DALwcf.DeleteSoochiSharingAppData(reqObj.SoochiID, reqObj.SoochiSharingID, reqObj.ModifiedBy);
+
+                respObj.Message = "Soochi Sharing Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public DeleteSoochiForAppResponse DeleteSoochiForApp(DeleteSoochiForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteSoochiForAppResponse respObj = new DeleteSoochiForAppResponse();
+            try
+            {
+                DALwcf.DeleteSoochiForApp(reqObj.SoochiID, reqObj.ModifiedBy);
+
+                respObj.Message = "Soochi Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetSoochiMemberSwayamsevaksForAppResponse GetSoochiMemberSwayamsevaksForApp(GetSoochiMemberSwayamsevaksForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSoochiMemberSwayamsevaksForAppResponse respObj = new GetSoochiMemberSwayamsevaksForAppResponse();
+            try
+            {
+                List<SwayamsevakForAppGridBALwcf> swList = DALwcf.GetSwayamsevaksByHierarchyForApp(reqObj.AppUserID,
+                        reqObj.SearchPattern, false, true);
+
+                respObj.SwayamsevakList = swList;
+                respObj.Message = "Swayamsevak List Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetSoochiSharingSwayamsevaksForAppResponse GetSoochiSharingSwayamsevaksForApp(GetSoochiSharingSwayamsevaksForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSoochiSharingSwayamsevaksForAppResponse respObj = new GetSoochiSharingSwayamsevaksForAppResponse();
+            try
+            {
+                List<SwayamsevakForAppGridBALwcf> swList = DALwcf.GetSwayamsevaksByHierarchyForApp(reqObj.AppUserID,
+                        reqObj.SearchPattern, true, false);
+
+                respObj.SwayamsevakList = swList;
+                respObj.Message = "Swayamsevak List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSoochiMemberAppDataResponse SaveSoochiMemberAppData(SaveSoochiMemberAppDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSoochiMemberAppDataResponse respObj = new SaveSoochiMemberAppDataResponse();
+            try
+            {
+                Int32 oSoochiMemberID = DALwcf.SaveSoochiMemberAppData(reqObj.SoochiMemberID, reqObj.PraantID,
+                        reqObj.SoochiID, reqObj.SwayamsevakID, reqObj.SourceSoochiID, reqObj.ModifiedBy);
+
+                respObj.OutputSoochiMemberID = oSoochiMemberID;
+                respObj.Message = "Soochi Member Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSoochiMemberID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSoochiSharingAppDataResponse SaveSoochiSharingAppData(SaveSoochiSharingAppDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSoochiSharingAppDataResponse respObj = new SaveSoochiSharingAppDataResponse();
+            try
+            {
+                Int32 oSoochiSharingID = DALwcf.SaveSoochiSharingAppData(reqObj.SoochiSharingID, reqObj.PraantID,
+                        reqObj.SoochiID, reqObj.SwayamsevakID, reqObj.CanEdit, reqObj.SourceSoochiID,
+                        reqObj.ModifiedBy);
+
+                respObj.OutputSoochiSharingID = oSoochiSharingID;
+                respObj.Message = "Soochi Sharing Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSoochiSharingID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+        #endregion
+
+        #region Events
+        public GetEventListForAppResponse GetEventListForApp(GetEventListForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetEventListForAppResponse respObj = new GetEventListForAppResponse();
+            try
+            {
+                List<EventMasterBALwcf> emList = DALwcf.GetEventListForApp(reqObj.EventID, reqObj.AppUserID,
+                        reqObj.EventName, reqObj.FromDateStr, reqObj.ToDateStr);
+
+                respObj.ListEventMaster = emList;
+                respObj.Message = "Event List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListEventMaster = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveEventDataForAppResponse SaveEventDataForApp(SaveEventDataForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveEventDataForAppResponse respObj = new SaveEventDataForAppResponse();
+            try
+            {
+                Int32 oEventID = DALwcf.SaveEventDataForApp(reqObj.EventID, reqObj.PraantID, reqObj.EventName,
+                        reqObj.OwnerSwayamsevakID, reqObj.EventTypeID, reqObj.GeoUnitID,
+                        reqObj.FromDateStr, reqObj.ToDateStr,
+                        reqObj.FromTimeStr, reqObj.ToTimeStr, reqObj.Venue, reqObj.PreparationDetail,
+                        reqObj.Description, reqObj.ModifiedBy);
+
+                respObj.OutputEventID = oEventID;
+                respObj.Message = "Event Master Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputEventID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetSwayamsevakCalendarForAppResponse GetSwayamsevakCalendarForApp(GetSwayamsevakCalendarForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakCalendarForAppResponse respObj = new GetSwayamsevakCalendarForAppResponse();
+            try
+            {
+                List<SwayamsevakCalendarBALwcf> scList = DALwcf.GetSwayamsevakCalendarForApp(reqObj.SwayamsevakCalendarID,
+                        reqObj.SwayamsevakID, reqObj.CalendarMonth, reqObj.CalendarYear);
+
+                respObj.ListSwayamsevakCalendar = scList;
+                respObj.Message = "Swayamsevak Calendar List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListSwayamsevakCalendar = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetEventApekshitListForAppResponse GetEventApekshitListForApp(GetEventApekshitListForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetEventApekshitListForAppResponse respObj = new GetEventApekshitListForAppResponse();
+            try
+            {
+                List<EventApekshitSwayamsevakBALwcf> eaList = DALwcf.GetEventApekshitListForApp(reqObj.EventID,
+                        reqObj.SwayamsevakID, reqObj.ApekshitOrSharing);
+
+                respObj.ListEventApekshitSwayamsevak = eaList;
+                respObj.Message = "Event Apekshit/Sharing List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListEventApekshitSwayamsevak = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveEventApekshitSwayamsevakForAppResponse SaveEventApekshitSwayamsevakForApp(SaveEventApekshitSwayamsevakForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveEventApekshitSwayamsevakForAppResponse respObj = new SaveEventApekshitSwayamsevakForAppResponse();
+            try
+            {
+                Int32 oEventID = DALwcf.SaveEventApekshitSwayamsevakForApp(reqObj.PraantID, reqObj.EventID,
+                        reqObj.SwayamsevakID, reqObj.SoochiID, reqObj.ApekshitOrSharing, reqObj.ModifiedBy);
+
+                respObj.OutputEventID = oEventID;
+                respObj.Message = "Event Apekshit/Sharing Swayamsevak Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputEventID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public DeleteEventApekshitSwayamsevakForAppResponse DeleteEventApekshitSwayamsevakForApp(DeleteEventApekshitSwayamsevakForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteEventApekshitSwayamsevakForAppResponse respObj = new DeleteEventApekshitSwayamsevakForAppResponse();
+            try
+            {
+                DALwcf.DeleteEventApekshitSwayamsevakForApp(reqObj.EventID, reqObj.SwayamsevakID, reqObj.ApekshitOrSharing, reqObj.ModifiedBy);
+
+                respObj.Message = "Event Apekshit/Sharing Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public ChangeEventOwnerForAppResponse ChangeEventOwnerForApp(ChangeEventOwnerForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            ChangeEventOwnerForAppResponse respObj = new ChangeEventOwnerForAppResponse();
+            try
+            {
+                DALwcf.ChangeEventOwnerForApp(reqObj.EventID, reqObj.NewOwnerSwayamsevakID, reqObj.ModifiedBy);
+
+                respObj.Message = "Event Owner Changed Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetEventVruttaListForAppResponse GetEventVruttaListForApp(GetEventVruttaListForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetEventVruttaListForAppResponse respObj = new GetEventVruttaListForAppResponse();
+            try
+            {
+                List<EventVruttaBALwcf> eaList = DALwcf.GetEventVruttaListForApp(reqObj.EventID,
+                        reqObj.EventVruttaID);
+
+                respObj.ListEventVrutta = eaList;
+                respObj.Message = "Event Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListEventVrutta = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveEventVruttaForAppResponse SaveEventVruttaForApp(SaveEventVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveEventVruttaForAppResponse respObj = new SaveEventVruttaForAppResponse();
+            try
+            {
+                DALwcf.SaveEventVruttaForApp(reqObj.ListEventVrutta, reqObj.ModifiedBy);
+
+                respObj.Message = "Event Vrutta Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public DeleteEventVruttaForAppResponse DeleteEventVruttaForApp(DeleteEventVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteEventVruttaForAppResponse respObj = new DeleteEventVruttaForAppResponse();
+            try
+            {
+                DALwcf.DeleteEventVruttaForApp(reqObj.EventVruttaID, reqObj.ModifiedBy);
+
+                respObj.Message = "Event Vrutta Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+        #endregion
+
+        #region Swayamsevak Transfer
+        public GetSwayamsevakTransferForAppGridResponse GetSwayamsevakTransferForAppGrid(GetSwayamsevakTransferForAppGridRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakTransferForAppGridResponse respObj = new GetSwayamsevakTransferForAppGridResponse();
+            try
+            {
+                List<SwayamsevakTransferBALwcf> swTransferList = DALwcf.GetSwayamsevakTransferForAppGrid(reqObj.AppUserID,
+                        reqObj.SourceBhaagID, reqObj.DestinationBhaagID, reqObj.SearchString, reqObj.FromDateStr,
+                        reqObj.ToDateStr);
+
+                respObj.SwayamsevakTransferList = swTransferList;
+                respObj.Message = "Swayamsevak Transfer List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakTransferList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetSwayamsevakTransferDetailsForAppResponse GetSwayamsevakTransferDetailsForApp(GetSwayamsevakTransferDetailsForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetSwayamsevakTransferDetailsForAppResponse respObj = new GetSwayamsevakTransferDetailsForAppResponse();
+            try
+            {
+                SwayamsevakTransferBALwcf swTransfer = DALwcf.GetSwayamsevakTransferDetailsForApp(reqObj.AppUserID,
+                        reqObj.SwayamsevakTransferID, reqObj.SwayamsevakID);
+
+                respObj.SwayamsevakTransferItem = swTransfer;
+                respObj.Message = "Swayamsevak Transfer Record Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakTransferItem = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public DeleteSwayamsevakTransferForAppResponse DeleteSwayamsevakTransferForApp(DeleteSwayamsevakTransferForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteSwayamsevakTransferForAppResponse respObj = new DeleteSwayamsevakTransferForAppResponse();
+            try
+            {
+                DALwcf.DeleteSwayamsevakTransferForApp(reqObj.SwayamsevakTransferID);
+
+                respObj.Message = "Swayamsevak Transfer Deleted Successfully";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakTransferForAppResponse SaveSwayamsevakTransferForApp(SaveSwayamsevakTransferForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakTransferForAppResponse respObj = new SaveSwayamsevakTransferForAppResponse();
+            try
+            {
+                Int32 oTransferID = DALwcf.SaveSwayamsevakTransferForApp(reqObj.SwayamsevakTransferID, reqObj.SwayamsevakID,
+                        reqObj.SourceBhaagID, reqObj.SourceLinkedGeoUnitID, reqObj.DestinationBhaagID, reqObj.DestinationLinkedGeoUnitID,
+                        reqObj.StatusID, reqObj.Remark, reqObj.ModifiedBy);
+
+                respObj.OutputSwayamsevakTransferID = oTransferID;
+                respObj.Message = "Swayamsevak Transfer Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputSwayamsevakTransferID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+        #endregion
+
+        #region Abhiyaan
+        public SaveAbhiyaanVruttaAppDataResponse SaveAbhiyaanVruttaAppData(SaveAbhiyaanVruttaAppDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveAbhiyaanVruttaAppDataResponse respObj = new SaveAbhiyaanVruttaAppDataResponse();
+            try
+            {
+                List<AbhiyaanVruttaBALwcf> outputList = DALwcf.SaveAbhiyaanVruttaAppData(reqObj.AbhiyaanVruttaList);
+                respObj.AbhiyaanVruttaList = outputList;
+                respObj.Message = "Abhiyaan Vrutta Data Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AbhiyaanVruttaList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetAbhiyaanVruttaForAppResponse GetAbhiyaanVruttaForApp(GetAbhiyaanVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetAbhiyaanVruttaForAppResponse respObj = new GetAbhiyaanVruttaForAppResponse();
+            try
+            {
+                List<AbhiyaanVruttaBALwcf> awList = DALwcf.GetAbhiyaanVruttaForApp(reqObj.AppUserID,
+                        reqObj.AbhiyaanID, reqObj.VruttaDateFrom, reqObj.VruttaDateTo, reqObj.LastAbhiyaanVruttaID);
+
+                respObj.AbhiyaanVruttaList = awList;
+                respObj.Message = "Abhiyaan Vrutta List Returned " + reqObj.LastAbhiyaanVruttaID;
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AbhiyaanVruttaList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetAbhiyaanVruttaByGeoUnitForAppResponse GetAbhiyaanVruttaByGeoUnitForApp(GetAbhiyaanVruttaByGeoUnitForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetAbhiyaanVruttaByGeoUnitForAppResponse respObj = new GetAbhiyaanVruttaByGeoUnitForAppResponse();
+            try
+            {
+                AbhiyaanVruttaByGeoUnit avByGeoUnit = DALwcf.GetAbhiyaanVruttaByGeoUnitForApp(reqObj.GeoUnitID,
+                        reqObj.AbhiyaanID, reqObj.VruttaDateFrom, reqObj.VruttaDateTo);
+
+                respObj.MenCount = avByGeoUnit.MenCount;
+                respObj.WomenCount = avByGeoUnit.WomenCount;
+                respObj.AbhiyaanVruttaList = avByGeoUnit.AbhiyaanVruttaList;
+                respObj.AbhiyaanVruttaSummary = avByGeoUnit.AbhiyaanVruttaSummary;
+                respObj.AttendanceMen = avByGeoUnit.AttendanceMen;
+                respObj.AttendanceWomen = avByGeoUnit.AttendanceWomen;
+                respObj.Message = "Abhiyaan Vrutta Summary and List Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AbhiyaanVruttaList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetAbhiyaanVruttaSummaryByGeoUnitForAppResponse GetAbhiyaanVruttaSummaryByGeoUnitForApp(GetAbhiyaanVruttaSummaryByGeoUnitForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetAbhiyaanVruttaSummaryByGeoUnitForAppResponse respObj = new GetAbhiyaanVruttaSummaryByGeoUnitForAppResponse();
+            try
+            {
+                AbhiyaanVruttaSmmaryDetailByGeoUnit summaryAndDetail = DALwcf.GetAbhiyaanVruttaSummaryByGeoUnitForApp(
+                        reqObj.GeoUnitID, reqObj.AbhiyaanID);
+                //List<AbhiyaanVruttaSummaryByGeoUnit> avsByGeoUnitList = DALwcf.GetAbhiyaanVruttaSummaryByGeoUnitForApp(
+                //	reqObj.GeoUnitID, reqObj.AbhiyaanID);
+
+                respObj.VruttaList = summaryAndDetail.VruttaSummaryList;
+                respObj.DetailVruttaList = summaryAndDetail.VruttaDetailList;
+                respObj.Message = "Abhiyaan Vrutta Summary And Detail Report Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.VruttaList = null;
+                respObj.DetailVruttaList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+
+        }
+
+        public GetVisheshVyaktisAppDataResponse GetVisheshVyaktisAppData(GetVisheshVyaktisAppDataRequest reqObj)
+        {
+            GetVisheshVyaktisAppDataResponse respObj = new GetVisheshVyaktisAppDataResponse();
+            try
+            {
+                SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+                List<VisheshVyaktiMasterBALwcf> lstVishesh = DALwcf.GetVisheshVyaktisAppData(reqObj.AppUserID,
+                        reqObj.BhaagID, reqObj.ShaharID, reqObj.NagarID, reqObj.MandalID, reqObj.GraamID, reqObj.VastiID,
+                        reqObj.CategoryID, reqObj.SearchCriteria);
+
+                respObj.VisheshVyaktiList = lstVishesh;
+                respObj.Message = "Vishesh Vyakti List Returned Successfully";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.VisheshVyaktiList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public GetVisheshVyaktiDetailsForAppResponse GetVisheshVyaktiDetailsForApp(GetVisheshVyaktiDetailsForAppRequest reqObj)
+        {
+            GetVisheshVyaktiDetailsForAppResponse respObj = new GetVisheshVyaktiDetailsForAppResponse();
+            try
+            {
+                SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+                VisheshVyaktiMasterBALwcf visheshVyakti = DALwcf.GetVisheshVyaktiDetailsForApp(reqObj.VisheshVyaktiID);
+
+                respObj.VisheshVyaktiObject = visheshVyakti;
+                respObj.Message = "Vishesh Vyakti Returned Successfully";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.VisheshVyaktiObject = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public SaveVisheshVyaktiAppDataResponse SaveVisheshVyaktiAppData(SaveVisheshVyaktiAppDataRequest reqObj)
+        {
+            SaveVisheshVyaktiAppDataResponse respObj = new SaveVisheshVyaktiAppDataResponse();
+            try
+            {
+                SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+                Int32 oVisheshVyaktiID = DALwcf.SaveVisheshVyaktiAppData(reqObj.VisheshVyaktiList, reqObj.AppUserID);
+
+                respObj.OutputVisheshVyaktiID = oVisheshVyaktiID;
+                respObj.Message = "Vishesh Vyakti Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputVisheshVyaktiID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public GetAbhiyaanParticipantsForAppResponse GetAbhiyaanParticipantsForApp(GetAbhiyaanParticipantsForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetAbhiyaanParticipantsForAppResponse respObj = new GetAbhiyaanParticipantsForAppResponse();
+            try
+            {
+                List<AbhiyaanParticipantBALwcf> apList = DALwcf.GetAbhiyaanParticipantsForApp(reqObj.GeoUnitID,
+                        reqObj.SearchCriteria, reqObj.AbhiyaanParticipantID);
+
+                respObj.AbhiyaanParticipantList = apList;
+                respObj.Message = "Abhiyaan Participant List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AbhiyaanParticipantList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveAbhiyaanParticipantAppDataResponse SaveAbhiyaanParticipantAppData(SaveAbhiyaanParticipantAppDataRequest reqObj)
+        {
+            SaveAbhiyaanParticipantAppDataResponse respObj = new SaveAbhiyaanParticipantAppDataResponse();
+            try
+            {
+                SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+                Int32 oParticipantID = DALwcf.SaveAbhiyaanParticipantAppData(reqObj.AbhiyaanParticipantID,
+                        reqObj.PraantID, reqObj.GeoUnitID, reqObj.AbhiyaanID, reqObj.ParticipantName,
+                        reqObj.MobileNumber, reqObj.GenderID, reqObj.AppUserID);
+
+                respObj.OutputAbhiyaanParticipantID = oParticipantID;
+                respObj.Message = "Abhiyaan Participant Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.OutputAbhiyaanParticipantID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public GetAbhiyaanAttendanceGridForAppResponse GetAbhiyaanAttendanceGridForApp(GetAbhiyaanAttendanceGridForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetAbhiyaanAttendanceGridForAppResponse respObj = new GetAbhiyaanAttendanceGridForAppResponse();
+            try
+            {
+                List<AbhiyaanAttendanceGridBALwcf> aagList = DALwcf.GetAbhiyaanAttendanceGridForApp(reqObj.GeoUnitID);
+
+                respObj.AbhiyaanAttendanceGridList = aagList;
+                respObj.Message = "Abhiyaan Attendance Grid List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AbhiyaanAttendanceGridList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetAbhiyaanAttendanceForAppResponse GetAbhiyaanAttendanceForApp(GetAbhiyaanAttendanceForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetAbhiyaanAttendanceForAppResponse respObj = new GetAbhiyaanAttendanceForAppResponse();
+            try
+            {
+                List<AbhiyaanAttendanceBALwcf> aaList = DALwcf.GetAbhiyaanAttendanceForApp(reqObj.GeoUnitID,
+                        reqObj.WorkDateStr);
+
+                respObj.AbhiyaanAttendanceList = aaList;
+                respObj.Message = "Abhiyaan Attendance List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AbhiyaanAttendanceList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public SaveAbhiyaanAttendanceAppDataResponse SaveAbhiyaanAttendanceAppData(SaveAbhiyaanAttendanceAppDataRequest reqObj)
+        {
+            List<AbhiyaanAttendanceBALwcf> oList = new List<AbhiyaanAttendanceBALwcf>();
+            SaveAbhiyaanAttendanceAppDataResponse respObj = new SaveAbhiyaanAttendanceAppDataResponse();
+            try
+            {
+                SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+                //List<AbhiyaanAttendanceBALwcf> oList = DALwcf.SaveAbhiyaanAttendanceAppData(reqObj.AbhiyaanAttendnaceList,
+                //	reqObj.AppUserID);
+                oList = DALwcf.SaveAbhiyaanAttendanceAppData(reqObj.AbhiyaanAttendanceList,
+                        reqObj.AppUserID);
+
+                respObj.AbhiyaanAttendanceList = oList;
+                respObj.Message = "Abhiyaan Attendance Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AbhiyaanAttendanceList = null;
+                respObj.Message = "Operation failed - " + reqObj.AbhiyaanAttendanceList + " # " + reqObj.AppUserID + " # " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public GetAbhiyaanVruttaGraphByGeoUnitForAppResponse GetAbhiyaanVruttaGraphByGeoUnitForApp(GetAbhiyaanVruttaGraphByGeoUnitForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetAbhiyaanVruttaGraphByGeoUnitForAppResponse respObj = new GetAbhiyaanVruttaGraphByGeoUnitForAppResponse();
+            try
+            {
+                List<AbhiyaanVruttaGraphByGeoUnit> avgByGeoUnitList = DALwcf.GetAbhiyaanVruttaGraphByGeoUnitForApp(
+                        reqObj.GeoUnitID, reqObj.AbhiyaanID);
+
+                respObj.VruttaGraphList = avgByGeoUnitList;
+                respObj.Message = "Abhiyaan Vrutta Graph Data Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.VruttaGraphList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+
+        }
+        #endregion
+
+        public IsVersionCompatibleForAppResponse IsVersionCompatibleForApp(IsVersionCompatibleForAppRequest reqObj)
+        {
+
+            IsVersionCompatibleForAppResponse respObj = new IsVersionCompatibleForAppResponse();
+            try
+            {
+                SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+                //Boolean retVal = DALwcf.IsVersionCompatibleForApp(reqObj.ClientAppVersionNumber);
+                VersionCompatibilityReturnValue retVal = DALwcf.IsVersionCompatibleForApp(reqObj.AppUserID, reqObj.ClientAppVersionNumber);
+
+                respObj.IsVersionCompatible = retVal.IsVersionCompatible;
+                respObj.IsDataSyncRequired = retVal.IsDataSyncRequired;
+                respObj.Message = "App Version Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.IsVersionCompatible = false;
+                respObj.IsDataSyncRequired = false;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public ChangePasswordForAppResponse ChangePasswordForApp(ChangePasswordForAppRequest reqObj)
+        {
+            ChangePasswordForAppResponse respObj = new ChangePasswordForAppResponse();
+            try
+            {
+                SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+                DALwcf.ChangePasswordForApp(reqObj.AppUserID, reqObj.PraantID, reqObj.OldPassword
+                        , reqObj.NewPassword);
+
+                respObj.Message = "Password Changed Successfully";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+
+        }
+
+        public ResetDataForAppResponse ResetDataForApp(ResetDataForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            ResetDataForAppResponse respObj = new ResetDataForAppResponse();
+            try
+            {
+                ResetDataForApp resetData = DALwcf.ResetDataForApp(reqObj.AppUserID);
+
+                respObj.ResetData = resetData;
+                respObj.Message = "Data Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ResetData = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public RefreshShaakhaaVruttaForAppResponse RefreshShaakhaaVruttaForApp(RefreshShaakhaaVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            RefreshShaakhaaVruttaForAppResponse respObj = new RefreshShaakhaaVruttaForAppResponse();
+            try
+            {
+                ShaakhaaVruttaDataForApp shaakhaaData = DALwcf.RefreshShaakhaaVruttaForApp(reqObj.AppUserID,
+                        reqObj.TargetGeoUnitID);
+
+                respObj.ShaakhaaVruttaData = shaakhaaData;
+                respObj.Message = "Shaakhaa Vrutta Data Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ShaakhaaVruttaData = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+        public RefreshHomeScreenForAppResponse RefreshHomeScreenForApp(RefreshHomeScreenForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            RefreshHomeScreenForAppResponse respObj = new RefreshHomeScreenForAppResponse();
+            try
+            {
+                HomeScreenDataForApp refreshData = DALwcf.RefreshHomeScreenForApp(reqObj.AppUserID,
+                        reqObj.TargetGeoUnitID);
+
+                respObj.HomeScreenData = refreshData;
+                respObj.Message = "Home Screen Data Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.HomeScreenData = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public ResetAppPasswordResponse ResetAppPassword(ResetAppPasswordRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            ResetAppPasswordResponse respObj = new ResetAppPasswordResponse();
+            try
+            {
+                DALwcf.ResetAppPassword(reqObj.SwayamsevakID);
+
+                respObj.Message = "Password Reset Successfully";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
         #region Annual Baithak Vrutta
         public GetAnnualBaithakShaakhaaVruttaForAppResponse GetAnnualBaithakShaakhaaVruttaForApp(GetAnnualBaithakShaakhaaVruttaForAppRequest reqObj)
         {
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			GetAnnualBaithakShaakhaaVruttaForAppResponse respObj = new GetAnnualBaithakShaakhaaVruttaForAppResponse();
-			try
-			{
-				List<AnnualBaithakShaakhaaVruttaBALwcf> lstShaakhaaVrutta = DALwcf.GetAnnualBaithakShaakhaaVruttaForApp(
-					reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
-					reqObj.GeoUnitID);
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetAnnualBaithakShaakhaaVruttaForAppResponse respObj = new GetAnnualBaithakShaakhaaVruttaForAppResponse();
+            try
+            {
+                List<AnnualBaithakShaakhaaVruttaBALwcf> lstShaakhaaVrutta = DALwcf.GetAnnualBaithakShaakhaaVruttaForApp(
+                        reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
+                        reqObj.GeoUnitID);
 
-				respObj.ListShaakhaaVrutta = lstShaakhaaVrutta;
-				respObj.Message = "Annual Baithak Vrutta Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListShaakhaaVrutta = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
+                respObj.ListShaakhaaVrutta = lstShaakhaaVrutta;
+                respObj.Message = "Annual Baithak Vrutta Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListShaakhaaVrutta = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
 
-		public SaveAnnualBaithakShaakhaaVruttaForAppResponse SaveAnnualBaithakShaakhaaVruttaForApp(SaveAnnualBaithakShaakhaaVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveAnnualBaithakShaakhaaVruttaForAppResponse respObj = new SaveAnnualBaithakShaakhaaVruttaForAppResponse();
-			try
-			{
-				Int32 oAbShaakhaaVruttaID = DALwcf.SaveAnnualBaithakShaakhaaVruttaForApp(reqObj.AppUserID,
-					reqObj.AnnualBaithakShaakhaaVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
-					reqObj.ConductingDayCount, reqObj.BaalAverage, reqObj.TarunVidyaarthiAverage, reqObj.TarunVyavasaayeeAverage,
-					reqObj.ProudhaVyavasaayeeAverage, reqObj.VaarshikotsavMonth, reqObj.IsSewaVastiDefined, reqObj.SewaVastiSamparkCount,
-					reqObj.IsSewaKaaryakartaaDefined, reqObj.SewaUpakramCount, reqObj.AnyaUpakramCount, reqObj.PraathamikCount,
-					reqObj.PraathamikSakriyaCount, reqObj.PrathamGeneralCount, reqObj.PrathamGeneralSakriyaCount, reqObj.PrathamSpecialCount,
-					reqObj.PrathamSpecialSakriyaCount, reqObj.DwitiyaGeneralCount, reqObj.DwitiyaGeneralSakriyaCount,
-					reqObj.DwitiyaSpecialCount, reqObj.DwitiyaSpecialSakriyaCount, reqObj.TrutiyaGeneralCount, reqObj.TrutiyaGeneralSakriyaCount,
-					reqObj.TrutiyaSpecialCount, reqObj.TrutiyaSpecialSakriyaCount, reqObj.IsShaakhaaToli,
-					reqObj.IsShaakhaaPaalak, reqObj.ModifiedBy);
-
-				respObj.AnnualBaithakShaakhaaVruttaID = oAbShaakhaaVruttaID;
-				respObj.Message = "Annual Baithak Shaakhaa Vrutta Record Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AnnualBaithakShaakhaaVruttaID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetAnnualBaithakShaakhaaViheenVruttaForAppResponse GetAnnualBaithakShaakhaaViheenVruttaForApp(GetAnnualBaithakShaakhaaViheenVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			GetAnnualBaithakShaakhaaViheenVruttaForAppResponse respObj = new GetAnnualBaithakShaakhaaViheenVruttaForAppResponse();
-			try
-			{
-				List<AnnualBaithakShaakhaaViheenVruttaBALwcf> lstShaakhaaViheenVrutta = DALwcf.GetAnnualBaithakShaakhaaViheenVruttaForApp(
-					reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
-					reqObj.GeoUnitID);
-
-				respObj.ListShaakhaaViheenVrutta = lstShaakhaaViheenVrutta;
-				respObj.Message = "Annual Baithak Vrutta Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListShaakhaaViheenVrutta = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-
-		public SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse SaveAnnualBaithakShaakhaaViheenVruttaForApp(SaveAnnualBaithakShaakhaaViheenVruttaForAppRequest reqObj)
+        public SaveAnnualBaithakShaakhaaVruttaForAppResponse SaveAnnualBaithakShaakhaaVruttaForApp(SaveAnnualBaithakShaakhaaVruttaForAppRequest reqObj)
         {
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-			SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse respObj = new SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse();
-			try
-			{
-				Int32 oAbShaakhaaViheenVruttaID = DALwcf.SaveAnnualBaithakShaakhaaViheenVruttaForApp(reqObj.AppUserID,
-					reqObj.AnnualBaithakShaakhaaViheenVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
-					reqObj.IsShaakhaaInPast, reqObj.IsSaaptaahikInPast, reqObj.IsMandaliInPast, reqObj.PraathamikCount, 
-					reqObj.PraathamikSakriyaCount, reqObj.PrathamGeneralCount, reqObj.PrathamGeneralSakriyaCount, 
-					reqObj.PrathamSpecialCount, reqObj.PrathamSpecialSakriyaCount, reqObj.DwitiyaGeneralCount, 
-					reqObj.DwitiyaGeneralSakriyaCount, reqObj.DwitiyaSpecialCount, reqObj.DwitiyaSpecialSakriyaCount, 
-					reqObj.TrutiyaGeneralCount, reqObj.TrutiyaGeneralSakriyaCount,reqObj.TrutiyaSpecialCount, 
-					reqObj.TrutiyaSpecialSakriyaCount, reqObj.ModifiedBy);
+            SaveAnnualBaithakShaakhaaVruttaForAppResponse respObj = new SaveAnnualBaithakShaakhaaVruttaForAppResponse();
+            try
+            {
+                Int32 oAbShaakhaaVruttaID = DALwcf.SaveAnnualBaithakShaakhaaVruttaForApp(reqObj.AppUserID,
+                        reqObj.AnnualBaithakShaakhaaVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+                        reqObj.ConductingDayCount, reqObj.BaalAverage, reqObj.TarunVidyaarthiAverage, reqObj.TarunVyavasaayeeAverage,
+                        reqObj.ProudhaVyavasaayeeAverage, reqObj.VaarshikotsavMonth, reqObj.IsSewaVastiDefined, reqObj.SewaVastiSamparkCount,
+                        reqObj.IsSewaKaaryakartaaDefined, reqObj.SewaUpakramCount, reqObj.AnyaUpakramCount, reqObj.PraathamikCount,
+                        reqObj.PraathamikSakriyaCount, reqObj.PrathamGeneralCount, reqObj.PrathamGeneralSakriyaCount, reqObj.PrathamSpecialCount,
+                        reqObj.PrathamSpecialSakriyaCount, reqObj.DwitiyaGeneralCount, reqObj.DwitiyaGeneralSakriyaCount,
+                        reqObj.DwitiyaSpecialCount, reqObj.DwitiyaSpecialSakriyaCount, reqObj.TrutiyaGeneralCount, reqObj.TrutiyaGeneralSakriyaCount,
+                        reqObj.TrutiyaSpecialCount, reqObj.TrutiyaSpecialSakriyaCount, reqObj.IsShaakhaaToli,
+                        reqObj.IsShaakhaaPaalak, reqObj.ModifiedBy);
 
-				respObj.AnnualBaithakShaakhaaViheenVruttaID = oAbShaakhaaViheenVruttaID;
-				respObj.Message = "Annual Baithak Shaakhaa Viheen Vrutta Record Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AnnualBaithakShaakhaaViheenVruttaID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
+                respObj.AnnualBaithakShaakhaaVruttaID = oAbShaakhaaVruttaID;
+                respObj.Message = "Annual Baithak Shaakhaa Vrutta Record Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AnnualBaithakShaakhaaVruttaID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
 
-			return respObj;
-		}
+            return respObj;
+        }
 
-		public GetAnnualBaithakMukhyaMaargVruttaForAppResponse GetAnnualBaithakMukhyaMaargVruttaForApp(GetAnnualBaithakMukhyaMaargVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			GetAnnualBaithakMukhyaMaargVruttaForAppResponse respObj = new GetAnnualBaithakMukhyaMaargVruttaForAppResponse();
-			try
-			{
-				List<AnnualBaithakMukhyaMaargVruttaBALwcf> lstMukhyaMaargVrutta = DALwcf.GetAnnualBaithakMukhyaMaargVruttaForApp(
-					reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
-					reqObj.GeoUnitID);
-
-				respObj.ListMukhyaMaargVrutta = lstMukhyaMaargVrutta;
-				respObj.Message = "Annual Baithak Mukhya Maarg Vrutta Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListMukhyaMaargVrutta = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-
-		public SaveAnnualBaithakMukhyaMaargVruttaForAppResponse SaveAnnualBaithakMukhyaMaargVruttaForApp(SaveAnnualBaithakMukhyaMaargVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveAnnualBaithakMukhyaMaargVruttaForAppResponse respObj = new SaveAnnualBaithakMukhyaMaargVruttaForAppResponse();
-			try
-			{
-				Int32 oAbMukhyaMaargVruttaID = DALwcf.SaveAnnualBaithakMukhyaMaargVruttaForApp(reqObj.AppUserID,
-					reqObj.AnnualBaithakMukhyaMaargVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
-					reqObj.ShaakhaaCount, reqObj.SaaptaahikCount, reqObj.MaasikCount, reqObj.GraamPramukhName,
-					reqObj.ModifiedBy);
-
-				respObj.AnnualBaithakMukhyaMaargVruttaID = oAbMukhyaMaargVruttaID;
-				respObj.Message = "Annual Baithak Mukhya Maarg Vrutta Record Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AnnualBaithakMukhyaMaargVruttaID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetAnnualBaithakGraamVikasVruttaForAppResponse GetAnnualBaithakGraamVikasVruttaForApp(GetAnnualBaithakGraamVikasVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			GetAnnualBaithakGraamVikasVruttaForAppResponse respObj = new GetAnnualBaithakGraamVikasVruttaForAppResponse();
-			try
-			{
-				List<AnnualBaithakGraamVikasVruttaBALwcf> lstGraamVikasVrutta = DALwcf.GetAnnualBaithakGraamVikasVruttaForApp(
-					reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
-					reqObj.GeoUnitID);
-
-				respObj.ListGraamVikasVrutta = lstGraamVikasVrutta;
-				respObj.Message = "Annual Baithak Graam Vikas Vrutta Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.ListGraamVikasVrutta = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-
-		public SaveAnnualBaithakGraamVikasVruttaForAppResponse SaveAnnualBaithakGraamVikasVruttaForApp(SaveAnnualBaithakGraamVikasVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveAnnualBaithakGraamVikasVruttaForAppResponse respObj = new SaveAnnualBaithakGraamVikasVruttaForAppResponse();
-			try
-			{
-				Int32 oAbGraamVikasVruttaID = DALwcf.SaveAnnualBaithakGraamVikasVruttaForApp(reqObj.AppUserID,
-					reqObj.AnnualBaithakGraamVikasVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
-					reqObj.IsUdayGraam, reqObj.IsPrabhaatGraam, reqObj.ModifiedBy);
-
-				respObj.AnnualBaithakGraamVikasVruttaID = oAbGraamVikasVruttaID;
-				respObj.Message = "Annual Baithak Graam Vikas Vrutta Record Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AnnualBaithakGraamVikasVruttaID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetAnnualBaithakNagarVruttaForAppResponse GetAnnualBaithakNagarVruttaForApp(GetAnnualBaithakNagarVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			GetAnnualBaithakNagarVruttaForAppResponse respObj = new GetAnnualBaithakNagarVruttaForAppResponse();
-			try
-			{
-				AnnualBaithakNagarVruttaBALwcf nagarVrutta = DALwcf.GetAnnualBaithakNagarVruttaForApp(
-					reqObj.AppUserID, reqObj.NagarID, reqObj.AnnualBaithakTypeID);
-
-				respObj.NagarVrutta = nagarVrutta;
-				respObj.Message = "Annual Baithak Nagar Vrutta Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.NagarVrutta = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-
-		public SaveAnnualBaithakNagarVruttaForAppResponse SaveAnnualBaithakNagarVruttaForApp(SaveAnnualBaithakNagarVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
-			SaveAnnualBaithakNagarVruttaForAppResponse respObj = new SaveAnnualBaithakNagarVruttaForAppResponse();
-			try
-			{
-				Int32 oAbNagarVruttaID = DALwcf.SaveAnnualBaithakNagarVruttaForApp(reqObj.AppUserID,
-					reqObj.AnnualBaithakNagarVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
-					reqObj.SewaVastiCount, reqObj.ShaakhaaYuktaSewaVastiCount, reqObj.SewaKaaryaYuktaSewaVastiCount, 
-					reqObj.ModifiedBy);
-
-				respObj.AnnualBaithakNagarVruttaID = oAbNagarVruttaID;
-				respObj.Message = "Annual Baithak Nagar Vrutta Record Saved Successfully ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.AnnualBaithakNagarVruttaID = -1;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-
-			return respObj;
-		}
-
-		public GetAnnualBaithakEkatritVruttaForAppResponse GetAnnualBaithakEkatritVruttaForApp(GetAnnualBaithakEkatritVruttaForAppRequest reqObj)
-		{
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			GetAnnualBaithakEkatritVruttaForAppResponse respObj = new GetAnnualBaithakEkatritVruttaForAppResponse();
-			try
-			{
-				AnnualBaithakEkatritVruttaBALwcf ekatritVrutta = DALwcf.GetAnnualBaithakEkatritVruttaForApp(
-					reqObj.AppUserID, reqObj.AnnualBaithakTypeID);
-
-				respObj.EkatritVrutta = ekatritVrutta;
-				respObj.Message = "Annual Baithak Ekatrit Vrutta Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.EkatritVrutta = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-		#endregion
-
-		public GetHelpVideosForAppResponse GetHelpVideosForApp(GetHelpVideosForAppRequest reqObj)
+        public GetAnnualBaithakShaakhaaViheenVruttaForAppResponse GetAnnualBaithakShaakhaaViheenVruttaForApp(GetAnnualBaithakShaakhaaViheenVruttaForAppRequest reqObj)
         {
-			SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-			GetHelpVideosForAppResponse respObj = new GetHelpVideosForAppResponse();
-			try
-			{
-				List<HelpVideoBALwcf> lstHelpVide = DALwcf.GetHelpVideosForApp(reqObj.AppUserID);
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetAnnualBaithakShaakhaaViheenVruttaForAppResponse respObj = new GetAnnualBaithakShaakhaaViheenVruttaForAppResponse();
+            try
+            {
+                List<AnnualBaithakShaakhaaViheenVruttaBALwcf> lstShaakhaaViheenVrutta = DALwcf.GetAnnualBaithakShaakhaaViheenVruttaForApp(
+                        reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
+                        reqObj.GeoUnitID);
 
-				respObj.HelpVideoList = lstHelpVide;
-				respObj.Message = "Help Videos List Returned ";
-				respObj.Status = "Success";
-			}
-			catch (Exception e)
-			{
-				respObj.HelpVideoList = null;
-				respObj.Message = "Operation failed - " + e.Message;
-				respObj.Status = "Success";
-			}
-			return respObj;
-		}
-	}
+                respObj.ListShaakhaaViheenVrutta = lstShaakhaaViheenVrutta;
+                respObj.Message = "Annual Baithak Vrutta Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListShaakhaaViheenVrutta = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse SaveAnnualBaithakShaakhaaViheenVruttaForApp(SaveAnnualBaithakShaakhaaViheenVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse respObj = new SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse();
+            try
+            {
+                Int32 oAbShaakhaaViheenVruttaID = DALwcf.SaveAnnualBaithakShaakhaaViheenVruttaForApp(reqObj.AppUserID,
+                        reqObj.AnnualBaithakShaakhaaViheenVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+                        reqObj.IsShaakhaaInPast, reqObj.IsSaaptaahikInPast, reqObj.IsMandaliInPast, reqObj.PraathamikCount,
+                        reqObj.PraathamikSakriyaCount, reqObj.PrathamGeneralCount, reqObj.PrathamGeneralSakriyaCount,
+                        reqObj.PrathamSpecialCount, reqObj.PrathamSpecialSakriyaCount, reqObj.DwitiyaGeneralCount,
+                        reqObj.DwitiyaGeneralSakriyaCount, reqObj.DwitiyaSpecialCount, reqObj.DwitiyaSpecialSakriyaCount,
+                        reqObj.TrutiyaGeneralCount, reqObj.TrutiyaGeneralSakriyaCount, reqObj.TrutiyaSpecialCount,
+                        reqObj.TrutiyaSpecialSakriyaCount, reqObj.ModifiedBy);
+
+                respObj.AnnualBaithakShaakhaaViheenVruttaID = oAbShaakhaaViheenVruttaID;
+                respObj.Message = "Annual Baithak Shaakhaa Viheen Vrutta Record Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AnnualBaithakShaakhaaViheenVruttaID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetAnnualBaithakMukhyaMaargVruttaForAppResponse GetAnnualBaithakMukhyaMaargVruttaForApp(GetAnnualBaithakMukhyaMaargVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetAnnualBaithakMukhyaMaargVruttaForAppResponse respObj = new GetAnnualBaithakMukhyaMaargVruttaForAppResponse();
+            try
+            {
+                List<AnnualBaithakMukhyaMaargVruttaBALwcf> lstMukhyaMaargVrutta = DALwcf.GetAnnualBaithakMukhyaMaargVruttaForApp(
+                        reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
+                        reqObj.GeoUnitID);
+
+                respObj.ListMukhyaMaargVrutta = lstMukhyaMaargVrutta;
+                respObj.Message = "Annual Baithak Mukhya Maarg Vrutta Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListMukhyaMaargVrutta = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public SaveAnnualBaithakMukhyaMaargVruttaForAppResponse SaveAnnualBaithakMukhyaMaargVruttaForApp(SaveAnnualBaithakMukhyaMaargVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveAnnualBaithakMukhyaMaargVruttaForAppResponse respObj = new SaveAnnualBaithakMukhyaMaargVruttaForAppResponse();
+            try
+            {
+                Int32 oAbMukhyaMaargVruttaID = DALwcf.SaveAnnualBaithakMukhyaMaargVruttaForApp(reqObj.AppUserID,
+                        reqObj.AnnualBaithakMukhyaMaargVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+                        reqObj.ShaakhaaCount, reqObj.SaaptaahikCount, reqObj.MaasikCount, reqObj.GraamPramukhName,
+                        reqObj.ModifiedBy);
+
+                respObj.AnnualBaithakMukhyaMaargVruttaID = oAbMukhyaMaargVruttaID;
+                respObj.Message = "Annual Baithak Mukhya Maarg Vrutta Record Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AnnualBaithakMukhyaMaargVruttaID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetAnnualBaithakGraamVikasVruttaForAppResponse GetAnnualBaithakGraamVikasVruttaForApp(GetAnnualBaithakGraamVikasVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetAnnualBaithakGraamVikasVruttaForAppResponse respObj = new GetAnnualBaithakGraamVikasVruttaForAppResponse();
+            try
+            {
+                List<AnnualBaithakGraamVikasVruttaBALwcf> lstGraamVikasVrutta = DALwcf.GetAnnualBaithakGraamVikasVruttaForApp(
+                        reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
+                        reqObj.GeoUnitID);
+
+                respObj.ListGraamVikasVrutta = lstGraamVikasVrutta;
+                respObj.Message = "Annual Baithak Graam Vikas Vrutta Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListGraamVikasVrutta = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public SaveAnnualBaithakGraamVikasVruttaForAppResponse SaveAnnualBaithakGraamVikasVruttaForApp(SaveAnnualBaithakGraamVikasVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveAnnualBaithakGraamVikasVruttaForAppResponse respObj = new SaveAnnualBaithakGraamVikasVruttaForAppResponse();
+            try
+            {
+                Int32 oAbGraamVikasVruttaID = DALwcf.SaveAnnualBaithakGraamVikasVruttaForApp(reqObj.AppUserID,
+                        reqObj.AnnualBaithakGraamVikasVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+                        reqObj.IsUdayGraam, reqObj.IsPrabhaatGraam, reqObj.ModifiedBy);
+
+                respObj.AnnualBaithakGraamVikasVruttaID = oAbGraamVikasVruttaID;
+                respObj.Message = "Annual Baithak Graam Vikas Vrutta Record Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AnnualBaithakGraamVikasVruttaID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetAnnualBaithakNagarVruttaForAppResponse GetAnnualBaithakNagarVruttaForApp(GetAnnualBaithakNagarVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetAnnualBaithakNagarVruttaForAppResponse respObj = new GetAnnualBaithakNagarVruttaForAppResponse();
+            try
+            {
+                AnnualBaithakNagarVruttaBALwcf nagarVrutta = DALwcf.GetAnnualBaithakNagarVruttaForApp(
+                        reqObj.AppUserID, reqObj.NagarID, reqObj.AnnualBaithakTypeID);
+
+                respObj.NagarVrutta = nagarVrutta;
+                respObj.Message = "Annual Baithak Nagar Vrutta Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.NagarVrutta = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public SaveAnnualBaithakNagarVruttaForAppResponse SaveAnnualBaithakNagarVruttaForApp(SaveAnnualBaithakNagarVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveAnnualBaithakNagarVruttaForAppResponse respObj = new SaveAnnualBaithakNagarVruttaForAppResponse();
+            try
+            {
+                Int32 oAbNagarVruttaID = DALwcf.SaveAnnualBaithakNagarVruttaForApp(reqObj.AppUserID,
+                        reqObj.AnnualBaithakNagarVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+                        reqObj.SewaVastiCount, reqObj.ShaakhaaYuktaSewaVastiCount, reqObj.SewaKaaryaYuktaSewaVastiCount,
+                        reqObj.ModifiedBy);
+
+                respObj.AnnualBaithakNagarVruttaID = oAbNagarVruttaID;
+                respObj.Message = "Annual Baithak Nagar Vrutta Record Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.AnnualBaithakNagarVruttaID = -1;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetAnnualBaithakEkatritVruttaForAppResponse GetAnnualBaithakEkatritVruttaForApp(GetAnnualBaithakEkatritVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetAnnualBaithakEkatritVruttaForAppResponse respObj = new GetAnnualBaithakEkatritVruttaForAppResponse();
+            try
+            {
+                AnnualBaithakEkatritVruttaBALwcf ekatritVrutta = DALwcf.GetAnnualBaithakEkatritVruttaForApp(
+                        reqObj.AppUserID, reqObj.AnnualBaithakTypeID);
+
+                respObj.EkatritVrutta = ekatritVrutta;
+                respObj.Message = "Annual Baithak Ekatrit Vrutta Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.EkatritVrutta = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+        #endregion
+
+        public GetHelpVideosForAppResponse GetHelpVideosForApp(GetHelpVideosForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetHelpVideosForAppResponse respObj = new GetHelpVideosForAppResponse();
+            try
+            {
+                List<HelpVideoBALwcf> lstHelpVide = DALwcf.GetHelpVideosForApp(reqObj.AppUserID);
+
+                respObj.HelpVideoList = lstHelpVide;
+                respObj.Message = "Help Videos List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.HelpVideoList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public getabhiyaan getabhiyaan()
+        {
+            getabhiyaan respObj = new getabhiyaan();
+            try
+            {
+                List<AbhiyaanMaster> abhiyaanList = DALwcf.getabhiyaan();
+                respObj.AbhiyaanList = abhiyaanList;
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+            return respObj;
+        }
+        public SaveSwayamsevakAppPagesResponse SaveAbhiyanSwayamsevak(SaveAbhiyanSwayamsevak reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.SaveAbhiyanSwayamsevak(reqObj);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+        public getAbhiyanSwayamsevak getAbhiyanSwayamsevak(GetAbhiyanSwayamsevakRequest objRequest)
+        {
+            getAbhiyanSwayamsevak respObj = new getAbhiyanSwayamsevak();
+            try
+            {
+                List<AbhiyanSwayamsevak> abhiyaanswayamSewakList = DALwcf.getAbhiyanSwayamsevak(objRequest);
+                respObj.AbhiyanSwayamsevakList = abhiyaanswayamSewakList;
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+            return respObj;
+        }
+
+
+        public SaveSwayamsevakAppPagesResponse SaveUpdateAbhiyanGruhasampark(SaveUpdateAbhiyanGruhasamparkRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.SaveUpdateAbhiyanGruhasampark(reqObj);
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public AbhiyanGruhasamparkResponse GetAbhiyanGruhasamparkResponse(AbhiyanGruhasamparkRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            AbhiyanGruhasamparkResponse respObj = new AbhiyanGruhasamparkResponse();
+            try
+            {
+                respObj.AbhiyanGruhasamparkData = DALwcf.GetAbhiyanGruhasamparkResponse(reqObj);
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public GruhasamparkVisheshVyaktiResponse GruhasamparkVisheshVyakti(GruhasamparkVisheshVyaktiRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GruhasamparkVisheshVyaktiResponse respObj = new GruhasamparkVisheshVyaktiResponse();
+            try
+            {
+                respObj.GruhasamparkVisheshVyaktiData = DALwcf.GruhasamparkVisheshVyakti(reqObj);
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+    }
 }

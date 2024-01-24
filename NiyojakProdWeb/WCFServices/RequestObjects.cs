@@ -286,9 +286,9 @@ namespace NiyojakProdWeb
     {
         public Int32 AppUserID { get; set; }
         public Int32? GeoUnitID { get; set; }
-        public Int32? PraantID { get; set; } 
-        public String GeoUnitName { get; set; } 
-        public Int32? LevelID { get; set; } 
+        public Int32? PraantID { get; set; }
+        public String GeoUnitName { get; set; }
+        public Int32? LevelID { get; set; }
         public Int32? ParentMahaanagarID { get; set; }
         public Int32? ParentVibhaagID { get; set; }
         public Int32? ParentBhaagID { get; set; }
@@ -412,12 +412,10 @@ namespace NiyojakProdWeb
         public JoinRSSBALwcf JoinRSSData { get; set; }
         public Int32 ModifiedBy { get; set; }
     }
-
     public class DeleteJoinRSSForAppRequest
     {
         public Int32 JoinRSSID { get; set; }
     }
-
     #endregion
 
     #region Sewa Vasti
@@ -494,7 +492,7 @@ namespace NiyojakProdWeb
         public Boolean? HasToli { get; set; }
         public Boolean? HasPaalak { get; set; }
         public String OtherOptionalVishay { get; set; }
-        public Int32? OptionalShaaririkVishayID {get; set; }
+        public Int32? OptionalShaaririkVishayID { get; set; }
         public Int32 ModifiedBy { get; set; }
     }
 
@@ -680,8 +678,10 @@ namespace NiyojakProdWeb
         public Int32? OwnerSwayamsevakID { get; set; }
         public Int32? EventTypeID { get; set; }
         public Int32? GeoUnitID { get; set; }
+
         public String FromDateStr { get; set; }     // dd-MM-yyyy
         public String ToDateStr { get; set; }     // dd-MM-yyyy
+        public String EventDateStr { get; set; }     // dd-MM-yyyy
         public String FromTimeStr { get; set; }
         public String ToTimeStr { get; set; }
         public String Venue { get; set; }
@@ -1085,4 +1085,117 @@ namespace NiyojakProdWeb
     {
         public Int32? AppUserID { get; set; }
     }
+
+
+
+    public class GetAbhiyanSwayamsevakRequest
+    {
+        public Int32 Abhiyaanid { get; set; }
+        public Int32 Userid { get; set; }
+        public Int32 geounitid { get; set; }
+
+        public Int32 levelid { get; set; }
+        public String Daayitva { get; set; }
+
+    }
+
+
+    public class SaveAbhiyanSwayamsevak
+    {
+
+        public String AbhiyanSwayamsevakID { get; set; }
+        public String AbhiyaanID { get; set; }
+        public String SwayamsevakID { get; set; }
+        public String MobileNo { get; set; }
+        public String full_name { get; set; }
+        public String samajik_sanstha { get; set; }
+        public String sanstha_name { get; set; }
+        public String bhaag_id { get; set; }
+        public String nagar_id { get; set; }
+        public String vasti_id { get; set; }
+        public String LevelID { get; set; }
+        public String AbhiyanDaayitvaID { get; set; }
+        public String Email { get; set; }
+        public String SansthaPadh { get; set; }
+        public String DaayitvaName { get; set; }
+        public String LevelName { get; set; }
+        public String mandal_id { get; set; }
+        public String gram_id { get; set; }
+
+        public String Mahangarid { get; set; }
+        public String Vibhagid { get; set; }
+
+    }
+
+
+    public class SaveUpdateAbhiyanGruhasamparkRequest
+    {
+        public int AbhiyanGruhasamparkID { get; set; }
+        public int AbhiyanID { get; set; }
+        public string AbhiyanDate { get; set; }
+        public string GruhasamparkCount { get; set; }
+        public int vasti_id { get; set; }
+        public int CreatedByID { get; set; }
+
+        public int gram_id { get; set; }
+        public List<GruhasamparkVisheshVyakti> VisheshVyakti { get; set; }
+
+    }
+
+
+    public class AbhiyanGruhasamparkRequest
+    {
+        public int CreatedByID { get; set; }
+        public int AbhiyaanID { get; set; }
+        public int BhaagID { get; set; }
+        public int NagarID { get; set; }
+        public int MandalID { get; set; }
+        public int VastiID { get; set; }
+        public int GramID { get; set; }
+        public int Mahanagar { get; set; }
+        public int Vibhag { get; set; }
+    }
+
+
+
+    public class GruhasamparkVisheshVyaktiRequest
+    {
+        
+        public int AbhiyaanID { get; set; }
+
+        public string SanstyaType { get; set; }
+        public string Vishesh { get; set; }
+        public int Mahanagar { get; set; }
+       
+        public int Vibhag { get; set; }
+
+        public int BhaagID { get; set; }
+
+        public int NagarID { get; set; }
+        public int MandalID { get; set; }
+        public int VastiID { get; set; }
+        public int GramID { get; set; }
+       
+        
+    }
+
+
+    public class GruhasamparkVisheshVyakti
+    {
+        //public int GruhasamparkVisheshID { get; set; }
+        //public int GruhasamparkID { get; set; }
+        public string VisheshVyaktiName { get; set; }
+        public string MobileNumber { get; set; }
+        public string Email { get; set; }
+        public string SansthaType { get; set; }
+        public string SansthaName { get; set; }
+        public string VisheshNote { get; set; }
+        public string AnyaVishesh { get; set; }
+        public string SansthaPadh { get; set; }
+    }
+
+
+
+
+
 }

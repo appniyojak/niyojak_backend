@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OfficeOpenXml.FormulaParsing.Excel.Functions.Math;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -8,7 +9,6 @@ namespace NiyojakProdWeb
     public class ResponseObjects
     {
     }
-
     public class LogInData
     {
         public PraantMasterBALwcf PraantData { get; set; }
@@ -20,7 +20,7 @@ namespace NiyojakProdWeb
         public List<DaayitvaMasterBALwcf> DaayitvaMasterList { get; set; }
         public List<GeoUnitMasterBALwcf> GeoUnitList { get; set; }
         public UserDetailBALwcf UserData { get; set; }
-        //public AbhiyaanMasterBALwcf AbhiyaanMasterData { get; set; }
+        public List<AbhiyanSwayamsevakBALwcf> AbhiyanSwayamsevakData { get; set; }
         //public List<AbhiyaanVruttaBALwcf> AbhiyaanVruttaList { get; set; }
         //public List<AbhiyaanParticipantBALwcf> AbhiyaanParticipantList { get; set; }
         //public List<AbhiyaanParticipantCountBALwcf> AbhiyaanParticipantCountList { get; set; }
@@ -295,7 +295,6 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
         public Int32? OutputJoinRSSID { get; set; }
     }
-
     public class DeleteJoinRSSForAppResponse
     {
         public String Status { get; set; }
@@ -308,7 +307,7 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public SwayamsevakFullDetailBALwcf FullDetail { get; set; }
-        
+
     }
 
     #region Sewa Vasti
@@ -796,7 +795,6 @@ namespace NiyojakProdWeb
         public Int32? SaaptaahikYuktaNagarCount { get; set; }
         public Int32? MandaliYuktaNagarCount { get; set; }
         public Int32? GatividhiYuktaNagarCount { get; set; }
-
         public Int32? ShaakhaaYuktaNagarCountGraamin { get; set; }
         public Int32? SaaptaahikYuktaNagarCountGraamin { get; set; }
         public Int32? MandaliYuktaNagarCountGraamin { get; set; }
@@ -901,7 +899,7 @@ namespace NiyojakProdWeb
         public Int32? GeoUnitID { get; set; }
         public Int32? ShaakhaaID { get; set; }
         public String GeoUnitName { get; set; }
-        public Int32? VayogatID { get; set;}
+        public Int32? VayogatID { get; set; }
         public String VayogatCode { get; set; }
         public Int32? FrequencyID { get; set; }
         public String FrequencyCode { get; set; }
@@ -981,11 +979,13 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public HomeScreenDataForApp HomeScreenData { get; set; }
+
     }
 
     public class RefreshShaakhaaVruttaForAppResponse
     {
         public String Status { get; set; }
+
         public String Message { get; set; }
         public ShaakhaaVruttaDataForApp ShaakhaaVruttaData { get; set; }
 
@@ -996,33 +996,11 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
     }
-
     public class GetAnnualBaithakShaakhaaVruttaForAppResponse
     {
         public String Status { get; set; }
         public String Message { get; set; }
         public List<AnnualBaithakShaakhaaVruttaBALwcf> ListShaakhaaVrutta { get; set; }
-    }
-
-    public class GetAnnualBaithakShaakhaaViheenVruttaForAppResponse
-    {
-        public String Status { get; set; }
-        public String Message { get; set; }
-        public List<AnnualBaithakShaakhaaViheenVruttaBALwcf> ListShaakhaaViheenVrutta { get; set; }
-    }
-
-    public class GetAnnualBaithakMukhyaMaargVruttaForAppResponse
-    {
-        public String Status { get; set; }
-        public String Message { get; set; }
-        public List<AnnualBaithakMukhyaMaargVruttaBALwcf> ListMukhyaMaargVrutta { get; set; }
-    }
-
-    public class GetAnnualBaithakGraamVikasVruttaForAppResponse
-    {
-        public String Status { get; set; }
-        public String Message { get; set; }
-        public List<AnnualBaithakGraamVikasVruttaBALwcf> ListGraamVikasVrutta { get; set; }
     }
 
     public class GetAnnualBaithakNagarVruttaForAppResponse
@@ -1032,6 +1010,7 @@ namespace NiyojakProdWeb
         public AnnualBaithakNagarVruttaBALwcf NagarVrutta { get; set; }
     }
 
+
     public class GetAnnualBaithakEkatritVruttaForAppResponse
     {
         public String Status { get; set; }
@@ -1039,11 +1018,65 @@ namespace NiyojakProdWeb
         public AnnualBaithakEkatritVruttaBALwcf EkatritVrutta { get; set; }
     }
 
+
+    public class GetAnnualBaithakGraamVikasVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AnnualBaithakGraamVikasVruttaBALwcf> ListGraamVikasVrutta { get; set; }
+    }
+    public class GetAnnualBaithakMukhyaMaargVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AnnualBaithakMukhyaMaargVruttaBALwcf> ListMukhyaMaargVrutta { get; set; }
+    }
+
+ 
+
+ 
+
+
+    public class getabhiyaan
+    {
+
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyaanMaster> AbhiyaanList { get; set; }
+    }
+
+    public class AbhiyaanMaster
+    {
+        public Int32 AbhiyaanID { get; set; }
+        public Int32? PraantID { get; set; }
+        public String AbhiyaanName { get; set; }
+        public DateTime? StartDate { get; set; }
+        public String StartDateStr { get; set; }
+        public DateTime? EndDate { get; set; }
+        public String EndDateStr { get; set; }
+        public String Remark { get; set; }
+    }
+
+    public class getAbhiyanSwayamsevak
+    {
+
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyanSwayamsevak> AbhiyanSwayamsevakList { get; set; }
+    }
+
     public class SaveAnnualBaithakShaakhaaVruttaForAppResponse
     {
         public String Status { get; set; }
         public String Message { get; set; }
         public Int32? AnnualBaithakShaakhaaVruttaID { get; set; }
+    }
+
+    public class GetAnnualBaithakShaakhaaViheenVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AnnualBaithakShaakhaaViheenVruttaBALwcf> ListShaakhaaViheenVrutta { get; set; }
     }
 
     public class SaveAnnualBaithakShaakhaaViheenVruttaForAppResponse
@@ -1067,6 +1100,7 @@ namespace NiyojakProdWeb
         public Int32? AnnualBaithakGraamVikasVruttaID { get; set; }
     }
 
+
     public class SaveAnnualBaithakNagarVruttaForAppResponse
     {
         public String Status { get; set; }
@@ -1080,4 +1114,136 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
         public List<HelpVideoBALwcf> HelpVideoList { get; set; }
     }
+
+
+
+
+    public class AbhiyanSwayamsevak
+    {
+
+        public Int32 AbhiyanSwayamsevakID { get; set; }
+        public Int32 AbhiyanID { get; set; }
+        public Int32 SwayamsevakID { get; set; }
+        public string ParticipantName { get; set; }
+        public string ParticipantNumber { get; set; }
+        public string SansthaType { get; set; }
+        public string SansthaName { get; set; }
+        public Int32 LevelID { get; set; }
+        public Int32 AbhiyaDaayitvaID { get; set; }
+        public Int32 bhaag_id { get; set; }
+        public Int32 nagar_id { get; set; }
+        public Int32 vasti_id { get; set; }
+        public String Email { get; set; }
+        public String SansthaPadh { get; set; }
+        public String DaayityaName { get; set; }
+        public String AppPassword { get; set; }
+        public String GeoUnitID { get; set; }
+        public Int32 IsActive { get; set; }
+        public Int32 PraantID { get; set; }
+        public Int32 PreferredLanguageID { get; set; }
+        public Int32 mandal_id { get; set; }
+        public Int32 gram_id { get; set; }
+
+        public Int32 VibhaagId { get; set; }
+        public Int32 MahanagarId { get; set; }
+
+    }
+
+
+    public class saveabhiyaan
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+    }
+
+
+    public class AbhiyanGruhasamparkResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public AbhiyanGruhasamparkList AbhiyanGruhasamparkData { get; set; }
+    }
+
+
+    public class GruhasamparkVisheshVyaktiResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public List<GruhasamparkVisheshVyaktiList> GruhasamparkVisheshVyaktiData { get; set; }
+    }
+
+
+    public class GruhasamparkVisheshVyaktiList
+    {
+        public Int32 GruhasamparkVisheshID { get; set; }
+        public Int32 GruhasamparkID { get; set; }
+        public String VisheshVyaktiName { get; set; }
+        public String MobileNumber { get; set; }
+        public String Email { get; set; }
+        public String SansthaType { get; set; }
+        public String SansthaName { get; set; }
+        public String VisheshNote { get; set; }
+        public String AnyaVishesh { get; set; }
+        public String SansthaPadh { get; set; }
+    }
+
+    public class AbhiyanGruhasamparkList
+    {
+        public int PKalchaCount { get; set; }
+        public int PEkunCount { get; set; }
+
+        public int SMyKalchaCount { get; set; }
+        public int STotalCount { get; set; }
+
+        public int AnyaKalchaCount { get; set; }
+        public int AnayaEkunCount { get; set; }
+
+
+        public int EkunNagar { get; set; }
+        public int AbhiyanNagarCount { get; set; }
+
+
+        public int EkunVasti { get; set; }
+        public int AbhiyanVastiCount { get; set; }
+
+        public int EkunMandal { get; set; }
+        public int AbhiyanMandalCount { get; set; }
+
+        public int EkunGram { get; set; }
+        public int AbhiyanGramCount { get; set; }
+
+
+        public int Dharmik { get; set; }
+
+        public int Samajik { get; set; }
+
+        public int Shaishanik { get; set; }
+
+        public int Sewa { get; set; }
+
+
+        public int Sanskrutik { get; set; }
+
+        public int Anya { get; set; }
+
+
+        public int AnukulDharmik { get; set; }
+
+        public int PratikulSamajik { get; set; }
+
+        public int TShaishanik { get; set; }
+
+        public int JSewa { get; set; }
+
+        public int JSSanskrutik { get; set; }
+
+
+
+    }
+
+
+
+
 }

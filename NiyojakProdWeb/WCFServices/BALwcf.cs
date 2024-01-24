@@ -733,6 +733,8 @@ namespace NiyojakProdWeb
         public String EventTypeCode { get; set; }
         public Int32? GeoUnitID { get; set; }
         public String GeoUnitName { get; set; }
+        public DateTime? EventDate { get; set; }
+        public String EventDateStr { get; set; }
         public DateTime? FromDate { get; set; }
         public String FromDateStr { get; set; }
         public DateTime? ToDate { get; set; }
@@ -752,6 +754,8 @@ namespace NiyojakProdWeb
         public Int32? EventID { get; set; }
         public String EventName { get; set; }
         public Int32? EventOwnerSwayamsevakID { get; set; }
+        public DateTime? EventDate { get; set; }
+        public String EventDateStr { get; set; }
         public DateTime? FromDate { get; set; }
         public String FromDateStr { get; set; }
         public DateTime? ToDate { get; set; }
@@ -1132,7 +1136,6 @@ namespace NiyojakProdWeb
         public SankalpMasterBALwcf SankalpInfo { get; set; }
         public KaaryaSthitiBALwcf KaaryaSthitiInfo { get; set; }
     }
-
     public class AnnualBaithakShaakhaaVruttaBALwcf
     {
         public Int32? AnnualBaithakShaakhaaVruttaID { get; set; }
@@ -1170,7 +1173,7 @@ namespace NiyojakProdWeb
         public Int32? TrutiyaSpecialCount { get; set; }
         public Int32? TrutiyaSpecialSakriyaCount { get; set; }
         public Boolean? IsShaakhaaToli { get; set; }
-        public Boolean? IsShaakhaaPaalak{ get; set; }
+        public Boolean? IsShaakhaaPaalak { get; set; }
     }
 
     public class AnnualBaithakShaakhaaViheenVruttaBALwcf
@@ -1390,4 +1393,47 @@ namespace NiyojakProdWeb
         public String ButtonLabel { get; set; }
         public String ResourceLink { get; set; }
     }
+
+    public class AbhiyanSwayamsevakBALwcf
+    {
+        public Int32? AbhiyanSwayamsevakID { get; set; }
+        public string FullName { get; set; }
+
+        public string MobileNumber { get; set; }
+
+        public string Email { get; set; }
+
+        public Int32? PreferredLanguageID { get; set; }
+
+        public string PreferredLanguageCode { get; set; }
+
+        public Int32? GeoUnitID { get; set; }
+        public string GeoUnitName { get; set; }
+
+        public string LevelName { get; set; }
+
+        public Int32? ParentBhaagID { get; set; }
+
+
+        public Int32? ParentNagarID { get; set; }
+
+
+        public Int32? ParentMandalID { get; set; }
+
+
+        public Int32? AbhiyaDaayitvaID { get; set; }
+
+        public Int32? ParentVibhaagID { get; set; }
+
+
+        public Int32? ParentMahaanagarID { get; set; }
+
+
+        public string DaayityaName { get; set; }
+
+
+    }
+
+
+
 }

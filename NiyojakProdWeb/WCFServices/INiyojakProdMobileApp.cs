@@ -12,6 +12,7 @@ namespace NiyojakProdWeb
     [ServiceContract]
     public interface INiyojakProdMobileApp
     {
+        [OperationContract]
         [WebInvoke(UriTemplate = "FirstThing", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
         String FirstThing();
 
@@ -149,9 +150,6 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "SaveJoinRSSForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         SaveJoinRSSForAppResponse SaveJoinRSSForApp(SaveJoinRSSForAppRequest reqObj);
-
-        [WebInvoke(UriTemplate = "DeleteJoinRSSForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        DeleteJoinRSSForAppResponse DeleteJoinRSSForApp(DeleteJoinRSSForAppRequest reqObj);
         #endregion
 
         #region Sewa Vasti
@@ -390,5 +388,26 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "GetHelpVideosForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         GetHelpVideosForAppResponse GetHelpVideosForApp(GetHelpVideosForAppRequest reqObj);
+
+        #region 18/12/2023
+
+        [WebInvoke(UriTemplate = "GetAbhiyan", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
+        getabhiyaan getabhiyaan();
+
+        [WebInvoke(UriTemplate = "SaveAbhiyanSwayamsevak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveAbhiyanSwayamsevak(SaveAbhiyanSwayamsevak reqObj);
+
+        [WebInvoke(UriTemplate = "GetAbhiyanSwayamsevak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getAbhiyanSwayamsevak getAbhiyanSwayamsevak(GetAbhiyanSwayamsevakRequest objRequest);
+
+        [WebInvoke(UriTemplate = "SaveUpdateAbhiyanGruhasampark", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse SaveUpdateAbhiyanGruhasampark(SaveUpdateAbhiyanGruhasamparkRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetAbhiyanGruhasamparkResponse", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        AbhiyanGruhasamparkResponse GetAbhiyanGruhasamparkResponse(AbhiyanGruhasamparkRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GruhasamparkVisheshVyakti", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GruhasamparkVisheshVyaktiResponse GruhasamparkVisheshVyakti(GruhasamparkVisheshVyaktiRequest reqObj);
+        #endregion
     }
 }
