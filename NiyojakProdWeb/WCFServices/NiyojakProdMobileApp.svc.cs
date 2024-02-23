@@ -63,10 +63,13 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public GetSwayamsevaksForAppGridResponse GetSwayamsevaksForAppGrid(GetSwayamsevaksForAppGridRequest reqObj)
+        public GetSwayamsevaksForAppGridResponse GetSwayamsevaksForAppGrid(GetSwayamsevaksForAppGridNewRequest reqNewObj)
         {
+            GetSwayamsevaksForAppGridRequest reqObj = new GetSwayamsevaksForAppGridRequest();
+            reqObj.AppUserID = reqNewObj.AppUserID;
+            reqObj.SearchCriteria = reqNewObj.SearchCriteria;
+            reqObj.GeoUnitID = reqNewObj.GeoUnitID;
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
-
             GetSwayamsevaksForAppGridResponse respObj = new GetSwayamsevaksForAppGridResponse();
             try
             {
@@ -2562,7 +2565,11 @@ namespace NiyojakProdWeb
                         reqObj.PrathamSpecialSakriyaCount, reqObj.DwitiyaGeneralCount, reqObj.DwitiyaGeneralSakriyaCount,
                         reqObj.DwitiyaSpecialCount, reqObj.DwitiyaSpecialSakriyaCount, reqObj.TrutiyaGeneralCount, reqObj.TrutiyaGeneralSakriyaCount,
                         reqObj.TrutiyaSpecialCount, reqObj.TrutiyaSpecialSakriyaCount, reqObj.IsShaakhaaToli,
-                        reqObj.IsShaakhaaPaalak, reqObj.ModifiedBy);
+                        reqObj.IsShaakhaaPaalak, reqObj.ModifiedBy, reqObj.ShishuAverage, reqObj.ShaakhaaToliBaithakCount, reqObj.IsSadhyaSuruAahe,
+                        reqObj.PatSankhyaa, reqObj.SanghaDaayitvawaanSwCount,
+                        reqObj.PreritSansthaaSangathanDaayitvawaanSwCount, reqObj.GatividhiDaayitvawaanSwCount,
+                        reqObj.AayaamDaayitvawaanSwCount, reqObj.SociallyActiveSwCount,
+                        reqObj.IsVaarshikNiyojanDone, reqObj.VaartaapatraCount);
 
                 respObj.AnnualBaithakShaakhaaVruttaID = oAbShaakhaaVruttaID;
                 respObj.Message = "Annual Baithak Shaakhaa Vrutta Record Saved Successfully ";
@@ -2783,7 +2790,7 @@ namespace NiyojakProdWeb
             try
             {
                 AnnualBaithakEkatritVruttaBALwcf ekatritVrutta = DALwcf.GetAnnualBaithakEkatritVruttaForApp(
-                        reqObj.AppUserID, reqObj.AnnualBaithakTypeID);
+                        reqObj.AppUserID, reqObj.AnnualBaithakTypeID,reqObj.GeoUnitID);
 
                 respObj.EkatritVrutta = ekatritVrutta;
                 respObj.Message = "Annual Baithak Ekatrit Vrutta Returned ";

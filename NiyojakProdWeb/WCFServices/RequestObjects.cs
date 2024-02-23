@@ -18,6 +18,14 @@ namespace NiyojakProdWeb
         #endregion
     }
 
+    public class GetSwayamsevaksForAppGridNewRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public String SearchCriteria { get; set; }
+        public Int32? GeoUnitID { get; set; }
+    }
+
+
     public class GetSwayamsevaksForAppGridRequest
     {
         public Int32 AppUserID { get; set; }
@@ -973,6 +981,28 @@ namespace NiyojakProdWeb
         public Boolean? IsShaakhaaToli { get; set; }
         public Boolean? IsShaakhaaPaalak { get; set; }
         public Int32? ModifiedBy { get; set; }
+        public Boolean? IsActive { get; set; }
+        public Boolean? IsSadhyaSuruAahe { get; set; }
+
+
+        public Int32? ShishuAverage { get; set; }
+        public Int32? ShaakhaaToliBaithakCount { get; set; }
+        
+
+        public Int32? PatSankhyaa { get; set; }
+        public Int32? SanghaDaayitvawaanSwCount { get; set; }
+
+        public Int32? PreritSansthaaSangathanDaayitvawaanSwCount { get; set; }
+        public Int32? GatividhiDaayitvawaanSwCount { get; set; }
+
+        public Int32? AayaamDaayitvawaanSwCount { get; set; }
+        public Int32? SociallyActiveSwCount { get; set; }
+
+
+        public Int32? IsVaarshikNiyojanDone { get; set; }
+        public Int32? VaartaapatraCount { get; set; }
+
+
     }
 
     public class GetAnnualBaithakShaakhaaViheenVruttaForAppRequest
@@ -1079,6 +1109,9 @@ namespace NiyojakProdWeb
     {
         public Int32? AppUserID { get; set; }
         public Int32? AnnualBaithakTypeID { get; set; }
+
+        public Int32? GeoUnitID { get; set; }
+        
     }
 
     public class GetHelpVideosForAppRequest
@@ -1093,9 +1126,18 @@ namespace NiyojakProdWeb
         public Int32 Abhiyaanid { get; set; }
         public Int32 Userid { get; set; }
         public Int32 geounitid { get; set; }
-
         public Int32 levelid { get; set; }
         public String Daayitva { get; set; }
+
+        public Int32 Mahanagar { get; set; }
+        public Int32 Vibhag { get; set; }
+        public Int32 BhaagID { get; set; }
+        public Int32 NagarID { get; set; }
+
+        public Int32 MandalID { get; set; }
+        public Int32 VastiID { get; set; }
+        public Int32 GramID { get; set; }
+ 
 
     }
 

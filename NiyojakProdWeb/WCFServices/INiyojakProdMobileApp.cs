@@ -20,7 +20,7 @@ namespace NiyojakProdWeb
         ValidateAppUserResponse ValidateAppUser(ValidateAppUserRequest reqObj);
 
         [WebInvoke(UriTemplate = "GetSwayamsevaksForAppGrid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        GetSwayamsevaksForAppGridResponse GetSwayamsevaksForAppGrid(GetSwayamsevaksForAppGridRequest reqObj);
+        GetSwayamsevaksForAppGridResponse GetSwayamsevaksForAppGrid(GetSwayamsevaksForAppGridNewRequest reqObj);
 
         [WebInvoke(UriTemplate = "GetSwayamsevakDetailsForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         GetSwayamsevakDetailsForAppResponse GetSwayamsevakDetailsForApp(GetSwayamsevakDetailsForAppRequest reqObj);

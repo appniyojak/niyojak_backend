@@ -31,6 +31,9 @@ namespace NiyojakProdWeb
         public String Code { get; set; }
         public String CodeForDisplay { get; set; }
         public Int32? DisplaySequence { get; set; }
+
+        public Int32? ViewOnly { get; set; }
+        
     }
 
     public class StateMasterBALwcf
@@ -754,7 +757,7 @@ namespace NiyojakProdWeb
         public Int32? EventID { get; set; }
         public String EventName { get; set; }
         public Int32? EventOwnerSwayamsevakID { get; set; }
-        public DateTime? EventDate { get; set; }
+        //public DateTime? EventDate { get; set; }
         public String EventDateStr { get; set; }
         public DateTime? FromDate { get; set; }
         public String FromDateStr { get; set; }
@@ -1174,6 +1177,14 @@ namespace NiyojakProdWeb
         public Int32? TrutiyaSpecialSakriyaCount { get; set; }
         public Boolean? IsShaakhaaToli { get; set; }
         public Boolean? IsShaakhaaPaalak { get; set; }
+        public Boolean? IsActive { get; set; }
+
+        public Boolean? IsSadhyaSuruAahe { get; set; }
+
+
+        public Int32? ShishuAverage { get; set; }
+        public Int32? ShaakhaaToliBaithakCount { get; set; }
+
     }
 
     public class AnnualBaithakShaakhaaViheenVruttaBALwcf
@@ -1382,6 +1393,26 @@ namespace NiyojakProdWeb
         public Int32? SewaVastiSamparkThrice { get; set; }
         public Int32? SewaVastiSamparkTwice { get; set; }
         public Int32? SewaVastiSamparkOnes { get; set; }
+        public Int32? MahaanagarMin2ShaakhaaYuktaNagarCount { get; set; }
+        public Int32? AnyaNagarMin2ShaakhaaYuktaNagarCount { get; set; }
+        public Int32?  MahaanagarMaasikYuktaNagarCount { get; set; }
+        public Int32?  MahaanagarMaasikYuktaVastiCount { get; set; }
+        public Int32?  AnyaNagarMaasikYuktaNagarCount { get; set; }
+        public Int32?  AnyaNagarMaasikYuktaVastiCount { get; set; }
+        public Int32? GraaminMandaliYuktaGraamCount { get; set; }
+        public Int32? GraamVikasCount { get; set; }
+        public Int32? UdayGraamCount { get; set; }
+        public Int32? PrabhaatGraamCount { get; set; }
+
+        public Int32? VastiCountWithPastShaakhaa { get; set; }
+        public Int32? VastiCountWithPastSaaptaahik { get; set; }
+        public Int32? GraamCountWithPastShaakhaa { get; set; }
+        public Int32? GraamCountWithPastSaaptaahik { get; set; }
+
+
+        public Int32? ShaakhaaYuktaGraamCount { get; set; }
+        public Int32? TotalShaakhaaYuktaSthaanCount { get; set; }
+        
 
     }
 
