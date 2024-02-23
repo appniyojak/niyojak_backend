@@ -999,7 +999,7 @@ namespace NiyojakProdWeb
         public Int32? SociallyActiveSwCount { get; set; }
 
 
-        public Int32? IsVaarshikNiyojanDone { get; set; }
+        public Boolean? IsVaarshikNiyojanDone { get; set; }
         public Int32? VaartaapatraCount { get; set; }
 
 

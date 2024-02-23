@@ -2557,7 +2557,7 @@ namespace NiyojakProdWeb
             try
             {
                 Int32 oAbShaakhaaVruttaID = DALwcf.SaveAnnualBaithakShaakhaaVruttaForApp(reqObj.AppUserID,
-                        reqObj.AnnualBaithakShaakhaaVruttaID, reqObj.PraantID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
+                        reqObj.AnnualBaithakShaakhaaVruttaID, reqObj.GeoUnitID, reqObj.AnnualBaithakTypeID,
                         reqObj.ConductingDayCount, reqObj.BaalAverage, reqObj.TarunVidyaarthiAverage, reqObj.TarunVyavasaayeeAverage,
                         reqObj.ProudhaVyavasaayeeAverage, reqObj.VaarshikotsavMonth, reqObj.IsSewaVastiDefined, reqObj.SewaVastiSamparkCount,
                         reqObj.IsSewaKaaryakartaaDefined, reqObj.SewaUpakramCount, reqObj.AnyaUpakramCount, reqObj.PraathamikCount,

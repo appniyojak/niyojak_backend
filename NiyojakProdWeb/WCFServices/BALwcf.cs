@@ -1178,13 +1178,17 @@ namespace NiyojakProdWeb
         public Boolean? IsShaakhaaToli { get; set; }
         public Boolean? IsShaakhaaPaalak { get; set; }
         public Boolean? IsActive { get; set; }
-
         public Boolean? IsSadhyaSuruAahe { get; set; }
-
-
         public Int32? ShishuAverage { get; set; }
         public Int32? ShaakhaaToliBaithakCount { get; set; }
-
+        public Int32? PatSankhyaa { get; set; }
+        public Int32? SanghaDaayitvawaanSwCount { get; set; }
+        public Int32? PreritSansthaaSangathanDaayitvawaanSwCount { get; set; }
+        public Int32? GatividhiDaayitvawaanSwCount { get; set; }
+        public Int32? AayaamDaayitvawaanSwCount { get; set; }
+        public Int32? SociallyActiveSwCount { get; set; }        
+        public Boolean? IsVaarshikNiyojanDone { get; set; }         
+        public Int32? VaartaapatraCount { get; set; }
     }
 
     public class AnnualBaithakShaakhaaViheenVruttaBALwcf
@@ -1403,16 +1407,18 @@ namespace NiyojakProdWeb
         public Int32? GraamVikasCount { get; set; }
         public Int32? UdayGraamCount { get; set; }
         public Int32? PrabhaatGraamCount { get; set; }
-
         public Int32? VastiCountWithPastShaakhaa { get; set; }
         public Int32? VastiCountWithPastSaaptaahik { get; set; }
         public Int32? GraamCountWithPastShaakhaa { get; set; }
         public Int32? GraamCountWithPastSaaptaahik { get; set; }
-
-
         public Int32? ShaakhaaYuktaGraamCount { get; set; }
-        public Int32? TotalShaakhaaYuktaSthaanCount { get; set; }
-        
+        public Int32? TotalShaakhaaYuktaSthaanCount { get; set; }      
+        public Int32? VaartaapatraGraamCount { get; set; }
+        public Int32? VaartaapatraCountInGraam { get; set; }
+        public Int32? VaartaapatraVastiCount { get; set; }
+        public Int32? VaartaapatraCountInVasti { get; set; }
+        public Boolean? HasGraaminKshetra { get; set; }
+         
 
     }
 

@@ -6985,6 +6985,16 @@ namespace NiyojakProdWeb
                             obj.IsSadhyaSuruAahe = (drReader["IsSadhyaSuruAahe"] == DBNull.Value ? false : (Boolean?)Convert.ToBoolean(drReader["IsSadhyaSuruAahe"]));
                             obj.ShishuAverage = (drReader["ShishuAverage"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShishuAverage"]));
                             obj.ShaakhaaToliBaithakCount = (drReader["ShaakhaaToliBaithakCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShaakhaaToliBaithakCount"]));
+                            obj.PatSankhyaa = (drReader["PatSankhyaa"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PatSankhyaa"]));
+                            obj.SanghaDaayitvawaanSwCount = (drReader["SanghaDaayitvawaanSwCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SanghaDaayitvawaanSwCount"]));
+                            obj.PreritSansthaaSangathanDaayitvawaanSwCount = (drReader["PreritSansthaaSangathanDaayitvawaanSwCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PreritSansthaaSangathanDaayitvawaanSwCount"]));
+                            obj.GatividhiDaayitvawaanSwCount = (drReader["GatividhiDaayitvawaanSwCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GatividhiDaayitvawaanSwCount"]));
+                            obj.AayaamDaayitvawaanSwCount = (drReader["AayaamDaayitvawaanSwCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["AayaamDaayitvawaanSwCount"]));
+                            obj.SociallyActiveSwCount = (drReader["SociallyActiveSwCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SociallyActiveSwCount"]));
+                            obj.ShishuAverage = (drReader["ShishuAverage"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShishuAverage"]));
+                            obj.IsVaarshikNiyojanDone = (drReader["IsVaarshikNiyojanDone"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["IsVaarshikNiyojanDone"]));
+                            obj.ShaakhaaToliBaithakCount = (drReader["ShaakhaaToliBaithakCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShaakhaaToliBaithakCount"]));
+                            obj.VaartaapatraCount = (drReader["VaartaapatraCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["VaartaapatraCount"]));
 
                             lstShaakhaaVrutta.Add(obj);
                         }
@@ -6998,7 +7008,7 @@ namespace NiyojakProdWeb
             return lstShaakhaaVrutta;
         }
         public static Int32 SaveAnnualBaithakShaakhaaVruttaForApp(Int32? appUserID,
-           Int32? annualBaithakShaakhaaVruttaID, Int32? praantID, Int32? geoUnitID, Int32? annualBaithakTypeID,
+           Int32? annualBaithakShaakhaaVruttaID,  Int32? geoUnitID, Int32? annualBaithakTypeID,
            Int32? conductingDayCount, Int32? baalAverage, Int32? tarunVidyaarthiAverage, Int32? tarunVyavasaayeeAverage,
            Int32? proudhVyavasaayeeAverage, Int32? vaarshikotsavMonth, Boolean? isSewaVastiDefined, Int32? sewaVastiSamparkCount,
            Boolean? isSewaKaaryakartaaDefined, Int32? sewaUpakramCount, Int32? anyaUpakramCount, Int32? praathamikCount,
@@ -7010,7 +7020,7 @@ namespace NiyojakProdWeb
               Int32? PatSankhyaa, Int32? SanghaDaayitvawaanSwCount,
                         Int32? PreritSansthaaSangathanDaayitvawaanSwCount, Int32? GatividhiDaayitvawaanSwCount,
                         Int32? AayaamDaayitvawaanSwCount, Int32? SociallyActiveSwCount,
-                        Int32? IsVaarshikNiyojanDone, Int32? VaartaapatraCount)
+                        Boolean? IsVaarshikNiyojanDone, Int32? VaartaapatraCount)
         {
             Int32 oAbShaakhaaVruttaID = (Int32)annualBaithakShaakhaaVruttaID;
             String connectionString = CommonUtils.ConnectionString;
