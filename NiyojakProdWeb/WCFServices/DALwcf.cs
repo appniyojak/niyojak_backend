@@ -7694,6 +7694,10 @@ namespace NiyojakProdWeb
                             obj.ShaakhaaYuktaGraamCount = (drReader["ShaakhaaYuktaGraamCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShaakhaaYuktaGraamCount"]));
                             obj.TotalShaakhaaYuktaSthaanCount = (drReader["TotalShaakhaaYuktaSthaanCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalShaakhaaYuktaSthaanCount"]));
 
+                            obj.BaalSamparkYuktaGraamCount = (drReader["BaalSamparkYuktaGraamCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BaalSamparkYuktaGraamCount"]));
+                            obj.MahaavidyaalayeenSamparkYuktaGraamCount = (drReader["MahaavidyaalayeenSamparkYuktaGraamCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["MahaavidyaalayeenSamparkYuktaGraamCount"]));
+                            obj.VyavasaayeeSamparkYuktaGraamCount = (drReader["VastiCountWithPastSaaptaahik"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["VastiCountWithPastSaaptaahik"]));
+                            obj.ProudhaSamparkYuktaGraamCount = (drReader["ProudhaSamparkYuktaGraamCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ProudhaSamparkYuktaGraamCount"]));
 
                         }
                     }

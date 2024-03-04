@@ -1418,8 +1418,10 @@ namespace NiyojakProdWeb
         public Int32? VaartaapatraVastiCount { get; set; }
         public Int32? VaartaapatraCountInVasti { get; set; }
         public Boolean? HasGraaminKshetra { get; set; }
-         
-
+        public Int32? BaalSamparkYuktaGraamCount { get; set; }
+        public Int32? MahaavidyaalayeenSamparkYuktaGraamCount { get; set; }
+        public Int32? VyavasaayeeSamparkYuktaGraamCount { get; set; }
+        public Int32? ProudhaSamparkYuktaGraamCount { get; set; }
     }
 
     public class HelpVideoBALwcf
