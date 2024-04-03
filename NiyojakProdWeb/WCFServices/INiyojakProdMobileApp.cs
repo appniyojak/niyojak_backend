@@ -408,6 +408,9 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "GruhasamparkVisheshVyakti", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         GruhasamparkVisheshVyaktiResponse GruhasamparkVisheshVyakti(GruhasamparkVisheshVyaktiRequest reqObj);
+
+        [WebInvoke(UriTemplate = "sendmail", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan sendmail(mail reqObj);
         #endregion
     }
 }

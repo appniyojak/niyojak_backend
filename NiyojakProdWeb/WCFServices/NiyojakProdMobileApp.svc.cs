@@ -2944,5 +2944,26 @@ namespace NiyojakProdWeb
 
             return respObj;
         }
+
+
+        public saveabhiyaan sendmail(mail reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                DALwcf.sendmail(reqObj);
+                respObj.Message = "Send Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
     }
 }

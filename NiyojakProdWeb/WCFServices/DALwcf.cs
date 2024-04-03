@@ -4,7 +4,11 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Mail;
+using System.Net.Mime;
 using System.Web.DynamicData;
 //using MySql.Data.MySqlClient;
 
@@ -8211,6 +8215,158 @@ namespace NiyojakProdWeb
             }
 
             return dataTable;
+        }
+
+        public static bool sendmail(mail mail)
+        {
+
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                string returnmsg = "";
+                string Folder = System.Web.HttpContext.Current.Server.MapPath("~/Images");
+
+                byte[] imageBytes = Convert.FromBase64String(mail.file);
+                string fileName = $"{Guid.NewGuid()}.{mail.ext}";
+                string fullFilePath = Path.Combine(Folder, fileName);
+
+                File.WriteAllBytes(fullFilePath, imageBytes);
+
+
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spsendemail";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@userid", mail.userid);
+                    cmd.Parameters.AddWithValue("@msg", mail.msg);
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        while (drReader.Read())
+                        {
+
+                            string SendTo = drReader["sendto"].ToString();
+                            string emailbody = drReader["emailbody"].ToString();
+                            string EmailSubject = drReader["emailsubject"].ToString();
+                            string UserID = drReader["fromemail"].ToString();
+                            string FromMailID = drReader["fromemail"].ToString();
+                            string MailPassword = drReader["Password"].ToString();
+                            string HostName = drReader["HostServer"].ToString();
+                            string fromname = drReader["fromemail"].ToString();
+                            var instance = new DALwcf();
+                            instance.SendEMail(SendTo, EmailSubject, emailbody, fullFilePath, FromMailID, fromname, UserID, MailPassword, HostName,"", ref returnmsg);
+                        }
+                    }
+
+
+                    int total = cmd.ExecuteNonQuery();
+                    return true;
+
+                }
+            }
+
+            catch (Exception e)
+            {
+                throw e;
+                return false;
+            }
+
+        }
+
+        public bool SendEMail(string MailTo, string Subject, string MsgText, string Attachments, string MailFrom, string FromName, string MsgUserId, string MailPwd, string HostName, string LinkedResource, ref string refMsg)
+        {
+            bool success = false;
+            try
+            {
+                System.Net.Mail.MailMessage message = new System.Net.Mail.MailMessage(MailFrom, MailTo);
+                message.Subject = Subject;
+                message.From = new MailAddress(MailFrom, FromName);
+                AlternateView htmlView = AlternateView.CreateAlternateViewFromString(MsgText, null, MediaTypeNames.Text.Html);
+                message.IsBodyHtml = true;
+                success = true;
+                SmtpClient smtp = new SmtpClient();
+                smtp.Host = HostName;
+                string[] Att = null;
+                if (Attachments.Length > 0)
+                {
+                    Att = Attachments.Split(',');
+
+                    foreach (string ma in Att)
+                    {
+                        System.Net.Mail.Attachment attachment = new System.Net.Mail.Attachment(ma);
+                        message.Attachments.Add(attachment);
+                    }
+                }
+                string[] LR = null;
+                if (LinkedResource.Length > 0)
+                {
+                    LR = LinkedResource.Split(',');
+                    int i = 0;
+                    foreach (string ma in LR)
+                    {
+                        //Add Image
+                        //LinkedResource theEmailImage = new LinkedResource(ma, MediaTypeNames.Image.Jpeg);
+                        LinkedResource theEmailImage = new LinkedResource(ma);
+                        theEmailImage.ContentId = "myImageID" + i;
+
+                        //Add the Image to the Alternate view
+                        htmlView.LinkedResources.Add(theEmailImage);
+
+
+                        //Add view to the Email Message
+                        message.AlternateViews.Add(htmlView);
+                        i = i + 1;
+                    }
+                }
+                message.AlternateViews.Add(htmlView);
+                smtp.Port = Convert.ToInt32(587);
+                smtp.UseDefaultCredentials = true;
+                smtp.EnableSsl = true;
+                smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+                NetworkCredential NetworkCred = new NetworkCredential(MsgUserId, MailPwd);
+                smtp.Credentials = NetworkCred;
+
+                smtp.Send(message);
+                message.AlternateViews.Dispose();
+                message.Attachments.Dispose();
+                message.Dispose();
+                refMsg = "Email send successfully to " + MailTo.ToString() + " at " + DateTime.Now;
+                success = true;
+                LogException(refMsg);
+
+            }
+            catch (Exception ex)
+            {
+                refMsg = ex.InnerException.Message;
+                LogException(refMsg + DateTime.Now);
+                success = false;
+            }
+            return success;
+        }
+
+
+        private void LogException(string message)
+        {
+            try
+            {
+                string errorLogFilePath = System.Web.HttpContext.Current.Server.MapPath("~/errorlog.txt");
+                using (StreamWriter writer = new StreamWriter(errorLogFilePath, true))
+                {
+                    writer.WriteLine(DateTime.Now.ToString() + " - " + message);
+                    writer.Flush();
+                }
+            }
+            catch (Exception)
+            {
+                // Handle exception logging failure if needed
+            }
         }
 
 

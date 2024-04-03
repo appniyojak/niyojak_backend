@@ -1236,6 +1236,15 @@ namespace NiyojakProdWeb
         public string SansthaPadh { get; set; }
     }
 
+    public class mail
+    {
+        public string userid { get; set; }
+        public string msg { get; set; }
+        public string file { get; set; }
+        public string ext { get; set; }
+
+    }
+
 
 
 
