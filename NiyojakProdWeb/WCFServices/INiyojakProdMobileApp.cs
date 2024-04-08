@@ -411,6 +411,9 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "sendmail", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         saveabhiyaan sendmail(mail reqObj);
+
+        [WebInvoke(UriTemplate = "checklogoutdate", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
+        chkdate checklogoutdate();
         #endregion
     }
 }

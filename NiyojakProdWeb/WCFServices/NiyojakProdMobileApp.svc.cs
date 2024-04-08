@@ -2965,5 +2965,24 @@ namespace NiyojakProdWeb
 
             return respObj;
         }
+
+        public chkdate checklogoutdate()
+        {
+            chkdate respObj = new chkdate();
+            try
+            {
+                chkdate result = DALwcf.checklogoutdate();
+                respObj.ForceLogout = result.ForceLogout;
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+             
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+            return respObj;
+        }
     }
 }

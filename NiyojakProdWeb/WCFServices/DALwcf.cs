@@ -8369,6 +8369,45 @@ namespace NiyojakProdWeb
             }
         }
 
+        public static  chkdate checklogoutdate()
+        {
+            chkdate swObject = new chkdate();
+            String connectionString = CommonUtils.ConnectionString;
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "spchecklogoutdate";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            while (drReader.Read())
+                            {
+                                DateTime forceLogout = drReader["ForceLogout"] != DBNull.Value ? ((DateTime)drReader["ForceLogout"]).Date : DateTime.MinValue;
+
+                                string formattedForceLogout = forceLogout.ToString("yyyy-MM-dd 00:00:00.000");
+                                swObject.ForceLogout = formattedForceLogout;
+                            }
+                        }
+                    }
+
+                    return swObject;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
 
 
     }

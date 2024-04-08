@@ -1244,6 +1244,13 @@ namespace NiyojakProdWeb
     }
 
 
+    public class chkdate
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public String ForceLogout { get; set; }
+    }
+
 
 
 }
