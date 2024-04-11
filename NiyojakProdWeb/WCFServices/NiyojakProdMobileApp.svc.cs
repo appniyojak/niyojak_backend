@@ -2954,7 +2954,7 @@ namespace NiyojakProdWeb
             try
             {
                 DALwcf.sendmail(reqObj);
-                respObj.Message = "Send Successfully";
+                respObj.Message = "Thank you for contacting us, we will reach to you shortly";
                 respObj.Status = "200";
             }
             catch (Exception e)
