@@ -4634,8 +4634,8 @@ namespace NiyojakProdWeb
 
         public static Int32 SaveEventDataForApp(Int32? eventID, Int32? praantID,
             String eventName, Int32? ownerSwayamsevakID, Int32? eventTypeID, Int32? geoUnitID,
-            String fromTimeStr, String toTimeStr, String venue,
-             String fromDateStr, String toDateStr,
+            String fromDateStr, String toDateStr,
+            String fromTimeStr, String toTimeStr, String venue,             
             String preparationDetail, String description, Int32? modifiedBy)
         {
             Int32 oEventID = (Int32)eventID;
