@@ -8246,7 +8246,7 @@ namespace NiyojakProdWeb
                     cmd.Connection = con;
                     cmd.CommandTimeout = 0;
                     cmd.Parameters.AddWithValue("@userid", mail.userid);
-                    cmd.Parameters.AddWithValue("@msg", mail.msg);
+                    cmd.Parameters.Add("@msg", SqlDbType.NVarChar).Value =mail.msg;
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
                         while (drReader.Read())
