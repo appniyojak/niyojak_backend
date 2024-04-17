@@ -63,17 +63,17 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public GetSwayamsevaksForAppGridResponse GetSwayamsevaksForAppGrid(GetSwayamsevaksForAppGridNewRequest reqNewObj)
+        public GetSwayamsevaksForAppGridResponse GetSwayamsevaksForAppGrid(GetSwayamsevaksForAppGridRequest reqNewObj)
         {
-            GetSwayamsevaksForAppGridRequest reqObj = new GetSwayamsevaksForAppGridRequest();
-            reqObj.AppUserID = reqNewObj.AppUserID;
-            reqObj.SearchCriteria = reqNewObj.SearchCriteria;
-            reqObj.GeoUnitID = reqNewObj.GeoUnitID;
+            //GetSwayamsevaksForAppGridRequest reqObj = new GetSwayamsevaksForAppGridRequest();
+            //reqObj.AppUserID = reqNewObj.AppUserID;
+            //reqObj.SearchCriteria = reqNewObj.SearchCriteria;
+            //reqObj.GeoUnitID = reqNewObj.GeoUnitID;
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
             GetSwayamsevaksForAppGridResponse respObj = new GetSwayamsevaksForAppGridResponse();
             try
             {
-                List<SwayamsevakForAppGridBALwcf> swList = DALwcf.GetSwayamsevaksForAppGrid(reqObj);
+                List<SwayamsevakForAppGridBALwcf> swList = DALwcf.GetSwayamsevaksForAppGrid(reqNewObj);
 
                 respObj.SwayamsevakList = swList;
                 respObj.Message = "Swayamsevak List Returned ";
