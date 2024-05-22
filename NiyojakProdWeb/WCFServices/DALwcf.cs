@@ -16,7 +16,7 @@ namespace NiyojakProdWeb
 {
     public class DALwcf
     {
-        public static LogInData ValidateAppUser(String MobileNumber, String Password, String LastSyncTimeStamp)
+        public static LogInData ValidateAppUser(String MobileNumber, String Password, String LastSyncTimeStamp,Int32 otplogin)
         {
 
             LogInData logInData = new LogInData();
@@ -38,6 +38,7 @@ namespace NiyojakProdWeb
 
                     cmd.Parameters.AddWithValue("@iMobileNumber", MobileNumber);
                     cmd.Parameters.AddWithValue("@iPassword", Password);
+                    cmd.Parameters.AddWithValue("@otplogin", otplogin);
                     cmd.Parameters.AddWithValue("@iLastSyncTimeStamp", LastSyncTimeStamp);
 
                     using (IDataReader drReader = cmd.ExecuteReader())
@@ -209,6 +210,8 @@ namespace NiyojakProdWeb
                             udObject.DataUpdatedTimeStamp = (drReader["DataUpdatedTimeStamp"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["DataUpdatedTimeStamp"]));
                             udObject.DataUpdatedTimeStampStr = (drReader["DataUpdatedTimeStamp"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["DataUpdatedTimeStamp"]).ToString("yyyy-MM-dd HH:mm:ss"));
                             udObject.IsPravaasiKaaryakartaa = (drReader["IsPravaasiDaayitva"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["IsPravaasiDaayitva"]));
+                            udObject.otpuser = (drReader["otpuser"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["otpuser"]));
+                            udObject.can_edit = (drReader["can_edit"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["can_edit"]));
                         }
                         logInData.UserData = udObject;
 
@@ -366,6 +369,7 @@ namespace NiyojakProdWeb
                             swObject.DaayitvaStartYear = (drReader["DaayitvaStartYear"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["DaayitvaStartYear"]));
                             swObject.GatividhiName = drReader["GatividhiName"].ToString();
                             swObject.AayaamName = drReader["AayaamName"].ToString();
+                            swObject.can_edit = (drReader["can_edit"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["can_edit"]));
                             swList.Add(swObject);
                         }
                         #endregion
@@ -8400,6 +8404,44 @@ namespace NiyojakProdWeb
                     }
 
                     return swObject;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+
+        public static saveabhiyaan Changesavamsevakcanedit(canedit objRequest)
+        {
+            String connectionString = CommonUtils.ConnectionString;
+            saveabhiyaan objabhi = new saveabhiyaan();
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "spchangesavamsevakcanedit";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@userid", objRequest.userid);
+                        cmd.Parameters.AddWithValue("@can_edit", objRequest.can_edit);
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            while (drReader.Read())
+                            {
+                                objabhi.Status = drReader["Status"] != DBNull.Value ? drReader["Status"].ToString() : "";
+                                objabhi.Message = drReader["Message"] != DBNull.Value ? drReader["Message"].ToString() : "";
+                            }
+                        }
+                    }
+
+                    return objabhi;
                 }
             }
             catch (Exception e)

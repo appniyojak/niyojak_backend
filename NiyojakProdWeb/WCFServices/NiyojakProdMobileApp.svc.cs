@@ -45,7 +45,7 @@ namespace NiyojakProdWeb
             ValidateAppUserResponse respObj = new ValidateAppUserResponse();
             try
             {
-                LogInData logInData = DALwcf.ValidateAppUser(reqObj.MobileNumber, reqObj.Password, reqObj.LastSyncTimeStamp);
+                LogInData logInData = DALwcf.ValidateAppUser(reqObj.MobileNumber, reqObj.Password, reqObj.LastSyncTimeStamp,reqObj.otplogin);
 
                 respObj.LogInData = logInData;
                 respObj.IsValidUser = true;
@@ -2982,6 +2982,26 @@ namespace NiyojakProdWeb
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "403";
             }
+            return respObj;
+        }
+
+        public saveabhiyaan changesavamsevakcanedit(canedit reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                DALwcf.Changesavamsevakcanedit(reqObj);
+                respObj.Message = "Profile Updated Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
             return respObj;
         }
     }

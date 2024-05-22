@@ -15,6 +15,7 @@ namespace NiyojakProdWeb
         public String MobileNumber { get; set; }
         public String Password { get; set; }
         public String LastSyncTimeStamp { get; set; }
+        public Int32 otplogin { get; set; }
         #endregion
     }
 
@@ -1242,6 +1243,13 @@ namespace NiyojakProdWeb
         public string msg { get; set; }
         public string file { get; set; }
         public string ext { get; set; }
+
+    }
+
+    public class canedit
+    {
+        public string userid { get; set; }
+        public Int32 can_edit { get; set; }
 
     }
 

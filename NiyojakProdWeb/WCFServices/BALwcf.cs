@@ -169,6 +169,8 @@ namespace NiyojakProdWeb
         public DateTime? DataUpdatedTimeStamp { get; set; }
         public String DataUpdatedTimeStampStr { get; set; }
         public Boolean? IsPravaasiKaaryakartaa { get; set; }
+        public Boolean? otpuser { get; set; }
+        public Boolean? can_edit { get; set; }
     }
 
     public class SwayamsevakForAppGridBALwcf
@@ -191,6 +193,7 @@ namespace NiyojakProdWeb
         public Int32? DaayitvaStartYear { get; set; }
         public String GatividhiName { get; set; }
         public String AayaamName { get; set; }
+        public Boolean? can_edit { get; set; }
     }
 
     public class DaayitvaDataAsString
