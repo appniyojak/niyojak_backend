@@ -3004,5 +3004,27 @@ namespace NiyojakProdWeb
 
             return respObj;
         }
+
+        public DeleteJoinRSSForAppResponse DeleteJoinRSSForApp(DeleteJoinRSSForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteJoinRSSForAppResponse respObj = new DeleteJoinRSSForAppResponse();
+            try
+            {
+                DALwcf.DeleteJoinRSSForApp(reqObj.JoinRSSID);
+
+                respObj.Message = "Join RSS Record Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
     }
 }

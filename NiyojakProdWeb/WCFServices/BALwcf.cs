@@ -175,8 +175,9 @@ namespace NiyojakProdWeb
 
     public class SwayamsevakForAppGridBALwcf
     {
-        public Int32 SwayamsevakID { get; set; }
-        public Int32 PraantID { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? IsPravaasiDaayitva { get; set; }
         public String FullName { get; set; }
         public String MobileNumber { get; set; }
         public String Email { get; set; }
@@ -1425,6 +1426,24 @@ namespace NiyojakProdWeb
         public Int32? MahaavidyaalayeenSamparkYuktaGraamCount { get; set; }
         public Int32? VyavasaayeeSamparkYuktaGraamCount { get; set; }
         public Int32? ProudhaSamparkYuktaGraamCount { get; set; }
+
+
+        public Int32? BalSaaptaahikMilanToliCount { get; set; }
+        public Int32? TarunSaaptaahikMilanToliCount { get; set; }
+        public Int32? TarunVyavasaayeeSaaptaahikMilanToliCount { get; set; }
+        public Int32? ProudhSaaptaahikMilanToliCount { get; set; }
+        public Int32? TotalSaaptaahikMilanToliCount { get; set; }
+        public Int32? BalBaithakShaakaaCount { get; set; }
+        public Int32? TarunBaithakShaakaaCount { get; set; }
+        public Int32? TarunVyavasaayeeBaithakShaakaaCount { get; set; }
+        public Int32? ProudhBaithakShaakaaCount { get; set; }
+        public Int32? TotalBaithakShaakhaaCount { get; set; }
+        public Int32? BalBaithakSaaptaahikMilanToliCount { get; set; }
+        public Int32? TarunBaithakSaaptaahikMilanToliCount { get; set; }
+        public Int32? TarunVyavasaayeeBaithakSaaptaahikMilanToliCount { get; set; }
+        public Int32? ProudhBaithakSaaptaahikMilanToliCount { get; set; }
+        public Int32? TotalProudhBaithakSaaptaahikMilanToliCount { get; set; }
+
     }
 
     public class HelpVideoBALwcf

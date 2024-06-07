@@ -417,6 +417,10 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "changesavamsevakcanedit", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         saveabhiyaan changesavamsevakcanedit(canedit reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteJoinRSSForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteJoinRSSForAppResponse DeleteJoinRSSForApp(DeleteJoinRSSForAppRequest reqObj);
+
         #endregion
     }
 }

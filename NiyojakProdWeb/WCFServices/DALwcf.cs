@@ -351,8 +351,15 @@ namespace NiyojakProdWeb
                             if (swList.Exists(swItem => swItem.SwayamsevakID == Convert.ToInt32(drReader["SwayamsevakID"])))
                                 continue;
                             SwayamsevakForAppGridBALwcf swObject = new SwayamsevakForAppGridBALwcf();
-                            swObject.SwayamsevakID = Convert.ToInt32(drReader["SwayamsevakID"]);
-                            swObject.PraantID = Convert.ToInt32(drReader["PraantID"]);
+
+                            swObject.SwayamsevakID = (drReader["SwayamsevakID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SwayamsevakID"]));
+                            swObject.PraantID = (drReader["PraantID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PraantID"]));
+                            swObject.IsPravaasiDaayitva = (drReader["IsPravaasiDaayitva"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["IsPravaasiDaayitva"]));
+
+
+                            //swObject.SwayamsevakID = Convert.ToInt32(drReader["SwayamsevakID"]);
+                            //swObject.PraantID = Convert.ToInt32(drReader["PraantID"]);
+                            //swObject.IsPravaasiDaayitva = Convert.ToInt32(drReader["IsPravaasiDaayitva"]);
                             swObject.FullName = drReader["FullName"].ToString();
                             swObject.MobileNumber = drReader["MobileNumber"].ToString();
                             swObject.Email = drReader["Email"].ToString();
@@ -7707,6 +7714,23 @@ namespace NiyojakProdWeb
                             obj.VyavasaayeeSamparkYuktaGraamCount = (drReader["VastiCountWithPastSaaptaahik"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["VastiCountWithPastSaaptaahik"]));
                             obj.ProudhaSamparkYuktaGraamCount = (drReader["ProudhaSamparkYuktaGraamCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ProudhaSamparkYuktaGraamCount"]));
 
+
+
+                            obj.ProudhaSamparkYuktaGraamCount = (drReader["BalSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BalSaaptaahikMilanToliCount"]));
+                            obj.TarunSaaptaahikMilanToliCount = (drReader["TarunSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunSaaptaahikMilanToliCount"]));
+                            obj.TarunVyavasaayeeSaaptaahikMilanToliCount = (drReader["TarunVyavasaayeeSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVyavasaayeeSaaptaahikMilanToliCount"]));
+                            obj.ProudhSaaptaahikMilanToliCount = (drReader["ProudhSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ProudhSaaptaahikMilanToliCount"]));
+                            obj.TotalSaaptaahikMilanToliCount = (drReader["TotalSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalSaaptaahikMilanToliCount"]));
+                            obj.BalBaithakShaakaaCount = (drReader["BalBaithakShaakaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BalBaithakShaakaaCount"]));
+                            obj.TarunBaithakShaakaaCount = (drReader["TarunBaithakShaakaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunBaithakShaakaaCount"]));
+                            obj.TarunVyavasaayeeBaithakShaakaaCount = (drReader["TarunVyavasaayeeBaithakShaakaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVyavasaayeeBaithakShaakaaCount"]));
+                            obj.ProudhBaithakShaakaaCount = (drReader["ProudhBaithakShaakaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ProudhBaithakShaakaaCount"]));
+                            obj.TotalBaithakShaakhaaCount = (drReader["TotalBaithakShaakhaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalBaithakShaakhaaCount"]));
+                            obj.BalBaithakSaaptaahikMilanToliCount = (drReader["BalBaithakSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BalBaithakSaaptaahikMilanToliCount"]));
+                            obj.TarunBaithakSaaptaahikMilanToliCount = (drReader["TarunBaithakSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunBaithakSaaptaahikMilanToliCount"]));
+                            obj.TarunVyavasaayeeBaithakSaaptaahikMilanToliCount = (drReader["TarunVyavasaayeeBaithakSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVyavasaayeeBaithakSaaptaahikMilanToliCount"]));
+                            obj.ProudhBaithakSaaptaahikMilanToliCount = (drReader["ProudhBaithakSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ProudhBaithakSaaptaahikMilanToliCount"]));
+                            obj.TotalProudhBaithakSaaptaahikMilanToliCount = (drReader["TotalProudhBaithakSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalProudhBaithakSaaptaahikMilanToliCount"]));
                         }
                     }
                 }
@@ -8450,7 +8474,7 @@ namespace NiyojakProdWeb
             }
         }
 
-
+         
 
     }
 
