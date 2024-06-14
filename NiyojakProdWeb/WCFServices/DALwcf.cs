@@ -6710,6 +6710,8 @@ namespace NiyojakProdWeb
                             svObject.SankalpitSaaptaahikCount = (drReader["SankalpitSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitSaaptaahikCount"]));
                             svObject.MaasikMilanCount = (drReader["MaasikMilanCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["MaasikMilanCount"]));
                             svObject.SanghaMandaliCount = (drReader["SanghaMandaliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SanghaMandaliCount"]));
+                            svObject.SankalpitMaasikMilanCount = (drReader["SankalpitMaasikMilanCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitMaasikMilanCount"]));
+                            svObject.SankalpitSanghaMandaliCount = (drReader["SankalpitSanghaMandaliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitSanghaMandaliCount"]));
                             svList.Add(svObject);
                             maasikMilanCount = maasikMilanCount + (svObject.MaasikMilanCount == null ? 0 : (Int32)svObject.MaasikMilanCount);
                             sanghaMandaliCount = sanghaMandaliCount + (svObject.SanghaMandaliCount == null ? 0 : (Int32)svObject.SanghaMandaliCount);
@@ -6854,6 +6856,8 @@ namespace NiyojakProdWeb
                             svObject.SankalpAadhaar = drReader["SankalpAadhaar"].ToString();
                             svObject.SankalpitShaakhaaCount = (drReader["SankalpitShaakhaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitShaakhaaCount"]));
                             svObject.SankalpitSaaptaahikCount = (drReader["SankalpitSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitSaaptaahikCount"]));
+                            svObject.SankalpitMasikMilankCount = (drReader["SankalpitMasikMilankCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitMasikMilankCount"]));
+                            svObject.SankalpitSanghaMandalikCount = (drReader["SankalpitSanghaMandalikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitSanghaMandalikCount"]));
                             lstSankalpByAadhaar.Add(svObject);
                         }
                         homeScreenData.ListSankalpByAadhaar = lstSankalpByAadhaar;

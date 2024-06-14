@@ -960,6 +960,8 @@ namespace NiyojakProdWeb
         public String SankalpAadhaar { get; set; }
         public Int32? SankalpitShaakhaaCount { get; set; }
         public Int32? SankalpitSaaptaahikCount { get; set; }
+        public Int32? SankalpitMasikMilankCount { get; set; }
+        public Int32? SankalpitSanghaMandalikCount { get; set; }
     }
 
     public class ShaakhaaCountByVayogat
@@ -972,6 +974,8 @@ namespace NiyojakProdWeb
         public Int32? SankalpitSaaptaahikCount { get; set; }
         public Int32? MaasikMilanCount { get; set; }
         public Int32? SanghaMandaliCount { get; set; }
+        public Int32? SankalpitMaasikMilanCount { get; set; }
+        public Int32? SankalpitSanghaMandaliCount { get; set; }
     }
 
     public class RefreshHomeScreenForAppResponse
