@@ -118,17 +118,19 @@ namespace NiyojakProdWeb
             SwayamsevakExportForAppResponse respObj = new SwayamsevakExportForAppResponse();
             try
             {
-                List<SwayamsevakFullDetailBALwcf> swList = DALwcf.SwayamsevakExportForApp(reqObj);
+                List<SwayamsevakFullDetailBALwcfforexcel> swList = DALwcf.SwayamsevakExportForApp(reqObj);
 
                 respObj.SwayamsevakList = swList;
                 respObj.Message = "Swayamsevak List Returned ";
                 respObj.Status = "Success";
+                respObj.noofpage = "0";//swList[0].noofpage.noofpages.ToString();
             }
             catch (Exception e)
             {
                 respObj.SwayamsevakList = null;
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "Success";
+                respObj.noofpage = "1";
             }
 
             return respObj;
@@ -2404,7 +2406,7 @@ namespace NiyojakProdWeb
             {
                 SetResponseHttpStatus(HttpStatusCode.OK, "Success");
                 //Boolean retVal = DALwcf.IsVersionCompatibleForApp(reqObj.ClientAppVersionNumber);
-                VersionCompatibilityReturnValue retVal = DALwcf.IsVersionCompatibleForApp(reqObj.AppUserID, reqObj.ClientAppVersionNumber);
+                VersionCompatibilityReturnValue retVal = DALwcf.IsVersionCompatibleForApp(reqObj.AppUserID, reqObj.devicetype, reqObj.ClientAppVersionNumber);
 
                 respObj.IsVersionCompatible = retVal.IsVersionCompatible;
                 respObj.IsDataSyncRequired = retVal.IsDataSyncRequired;
@@ -2966,12 +2968,12 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public chkdate checklogoutdate()
+        public chkdate checklogoutdate(chkdates obj)
         {
             chkdate respObj = new chkdate();
             try
             {
-                chkdate result = DALwcf.checklogoutdate();
+                chkdate result = DALwcf.checklogoutdate(obj);
                 respObj.ForceLogout = result.ForceLogout;
                 respObj.Message = "Success";
                 respObj.Status = "200";

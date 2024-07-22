@@ -54,7 +54,8 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
-        public List<SwayamsevakFullDetailBALwcf> SwayamsevakList { get; set; }
+        public String noofpage { get; set; }
+        public List<SwayamsevakFullDetailBALwcfforexcel> SwayamsevakList { get; set; }
 
     }
 
@@ -1255,6 +1256,9 @@ namespace NiyojakProdWeb
         public String ForceLogout { get; set; }
     }
 
-
+    public class chkdates
+    {
+        public Int32? swayamsevakid { get; set; }
+    }
 
 }

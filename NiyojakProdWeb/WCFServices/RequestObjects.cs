@@ -92,6 +92,7 @@ namespace NiyojakProdWeb
         public Boolean? IsNoDaayitva { get; set; }
         public Boolean? IsPravaasi { get; set; }
         public Int32? SanghaPreritSansthaaID { get; set; }
+       
         public String SocialOrganizationName { get; set; }
         public String SortOrder { get; set; }
     }
@@ -170,6 +171,7 @@ namespace NiyojakProdWeb
         public Int32? SanghaPreritSansthaaID { get; set; }
         public String SocialOrganizationName { get; set; }
         public String SortOrder { get; set; }
+        public Int32? pagesize { get; set; }
     }
 
     public class GetSwayamsevakDetailsForAppRequest
@@ -905,6 +907,7 @@ namespace NiyojakProdWeb
     public class IsVersionCompatibleForAppRequest
     {
         public Int32? AppUserID { get; set; }
+        public Int32? devicetype { get; set; }
         public String ClientAppVersionNumber { get; set; }
         //public String ClientAppBuildNumber { get; set; }
     }

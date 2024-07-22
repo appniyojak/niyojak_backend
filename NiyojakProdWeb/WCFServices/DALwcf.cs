@@ -341,6 +341,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iSanghaPreritSansthaaID", reqObj.SanghaPreritSansthaaID);
                     cmd.Parameters.AddWithValue("@iSocialOrganizationName", reqObj.SocialOrganizationName);
                     cmd.Parameters.AddWithValue("@iSortOrder", reqObj.SortOrder);
+                  
                     #endregion
 
                     using (IDataReader drReader = cmd.ExecuteReader())
@@ -421,9 +422,9 @@ namespace NiyojakProdWeb
             }
         }
 
-        public static List<SwayamsevakFullDetailBALwcf> SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj)
+        public static List<SwayamsevakFullDetailBALwcfforexcel> SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj)
         {
-            List<SwayamsevakFullDetailBALwcf> swList = new List<SwayamsevakFullDetailBALwcf>();
+            List<SwayamsevakFullDetailBALwcfforexcel> swList = new List<SwayamsevakFullDetailBALwcfforexcel>();
             String connectionString = CommonUtils.ConnectionString;
             try
             {
@@ -439,7 +440,6 @@ namespace NiyojakProdWeb
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Connection = con;
                     cmd.CommandTimeout = 0;
-
                     #region Parameters
                     cmd.Parameters.AddWithValue("@iAppUserID", reqObj.AppUserID);
                     cmd.Parameters.AddWithValue("@iSearchCriteria", reqObj.SearchCriteria);
@@ -508,6 +508,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iSanghaPreritSansthaaID", reqObj.SanghaPreritSansthaaID);
                     cmd.Parameters.AddWithValue("@iSocialOrganizationName", reqObj.SocialOrganizationName);
                     cmd.Parameters.AddWithValue("@iSortOrder", reqObj.SortOrder);
+                 //   cmd.Parameters.AddWithValue("@pagenumber", reqObj.pagesize);
                     #endregion
 
                     using (IDataReader drReader = cmd.ExecuteReader())
@@ -517,7 +518,11 @@ namespace NiyojakProdWeb
                             if (swList.Exists(swItem => swItem.BasicInfo.SwayamsevakID == Convert.ToInt32(drReader["SwayamsevakID"])))
                                 continue;
 
-                            SwayamsevakFullDetailBALwcf swObject = new SwayamsevakFullDetailBALwcf();
+                            SwayamsevakFullDetailBALwcfforexcel swObject = new SwayamsevakFullDetailBALwcfforexcel();
+
+                            //swObject.noofpage = new pagination();
+                            //swObject.noofpage.noofpages= drReader["noofpage"].ToString();
+
 
                             #region Basic Info
                             swObject.BasicInfo = new SwayamsevakBasicInfoBALwcf();
@@ -2158,9 +2163,9 @@ namespace NiyojakProdWeb
                         while (drReader.Read())
                         {
                             DaayitvaDataAsString objDaayitva = new DaayitvaDataAsString();
-                            objDaayitva.DaayitvaForID = Convert.ToInt32(drReader["DaayitvaForID"]);
+                            objDaayitva.DaayitvaForID = Convert.ToInt32(drReader["DaayitvaForID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["DaayitvaForID"]));
                             objDaayitva.DaayitvaForCode = drReader["DaayitvaForCode"].ToString();
-                            objDaayitva.DaayitvaDataID = Convert.ToInt32(drReader["DaayitvaDataID"]);
+                            objDaayitva.DaayitvaDataID = Convert.ToInt32(drReader["DaayitvaDataID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["DaayitvaDataID"]));
                             objDaayitva.StringValue = drReader["StringValue"].ToString();
                             lstString.Add(objDaayitva);
                         }
@@ -6317,7 +6322,7 @@ namespace NiyojakProdWeb
         }
         #endregion
 
-        public static VersionCompatibilityReturnValue IsVersionCompatibleForApp(Int32? appUserID, String versionNumber)
+        public static VersionCompatibilityReturnValue IsVersionCompatibleForApp(Int32? appUserID, Int32? devicetype, String versionNumber)
         {
             VersionCompatibilityReturnValue retValue = new VersionCompatibilityReturnValue();
             //Boolean isVersionCompatible = false;
@@ -6339,6 +6344,7 @@ namespace NiyojakProdWeb
 
                     cmd.Parameters.AddWithValue("@iAppUserID", appUserID);
                     cmd.Parameters.AddWithValue("@iVersionNumber", versionNumber);
+                    cmd.Parameters.AddWithValue("@devicetype", devicetype);
 
                     cmd.Parameters.AddWithValue("@oIsVersionCompatible", false);
                     cmd.Parameters["@oIsVersionCompatible"].Direction = ParameterDirection.Output;
@@ -6712,9 +6718,11 @@ namespace NiyojakProdWeb
                             svObject.SanghaMandaliCount = (drReader["SanghaMandaliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SanghaMandaliCount"]));
                             svObject.SankalpitMaasikMilanCount = (drReader["SankalpitMaasikMilanCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitMaasikMilanCount"]));
                             svObject.SankalpitSanghaMandaliCount = (drReader["SankalpitSanghaMandaliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitSanghaMandaliCount"]));
-                            svList.Add(svObject);
+                          
                             maasikMilanCount = maasikMilanCount + (svObject.MaasikMilanCount == null ? 0 : (Int32)svObject.MaasikMilanCount);
                             sanghaMandaliCount = sanghaMandaliCount + (svObject.SanghaMandaliCount == null ? 0 : (Int32)svObject.SanghaMandaliCount);
+
+                            svList.Add(svObject);
                         }
                         homeScreenData.ListShaakhaaCountByVayogat = svList;
                         homeScreenData.MaasikMilanCount = maasikMilanCount;
@@ -8401,7 +8409,7 @@ namespace NiyojakProdWeb
             }
         }
 
-        public static  chkdate checklogoutdate()
+        public static  chkdate checklogoutdate(chkdates obj)
         {
             chkdate swObject = new chkdate();
             String connectionString = CommonUtils.ConnectionString;
@@ -8418,7 +8426,7 @@ namespace NiyojakProdWeb
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Connection = con;
                         cmd.CommandTimeout = 0;
-
+                        cmd.Parameters.AddWithValue("@iSwayamsevakID", obj.swayamsevakid);
                         using (IDataReader drReader = cmd.ExecuteReader())
                         {
                             while (drReader.Read())
