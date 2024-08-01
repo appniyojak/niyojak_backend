@@ -427,6 +427,12 @@ namespace NiyojakProdWeb
     {
         public Int32 JoinRSSID { get; set; }
     }
+
+    public class getbhaithakvarshikvruttaRequest
+    {
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public String type { get; set; }    
+    }
     #endregion
 
     #region Sewa Vasti
@@ -645,7 +651,7 @@ namespace NiyojakProdWeb
         public Int32 SoochiMemberID { get; set; }
         public Int32? PraantID { get; set; }
         public Int32? SoochiID { get; set; }
-        public Int32? SwayamsevakID { get; set; }
+        public string SwayamsevakID { get; set; }
         public Int32? SourceSoochiID { get; set; }
         public Int32? ModifiedBy { get; set; }
     }
@@ -948,6 +954,8 @@ namespace NiyojakProdWeb
         public Int32? NagarID { get; set; }
         public Int32? AnnualBaithakTypeID { get; set; }
         public Int32? GeoUnitID { get; set; }
+        public Int32? LocId { get; set; }
+        public string type { get; set; } 
     }
 
     public class SaveAnnualBaithakShaakhaaVruttaForAppRequest

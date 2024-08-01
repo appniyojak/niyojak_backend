@@ -118,19 +118,19 @@ namespace NiyojakProdWeb
             SwayamsevakExportForAppResponse respObj = new SwayamsevakExportForAppResponse();
             try
             {
-                List<SwayamsevakFullDetailBALwcfforexcel> swList = DALwcf.SwayamsevakExportForApp(reqObj);
+                List<SwayamsevakFullDetailBALwcf> swList = DALwcf.SwayamsevakExportForApp(reqObj);
 
                 respObj.SwayamsevakList = swList;
                 respObj.Message = "Swayamsevak List Returned ";
                 respObj.Status = "Success";
-                respObj.noofpage = "0";//swList[0].noofpage.noofpages.ToString();
+              //  respObj.noofpage = "0";//swList[0].noofpage.noofpages.ToString();
             }
             catch (Exception e)
             {
                 respObj.SwayamsevakList = null;
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "Success";
-                respObj.noofpage = "1";
+              //  respObj.noofpage = "1";
             }
 
             return respObj;
@@ -2536,7 +2536,7 @@ namespace NiyojakProdWeb
             {
                 List<AnnualBaithakShaakhaaVruttaBALwcf> lstShaakhaaVrutta = DALwcf.GetAnnualBaithakShaakhaaVruttaForApp(
                         reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
-                        reqObj.GeoUnitID);
+                        reqObj.GeoUnitID,reqObj.LocId,reqObj.type);
 
                 respObj.ListShaakhaaVrutta = lstShaakhaaVrutta;
                 respObj.Message = "Annual Baithak Vrutta Returned ";
@@ -3017,6 +3017,28 @@ namespace NiyojakProdWeb
                 DALwcf.DeleteJoinRSSForApp(reqObj.JoinRSSID);
 
                 respObj.Message = "Join RSS Record Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+
+        public getbaithakvarshikResponse getvarshikbhaithakvruttaforapp(getbhaithakvarshikvruttaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getbaithakvarshikResponse respObj = new getbaithakvarshikResponse();
+            try
+            {
+                List<getbaithakvarshiklist> List = DALwcf.getvarshikbhaithakvruttaforapp(reqObj);
+                respObj.getbaithakvarshiklist = List;
+                respObj.Message = "List Return";
                 respObj.Status = "Success";
             }
             catch (Exception e)

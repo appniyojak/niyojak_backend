@@ -383,6 +383,7 @@ namespace NiyojakProdWeb
         public Int32? SwayamsevakID { get; set; }
         public Int32? PraantID { get; set; }
         public Int32? PraathamikYear { get; set; }
+        public Int32? PrarambhikYear { get; set; }
         public Int32? PrathamVarshaYear { get; set; }
         public Int32? DwitiyaVarshaYear { get; set; }
         public Int32? TrutiyaVarshaYear { get; set; }
@@ -517,25 +518,25 @@ namespace NiyojakProdWeb
 
     }
 
-    public class pagination
-    {
-        public string noofpages { get; set; }
-    }
+    //public class pagination
+    //{
+    //    public string noofpages { get; set; }
+    //}
 
-    public class SwayamsevakFullDetailBALwcfforexcel
-    {
-        public pagination noofpage { get; set; }
-        public SwayamsevakBasicInfoBALwcf BasicInfo { get; set; }
-        public SwayamsevakOtherInfoBALwcf OtherInfo { get; set; }
-        public SwayamsevakSanghaShikshanBALwcf SanghaShikshan { get; set; }
-        public SwayamsevakAllShaaririkVishayBALwcf AllShaaririkVishay { get; set; }
-        public SwayamsevakShaaririkVishayBALwcf ShaaririkVishay { get; set; }
-        public SwayamsevakAllGhoshVishayBALwcf AllGhoshVishay { get; set; }
-        public SwayamsevakGhoshVishayBALwcf GhoshVishay { get; set; }
-        public SwayamsevakOccupationBALwcf Occupation { get; set; }
-        public SwayamsevakDaayitvaBALwcf CurrentDaayitva { get; set; }
+    //public class SwayamsevakFullDetailBALwcfforexcel
+    //{
+    //    public pagination noofpage { get; set; }
+    //    public SwayamsevakBasicInfoBALwcf BasicInfo { get; set; }
+    //    public SwayamsevakOtherInfoBALwcf OtherInfo { get; set; }
+    //    public SwayamsevakSanghaShikshanBALwcf SanghaShikshan { get; set; }
+    //    public SwayamsevakAllShaaririkVishayBALwcf AllShaaririkVishay { get; set; }
+    //    public SwayamsevakShaaririkVishayBALwcf ShaaririkVishay { get; set; }
+    //    public SwayamsevakAllGhoshVishayBALwcf AllGhoshVishay { get; set; }
+    //    public SwayamsevakGhoshVishayBALwcf GhoshVishay { get; set; }
+    //    public SwayamsevakOccupationBALwcf Occupation { get; set; }
+    //    public SwayamsevakDaayitvaBALwcf CurrentDaayitva { get; set; }
 
-    }
+    //}
 
     public class JoinRSSStatusHistoryBALwcf
     {

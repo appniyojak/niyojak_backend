@@ -421,6 +421,9 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "DeleteJoinRSSForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         DeleteJoinRSSForAppResponse DeleteJoinRSSForApp(DeleteJoinRSSForAppRequest reqObj);
 
+        [WebInvoke(UriTemplate = "getvarshikbhaithakvruttaforapp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getbaithakvarshikResponse getvarshikbhaithakvruttaforapp(getbhaithakvarshikvruttaRequest reqObj);
+
         #endregion
     }
 }

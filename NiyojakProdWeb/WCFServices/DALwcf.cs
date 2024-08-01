@@ -422,9 +422,9 @@ namespace NiyojakProdWeb
             }
         }
 
-        public static List<SwayamsevakFullDetailBALwcfforexcel> SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj)
+        public static List<SwayamsevakFullDetailBALwcf> SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj)
         {
-            List<SwayamsevakFullDetailBALwcfforexcel> swList = new List<SwayamsevakFullDetailBALwcfforexcel>();
+            List<SwayamsevakFullDetailBALwcf> swList = new List<SwayamsevakFullDetailBALwcf>();
             String connectionString = CommonUtils.ConnectionString;
             try
             {
@@ -518,7 +518,7 @@ namespace NiyojakProdWeb
                             if (swList.Exists(swItem => swItem.BasicInfo.SwayamsevakID == Convert.ToInt32(drReader["SwayamsevakID"])))
                                 continue;
 
-                            SwayamsevakFullDetailBALwcfforexcel swObject = new SwayamsevakFullDetailBALwcfforexcel();
+                            SwayamsevakFullDetailBALwcf swObject = new SwayamsevakFullDetailBALwcf();
 
                             //swObject.noofpage = new pagination();
                             //swObject.noofpage.noofpages= drReader["noofpage"].ToString();
@@ -1857,6 +1857,7 @@ namespace NiyojakProdWeb
                             swSanghaShikshanShaaririk.SwayamsevakSanghaShikshan.SwayamsevakID = Convert.ToInt32(drReader["SwayamsevakID"]);
                             swSanghaShikshanShaaririk.SwayamsevakSanghaShikshan.PraantID = Convert.ToInt32(drReader["PraantID"]);
                             swSanghaShikshanShaaririk.SwayamsevakSanghaShikshan.PraathamikYear = (drReader["PraathamikYear"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PraathamikYear"]));
+                            swSanghaShikshanShaaririk.SwayamsevakSanghaShikshan.PrarambhikYear = (drReader["PrarambhikYear"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PrarambhikYear"]));
                             swSanghaShikshanShaaririk.SwayamsevakSanghaShikshan.PrathamVarshaYear = (drReader["PrathamVarshaYear"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PrathamVarshaYear"]));
                             swSanghaShikshanShaaririk.SwayamsevakSanghaShikshan.DwitiyaVarshaYear = (drReader["DwitiyaVarshaYear"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["DwitiyaVarshaYear"]));
                             swSanghaShikshanShaaririk.SwayamsevakSanghaShikshan.TrutiyaVarshaYear = (drReader["TrutiyaVarshaYear"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TrutiyaVarshaYear"]));
@@ -2528,6 +2529,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iSwayamsevakID", sanghaShikshan.SwayamsevakID);
                     cmd.Parameters.AddWithValue("@iPraantID", sanghaShikshan.PraantID);
                     cmd.Parameters.AddWithValue("@iPraathamikYear", sanghaShikshan.PraathamikYear);
+                    cmd.Parameters.AddWithValue("@iPrarambhikYear", sanghaShikshan.PrarambhikYear);
                     cmd.Parameters.AddWithValue("@iPrathamVarshaYear", sanghaShikshan.PrathamVarshaYear);
                     cmd.Parameters.AddWithValue("@iDwitiyaVarshaYear", sanghaShikshan.DwitiyaVarshaYear);
                     cmd.Parameters.AddWithValue("@iTrutiyaVarshaYear", sanghaShikshan.TrutiyaVarshaYear);
@@ -4494,7 +4496,7 @@ namespace NiyojakProdWeb
         }
 
         public static Int32 SaveSoochiMemberAppData(Int32 soochiMemberID, Int32? praantID, Int32? soochiID,
-                    Int32? swayamsevakID, Int32? sourceSoochiID, Int32? modifiedBy)
+                    string swayamsevakID, Int32? sourceSoochiID, Int32? modifiedBy)
         {
             Int32 oSoochiMemberID = soochiMemberID;
             String connectionString = CommonUtils.ConnectionString;
@@ -6588,6 +6590,7 @@ namespace NiyojakProdWeb
                             homeScreenData.DwitiyaVarshaShikshitCount = (drReader["DwitiyaVarshaShikshitCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["DwitiyaVarshaShikshitCount"]));
                             homeScreenData.PrathamVarshaShikshitCount = (drReader["PrathamVarshaShikshitCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PrathamVarshaShikshitCount"]));
                             homeScreenData.PraathamikShikshitCount = (drReader["PraathamikShikshitCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PraathamikShikshitCount"]));
+                            homeScreenData.PrarambhikShikshitCount = (drReader["PrarambhikShikshitCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PrarambhikShikshitCount"]));
                             homeScreenData.NoShikshanCount = (drReader["NoShikshanCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["NoShikshanCount"]));
                             homeScreenData.ShaakhaaKaaryakartaaCount = (drReader["ShaakhaaKaaryakartaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShaakhaaKaaryakartaaCount"]));
                             homeScreenData.DailyShaakhaaKaaryakartaaCount = (drReader["DailyShaakhaaKaaryakartaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["DailyShaakhaaKaaryakartaaCount"]));
@@ -6944,7 +6947,7 @@ namespace NiyojakProdWeb
 
         #region Annual Baithak
         public static List<AnnualBaithakShaakhaaVruttaBALwcf> GetAnnualBaithakShaakhaaVruttaForApp(
-            Int32? appUserID, Int32? shaharID, Int32? nagarID, Int32? baithakTypeID, Int32? geoUnitID)
+            Int32? appUserID, Int32? shaharID, Int32? nagarID, Int32? baithakTypeID, Int32? geoUnitID,Int32? LocId,string type)
         {
             List<AnnualBaithakShaakhaaVruttaBALwcf> lstShaakhaaVrutta = new List<AnnualBaithakShaakhaaVruttaBALwcf>();
             AnnualBaithakShaakhaaVruttaBALwcf obj;
@@ -6967,6 +6970,9 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iNagarID", nagarID);
                     cmd.Parameters.AddWithValue("@iBaithakTypeID", baithakTypeID);
                     cmd.Parameters.AddWithValue("@iGeoUnitID", geoUnitID);
+                    cmd.Parameters.AddWithValue("@locid", LocId);
+                    cmd.Parameters.AddWithValue("@type", type);
+                   
 
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
@@ -8486,7 +8492,53 @@ namespace NiyojakProdWeb
             }
         }
 
-         
+
+        public static List<getbaithakvarshiklist> getvarshikbhaithakvruttaforapp(getbhaithakvarshikvruttaRequest objRequest)
+        {
+            List<getbaithakvarshiklist> swList = new List<getbaithakvarshiklist>();
+            String connectionString = CommonUtils.ConnectionString;
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "spGetEkatritAnnualBaithakEkatritVruttaForApp";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@type", objRequest.type);
+                        cmd.Parameters.AddWithValue("@baithakid", objRequest.AnnualBaithakTypeID);
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            while (drReader.Read())
+                            {
+                                getbaithakvarshiklist swObject = new getbaithakvarshiklist();
+                                swObject.naav = drReader["naav"] != DBNull.Value ? drReader["naav"].ToString() : "";
+                                swObject.prakar = drReader["prakar"] != DBNull.Value ? drReader["prakar"].ToString() : "";
+                                swObject.vayogat = drReader["vayogat"] != DBNull.Value ? drReader["vayogat"].ToString() : "";
+                                swObject.full = drReader["totalfull"] != DBNull.Value ? Convert.ToInt32(drReader["totalfull"]) : 0;
+                                swObject.half = drReader["totalhalf"] != DBNull.Value ? Convert.ToInt32(drReader["totalhalf"]) : 0;
+                                swObject.notstarted = drReader["totalempty"] != DBNull.Value ? Convert.ToInt32(drReader["totalempty"]) : 0;
+                                
+                                swList.Add(swObject);
+                            }
+                        }
+                    }
+
+                    return swList;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+
 
     }
 

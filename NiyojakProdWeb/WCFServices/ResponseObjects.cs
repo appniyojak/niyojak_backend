@@ -55,7 +55,7 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public String noofpage { get; set; }
-        public List<SwayamsevakFullDetailBALwcfforexcel> SwayamsevakList { get; set; }
+        public List<SwayamsevakFullDetailBALwcf> SwayamsevakList { get; set; }
 
     }
 
@@ -839,6 +839,7 @@ namespace NiyojakProdWeb
         public Int32? DwitiyaVarshaShikshitCount { get; set; }
         public Int32? PrathamVarshaShikshitCount { get; set; }
         public Int32? PraathamikShikshitCount { get; set; }
+        public Int32? PrarambhikShikshitCount{ get; set; }
         public Int32? NoShikshanCount { get; set; }
         public Int32? ShaakhaaKaaryakartaaCount { get; set; }
         public Int32? DailyShaakhaaKaaryakartaaCount { get; set; }
@@ -1159,6 +1160,24 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
+    }
+
+    public class getbaithakvarshikResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public List<getbaithakvarshiklist> getbaithakvarshiklist { get; set; }
+    }
+
+    public class getbaithakvarshiklist
+    {
+        public String vayogat { get; set; }
+        public String prakar { get; set; }
+        public String naav { get; set; }
+        public Int32 full { get; set; }
+        public Int32 half { get; set; }
+        public Int32 notstarted { get; set; }
     }
 
 
