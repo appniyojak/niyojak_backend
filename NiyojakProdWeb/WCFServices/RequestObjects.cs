@@ -431,6 +431,7 @@ namespace NiyojakProdWeb
     public class getbhaithakvarshikvruttaRequest
     {
         public Int32? AnnualBaithakTypeID { get; set; }
+        public Int32? locid { get; set; }
         public String type { get; set; }    
     }
     #endregion

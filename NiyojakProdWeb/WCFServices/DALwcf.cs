@@ -7015,7 +7015,7 @@ namespace NiyojakProdWeb
                             obj.TrutiyaSpecialSakriyaCount = (drReader["TrutiyaSpecialSakriyaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TrutiyaSpecialSakriyaCount"]));
                             obj.IsShaakhaaToli = (drReader["IsShaakhaaToli"] == DBNull.Value ? false : (Boolean?)Convert.ToBoolean(drReader["IsShaakhaaToli"]));
                             obj.IsShaakhaaPaalak = (drReader["IsShaakhaaPaalak"] == DBNull.Value ? false : (Boolean?)Convert.ToBoolean(drReader["IsShaakhaaPaalak"]));
-                            obj.IsSadhyaSuruAahe = (drReader["IsSadhyaSuruAahe"] == DBNull.Value ? false : (Boolean?)Convert.ToBoolean(drReader["IsSadhyaSuruAahe"]));
+                            obj.IsSadhyaSuruAahe = (drReader["IsSadhyaSuruAahe"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["IsSadhyaSuruAahe"]));
                             obj.ShishuAverage = (drReader["ShishuAverage"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShishuAverage"]));
                             obj.ShaakhaaToliBaithakCount = (drReader["ShaakhaaToliBaithakCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShaakhaaToliBaithakCount"]));
                             obj.PatSankhyaa = (drReader["PatSankhyaa"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PatSankhyaa"]));
@@ -7749,6 +7749,97 @@ namespace NiyojakProdWeb
                             obj.TarunVyavasaayeeBaithakSaaptaahikMilanToliCount = (drReader["TarunVyavasaayeeBaithakSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVyavasaayeeBaithakSaaptaahikMilanToliCount"]));
                             obj.ProudhBaithakSaaptaahikMilanToliCount = (drReader["ProudhBaithakSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ProudhBaithakSaaptaahikMilanToliCount"]));
                             obj.TotalProudhBaithakSaaptaahikMilanToliCount = (drReader["TotalProudhBaithakSaaptaahikMilanToliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TotalProudhBaithakSaaptaahikMilanToliCount"]));
+
+
+                            obj.shakhapalakBaalShaakhaaToliYuktaCount = drReader["shakhapalakBaalShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["shakhapalakBaalShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.shakhapalakTarunVidyaarthiShaakhaaToliYuktaCount = drReader["shakhapalakTarunVidyaarthiShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["shakhapalakTarunVidyaarthiShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.shakhapalakTarunVyavasaayeeShaakhaaToliYuktaCount = drReader["shakhapalakTarunVyavasaayeeShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["shakhapalakTarunVyavasaayeeShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.shakhapalakProudhShaakhaaToliYuktaCount = drReader["shakhapalakProudhShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["shakhapalakProudhShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.shakhapalakTotalShaakhaaToliYuktaCount = drReader["shakhapalakTotalShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["shakhapalakTotalShaakhaaToliYuktaCount"].ToString()) : 0;
+
+                            obj.issankalpitshakhapalakBaalShaakhaaToliYuktaCount = drReader["issankalpitshakhapalakBaalShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["issankalpitshakhapalakBaalShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.issankalpitshakhapalakTarunVidyaarthiShaakhaaToliYuktaCount = drReader["issankalpitshakhapalakTarunVidyaarthiShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["issankalpitshakhapalakTarunVidyaarthiShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.issankalpitshakhapalakTarunVyavasaayeeShaakhaaToliYuktaCount = drReader["issankalpitshakhapalakTarunVyavasaayeeShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["issankalpitshakhapalakTarunVyavasaayeeShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.issankalpitshakhapalakProudhShaakhaaToliYuktaCount = drReader["issankalpitshakhapalakProudhShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["issankalpitshakhapalakProudhShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.issankalpitshakhapalakTotalShaakhaaToliYuktaCount = drReader["issankalpitshakhapalakTotalShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["issankalpitshakhapalakTotalShaakhaaToliYuktaCount"].ToString()) : 0;
+
+                            obj.varshikmahotsavBaalShaakhaaToliYuktaCount = drReader["varshikmahotsavBaalShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["varshikmahotsavBaalShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.varshikmahotsavTarunVidyaarthiShaakhaaToliYuktaCount = drReader["varshikmahotsavTarunVidyaarthiShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["varshikmahotsavTarunVidyaarthiShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.varshikmahotsavTarunVyavasaayeeShaakhaaToliYuktaCount = drReader["varshikmahotsavTarunVyavasaayeeShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["varshikmahotsavTarunVyavasaayeeShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.varshikmahotsavProudhShaakhaaToliYuktaCount = drReader["varshikmahotsavProudhShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["varshikmahotsavProudhShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.varshikmahotsavTotalShaakhaaToliYuktaCount = drReader["varshikmahotsavTotalShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["varshikmahotsavTotalShaakhaaToliYuktaCount"].ToString()) : 0;
+
+                            obj.varshikmahotsavsankalpitBaalShaakhaaToliYuktaCount = drReader["varshikmahotsavsankalpitBaalShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["varshikmahotsavsankalpitBaalShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.varshikmahotsavsankalpitTarunVidyaarthiShaakhaaToliYuktaCount = drReader["varshikmahotsavsankalpitTarunVidyaarthiShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["varshikmahotsavsankalpitTarunVidyaarthiShaakhaaToliYuktaCount"]) : 0;
+                            obj.varshikmahotsavsankalpitTarunVyavasaayeeShaakhaaToliYuktaCount = drReader["varshikmahotsavsankalpitTarunVyavasaayeeShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["varshikmahotsavsankalpitTarunVyavasaayeeShaakhaaToliYuktaCount"].ToString()) : 0;
+                            obj.varshikmahotsavsankalpitProudhShaakhaaToliYuktaCount = drReader["varshikmahotsavsankalpitProudhShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["varshikmahotsavsankalpitProudhShaakhaaToliYuktaCount"]) : 0;
+                            obj.varshikmahotsavsankalpitTotalShaakhaaToliYuktaCount = drReader["varshikmahotsavsankalpitTotalShaakhaaToliYuktaCount"] != DBNull.Value ? Convert.ToInt32(drReader["varshikmahotsavsankalpitTotalShaakhaaToliYuktaCount"].ToString()) : 0;
+
+
+                            drReader.NextResult();
+                            while (drReader.Read())
+                            {
+
+                                obj.balShaakhaaEQ0 = drReader["balShaakhaaEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["balShaakhaaEQ0"].ToString()) : 0;
+                                obj.balShaakhaa1To24 = drReader["balShaakhaa1To24"] != DBNull.Value ? Convert.ToInt32(drReader["balShaakhaa1To24"]) : 0;
+                                obj.balShaakhaaGTE25 = drReader["balShaakhaaGTE25"] != DBNull.Value ? Convert.ToInt32(drReader["balShaakhaaGTE25"].ToString()) : 0;
+                                obj.balShaakhaaEQ30 = drReader["balShaakhaaEQ30"] != DBNull.Value ? Convert.ToInt32(drReader["balShaakhaaEQ30"]) : 0;
+                                obj.balSaaptaahikEQ0 = drReader["balSaaptaahikEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["balSaaptaahikEQ0"].ToString()) : 0;
+                                obj.balSaaptaahik1To3 = drReader["balSaaptaahik1To3"] != DBNull.Value ? Convert.ToInt32(drReader["balSaaptaahik1To3"]) : 0;
+                                obj.balSaaptaahikGTE4 = drReader["balSaaptaahikGTE4"] != DBNull.Value ? Convert.ToInt32(drReader["balSaaptaahikGTE4"].ToString()) : 0;
+                                obj.balMaasikEQ0 = drReader["balMaasikEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["balMaasikEQ0"]) : 0;
+                                obj.balMaasikEQ1 = drReader["balMaasikEQ1"] != DBNull.Value ? Convert.ToInt32(drReader["balMaasikEQ1"]) : 0;
+
+                            }
+
+                            drReader.NextResult();
+                            while (drReader.Read())
+                            {
+
+                                obj.TarunShaakhaaEQ0 = drReader["TarunShaakhaaEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["TarunShaakhaaEQ0"].ToString()) : 0;
+                                obj.TarunShaakhaa1To24 = drReader["TarunShaakhaa1To24"] != DBNull.Value ? Convert.ToInt32(drReader["TarunShaakhaa1To24"]) : 0;
+                                obj.TarunShaakhaaGTE25 = drReader["TarunShaakhaaGTE25"] != DBNull.Value ? Convert.ToInt32(drReader["TarunShaakhaaGTE25"].ToString()) : 0;
+                                obj.TarunShaakhaaEQ30 = drReader["TarunShaakhaaEQ30"] != DBNull.Value ? Convert.ToInt32(drReader["TarunShaakhaaEQ30"]) : 0;
+                                obj.TarunSaaptaahikEQ0 = drReader["TarunSaaptaahikEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["TarunSaaptaahikEQ0"].ToString()) : 0;
+                                obj.TarunSaaptaahik1To3 = drReader["TarunSaaptaahik1To3"] != DBNull.Value ? Convert.ToInt32(drReader["TarunSaaptaahik1To3"]) : 0;
+                                obj.TarunSaaptaahikGTE4 = drReader["TarunSaaptaahikGTE4"] != DBNull.Value ? Convert.ToInt32(drReader["TarunSaaptaahikGTE4"].ToString()) : 0;
+                                obj.TarunMaasikEQ0 = drReader["TarunMaasikEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["TarunMaasikEQ0"]) : 0;
+                                obj.TarunMaasikEQ1 = drReader["TarunMaasikEQ1"] != DBNull.Value ? Convert.ToInt32(drReader["TarunMaasikEQ1"]) : 0;
+
+                            }
+
+                            drReader.NextResult();
+                            while (drReader.Read())
+                            {
+
+                                obj.MahavidyaShaakhaaEQ0 = drReader["MahavidyaShaakhaaEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["MahavidyaShaakhaaEQ0"].ToString()) : 0;
+                                obj.MahavidyaShaakhaa1To24 = drReader["MahavidyaShaakhaa1To24"] != DBNull.Value ? Convert.ToInt32(drReader["MahavidyaShaakhaa1To24"]) : 0;
+                                obj.MahavidyaShaakhaaGTE25 = drReader["MahavidyaShaakhaaGTE25"] != DBNull.Value ? Convert.ToInt32(drReader["MahavidyaShaakhaaGTE25"].ToString()) : 0;
+                                obj.MahavidyaShaakhaaEQ30 = drReader["MahavidyaShaakhaaEQ30"] != DBNull.Value ? Convert.ToInt32(drReader["MahavidyaShaakhaaEQ30"]) : 0;
+                                obj.MahavidyataahikEQ0 = drReader["MahavidyataahikEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["MahavidyataahikEQ0"].ToString()) : 0;
+                                obj.MahavidyaSaaptaahik1To3 = drReader["MahavidyaSaaptaahik1To3"] != DBNull.Value ? Convert.ToInt32(drReader["MahavidyaSaaptaahik1To3"]) : 0;
+                                obj.MahavidyaSaaptaahikGTE4 = drReader["MahavidyaSaaptaahikGTE4"] != DBNull.Value ? Convert.ToInt32(drReader["MahavidyaSaaptaahikGTE4"].ToString()) : 0;
+                                obj.MahavidyaMaasikEQ0 = drReader["MahavidyaMaasikEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["MahavidyaMaasikEQ0"]) : 0;
+                                obj.MahavidyaMaasikEQ1 = drReader["MahavidyaMaasikEQ1"] != DBNull.Value ? Convert.ToInt32(drReader["MahavidyaMaasikEQ1"]) : 0;
+
+                            }
+
+                            drReader.NextResult();
+                            while (drReader.Read())
+                            {
+
+                                obj.ProudhShaakhaaEQ0 = drReader["ProudhShaakhaaEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["ProudhShaakhaaEQ0"].ToString()) : 0;
+                                obj.ProudhShaakhaa1To24 = drReader["ProudhShaakhaa1To24"] != DBNull.Value ? Convert.ToInt32(drReader["ProudhShaakhaa1To24"]) : 0;
+                                obj.ProudhShaakhaaGTE25 = drReader["ProudhShaakhaaGTE25"] != DBNull.Value ? Convert.ToInt32(drReader["ProudhShaakhaaGTE25"].ToString()) : 0;
+                                obj.ProudhShaakhaaEQ30 = drReader["ProudhShaakhaaEQ30"] != DBNull.Value ? Convert.ToInt32(drReader["ProudhShaakhaaEQ30"]) : 0;
+                                obj.ProudhSaaptaahikEQ0 = drReader["ProudhtaahikEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["ProudhtaahikEQ0"].ToString()) : 0;
+                                obj.ProudhSaaptaahik1To3 = drReader["ProudhSaaptaahik1To3"] != DBNull.Value ? Convert.ToInt32(drReader["ProudhSaaptaahik1To3"]) : 0;
+                                obj.ProudhSaaptaahikGTE4 = drReader["ProudhSaaptaahikGTE4"] != DBNull.Value ? Convert.ToInt32(drReader["ProudhSaaptaahikGTE4"].ToString()) : 0;
+                                obj.ProudhMaasikEQ0 = drReader["ProudhMaasikEQ0"] != DBNull.Value ? Convert.ToInt32(drReader["ProudhMaasikEQ0"]) : 0;
+                                obj.ProudhMaasikEQ1 = drReader["ProudhMaasikEQ1"] != DBNull.Value ? Convert.ToInt32(drReader["ProudhMaasikEQ1"]) : 0;
+
+                            }
+
                         }
                     }
                 }
@@ -8512,6 +8603,7 @@ namespace NiyojakProdWeb
                         cmd.CommandTimeout = 0;
                         cmd.Parameters.AddWithValue("@type", objRequest.type);
                         cmd.Parameters.AddWithValue("@baithakid", objRequest.AnnualBaithakTypeID);
+                        cmd.Parameters.AddWithValue("@locid", objRequest.locid);
                         using (IDataReader drReader = cmd.ExecuteReader())
                         {
                             while (drReader.Read())

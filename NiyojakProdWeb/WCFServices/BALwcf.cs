@@ -1204,7 +1204,7 @@ namespace NiyojakProdWeb
         public Boolean? IsShaakhaaToli { get; set; }
         public Boolean? IsShaakhaaPaalak { get; set; }
         public Boolean? IsActive { get; set; }
-        public Boolean? IsSadhyaSuruAahe { get; set; }
+        public Int32? IsSadhyaSuruAahe { get; set; }
         public Int32? ShishuAverage { get; set; }
         public Int32? ShaakhaaToliBaithakCount { get; set; }
         public Int32? PatSankhyaa { get; set; }
@@ -1465,6 +1465,75 @@ namespace NiyojakProdWeb
         public Int32? TarunVyavasaayeeBaithakSaaptaahikMilanToliCount { get; set; }
         public Int32? ProudhBaithakSaaptaahikMilanToliCount { get; set; }
         public Int32? TotalProudhBaithakSaaptaahikMilanToliCount { get; set; }
+
+
+        public Int32? balShaakhaaEQ0 { get; set; }
+        public Int32? balShaakhaa1To24 { get; set; }
+        public Int32? balShaakhaaGTE25 { get; set; }
+        public Int32? balShaakhaaEQ30 { get; set; }
+        public Int32? balSaaptaahikEQ0 { get; set; }
+        public Int32? balSaaptaahik1To3 { get; set; }
+        public Int32? balSaaptaahikGTE4 { get; set; }
+        public Int32? balMaasikEQ0 { get; set; }
+        public Int32? balMaasikEQ1 { get; set; }
+
+
+        public Int32? TarunShaakhaaEQ0 { get; set; }
+        public Int32? TarunShaakhaa1To24 { get; set; }
+        public Int32? TarunShaakhaaGTE25 { get; set; }
+        public Int32? TarunShaakhaaEQ30 { get; set; }
+        public Int32? TarunSaaptaahikEQ0 { get; set; }
+        public Int32? TarunSaaptaahik1To3 { get; set; }
+        public Int32? TarunSaaptaahikGTE4 { get; set; }
+        public Int32? TarunMaasikEQ0 { get; set; }
+        public Int32? TarunMaasikEQ1 { get; set; }
+
+
+        public Int32? MahavidyaShaakhaaEQ0 { get; set; }
+        public Int32? MahavidyaShaakhaa1To24 { get; set; }
+        public Int32? MahavidyaShaakhaaGTE25 { get; set; }
+        public Int32? MahavidyaShaakhaaEQ30 { get; set; }
+        public Int32? MahavidyataahikEQ0 { get; set; }
+        public Int32? MahavidyaSaaptaahik1To3 { get; set; }
+        public Int32? MahavidyaSaaptaahikGTE4 { get; set; }
+        public Int32? MahavidyaMaasikEQ0 { get; set; }
+        public Int32? MahavidyaMaasikEQ1 { get; set; }
+
+        public Int32? ProudhShaakhaaEQ0 { get; set; }
+        public Int32? ProudhShaakhaa1To24 { get; set; }
+        public Int32? ProudhShaakhaaGTE25 { get; set; }
+        public Int32? ProudhShaakhaaEQ30 { get; set; }
+        public Int32? ProudhSaaptaahikEQ0 { get; set; }
+        public Int32? ProudhSaaptaahik1To3 { get; set; }
+        public Int32? ProudhSaaptaahikGTE4 { get; set; }
+        public Int32? ProudhMaasikEQ0 { get; set; }
+        public Int32? ProudhMaasikEQ1 { get; set; }
+
+
+
+        public Int32? shakhapalakBaalShaakhaaToliYuktaCount { get; set; }
+        public Int32? shakhapalakTarunVidyaarthiShaakhaaToliYuktaCount { get; set; }
+        public Int32? shakhapalakTarunVyavasaayeeShaakhaaToliYuktaCount { get; set; }
+        public Int32? shakhapalakProudhShaakhaaToliYuktaCount { get; set; }
+        public Int32? shakhapalakTotalShaakhaaToliYuktaCount { get; set; }
+
+        public Int32? issankalpitshakhapalakBaalShaakhaaToliYuktaCount { get; set; }
+        public Int32? issankalpitshakhapalakTarunVidyaarthiShaakhaaToliYuktaCount { get; set; }
+        public Int32? issankalpitshakhapalakTarunVyavasaayeeShaakhaaToliYuktaCount { get; set; }
+        public Int32? issankalpitshakhapalakProudhShaakhaaToliYuktaCount { get; set; }
+        public Int32? issankalpitshakhapalakTotalShaakhaaToliYuktaCount { get; set; }
+
+        public Int32? varshikmahotsavBaalShaakhaaToliYuktaCount { get; set; }
+        public Int32? varshikmahotsavTarunVidyaarthiShaakhaaToliYuktaCount { get; set; }
+        public Int32? varshikmahotsavTarunVyavasaayeeShaakhaaToliYuktaCount { get; set; }
+        public Int32? varshikmahotsavProudhShaakhaaToliYuktaCount { get; set; }
+        public Int32? varshikmahotsavTotalShaakhaaToliYuktaCount { get; set; }
+
+        public Int32? varshikmahotsavsankalpitBaalShaakhaaToliYuktaCount     { get; set; }
+        public Int32? varshikmahotsavsankalpitTarunVidyaarthiShaakhaaToliYuktaCount { get; set; }
+        public Int32? varshikmahotsavsankalpitTarunVyavasaayeeShaakhaaToliYuktaCount { get; set; }
+        public Int32? varshikmahotsavsankalpitProudhShaakhaaToliYuktaCount { get; set; }
+        public Int32? varshikmahotsavsankalpitTotalShaakhaaToliYuktaCount { get; set; }
 
     }
 
