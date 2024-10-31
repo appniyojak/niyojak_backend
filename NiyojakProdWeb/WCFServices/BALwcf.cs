@@ -80,6 +80,7 @@ namespace NiyojakProdWeb
         public Int32? ParentMandalID { get; set; }
         public Int32? ParentGraamID { get; set; }
         public Int32? ParentVastiID { get; set; }
+        public Int32? canEdit { get; set; }
         public Boolean? HasGraaminKshetra { get; set; }
     }
 
@@ -293,6 +294,10 @@ namespace NiyojakProdWeb
         public Int32? PreferredLanguageID { get; set; }
         public String PreferredLanguageCode { get; set; }
         public Boolean? CanUseApp { get; set; }
+
+        public String DaayitvaName { get; set; }
+        public String occupation { get; set; }
+        public String sanghashikshan { get; set; }
     }
 
     public class SwayamsevakOtherInfoBALwcf
@@ -518,25 +523,25 @@ namespace NiyojakProdWeb
 
     }
 
-    //public class pagination
-    //{
-    //    public string noofpages { get; set; }
-    //}
+    public class pagination
+    {
+        public string noofpages { get; set; }
+    }
 
-    //public class SwayamsevakFullDetailBALwcfforexcel
-    //{
-    //    public pagination noofpage { get; set; }
-    //    public SwayamsevakBasicInfoBALwcf BasicInfo { get; set; }
-    //    public SwayamsevakOtherInfoBALwcf OtherInfo { get; set; }
-    //    public SwayamsevakSanghaShikshanBALwcf SanghaShikshan { get; set; }
-    //    public SwayamsevakAllShaaririkVishayBALwcf AllShaaririkVishay { get; set; }
-    //    public SwayamsevakShaaririkVishayBALwcf ShaaririkVishay { get; set; }
-    //    public SwayamsevakAllGhoshVishayBALwcf AllGhoshVishay { get; set; }
-    //    public SwayamsevakGhoshVishayBALwcf GhoshVishay { get; set; }
-    //    public SwayamsevakOccupationBALwcf Occupation { get; set; }
-    //    public SwayamsevakDaayitvaBALwcf CurrentDaayitva { get; set; }
+    public class SwayamsevakFullDetailBALwcfforexcel
+    {
+        public pagination noofpage { get; set; }
+        public SwayamsevakBasicInfoBALwcf BasicInfo { get; set; }
+        public SwayamsevakOtherInfoBALwcf OtherInfo { get; set; }
+        public SwayamsevakSanghaShikshanBALwcf SanghaShikshan { get; set; }
+        public SwayamsevakAllShaaririkVishayBALwcf AllShaaririkVishay { get; set; }
+        public SwayamsevakShaaririkVishayBALwcf ShaaririkVishay { get; set; }
+        public SwayamsevakAllGhoshVishayBALwcf AllGhoshVishay { get; set; }
+        public SwayamsevakGhoshVishayBALwcf GhoshVishay { get; set; }
+        public SwayamsevakOccupationBALwcf Occupation { get; set; }
+        public SwayamsevakDaayitvaBALwcf CurrentDaayitva { get; set; }
 
-    //}
+    }
 
     public class JoinRSSStatusHistoryBALwcf
     {
@@ -1215,6 +1220,18 @@ namespace NiyojakProdWeb
         public Int32? SociallyActiveSwCount { get; set; }        
         public Boolean? IsVaarshikNiyojanDone { get; set; }         
         public Int32? VaartaapatraCount { get; set; }
+
+
+
+        public Int32? ParentPraantID { get; set; }
+        public Int32? ParentMahaanagarID { get; set; }
+        public Int32? ParentVibhaagID { get; set; }
+        public Int32? ParentBhaagID { get; set; }
+        public Int32? ParentNagarID { get; set; }
+        public Int32? ParentShaharID { get; set; }
+        public Int32? ParentMandalID { get; set; }
+        public Int32? ParentGraamID { get; set; }
+        public Int32? ParentVastiID { get; set; }
     }
 
     public class AnnualBaithakShaakhaaViheenVruttaBALwcf
@@ -1534,6 +1551,67 @@ namespace NiyojakProdWeb
         public Int32? varshikmahotsavsankalpitTarunVyavasaayeeShaakhaaToliYuktaCount { get; set; }
         public Int32? varshikmahotsavsankalpitProudhShaakhaaToliYuktaCount { get; set; }
         public Int32? varshikmahotsavsankalpitTotalShaakhaaToliYuktaCount { get; set; }
+
+
+        public Int32? SankalpaPoornanagarCount { get; set; }
+        public Int32? PoornanagarCount { get; set; }
+        public Int32? SankalpaTotalnagarCountOfJilhaWithPoornanagar { get; set; }
+        public Int32? TotalnagarCountOfJilhaWithPoornanagar { get; set; }
+        public Int32? SankalpaJilhaWithPoornanagarCount { get; set; }
+        public Int32? JilhaWithPoornanagarCount { get; set; }
+
+        public Int32? TotalSankalpitSanghaMandaliCount { get; set; }
+        public Int32? TotalSankalpitMaasikMilanCount { get; set; }
+        public Int32? TotalSankalpitSaaptaahikCount { get; set; }
+        public Int32? TotatSankalpitShaakhaaCount { get; set; }
+
+
+        public Int32? BaalTotalSankalpitShaakhaCount { get; set; }
+        public Int32? BaalTotalSankalpitSaptahikMilanCount { get; set; }
+        public Int32? BaalTotalSankalpitMaasikMilanCount { get; set; }
+        public Int32? BaalTotalSankalpitSanghaMandaliCount { get; set; }
+
+        public Int32? MahavidyalayinTotalSankalpitShaakhaCount { get; set; }
+        public Int32? MahavidyalayinTotalSankalpitSaptahikMilanCount { get; set; }
+        public Int32? MahavidyalayinTotalSankalpitMaasikMilanCount { get; set; }
+        public Int32? MahavidyalayinTotalSankalpitSanghaMandaliCount { get; set; }
+
+
+        public Int32? TarunTotalSankalpitShaakhaCount { get; set; }
+        public Int32? TarunTotalSankalpitSaptahikMilanCount { get; set; }
+        public Int32? TarunTotalSankalpitMaasikMilanCount { get; set; }
+        public Int32? TarunTotalSankalpitSanghaMandaliCount { get; set; }
+
+        public Int32? ProudhTotalSankalpitShaakhaCount { get; set; }
+        public Int32? ProudhTotalSankalpitSaptahikMilanCount { get; set; }
+        public Int32? ProudhTotalSankalpitMaasikMilanCount { get; set; }
+        public Int32? ProudhTotalSankalpitSanghaMandaliCount { get; set; }
+
+
+        public Int32? AllVayogatTotalSankalpitShaakhaCount { get; set; }
+        public Int32? AllVayogatTotalSankalpitSaptahikMilanCount { get; set; }
+        public Int32? AllVayogatTotalSankalpitMaasikMilanCount { get; set; }
+        public Int32? AllVayogatTotalSankalpitSanghaMandaliCount { get; set; }
+        public Int32? shakhaJilhaKendra { get; set; }
+
+        public Int32? MaasikMilanVidyaarthiMaasikCount { get; set; }
+        public Int32? MaasikMilanSankalpaVidyaarthiMaasikCount { get; set; }
+        public Int32? MaasikMilanVyavasaayeeMaasikCount { get; set; }
+        public Int32? MaasikMilanSankalpaVyavasaayeeMaasikCount { get; set; }
+        public Int32? MaasikMilanTotalMaasikCount { get; set; }
+        public Int32? MaasikMilanSankalpaTotalMaasikCount { get; set; }
+        public Int32? SanghMandaliVidyaarthiMaasikCount { get; set; }
+        public Int32? SanghMandaliSankalpaVidyaarthiMaasikCount { get; set; }
+        public Int32? SanghMandaliVyavasaayeeMaasikCount { get; set; }
+        public Int32? SanghMandaliSankalpaVyavasaayeeMaasikCount { get; set; }
+        public Int32? SanghMandaliTotalMaasikCount { get; set; }
+        public Int32? SanghMandaliSankalpaTotalMaasikCount { get; set; }
+        public Int32? MandaliSthanVidyaarthiMaasikCount { get; set; }
+        public Int32? MandaliSthanSankalpaVidyaarthiMaasikCount { get; set; }
+        public Int32? MandaliSthanVyavasaayeeMaasikCount { get; set; }
+        public Int32? MandaliSthanSankalpaVyavasaayeeMaasikCount { get; set; }
+        public Int32? MandaliSthanTotalMaasikCount { get; set; }
+        public Int32? MandaliSthanSankalpaTotalMaasikCount { get; set; }
 
     }
 

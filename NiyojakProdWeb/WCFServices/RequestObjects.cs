@@ -171,7 +171,7 @@ namespace NiyojakProdWeb
         public Int32? SanghaPreritSansthaaID { get; set; }
         public String SocialOrganizationName { get; set; }
         public String SortOrder { get; set; }
-        public Int32? pagesize { get; set; }
+        public Int32? pageno { get; set; }
     }
 
     public class GetSwayamsevakDetailsForAppRequest
@@ -430,9 +430,20 @@ namespace NiyojakProdWeb
 
     public class getbhaithakvarshikvruttaRequest
     {
+        public Int32? AppUserID { get; set; }
         public Int32? AnnualBaithakTypeID { get; set; }
         public Int32? locid { get; set; }
         public String type { get; set; }    
+    }
+
+    public class deleteAbhiyanRequest
+    {
+        public Int32? abhiyangruhasamparkid { get; set; }
+    }
+
+    public class deleteAbhiyanSwayamsevakIDRequest
+    {
+        public Int32? AbhiyanSwayamsevakID { get; set; }
     }
     #endregion
 
@@ -1198,6 +1209,8 @@ namespace NiyojakProdWeb
     }
 
 
+
+
     public class AbhiyanGruhasamparkRequest
     {
         public int CreatedByID { get; set; }
@@ -1249,6 +1262,20 @@ namespace NiyojakProdWeb
         public string SansthaPadh { get; set; }
     }
 
+    public class GruhasamparkVisheshVyaktiupdateRequest
+    {
+        public int GruhasamparkVisheshID { get; set; }
+        public int GruhasamparkID { get; set; }
+        public string VisheshVyaktiName { get; set; }
+        public string MobileNumber { get; set; }
+        public string Email { get; set; }
+        public string SansthaType { get; set; }
+        public string SansthaName { get; set; }
+        public string VisheshNote { get; set; }
+        public string AnyaVishesh { get; set; }
+        public string SansthaPadh { get; set; }
+    }
+
     public class mail
     {
         public string userid { get; set; }
@@ -1265,7 +1292,26 @@ namespace NiyojakProdWeb
 
     }
 
-
+    public class tulnatmakEkatritVruttaForAppRequest
+    {
+        public int iAppUserID { get; set; }
+        public int iGeoUnitID { get; set; }
+        public int iBaithakTypeID1 { get; set; }
+        public int iBaithakTypeID2 { get; set; }
+        public int iBaithakTypeID3 { get; set; }    
+        public string tulnakmakbindu { get; set; }
+        public string bhougolikkaryastitisub { get; set; }
+        public string mahanyekumanbassub { get; set; }
+        public string talukasub { get; set; }
+        public string stansub { get; set; }
+        public string sewavruttasub { get; set; }
+        public string purnasub { get; set; }
+        public string karyastitisub { get; set; }
+        public string toliyuktasub { get; set; }
+        public string baithakkarnaryasub { get; set; }
+        public string vayogat { get; set; }
+        public string saptahikmilan { get; set; }
+    }
 
 
 

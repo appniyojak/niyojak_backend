@@ -111,26 +111,26 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public SwayamsevakExportForAppResponse SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj)
+        public SwayamsevakExportForAppResponsepagination SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-            SwayamsevakExportForAppResponse respObj = new SwayamsevakExportForAppResponse();
+            SwayamsevakExportForAppResponsepagination respObj = new SwayamsevakExportForAppResponsepagination();
             try
             {
-                List<SwayamsevakFullDetailBALwcf> swList = DALwcf.SwayamsevakExportForApp(reqObj);
+                List<SwayamsevakFullDetailBALwcfforexcel> swList = DALwcf.SwayamsevakExportForApp(reqObj);
 
                 respObj.SwayamsevakList = swList;
                 respObj.Message = "Swayamsevak List Returned ";
                 respObj.Status = "Success";
-              //  respObj.noofpage = "0";//swList[0].noofpage.noofpages.ToString();
+                respObj.noofpage = swList[0].noofpage.noofpages.ToString();
             }
             catch (Exception e)
             {
                 respObj.SwayamsevakList = null;
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "Success";
-              //  respObj.noofpage = "1";
+                respObj.noofpage = "1";
             }
 
             return respObj;
@@ -3050,5 +3050,91 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public saveabhiyaan deleteabhiyangruhasampark(deleteAbhiyanRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                DALwcf.deleteabhiyangruhasampark(reqObj);
+                respObj.Message = "Abhiyan Gruhasampark Deleted Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public saveabhiyaan updatevayktivishesh(GruhasamparkVisheshVyaktiupdateRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                DALwcf.updatevayktivishesh(reqObj);
+                respObj.Message = "Updated Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public tulnatmakEkatritVruttaForAppResponse tulnatmakEkatritVruttaForApp(tulnatmakEkatritVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            tulnatmakEkatritVruttaForAppResponse respObj = new tulnatmakEkatritVruttaForAppResponse();
+            try
+            {
+                tulnatmakEkatritVruttaForAppResponse List = DALwcf.tulnatmakEkatritVruttaForApp(reqObj);
+                respObj.baithak1a = List.baithak1a;
+                respObj.baithak1b = List.baithak1b;
+                respObj.baithak2a = List.baithak2a;
+                respObj.baithak2b = List.baithak2b;
+                respObj.baithak3a = List.baithak3a;
+                respObj.baithak3b = List.baithak3b;
+                respObj.Message = "List Return";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public saveabhiyaan deleteabhiyanswayamsevak(deleteAbhiyanSwayamsevakIDRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                DALwcf.deleteabhiyanswayamsevak(reqObj);
+                respObj.Message = "Abhiyan Gruhasampark Deleted Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
     }
 }

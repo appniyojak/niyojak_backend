@@ -59,6 +59,15 @@ namespace NiyojakProdWeb
 
     }
 
+    public class SwayamsevakExportForAppResponsepagination
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public String noofpage { get; set; }
+        public List<SwayamsevakFullDetailBALwcfforexcel> SwayamsevakList { get; set; }
+
+    }
+
     public class SaveSwayamsevakAppDataResponse
     {
         public String Status { get; set; }
@@ -1153,6 +1162,16 @@ namespace NiyojakProdWeb
         public Int32 VibhaagId { get; set; }
         public Int32 MahanagarId { get; set; }
 
+
+        public Int32 ParentPraantID { get; set; }
+        public Int32 ParentMahaanagarID { get; set; }
+        public Int32 ParentVibhaagID { get; set; }
+        public Int32 ParentBhaagID { get; set; }
+        public Int32 ParentNagarID { get; set; }
+        public Int32 ParentShaharID { get; set; }
+        public Int32 ParentMandalID { get; set; }
+        public Int32 ParentGraamID { get; set; }
+        public Int32 ParentVastiID { get; set; }
     }
 
 
@@ -1211,6 +1230,16 @@ namespace NiyojakProdWeb
         public String VisheshNote { get; set; }
         public String AnyaVishesh { get; set; }
         public String SansthaPadh { get; set; }
+
+        public Int32 ParentPraantID { get; set; }
+        public Int32 ParentMahaanagarID { get; set; }
+        public Int32 ParentVibhaagID { get; set; }
+        public Int32 ParentBhaagID { get; set; }
+        public Int32 ParentNagarID { get; set; }
+        public Int32 ParentShaharID { get; set; }
+        public Int32 ParentMandalID { get; set; }
+        public Int32 ParentGraamID { get; set; }
+        public Int32 ParentVastiID { get; set; }
     }
 
     public class AbhiyanGruhasamparkList
@@ -1227,6 +1256,10 @@ namespace NiyojakProdWeb
 
         public int EkunNagar { get; set; }
         public int AbhiyanNagarCount { get; set; }
+
+
+        public int EkunTaluka { get; set; }
+        public int AbhiyanTalukaCount { get; set; }
 
 
         public int EkunVasti { get; set; }
@@ -1278,6 +1311,18 @@ namespace NiyojakProdWeb
     public class chkdates
     {
         public Int32? swayamsevakid { get; set; }
+    }
+
+    public class tulnatmakEkatritVruttaForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32? baithak1a { get; set; }
+        public Int32? baithak1b { get; set; }
+        public Int32? baithak2a { get; set; }
+        public Int32? baithak2b { get; set; }
+        public Int32? baithak3a { get; set; }
+        public Int32? baithak3b { get; set; }
     }
 
 }

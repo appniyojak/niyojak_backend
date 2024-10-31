@@ -29,7 +29,7 @@ namespace NiyojakProdWeb
         DeleteSwayamsevakDataForAppResponse DeleteSwayamsevakDataForApp(DeleteSwayamsevakDataForAppRequest reqObj);
 
         [WebInvoke(UriTemplate = "SwayamsevakExportForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        SwayamsevakExportForAppResponse SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj);
+        SwayamsevakExportForAppResponsepagination SwayamsevakExportForApp(SwayamsevakExportForAppRequest reqObj);
 
         #region Sankalp
         [WebInvoke(UriTemplate = "GetSankalpForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
@@ -423,6 +423,19 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "getvarshikbhaithakvruttaforapp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         getbaithakvarshikResponse getvarshikbhaithakvruttaforapp(getbhaithakvarshikvruttaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "deleteabhiyangruhasampark", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan deleteabhiyangruhasampark(deleteAbhiyanRequest reqObj);
+
+        [WebInvoke(UriTemplate = "updatevayktivishesh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan updatevayktivishesh(GruhasamparkVisheshVyaktiupdateRequest reqObj);
+
+        [WebInvoke(UriTemplate = "tulnatmakEkatritVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        tulnatmakEkatritVruttaForAppResponse tulnatmakEkatritVruttaForApp(tulnatmakEkatritVruttaForAppRequest reqObj);
+
+
+        [WebInvoke(UriTemplate = "deleteabhiyanswayamsevak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan deleteabhiyanswayamsevak(deleteAbhiyanSwayamsevakIDRequest reqObj);
 
         #endregion
     }
