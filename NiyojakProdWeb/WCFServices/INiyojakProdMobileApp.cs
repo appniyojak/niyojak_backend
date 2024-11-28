@@ -437,6 +437,12 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "deleteabhiyanswayamsevak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         saveabhiyaan deleteabhiyanswayamsevak(deleteAbhiyanSwayamsevakIDRequest reqObj);
 
+        [WebInvoke(UriTemplate = "sendotpforforgetpass", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        sendotpforforgetpassResponse sendotpforforgetpass(sendotpforforgetpassRequest reqObj);
+
+        [WebInvoke(UriTemplate = "saveSwayamsevakpassword", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveMyProfileAppDataResponse saveSwayamsevakpassword(saveSwayamsevakpasswordRequest reqObj);
+
         #endregion
-    }
+    } 
 }

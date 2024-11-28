@@ -157,6 +157,7 @@ namespace NiyojakProdWeb
         public String LinkedShaakhaaName { get; set; }
         public Int32? DaayitvaID { get; set; }
         public String DaayitvaName { get; set; }
+        public String DaayitvaNameforshow { get; set; }
         public Int32? LevelID { get; set; }
         public String LevelName { get; set; }
         public Int32? SwayamsevakDaayitvaID { get; set; }
@@ -298,6 +299,112 @@ namespace NiyojakProdWeb
         public String DaayitvaName { get; set; }
         public String occupation { get; set; }
         public String sanghashikshan { get; set; }
+
+
+        public string CanUseNiyojakApp { get; set; }
+    public string DaayitvaGeoUnitName { get; set; }
+    public string LevelName { get; set; }
+    public string DaayitvaStartYear { get; set; }
+    public string AayaamName { get; set; }
+    public string GatividhiName { get; set; }
+    public string CurrentAddressLine1 { get; set; }
+    public string CurrentAddressLine2 { get; set; }
+    public string CurrentGraamName { get; set; }
+    public string CurrentPostOffice { get; set; }
+    public string CurrentCity { get; set; }
+    public string CurrentPinCode { get; set; }
+    public string CurrentDistrict { get; set; }
+    public string CurrentState { get; set; }
+    public string PermanentAddressLine1 { get; set; }
+    public string PermanentAddressLine2 { get; set; }
+    public string PermanentGraamName { get; set; }
+    public string PermanentPostOffice { get; set; }
+    public string PermanentCity { get; set; }
+    public string permanttDistrict { get; set; }
+    public string PermanentState { get; set; }
+    public string PermanentPinCode { get; set; }
+    public string SecondaryMobileNumber { get; set; }
+    public string OfficephoneNumber { get; set; }
+    public string HomePhoneNumber { get; set; }
+    public string WhatsAppNumber { get; set; }
+    public string SecondaryEmail { get; set; }
+    public string TwitterHandle { get; set; }
+    public string InstagramHandle { get; set; }
+    public string KooHandle { get; set; }
+    public string IsPratidnyit { get; set; }
+    public string PratidnyaYear { get; set; }
+    public string GanaveshComplete { get; set; }
+    public string HasCap { get; set; }
+    public string HasShirt { get; set; }
+    public string HasPant { get; set; }
+    public string HasBelt { get; set; }
+    public string HasShoes { get; set; }
+    public string HasSocks { get; set; }
+    public string HasDanda { get; set; }
+    public string Has2WVehicle { get; set; }
+    public string Has3WVehicle { get; set; }
+    public string Has4WVehicle { get; set; }
+    public string HasVehicleDriver { get; set; }
+    public string BloodGroup { get; set; }
+    public string MotherTongue { get; set; }
+    public string BirthDate { get; set; }
+    public string SanghaPraveshYear { get; set; }
+    public string FacebookUsage { get; set; }
+    public string KooUsage { get; set; }
+    public string InstagramUsage { get; set; }
+    public string Education { get; set; }
+    public string ShaakhaaSanchaalanExperience { get; set; }
+    public string SanghaPreritSansthaaName { get; set; }
+    public string SanghaPreritSansthaaDesignation { get; set; }
+    public string Remark { get; set; }
+    public string OtherSocialOrganizationName { get; set; }
+    public string OtherSocialOrganizationRemark { get; set; }
+    public string PraathamikYear { get; set; }
+    public string PrathamVarshaYear { get; set; }
+    public string DwitiyaVarshaYear { get; set; }
+    public string TrutiyaVarshaYear { get; set; }
+    public string YearsAsPraathamikShikshak { get; set; }
+    public string vanshi { get; set; }
+    public string vanshiRachanaaCount { get; set; }
+    public string vanshiLipi { get; set; }
+    public string venu { get; set; }
+    public string venuRachanaaCount { get; set; }
+    public string venuLipi { get; set; }
+    public string aanak { get; set; }
+    public string aanakRachanaaCount { get; set; }
+    public string aanakLipi { get; set; }
+    public string shanka { get; set; }
+    public string shankaRachanaaCount { get; set; }
+    public string shankaLipi { get; set; }
+    public string nagganga { get; set; }
+    public string naggangaRachanaaCount { get; set; }
+    public string naggangaLipi { get; set; }
+    public string turya { get; set; }
+    public string turyaVaadyaRachanaaCount { get; set; }
+    public string turyaLipi { get; set; }
+    public string swarada { get; set; }
+    public string swaradaRachanaaCount { get; set; }
+    public string swaradaLipi { get; set; }
+    public string gomukha { get; set; }
+    public string gomukhaRachanaaCount { get; set; }
+    public string gomukhaLipi { get; set; }
+    public string EducationUniversityName { get; set; }
+    public string EducationInstitutionName { get; set; }
+    public string EducationStandardName { get; set; }
+    public string EducationProgramName { get; set; }
+    public string EducationCourseName { get; set; }
+    public string EducationExpectedCompletionYear { get; set; }
+    public string GovernmentDepartment { get; set; }
+    public string OrganizationName { get; set; }
+    public string IndustryVertical { get; set; }
+    public string Designation { get; set; }
+    public string OfficeLocation { get; set; }
+    public string WeeklyOffDayIDs { get; set; }
+    public string OfficeTimingFrom { get; set; }
+    public string OfficeTimingTo { get; set; }
+    public string OrganizationAtRetirement { get; set; }
+    public string DepartmentAtRetirement { get; set; }
+
     }
 
     public class SwayamsevakOtherInfoBALwcf

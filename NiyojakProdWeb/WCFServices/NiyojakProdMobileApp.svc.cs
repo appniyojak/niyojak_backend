@@ -1020,7 +1020,7 @@ namespace NiyojakProdWeb
             try
             {
                 GetJoinRSSGridForAppTrans transObj = DALwcf.GetJoinRSSGridForApp(reqObj.AppUserID, reqObj.SearchCriteria,
-                        reqObj.GeoUnitID, reqObj.StatusID, reqObj.JoiningDateFrom, reqObj.JoiningDateTo);
+                        reqObj.GeoUnitID, reqObj.StatusID, reqObj.JoiningDateFrom, reqObj.JoiningDateTo, reqObj.fromage, reqObj.toage, reqObj.isgender);
 
                 respObj.ListJoinRSS = transObj.ListJoinRSS;
                 respObj.ListJoinRSSByStatus = transObj.ListJoinRSSByStatus;
@@ -3136,5 +3136,48 @@ namespace NiyojakProdWeb
 
             return respObj;
         }
+
+        public sendotpforforgetpassResponse sendotpforforgetpass(sendotpforforgetpassRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            sendotpforforgetpassResponse respObj = new sendotpforforgetpassResponse();
+            try
+            {
+                respObj = DALwcf.sendotpforforgetpass(reqObj);
+                //respObj.Message = "Abhiyan Gruhasampark Deleted Successfully";
+                //respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public SaveMyProfileAppDataResponse saveSwayamsevakpassword(saveSwayamsevakpasswordRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveMyProfileAppDataResponse respObj = new SaveMyProfileAppDataResponse();
+            try
+            {
+                respObj = DALwcf.saveSwayamsevakpassword(reqObj);
+                //respObj.Message = "Abhiyan Gruhasampark Deleted Successfully";
+                //respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
     }
 }

@@ -1245,9 +1245,11 @@ namespace NiyojakProdWeb
     public class AbhiyanGruhasamparkList
     {
         public int PKalchaCount { get; set; }
+        public int PAajCount { get; set; }
         public int PEkunCount { get; set; }
 
         public int SMyKalchaCount { get; set; }
+        public int SMyaajchaCount { get; set; }
         public int STotalCount { get; set; }
 
         public int AnyaKalchaCount { get; set; }
@@ -1296,7 +1298,7 @@ namespace NiyojakProdWeb
 
         public int JSSanskrutik { get; set; }
 
-
+        public List<GetAbhiyanGruhasamparkkalchaaajchacount> abhiyaancount { get; set; }
 
     }
 
@@ -1323,6 +1325,37 @@ namespace NiyojakProdWeb
         public Int32? baithak2b { get; set; }
         public Int32? baithak3a { get; set; }
         public Int32? baithak3b { get; set; }
+    }
+
+    public class GetAbhiyanGruhasamparkkalchaaajchacount
+    {
+        public String naav { get; set; }
+        public Int32? kalchacount { get; set; }
+        public Int32? aajchacount { get; set; }
+        public Int32? total { get; set; }
+
+        public Int32? isKalchaChotaBaithak { get; set; }
+        public Int32? isaajchaChotaBaithak { get; set; }
+        public Int32? isTotalChotaBaithak { get; set; }
+        public Int32? kalchaChotaBaithakcount { get; set; }
+        public Int32? aajchaChotaBaithakcount { get; set; }
+        public Int32? kalchaChotaBaithakcountMale { get; set; }
+        public Int32? aajchaChotaBaithakcountMale { get; set; }
+        public Int32? kalchaChotaBaithakcountFemale { get; set; }
+        public Int32? aajchaChotaBaithakcountFemale { get; set; }
+        public Int32? totalChotaBaithak { get; set; }
+        public Int32? totalChotaBaithakMale { get; set; }
+        public Int32? totalChotaBaithakFemale { get; set; }
+
+    }
+
+    public class sendotpforforgetpassResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public String mnumber { get; set; }
+        public String Otp { get; set; }
+        public String SwayamsevakID { get; set; }
     }
 
 }

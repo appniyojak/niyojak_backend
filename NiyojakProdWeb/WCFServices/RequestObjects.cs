@@ -408,6 +408,9 @@ namespace NiyojakProdWeb
         public String SearchCriteria { get; set; }
         public Int32? GeoUnitID { get; set; }
         public Int32? StatusID { get; set; }
+        public Int32? isgender { get; set; }
+        public Int32? fromage { get; set; }
+        public Int32? toage { get; set; }
         public String JoiningDateFrom { get; set; }  // dd-MM-yyyy format
         public String JoiningDateTo { get; set; }    // dd-MM-yyyy format
     }
@@ -1200,6 +1203,10 @@ namespace NiyojakProdWeb
         public int AbhiyanID { get; set; }
         public string AbhiyanDate { get; set; }
         public string GruhasamparkCount { get; set; }
+        public string SmallBaithak { get; set; }
+        public string SmallBaithakCount { get; set; }
+        public string SmallBaithakMenCount { get; set; }
+        public string SmallBaithakWomenCount { get; set; }
         public int vasti_id { get; set; }
         public int CreatedByID { get; set; }
 
@@ -1222,6 +1229,7 @@ namespace NiyojakProdWeb
         public int GramID { get; set; }
         public int Mahanagar { get; set; }
         public int Vibhag { get; set; }
+        public string type { get; set; }
     }
 
 
@@ -1313,6 +1321,15 @@ namespace NiyojakProdWeb
         public string saptahikmilan { get; set; }
     }
 
+    public class sendotpforforgetpassRequest
+    {
+        public String MobileNumber { get; set; }
+    }
 
+    public class saveSwayamsevakpasswordRequest
+    {
+        public int SwayamsevakID { get; set; }
+        public String newpassword { get; set; }
+    }
 
 }
