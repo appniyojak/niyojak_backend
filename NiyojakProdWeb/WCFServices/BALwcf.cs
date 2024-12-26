@@ -710,6 +710,17 @@ namespace NiyojakProdWeb
         public String Population { get; set; }
         public String NecessarySewaTypeIDs { get; set; }
         public String Remark { get; set; }
+
+        public Int32? MahaanagarID { get; set; }
+        public Int32? VibhaagID { get; set; }
+        public Int32? MandalID { get; set; }
+        public Int32? GraamID { get; set; }
+        public Int32? VastiID { get; set; }
+        public String MahaanagarName { get; set; }
+        public String VibhaagName { get; set; }
+        public String MandalName { get; set; }
+        public String VastiName { get; set; }
+        public String GraamName { get; set; }
     }
 
     public class ShaakhaaMasterBALwcf
@@ -1339,6 +1350,17 @@ namespace NiyojakProdWeb
         public Int32? ParentMandalID { get; set; }
         public Int32? ParentGraamID { get; set; }
         public Int32? ParentVastiID { get; set; }
+
+
+        public String PrantName { get; set; }
+        public String MahaanagarName { get; set; }
+        public String VibhaagName { get; set; }
+        public String BhaagName { get; set; }
+        public String ShaharName { get; set; }
+        public String NagarName { get; set; }
+        public String MandalName { get; set; }
+        public String GraamName { get; set; }
+        public String VastiName { get; set; }
     }
 
     public class AnnualBaithakShaakhaaViheenVruttaBALwcf

@@ -118,5 +118,68 @@ namespace DAL
                 cmd.ExecuteNonQuery();
             }
         }
+
+        public static DataTable GetlistofSwayamsevakfornotification(int? geounitid = null, int? levelid = null, int? daayitvaid = null, int? pageno = null)
+        {
+            DataTable dt = new DataTable();
+
+            //using (MySqlConnection con = new MySqlConnection(Common.ConnectionString))
+            using (SqlConnection con = new SqlConnection(Common.ConnectionString))
+            {
+                con.Open();
+                //MySqlCommand cmd = new MySqlCommand();
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandText = "spGetlistofSwayamsevakfornotification";
+                cmd.CommandTimeout = 0;
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Connection = con;
+
+                cmd.Parameters.AddWithValue("@geounitid", geounitid);
+                cmd.Parameters.AddWithValue("@levelid", levelid);
+                cmd.Parameters.AddWithValue("@daayitvaid", daayitvaid); 
+                cmd.Parameters.AddWithValue("@pageno", pageno); 
+
+
+                //MySqlDataAdapter sda = new MySqlDataAdapter(cmd);
+                SqlDataAdapter sda = new SqlDataAdapter(cmd);
+                sda.Fill(dt);
+            }
+            return dt;
+        }
+
+
+        public DataSet sendnotificationtoswayamsewak(string ids,string msg)
+        {
+            DataSet dt = new DataSet();
+
+            Common cs = new Common();
+
+            //using (MySqlConnection con = new MySqlConnection(Common.ConnectionString))
+            using (SqlConnection con = new SqlConnection(Common.ConnectionString))
+            {
+                con.Open();
+                //MySqlCommand cmd = new MySqlCommand();
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandText = "spsendnotificationtoswayamsewak";
+                cmd.CommandTimeout = 0;
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Connection = con;
+                cmd.Parameters.AddWithValue("@iSwayamsevakIDs", ids);
+                cmd.Parameters.Add("@msgtext", SqlDbType.NVarChar).Value = msg;
+                //MySqlDataAdapter sda = new MySqlDataAdapter(cmd);
+                SqlDataAdapter sda = new SqlDataAdapter(cmd);
+                sda.Fill(dt);
+            }
+
+            if (dt.Tables.Count > 1)
+            {
+                cs.getsetnotificationdata(dt.Tables[1]);
+            }
+
+
+            return dt;
+        }
+
+
     }
 }

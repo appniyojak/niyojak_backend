@@ -9,6 +9,9 @@ using System.Configuration;
 using BAL;
 using System.Net;
 using System.Globalization;
+using Google.Apis.Auth.OAuth2;
+using Newtonsoft.Json;
+using System.IO;
 
 namespace DAL
 {
@@ -341,6 +344,141 @@ namespace DAL
             return Word;
         }
         #endregion
+
+        public void getsetnotificationdata(DataTable dt)
+        {
+            if (dt.Rows.Count > 0)
+            {
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+
+                    string DeviceID = dt.Rows[i]["devicekey"].ToString();
+                    string MsgTitle = dt.Rows[i]["msgtitle"].ToString();
+                    string msgtxt = dt.Rows[i]["msgtext"].ToString();
+                    string refid = dt.Rows[i]["refid"].ToString();
+                    string activity = dt.Rows[i]["activity"].ToString();
+                    string MsgID = dt.Rows[i]["msgid"].ToString();
+                   
+
+                    PushAndroidNotification(DeviceID, MsgTitle, msgtxt, refid, activity,  MsgID);
+                     
+                }
+            }
+        }
+
+
+        public string PushAndroidNotification(string deviceToken, string messageTitle, string messageBody, string refid, string activity, string msgid)
+        {
+            try
+            {
+
+                var dataMessage = new
+                {
+                    title = messageTitle,
+                    body = messageBody,
+                    action = activity,
+                    action_id = refid,
+                    current_datetime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                    android_channel_id = "noti_push_app_2",
+                    click_action = "FLUTTER_NOTIFICATION_CLICK",
+                    action_click = activity
+                };
+                if (!string.IsNullOrEmpty(deviceToken))
+                {
+                    string url = "https://fcm.googleapis.com/v1/projects/niyojak-cdd79/messages:send"; // Update Firebase project URL
+                    var payload = new
+                    {
+                        message = new
+                        {
+                            data = dataMessage,
+                            notification = new
+                            {
+                                title = messageTitle,
+                                body = messageBody
+                            },
+                            token = deviceToken,
+                            android = new
+                            {
+                                notification = new
+                                {
+                                    channel_id = "noti_push_app_2"
+                                }
+                            },
+                            apns = new
+                            {
+                                payload = new
+                                {
+                                    aps = new
+                                    {
+                                        content_available = true
+                                    }
+                                }
+                            }
+                        }
+                    };
+                    // Get the access token asynchronously
+                    string accessToken = GetAccessTokenAsync();
+                    string jsonPayload = JsonConvert.SerializeObject(payload);
+                    var response = PostRequest(url, accessToken, jsonPayload);
+                    if (!string.IsNullOrEmpty(response))
+                    {
+                        return "success";
+                    }
+                    else
+                    {
+                        return "error";
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("-------------token list is blank-----------------------");
+                    return "error";
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                return "error";
+            }
+        }
+
+
+        public string GetAccessTokenAsync()
+        {
+            var credential = GoogleCredential.FromFile(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "niyojak-cdd79-e5f93ad046b8.json"))
+                .CreateScoped("https://www.googleapis.com/auth/firebase.messaging");
+            var token = credential.UnderlyingCredential.GetAccessTokenForRequestAsync().GetAwaiter().GetResult();
+            return token;
+        }
+
+
+        private static string PostRequest(string url, string accessToken, string jsonPayload)
+        {
+            try
+            {
+                var httpWebRequest = (HttpWebRequest)WebRequest.Create(url);
+                httpWebRequest.ContentType = "application/json";
+                httpWebRequest.Method = "POST";
+                httpWebRequest.Headers.Add(HttpRequestHeader.Authorization, "Bearer " + accessToken);
+                using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
+                {
+                    streamWriter.Write(jsonPayload);
+                    streamWriter.Flush();
+                    streamWriter.Close();
+                }
+                var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
+                using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
+                {
+                    return streamReader.ReadToEnd();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                return "error";
+            }
+        }
+
     }
 
     #region SwarajInfotech SMS API Response Objects

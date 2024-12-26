@@ -54,7 +54,7 @@ namespace DAL
 
         public static DataTable GetGeoUnitMasterDetails(int? GeoUnitID = null, string GeoUnitName = null, int? LevelID = null, int? ParentBhaagID = null, 
             int? ParentNagarID = null, int? ParentShaharID = null, int? ParentMandalID = null, int? ParentGraamID = null, int? ParentVastiID = null,
-            string LevelName = null, bool? isActive = null, int? PraantID = null)
+            string LevelName = null, bool? isActive = null, int? PraantID = null, int? ParentMahaanagarID = null, int? ParentVibhaagID = null)
         {
             DataTable dt = new DataTable();
 
@@ -79,6 +79,8 @@ namespace DAL
                 cmd.Parameters.AddWithValue("@I_ParentMandalID", ParentMandalID);
                 cmd.Parameters.AddWithValue("@I_ParentGraamID", ParentGraamID);
                 cmd.Parameters.AddWithValue("@I_ParentVastiID", ParentVastiID);
+                cmd.Parameters.AddWithValue("@I_ParentVibhaagID", ParentVibhaagID);
+                cmd.Parameters.AddWithValue("@I_ParentMahaanagarID", ParentMahaanagarID);
                 cmd.Parameters.AddWithValue("@I_IsActive", isActive == true ? 1 : 0);
                 cmd.Parameters.AddWithValue("@I_PraantID", PraantID);
 

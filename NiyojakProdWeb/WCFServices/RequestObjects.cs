@@ -15,6 +15,7 @@ namespace NiyojakProdWeb
         public String MobileNumber { get; set; }
         public String Password { get; set; }
         public String LastSyncTimeStamp { get; set; }
+        public String token { get; set; }
         public Int32 otplogin { get; set; }
         #endregion
     }
@@ -457,7 +458,13 @@ namespace NiyojakProdWeb
         public Int32? BhaagID { get; set; }
         public Int32? ShaharID { get; set; }
         public Int32? NagarID { get; set; }
+        public Int32? MahanagarID { get; set; }
         public Int32? SewaVastiID { get; set; }
+
+        public Int32? VibhaagID { get; set; }
+        public Int32? MandalID { get; set; }
+        public Int32? GraamID { get; set; }
+        public Int32? VastiID { get; set; }
     }
 
     public class SaveSewaVastiForAppRequest
@@ -471,7 +478,9 @@ namespace NiyojakProdWeb
         public String Population { get; set; }
         public String NecessarySewaTypeIDs { get; set; }
         public String Remark { get; set; }
+        public String type { get; set; }
         public Int32? ModifiedBy { get; set; }
+        public Int32? geounitid { get; set; }
     }
 
     public class DeleteSewaVastiForAppRequest
@@ -973,6 +982,14 @@ namespace NiyojakProdWeb
         public string type { get; set; } 
     }
 
+    public class GetAnnualBaithakShaakhaaVruttaForAppbyidRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? AnnualBaithakShaakhaaVruttaID { get; set; }
+    }
+
     public class SaveAnnualBaithakShaakhaaVruttaForAppRequest
     {
         public Int32? AppUserID { get; set; }
@@ -1319,6 +1336,8 @@ namespace NiyojakProdWeb
         public string baithakkarnaryasub { get; set; }
         public string vayogat { get; set; }
         public string saptahikmilan { get; set; }
+        public string varshikotsavkarnarya { get; set; }
+        public string palakyukta { get; set; }
     }
 
     public class sendotpforforgetpassRequest

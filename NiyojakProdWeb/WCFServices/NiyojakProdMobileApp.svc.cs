@@ -45,7 +45,7 @@ namespace NiyojakProdWeb
             ValidateAppUserResponse respObj = new ValidateAppUserResponse();
             try
             {
-                LogInData logInData = DALwcf.ValidateAppUser(reqObj.MobileNumber, reqObj.Password, reqObj.LastSyncTimeStamp,reqObj.otplogin);
+                LogInData logInData = DALwcf.ValidateAppUser(reqObj.MobileNumber, reqObj.Password, reqObj.LastSyncTimeStamp,reqObj.otplogin,reqObj.token);
 
                 respObj.LogInData = logInData;
                 respObj.IsValidUser = true;
@@ -1093,7 +1093,7 @@ namespace NiyojakProdWeb
             try
             {
                 List<SewaVastiMasterBALwcf> svList = DALwcf.GetSewaVastiForApp(reqObj.AppUserID, reqObj.BhaagID,
-                        reqObj.ShaharID, reqObj.NagarID, reqObj.SewaVastiID);
+                        reqObj.ShaharID, reqObj.NagarID, reqObj.SewaVastiID, reqObj.MahanagarID, reqObj.VibhaagID, reqObj.MandalID, reqObj.GraamID, reqObj.VastiID);
 
                 respObj.SewaVastiList = svList;
                 respObj.Message = "Sewa Vasti List Returned ";
@@ -1118,7 +1118,7 @@ namespace NiyojakProdWeb
             {
                 Int32 oSewaVastiID = DALwcf.SaveSewaVastiForApp(reqObj.SewaVastiID, reqObj.PraantID,
                         reqObj.BhaagID, reqObj.ShaharID, reqObj.NagarID, reqObj.SewaVastiName,
-                        reqObj.Population, reqObj.NecessarySewaTypeIDs, reqObj.Remark, reqObj.ModifiedBy);
+                        reqObj.Population, reqObj.NecessarySewaTypeIDs, reqObj.Remark, reqObj.ModifiedBy, reqObj.geounitid, reqObj.type);
 
                 respObj.SewaVastiID = oSewaVastiID;
                 respObj.Message = "Sewa Vasti Record Saved Successfully ";
@@ -3178,6 +3178,48 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+
+        public GetAnnualBaithakShaakhaaVruttaForAppResponse GetAnnualBaithakShaakhaaVruttaForAppbyid(GetAnnualBaithakShaakhaaVruttaForAppbyidRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetAnnualBaithakShaakhaaVruttaForAppResponse respObj = new GetAnnualBaithakShaakhaaVruttaForAppResponse();
+            try
+            {
+                List<AnnualBaithakShaakhaaVruttaBALwcf> lstShaakhaaVrutta = DALwcf.GetAnnualBaithakShaakhaaVruttaForAppbyid(
+                        reqObj.AppUserID, reqObj.AnnualBaithakShaakhaaVruttaID,  reqObj.AnnualBaithakTypeID,
+                        reqObj.GeoUnitID);
+
+                respObj.ListShaakhaaVrutta = lstShaakhaaVrutta;
+                respObj.Message = "Annual Baithak Vrutta Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListShaakhaaVrutta = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public chkdate logoutappuser(chkdates obj)
+        {
+            chkdate respObj = new chkdate();
+            try
+            {
+                chkdate result = DALwcf.logoutappuser(obj);
+                respObj.ForceLogout = "";
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+            return respObj;
+        }
 
     }
 }

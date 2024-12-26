@@ -443,6 +443,11 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "saveSwayamsevakpassword", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         SaveMyProfileAppDataResponse saveSwayamsevakpassword(saveSwayamsevakpasswordRequest reqObj);
 
+        [WebInvoke(UriTemplate = "GetAnnualBaithakShaakhaaVruttaForAppbyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetAnnualBaithakShaakhaaVruttaForAppResponse GetAnnualBaithakShaakhaaVruttaForAppbyid(GetAnnualBaithakShaakhaaVruttaForAppbyidRequest reqObj);
+
+        [WebInvoke(UriTemplate = "logoutappuser", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        chkdate logoutappuser(chkdates reqobj);
         #endregion
     } 
 }
