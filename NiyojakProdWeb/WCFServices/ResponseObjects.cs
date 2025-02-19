@@ -271,6 +271,15 @@ namespace NiyojakProdWeb
         public Int32? FemaleCountByStatus { get; set; }
     }
 
+    public class JoinRSSByStatustypewise
+    {
+        public Int32? StatusID { get; set; }
+        public String StatusCode { get; set; }
+        public String naav { get; set; }
+        public Int32? MaleCountByStatus { get; set; }
+        public Int32? FemaleCountByStatus { get; set; }
+    }
+
     public class GetJoinRSSGridByStatusResponse
     {
         public String Status { get; set; }
@@ -282,6 +291,7 @@ namespace NiyojakProdWeb
     {
         public List<JoinRSSBALwcf> ListJoinRSS { get; set; }
         public List<JoinRSSByStatus> ListJoinRSSByStatus { get; set; }
+        public List<JoinRSSByStatustypewise> ListJoinRSSByStatustypewise { get; set; }
     }
 
     public class GetJoinRSSGridForAppResponse
@@ -290,7 +300,10 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
         public List<JoinRSSBALwcf> ListJoinRSS { get; set; }
         public List<JoinRSSByStatus> ListJoinRSSByStatus { get; set; }
+        public List<JoinRSSByStatustypewise> ListJoinRSSByStatustypewise { get; set; }
     }
+
+    
 
     public class GetJoinRSSDataForAppResponse
     {
@@ -838,6 +851,7 @@ namespace NiyojakProdWeb
     public class HomeScreenDataForApp
     {
         public Int32? ShishuCount { get; set; }
+        public Int32? Notificationcount { get; set; }
         public Int32? BaalCount { get; set; }
         public Int32? TarunVidyaarthiCount { get; set; }
         public Int32? TarunVyavasaayeeCount { get; set; }
@@ -1357,5 +1371,57 @@ namespace NiyojakProdWeb
         public String Otp { get; set; }
         public String SwayamsevakID { get; set; }
     }
+
+    public class offlinenotificationlist
+    {
+        public Int32? pkid { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public String refid { get; set; }
+        public Int32? msgid { get; set; }
+        public Int32? isseen { get; set; }
+        public String msgtitle { get; set; }
+        public String msgtext { get; set; }
+        public String activity { get; set; }
+        public String CreatedDate { get; set; }
+
+    }
+
+    public class offlinenotificationlistForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public int Notificationcount { get; set; }
+        public List<offlinenotificationlist> list { get; set; }
+    }
+
+    public class GetJoinRSSGridForAppResponsebyid
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<JoinRSSBALwcf> ListJoinRSS { get; set; }
+
+    }
+
+    public class GetSankalitBaithakVruttaDeatilsNamesResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<spGetSankalitBaithakVruttaDeatilsNamescount> listname { get; set; }
+    }
+
+    public class spGetSankalitBaithakVruttaDeatilsNamescount 
+    {
+        public String nagar { get; set; }
+        public String bhaag { get; set; }
+        public String vibhag { get; set; }
+        public String qtype { get; set; }
+        public String title { get; set; }
+        public String mahanagar { get; set; }
+        public String vasti { get; set; }
+        public String gram { get; set; }
+        public String mandal { get; set; }
+
+    }
+
 
 }

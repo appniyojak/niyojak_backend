@@ -1030,6 +1030,7 @@ namespace NiyojakProdWeb
 
 
         public Int32? ShishuAverage { get; set; }
+        public Int32? SewaDivasKitiVela { get; set; }
         public Int32? ShaakhaaToliBaithakCount { get; set; }
         
 
@@ -1349,6 +1350,16 @@ namespace NiyojakProdWeb
     {
         public int SwayamsevakID { get; set; }
         public String newpassword { get; set; }
+    }
+
+    public class GetSankalitBaithakVruttaDeatilsNamesRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? AnnualBaithakTypeID { get; set; }
+
+        public Int32? GeoUnitID { get; set; }
+        public String type { get; set; }
+
     }
 
 }

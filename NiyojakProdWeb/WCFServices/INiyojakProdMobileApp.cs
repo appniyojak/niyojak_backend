@@ -448,6 +448,19 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "logoutappuser", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         chkdate logoutappuser(chkdates reqobj);
+
+        [WebInvoke(UriTemplate = "getofflinenotificationlist", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        offlinenotificationlistForAppResponse getofflinenotificationlist(SwayamsevakRequest reqobj);
+
+        [WebInvoke(UriTemplate = "changenotificationstatus", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        chkdate changenotificationstatus(chkdates reqobj);
+
+        [WebInvoke(UriTemplate = "GetJoinRSSGridForAppById", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetJoinRSSGridForAppResponsebyid GetJoinRSSGridForAppById(GetJoinRSSDataForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetSankalitBaithakVruttaDeatilsNames", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetSankalitBaithakVruttaDeatilsNamesResponse GetSankalitBaithakVruttaDeatilsNames(GetSankalitBaithakVruttaDeatilsNamesRequest reqObj);
+
         #endregion
     } 
 }

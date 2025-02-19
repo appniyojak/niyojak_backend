@@ -72,6 +72,7 @@ namespace NiyojakProdWeb
                             staticObj.EntityType = drReader["EntityType"].ToString();
                             staticObj.Code = drReader["Code"].ToString();
                             staticObj.CodeForDisplay = drReader["CodeForDisplay"].ToString();
+                            staticObj.showAnnualBaithak = drReader["IsShow"].ToString();
                             staticObj.DisplaySequence = Convert.ToInt32(drReader["DisplaySequence"]);
                             staticObj.ViewOnly = Convert.ToInt32(drReader["ViewOnly"]);
 
@@ -3106,7 +3107,7 @@ namespace NiyojakProdWeb
                         while (drReader.Read())
                         {
                             JoinRSSByStatus objJRByStatus = new JoinRSSByStatus();
-                            objJRByStatus.StatusID = Convert.ToInt32(drReader["StatusID"]);
+                            objJRByStatus.StatusID = drReader["StatusID"] != DBNull.Value ? Convert.ToInt32(drReader["StatusID"]) : 0;
                             objJRByStatus.StatusCode = drReader["StatusCode"].ToString();
                             objJRByStatus.MaleCountByStatus = (drReader["MaleCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["MaleCount"]));
                             objJRByStatus.FemaleCountByStatus = (drReader["FemaleCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["FemaleCount"]));
@@ -3114,6 +3115,21 @@ namespace NiyojakProdWeb
                             lstJRByStatus.Add(objJRByStatus);
                         }
                         transObj.ListJoinRSSByStatus = lstJRByStatus;
+
+                        List<JoinRSSByStatustypewise> lstJRByStatustypeiwse = new List<JoinRSSByStatustypewise>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            JoinRSSByStatustypewise objJRByStatus = new JoinRSSByStatustypewise();
+                            objJRByStatus.StatusID = drReader["StatusID"] != DBNull.Value ? Convert.ToInt32(drReader["StatusID"]) : 0;
+                            objJRByStatus.StatusCode = drReader["StatusCode"].ToString();
+                            objJRByStatus.naav = drReader["naav"].ToString();
+                            objJRByStatus.MaleCountByStatus = (drReader["MaleCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["MaleCount"]));
+                            objJRByStatus.FemaleCountByStatus = (drReader["FemaleCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["FemaleCount"]));
+
+                            lstJRByStatustypeiwse.Add(objJRByStatus);
+                        }
+                        transObj.ListJoinRSSByStatustypewise = lstJRByStatustypeiwse;
                     }
                 }
             }
@@ -6754,6 +6770,7 @@ namespace NiyojakProdWeb
                         while (drReader.Read())
                         {
                             homeScreenData.ShishuCount = (drReader["ShishuCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShishuCount"]));
+                            homeScreenData.Notificationcount = drReader["Notificationcount"] != DBNull.Value ? Convert.ToInt32(drReader["Notificationcount"]) : 0;
                             homeScreenData.BaalCount = (drReader["BaalCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BaalCount"]));
                             homeScreenData.TarunVidyaarthiCount = (drReader["TarunVidyaarthiCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVidyaarthiCount"]));
                             homeScreenData.TarunVyavasaayeeCount = (drReader["TarunVyavasaayeeCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVyavasaayeeCount"]));
@@ -7224,6 +7241,7 @@ namespace NiyojakProdWeb
                             obj.MandalName = drReader["MandalName"] != DBNull.Value ? drReader["MandalName"].ToString() : "";
                             obj.GraamName = drReader["GraamName"] != DBNull.Value ? drReader["GraamName"].ToString() : "";
                             obj.VastiName = drReader["VastiName"] != DBNull.Value ? drReader["VastiName"].ToString() : "";
+                            obj.SewaDivasKitiVela = drReader["SewaDivasKitiVela"] != DBNull.Value ? Convert.ToInt32(drReader["SewaDivasKitiVela"]) : 0;
 
 
                             lstShaakhaaVrutta.Add(obj);
@@ -7250,7 +7268,7 @@ namespace NiyojakProdWeb
               Int32? PatSankhyaa, Int32? SanghaDaayitvawaanSwCount,
                         Int32? PreritSansthaaSangathanDaayitvawaanSwCount, Int32? GatividhiDaayitvawaanSwCount,
                         Int32? AayaamDaayitvawaanSwCount, Int32? SociallyActiveSwCount,
-                        Boolean? IsVaarshikNiyojanDone, Int32? VaartaapatraCount)
+                        Boolean? IsVaarshikNiyojanDone, Int32? VaartaapatraCount, Int32? SewaDivasKitiVela)
         {
             Int32 oAbShaakhaaVruttaID = (Int32)annualBaithakShaakhaaVruttaID;
             String connectionString = CommonUtils.ConnectionString;
@@ -7319,6 +7337,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@IsSadhyaSuruAahe", IsSadhyaSuruAahe);
                     cmd.Parameters.AddWithValue("@iShishuAverage", ShishuAverage);
                     cmd.Parameters.AddWithValue("@iShaakhaaToliBaithakCount", ShaakhaaToliBaithakCount);
+                    cmd.Parameters.AddWithValue("@SewaDivasKitiVela", SewaDivasKitiVela);
                     cmd.Parameters["@oAbShaakhaaVruttaID"].Direction = ParameterDirection.Output;
                     cmd.ExecuteNonQuery();
                     oAbShaakhaaVruttaID = Convert.ToInt32(cmd.Parameters["@oAbShaakhaaVruttaID"].Value.ToString());
@@ -7855,21 +7874,21 @@ namespace NiyojakProdWeb
                             obj.NagariyaTarunVyavasaayeeSaaptaahikCount = (drReader["NagariyaTarunVyavasaayeeSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["NagariyaTarunVyavasaayeeSaaptaahikCount"]));
                             obj.NagariyaProudhSaaptaahikCount = (drReader["NagariyaProudhSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["NagariyaProudhSaaptaahikCount"]));
                             obj.NagariyaTotalSaaptaahikCount = (drReader["NagariyaTotalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["NagariyaTotalSaaptaahikCount"]));
-                            obj.SankalpaNagariyaBaalSaaptaahikCount = (drReader["SankalpaNagariyaBaalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaNagariyaBaalSaaptaahikCount"]));
-                            obj.SankalpaNagariyaTarunVidyaarthiSaaptaahikCount = (drReader["SankalpaNagariyaTarunVidyaarthiSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaNagariyaTarunVidyaarthiSaaptaahikCount"]));
-                            obj.SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount = (drReader["SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount"]));
-                            obj.SankalpaNagariyaProudhSaaptaahikCount = (drReader["SankalpaNagariyaProudhSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaNagariyaProudhSaaptaahikCount"]));
-                            obj.SankalpaNagariyaTotalSaaptaahikCount = (drReader["SankalpaNagariyaTotalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaNagariyaTotalSaaptaahikCount"]));
-                            obj.GraaminBaalSaaptaahikCount = (drReader["GraaminBaalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GraaminBaalSaaptaahikCount"]));
+                           // obj.SankalpaNagariyaBaalSaaptaahikCount = (drReader["SankalpaNagariyaBaalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaNagariyaBaalSaaptaahikCount"]));
+                          //  obj.SankalpaNagariyaTarunVidyaarthiSaaptaahikCount = (drReader["SankalpaNagariyaTarunVidyaarthiSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaNagariyaTarunVidyaarthiSaaptaahikCount"]));
+                           // obj.SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount = (drReader["SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount"]));
+                           // obj.SankalpaNagariyaProudhSaaptaahikCount = (drReader["SankalpaNagariyaProudhSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaNagariyaProudhSaaptaahikCount"]));
+                          //  obj.SankalpaNagariyaTotalSaaptaahikCount = (drReader["SankalpaNagariyaTotalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaNagariyaTotalSaaptaahikCount"]));
+                            obj.GraaminBaalSaaptaahikCount = (drReader["GraaminBaalSaaptaahikCount"] == DBNull.Value ? 0 : (Int32?)Convert.ToInt32(drReader["GraaminBaalSaaptaahikCount"]));
                             obj.GraaminTarunVidyaarthiSaaptaahikCount = (drReader["GraaminTarunVidyaarthiSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GraaminTarunVidyaarthiSaaptaahikCount"]));
                             obj.GraaminTarunVyavasaayeeSaaptaahikCount = (drReader["GraaminTarunVyavasaayeeSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GraaminTarunVyavasaayeeSaaptaahikCount"]));
                             obj.GraaminProudhSaaptaahikCount = (drReader["GraaminProudhSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GraaminProudhSaaptaahikCount"]));
                             obj.GraaminTotalSaaptaahikCount = (drReader["GraaminTotalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GraaminTotalSaaptaahikCount"]));
-                            obj.SankalpaGraaminBaalSaaptaahikCount = (drReader["SankalpaGraaminBaalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaGraaminBaalSaaptaahikCount"]));
-                            obj.SankalpaGraaminTarunVidyaarthiSaaptaahikCount = (drReader["SankalpaGraaminTarunVidyaarthiSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaGraaminTarunVidyaarthiSaaptaahikCount"]));
-                            obj.SankalpaGraaminTarunVyavasaayeeSaaptaahikCount = (drReader["SankalpaGraaminTarunVyavasaayeeSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaGraaminTarunVyavasaayeeSaaptaahikCount"]));
-                            obj.SankalpaGraaminProudhSaaptaahikCount = (drReader["SankalpaGraaminProudhSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaGraaminProudhSaaptaahikCount"]));
-                            obj.SankalpaGraaminTotalSaaptaahikCount = (drReader["SankalpaGraaminTotalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaGraaminTotalSaaptaahikCount"]));
+                            //obj.SankalpaGraaminBaalSaaptaahikCount = (drReader["SankalpaGraaminBaalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaGraaminBaalSaaptaahikCount"]));
+                            //obj.SankalpaGraaminTarunVidyaarthiSaaptaahikCount = (drReader["SankalpaGraaminTarunVidyaarthiSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaGraaminTarunVidyaarthiSaaptaahikCount"]));
+                            //obj.SankalpaGraaminTarunVyavasaayeeSaaptaahikCount = (drReader["SankalpaGraaminTarunVyavasaayeeSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaGraaminTarunVyavasaayeeSaaptaahikCount"]));
+                            //obj.SankalpaGraaminProudhSaaptaahikCount = (drReader["SankalpaGraaminProudhSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaGraaminProudhSaaptaahikCount"]));
+                            //obj.SankalpaGraaminTotalSaaptaahikCount = (drReader["SankalpaGraaminTotalSaaptaahikCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpaGraaminTotalSaaptaahikCount"]));
                             obj.BaalAverageNagariyaSaaptaahik = (drReader["BaalAverageNagariyaSaaptaahik"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BaalAverageNagariyaSaaptaahik"]));
                             obj.TarunVidyaarthiAverageNagariyaSaaptaahik = (drReader["TarunVidyaarthiAverageNagariyaSaaptaahik"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVidyaarthiAverageNagariyaSaaptaahik"]));
                             obj.TarunVyavasaayeeAverageNagariyaSaaptaahik = (drReader["TarunVyavasaayeeAverageNagariyaSaaptaahik"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVyavasaayeeAverageNagariyaSaaptaahik"]));
@@ -8003,6 +8022,13 @@ namespace NiyojakProdWeb
                             obj.MandaliSthanSankalpaTotalMaasikCount = drReader["MandaliSthanSankalpaTotalMaasikCount"] != DBNull.Value ? Convert.ToInt32(drReader["MandaliSthanSankalpaTotalMaasikCount"].ToString()) : 0;
 
 
+                            obj.SewaVastiSamparkToal = drReader["SewaVastiSamparkToal"] != DBNull.Value ? Convert.ToInt32(drReader["SewaVastiSamparkToal"].ToString()) : 0;
+                            obj.SewaDivas4Times = drReader["SewaDivas4Times"] != DBNull.Value ? Convert.ToInt32(drReader["SewaDivas4Times"].ToString()) : 0;
+                            obj.SewaDivasThrice = drReader["SewaDivasThrice"] != DBNull.Value ? Convert.ToInt32(drReader["SewaDivasThrice"].ToString()) : 0;
+                            obj.SewaDivasTwice = drReader["SewaDivasTwice"] != DBNull.Value ? Convert.ToInt32(drReader["SewaDivasTwice"].ToString()) : 0;
+                            obj.SewaDivasOnes = drReader["SewaDivasOnes"] != DBNull.Value ? Convert.ToInt32(drReader["SewaDivasOnes"].ToString()) : 0;
+                            obj.SewaDivasTotal = drReader["SewaDivasTotal"] != DBNull.Value ? Convert.ToInt32(drReader["SewaDivasTotal"].ToString()) : 0;
+
 
                             drReader.NextResult();
                             while (drReader.Read())
@@ -8086,11 +8112,16 @@ namespace NiyojakProdWeb
                             Int32 MahavidyalayinTotalSankalpitShaakhaCount = 0, MahavidyalayinTotalSankalpitSaptahikMilanCount = 0, MahavidyalayinTotalSankalpitMaasikMilanCount = 0, MahavidyalayinTotalSankalpitSanghaMandaliCount = 0;
                             Int32 TarunTotalSankalpitShaakhaCount = 0, TarunTotalSankalpitSaptahikMilanCount = 0, TarunTotalSankalpitMaasikMilanCount = 0, TarunTotalSankalpitSanghaMandaliCount = 0;
                             Int32 ProudhTotalSankalpitShaakhaCount = 0, ProudhTotalSankalpitSaptahikMilanCount = 0, ProudhTotalSankalpitMaasikMilanCount = 0, ProudhTotalSankalpitSanghaMandaliCount = 0;
+
+                            //Int32 SankalpaNagariyaBaalSaaptaahikCount = 0, SankalpaNagariyaTarunVidyaarthiSaaptaahikCount = 0, SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount = 0, SankalpaNagariyaProudhSaaptaahikCount = 0, SankalpaNagariyaTotalSaaptaahikCount = 0;
+                            //Int32 SankalpaGraaminBaalSaaptaahikCount = 0, SankalpaGraaminTarunVidyaarthiSaaptaahikCount = 0, SankalpaGraaminTarunVyavasaayeeSaaptaahikCount = 0, SankalpaGraaminProudhSaaptaahikCount = 0, SankalpaGraaminTotalSaaptaahikCount = 0;
+
                             //Int32 AllVayogatTotalSankalpitShaakhaCount = 0, AllVayogatTotalSankalpitSaptahikMilanCount = 0, AllVayogatTotalSankalpitMaasikMilanCount = 0, AllVayogatTotalSankalpitSanghaMandaliCount = 0;
                             List<ShaakhaaCountByVayogat> svList = new List<ShaakhaaCountByVayogat>();
                             drReader.NextResult();
                             while (drReader.Read())
                             {
+                                Int32 gramSaaptaahikCount = 0, gramSankalpitSaaptaahikCount=0, nagarSaaptaahikCount=0, nagarSankalpitSaaptaahikCount = 0;
                                 ShaakhaaCountByVayogat svObject = new ShaakhaaCountByVayogat();
                                 svObject.VayogatID = Convert.ToInt32(drReader["VayogatID"]);
                                 svObject.VayogatCode = drReader["VayogatCode"].ToString();
@@ -8102,6 +8133,11 @@ namespace NiyojakProdWeb
                                 svObject.SanghaMandaliCount = (drReader["SanghaMandaliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SanghaMandaliCount"]));
                                 svObject.SankalpitMaasikMilanCount = (drReader["SankalpitMaasikMilanCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitMaasikMilanCount"]));
                                 svObject.SankalpitSanghaMandaliCount = (drReader["SankalpitSanghaMandaliCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["SankalpitSanghaMandaliCount"]));
+
+                                gramSaaptaahikCount = (drReader["gramSaaptaahikCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["gramSaaptaahikCount"]));
+                                gramSankalpitSaaptaahikCount = (drReader["gramSankalpitSaaptaahikCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["gramSankalpitSaaptaahikCount"]));
+                                nagarSaaptaahikCount = (drReader["nagarSaaptaahikCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["nagarSaaptaahikCount"]));
+                                nagarSankalpitSaaptaahikCount = (drReader["nagarSankalpitSaaptaahikCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["nagarSankalpitSaaptaahikCount"]));
 
                                 BaalTotalSankalpitShaakhaCount = BaalTotalSankalpitShaakhaCount + (svObject.ShaakhaaCount ?? 0) + (svObject.SankalpitShaakhaaCount ?? 0);
                                 BaalTotalSankalpitSaptahikMilanCount = BaalTotalSankalpitSaptahikMilanCount + (svObject.SaaptaahikCount ?? 0) + (svObject.SankalpitSaaptaahikCount ?? 0);
@@ -8115,6 +8151,9 @@ namespace NiyojakProdWeb
                                     obj.BaalTotalSankalpitSaptahikMilanCount = BaalTotalSankalpitSaptahikMilanCount;
                                     obj.BaalTotalSankalpitMaasikMilanCount = BaalTotalSankalpitMaasikMilanCount;
                                     obj.BaalTotalSankalpitSanghaMandaliCount = BaalTotalSankalpitSanghaMandaliCount;
+
+                                    obj.SankalpaNagariyaBaalSaaptaahikCount =   nagarSaaptaahikCount + nagarSankalpitSaaptaahikCount;
+                                    obj.SankalpaGraaminBaalSaaptaahikCount = gramSaaptaahikCount + gramSankalpitSaaptaahikCount;
 
                                 }
 
@@ -8132,6 +8171,9 @@ namespace NiyojakProdWeb
                                     obj.MahavidyalayinTotalSankalpitSaptahikMilanCount = MahavidyalayinTotalSankalpitSaptahikMilanCount;
                                     obj.MahavidyalayinTotalSankalpitMaasikMilanCount = MahavidyalayinTotalSankalpitMaasikMilanCount;
                                     obj.MahavidyalayinTotalSankalpitSanghaMandaliCount = MahavidyalayinTotalSankalpitSanghaMandaliCount;
+
+                                    obj.SankalpaNagariyaTarunVidyaarthiSaaptaahikCount = nagarSaaptaahikCount + nagarSankalpitSaaptaahikCount;
+                                    obj.SankalpaGraaminTarunVidyaarthiSaaptaahikCount = gramSaaptaahikCount + gramSankalpitSaaptaahikCount;
                                 }
 
 
@@ -8148,6 +8190,9 @@ namespace NiyojakProdWeb
                                     obj.TarunTotalSankalpitSaptahikMilanCount = TarunTotalSankalpitSaptahikMilanCount;
                                     obj.TarunTotalSankalpitMaasikMilanCount = TarunTotalSankalpitMaasikMilanCount;
                                     obj.TarunTotalSankalpitSanghaMandaliCount = TarunTotalSankalpitSanghaMandaliCount;
+
+                                    obj.SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount = nagarSaaptaahikCount + nagarSankalpitSaaptaahikCount;
+                                    obj.SankalpaGraaminTarunVyavasaayeeSaaptaahikCount = gramSaaptaahikCount + gramSankalpitSaaptaahikCount;
                                 }
 
                                 ProudhTotalSankalpitShaakhaCount = 0; ProudhTotalSankalpitSaptahikMilanCount = 0; ProudhTotalSankalpitMaasikMilanCount = 0; ProudhTotalSankalpitSanghaMandaliCount = 0;
@@ -8163,6 +8208,9 @@ namespace NiyojakProdWeb
                                     obj.ProudhTotalSankalpitSaptahikMilanCount = ProudhTotalSankalpitSaptahikMilanCount;
                                     obj.ProudhTotalSankalpitMaasikMilanCount = ProudhTotalSankalpitMaasikMilanCount;
                                     obj.ProudhTotalSankalpitSanghaMandaliCount = ProudhTotalSankalpitSanghaMandaliCount;
+
+                                    obj.SankalpaNagariyaProudhSaaptaahikCount = nagarSaaptaahikCount + nagarSankalpitSaaptaahikCount;
+                                    obj.SankalpaGraaminProudhSaaptaahikCount = gramSaaptaahikCount + gramSankalpitSaaptaahikCount;
                                 }
 
 
@@ -8170,7 +8218,8 @@ namespace NiyojakProdWeb
                             }
 
                             #endregion
-
+                            obj.SankalpaNagariyaTotalSaaptaahikCount = obj.SankalpaNagariyaBaalSaaptaahikCount + obj.SankalpaNagariyaTarunVidyaarthiSaaptaahikCount + obj.SankalpaNagariyaTarunVyavasaayeeSaaptaahikCount + obj.SankalpaNagariyaProudhSaaptaahikCount;
+                            obj.SankalpaGraaminTotalSaaptaahikCount = obj.SankalpaGraaminBaalSaaptaahikCount + obj.SankalpaGraaminTarunVidyaarthiSaaptaahikCount + obj.SankalpaGraaminTarunVyavasaayeeSaaptaahikCount + obj.SankalpaGraaminProudhSaaptaahikCount;
                             obj.AllVayogatTotalSankalpitShaakhaCount = obj.BaalTotalSankalpitShaakhaCount + obj.MahavidyalayinTotalSankalpitShaakhaCount + obj.TarunTotalSankalpitShaakhaCount + obj.ProudhTotalSankalpitShaakhaCount;
                             obj.AllVayogatTotalSankalpitSaptahikMilanCount = obj.BaalTotalSankalpitSaptahikMilanCount + obj.MahavidyalayinTotalSankalpitSaptahikMilanCount + obj.TarunTotalSankalpitSaptahikMilanCount + obj.ProudhTotalSankalpitSaptahikMilanCount;
                             obj.AllVayogatTotalSankalpitMaasikMilanCount = obj.BaalTotalSankalpitMaasikMilanCount + obj.MahavidyalayinTotalSankalpitMaasikMilanCount + obj.TarunTotalSankalpitMaasikMilanCount + obj.ProudhTotalSankalpitMaasikMilanCount;
@@ -9425,6 +9474,7 @@ namespace NiyojakProdWeb
                             obj.VaartaapatraCount = (drReader["VaartaapatraCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["VaartaapatraCount"]));
 
 
+                            obj.ShaakhaaVruttaCount = drReader["ShaakhaaVruttaCount"] != DBNull.Value ? Convert.ToInt32(drReader["ShaakhaaVruttaCount"]) : 0;
                             obj.ParentPraantID = drReader["ParentPraantID"] != DBNull.Value ? Convert.ToInt32(drReader["ParentPraantID"]) : 0;
                             obj.ParentMahaanagarID = drReader["ParentMahaanagarID"] != DBNull.Value ? Convert.ToInt32(drReader["ParentMahaanagarID"]) : 0;
                             obj.ParentVibhaagID = drReader["ParentVibhaagID"] != DBNull.Value ? Convert.ToInt32(drReader["ParentVibhaagID"]) : 0;
@@ -9445,6 +9495,7 @@ namespace NiyojakProdWeb
                             obj.MandalName = drReader["MandalName"] != DBNull.Value ? drReader["MandalName"].ToString() : "";
                             obj.GraamName = drReader["GraamName"] != DBNull.Value ? drReader["GraamName"].ToString() : "";
                             obj.VastiName = drReader["VastiName"] != DBNull.Value ? drReader["VastiName"].ToString() : "";
+                            obj.SewaDivasKitiVela = drReader["SewaDivasKitiVela"] != DBNull.Value ? Convert.ToInt32(drReader["SewaDivasKitiVela"]) : 0;
 
 
                             lstShaakhaaVrutta.Add(obj);
@@ -9497,6 +9548,237 @@ namespace NiyojakProdWeb
                 throw e;
             }
         }
+
+
+        public static Tuple<List<offlinenotificationlist>, int> getofflinenotificationlist(Int32? swayamsevakid)
+        {
+            List<offlinenotificationlist> lstShaakhaaVrutta = new List<offlinenotificationlist>();
+            offlinenotificationlist obj;
+            int noticount = 0;  // Initialize the notice count
+            String connectionString = CommonUtils.ConnectionString;
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spgetofflinenotificationlist";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@iAppUserID", swayamsevakid);
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        while (drReader.Read())
+                        {
+                            obj = new offlinenotificationlist();
+                            obj.pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
+                            obj.SwayamsevakID = drReader["SwayamsevakID"] != DBNull.Value ? Convert.ToInt32(drReader["SwayamsevakID"]) : 0;
+                            obj.refid = drReader["refid"] != DBNull.Value ? drReader["refid"].ToString() : "";
+                            obj.msgid = drReader["msgid"] != DBNull.Value ? Convert.ToInt32(drReader["msgid"]) : 0;
+                            obj.isseen = drReader["isseen"] != DBNull.Value ? Convert.ToInt32(drReader["isseen"]) : 0;
+                            obj.msgtitle = drReader["msgtitle"] != DBNull.Value ? drReader["msgtitle"].ToString() : "";
+                            obj.msgtext = drReader["msgtext"] != DBNull.Value ? drReader["msgtext"].ToString() : "";
+                            obj.activity = drReader["activity"] != DBNull.Value ? drReader["activity"].ToString() : "";
+                            obj.CreatedDate = drReader["CreatedDate"] != DBNull.Value ? drReader["CreatedDate"].ToString() : "";
+                            lstShaakhaaVrutta.Add(obj);
+                        }
+
+                        // Assuming the count of notifications is returned in the second result set
+                        if (drReader.NextResult())
+                        {
+                            while (drReader.Read())
+                            {
+                                noticount = drReader["noticount"] != DBNull.Value ? Convert.ToInt32(drReader["noticount"]) : 0;
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            // Return both the list and the notice count as a tuple
+            return new Tuple<List<offlinenotificationlist>, int>(lstShaakhaaVrutta, noticount);
+        }
+
+
+
+        public static chkdate changenotificationstatus(chkdates obj)
+        {
+            chkdate swObject = new chkdate();
+            String connectionString = CommonUtils.ConnectionString;
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "spchangenotificationstatus";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@notiid", obj.swayamsevakid);
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            while (drReader.Read())
+                            {
+
+                            }
+                        }
+                    }
+
+                    return swObject;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+
+        public static GetJoinRSSGridForAppTrans GetJoinRSSGridForAppById(Int32 JoinRSSID, Int32 appuserid)
+        {
+            GetJoinRSSGridForAppTrans transObj = new GetJoinRSSGridForAppTrans();
+            List<JoinRSSBALwcf> lstJoinRSS = new List<JoinRSSBALwcf>();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spGetJoinRSSGridForAppbyid";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@JoinRSSID", JoinRSSID);
+                    cmd.Parameters.AddWithValue("@iAppUserID", appuserid);
+                     
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        // Join RSS details
+                        while (drReader.Read())
+                        {
+                            JoinRSSBALwcf objJR = new JoinRSSBALwcf();
+                            objJR.JoinRSSID = Convert.ToInt32(drReader["JoinRSSID"]);
+                            objJR.PraantID = Convert.ToInt32(drReader["PraantID"]);
+                            objJR.Name = drReader["Name"].ToString();
+                            objJR.MobileNumber = drReader["MobileNumber"].ToString();
+                            objJR.Email = drReader["Email"].ToString();
+                            objJR.Address = drReader["Address"].ToString();
+                            objJR.GenderID = (drReader["GenderID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GenderID"]));
+                            objJR.GenderCode = drReader["GenderCode"].ToString();
+                            objJR.Age = drReader["Age"].ToString();
+                            objJR.JoiningDate = (drReader["JoiningDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["JoiningDate"]));
+                            objJR.JoiningDateStr = (drReader["JoiningDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["JoiningDate"]).ToString("dd-MM-yyyy"));
+                            objJR.StatusID = (drReader["StatusID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["StatusID"]));
+                            objJR.StatusCode = drReader["StatusCode"].ToString();
+                            objJR.StatusDate = (drReader["StatusDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["StatusDate"]));
+                            objJR.StatusDateStr = (drReader["StatusDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["StatusDate"]).ToString("dd-MM-yyyy"));
+                            objJR.StatusRemark = drReader["StatusRemark"].ToString();
+
+                            objJR.CityName = drReader["CityName"].ToString();
+                            objJR.DistrictName = drReader["DistrictName"].ToString();
+                            objJR.StateName = drReader["StateName"].ToString();
+                            objJR.Country = drReader["Country"].ToString();
+                            objJR.Occupation = drReader["Occupation"].ToString();
+                            objJR.Remark = drReader["Remark"].ToString();
+                            //objJR.BhaagID = (drReader["BhaagID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BhaagID"]));
+                            //objJR.ShaharID = (drReader["ShaharID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShaharID"]));
+                            //objJR.NagarID = (drReader["NagarID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["NagarID"]));
+                            objJR.JRSRemark = drReader["JRSRemark"].ToString();
+                            objJR.BhaagName = drReader["BhaagName"].ToString();
+                            objJR.ShaharName = drReader["ShaharName"].ToString();
+                            objJR.NagarName = drReader["NagarName"].ToString();
+
+                            lstJoinRSS.Add(objJR);
+                        }
+                        transObj.ListJoinRSS = lstJoinRSS;
+
+                         
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            return transObj;
+        }
+
+
+        public static List<spGetSankalitBaithakVruttaDeatilsNamescount> GetSankalitBaithakVruttaDeatilsNames(GetSankalitBaithakVruttaDeatilsNamesRequest objRequest)
+        {
+            List<spGetSankalitBaithakVruttaDeatilsNamescount> swList = new List<spGetSankalitBaithakVruttaDeatilsNamescount>();
+            String connectionString = CommonUtils.ConnectionString;
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "spGetSankalitBaithakVruttaDeatilsNames";
+                        cmd.Parameters.AddWithValue("@iAppUserID", objRequest.AppUserID);
+                        cmd.Parameters.AddWithValue("@iBaithakTypeID", objRequest.AnnualBaithakTypeID);
+                        cmd.Parameters.AddWithValue("@iGeoUnitID", objRequest.GeoUnitID);
+                        cmd.Parameters.AddWithValue("@type", objRequest.type);
+                        
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            while (drReader.Read())
+                            {
+
+                                spGetSankalitBaithakVruttaDeatilsNamescount swObject = new spGetSankalitBaithakVruttaDeatilsNamescount();
+                                swObject.nagar = drReader["nagar"] != DBNull.Value ? drReader["nagar"].ToString() : "";
+                                swObject.bhaag = drReader["bhaag"] != DBNull.Value ? drReader["bhaag"].ToString() : "";
+                                swObject.vibhag = drReader["vibhag"] != DBNull.Value ? drReader["vibhag"].ToString() : "";
+                                swObject.qtype = drReader["qtype"] != DBNull.Value ? drReader["qtype"].ToString() : "";
+                                swObject.title = drReader["title"] != DBNull.Value ? drReader["title"].ToString() : "";
+                                swObject.mahanagar = drReader["mahanagar"] != DBNull.Value ? drReader["mahanagar"].ToString() : "";
+                                swObject.vasti = drReader["vasti"] != DBNull.Value ? drReader["vasti"].ToString() : "";
+                                swObject.gram = drReader["gram"] != DBNull.Value ? drReader["gram"].ToString() : "";
+                                swObject.mandal = drReader["mandal"] != DBNull.Value ? drReader["mandal"].ToString() : "";
+                                
+
+
+                                swList.Add(swObject);
+                            }
+                        }
+                    }
+
+                    return swList;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
 
     }
 

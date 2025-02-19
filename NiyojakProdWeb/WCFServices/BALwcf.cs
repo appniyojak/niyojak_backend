@@ -30,6 +30,7 @@ namespace NiyojakProdWeb
         public String EntityType { get; set; }
         public String Code { get; set; }
         public String CodeForDisplay { get; set; }
+        public String showAnnualBaithak { get; set; }
         public Int32? DisplaySequence { get; set; }
 
         public Int32? ViewOnly { get; set; }
@@ -1292,6 +1293,7 @@ namespace NiyojakProdWeb
     {
         public Int32? AnnualBaithakShaakhaaVruttaID { get; set; }
         public Int32? GeoUnitID { get; set; }
+        public Int32? ShaakhaaVruttaCount { get; set; }
         public String GeoUnitName { get; set; }
         public Int32? AnnualBaithakTypeID { get; set; }
         public String AnnualBaithakTypeCode { get; set; }
@@ -1350,6 +1352,7 @@ namespace NiyojakProdWeb
         public Int32? ParentMandalID { get; set; }
         public Int32? ParentGraamID { get; set; }
         public Int32? ParentVastiID { get; set; }
+        public Int32? SewaDivasKitiVela { get; set; }
 
 
         public String PrantName { get; set; }
@@ -1742,6 +1745,14 @@ namespace NiyojakProdWeb
         public Int32? MandaliSthanTotalMaasikCount { get; set; }
         public Int32? MandaliSthanSankalpaTotalMaasikCount { get; set; }
 
+
+        public Int32? SewaVastiSamparkToal { get; set; }
+        public Int32? SewaDivas4Times { get; set; }
+        public Int32? SewaDivasThrice { get; set; }
+        public Int32? SewaDivasTwice { get; set; }
+        public Int32? SewaDivasOnes { get; set; }
+        public Int32? SewaDivasTotal { get; set; }
+
     }
 
     public class HelpVideoBALwcf
@@ -1792,6 +1803,8 @@ namespace NiyojakProdWeb
 
 
     }
+
+   
 
 
 

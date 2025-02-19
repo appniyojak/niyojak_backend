@@ -1024,6 +1024,7 @@ namespace NiyojakProdWeb
 
                 respObj.ListJoinRSS = transObj.ListJoinRSS;
                 respObj.ListJoinRSSByStatus = transObj.ListJoinRSSByStatus;
+                respObj.ListJoinRSSByStatustypewise = transObj.ListJoinRSSByStatustypewise;
                 respObj.Message = "Join RSS List Returned ";
                 respObj.Status = "Success";
             }
@@ -2571,7 +2572,7 @@ namespace NiyojakProdWeb
                         reqObj.PatSankhyaa, reqObj.SanghaDaayitvawaanSwCount,
                         reqObj.PreritSansthaaSangathanDaayitvawaanSwCount, reqObj.GatividhiDaayitvawaanSwCount,
                         reqObj.AayaamDaayitvawaanSwCount, reqObj.SociallyActiveSwCount,
-                        reqObj.IsVaarshikNiyojanDone, reqObj.VaartaapatraCount);
+                        reqObj.IsVaarshikNiyojanDone, reqObj.VaartaapatraCount, reqObj.SewaDivasKitiVela);
 
                 respObj.AnnualBaithakShaakhaaVruttaID = oAbShaakhaaVruttaID;
                 respObj.Message = "Annual Baithak Shaakhaa Vrutta Record Saved Successfully ";
@@ -3217,6 +3218,93 @@ namespace NiyojakProdWeb
 
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "403";
+            }
+            return respObj;
+        }
+
+
+        public offlinenotificationlistForAppResponse getofflinenotificationlist(SwayamsevakRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            offlinenotificationlistForAppResponse respObj = new offlinenotificationlistForAppResponse();
+            try
+            {
+                var result = DALwcf.getofflinenotificationlist(reqObj.SwayamsevakID);
+
+                respObj.list = result.Item1; 
+                respObj.Notificationcount = result.Item2; 
+                respObj.Message = "Offline Notification list";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.list = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+
+        public chkdate changenotificationstatus(chkdates obj)
+        {
+            chkdate respObj = new chkdate();
+            try
+            {
+                chkdate result = DALwcf.changenotificationstatus(obj);
+                respObj.ForceLogout = "";
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+            return respObj;
+        }
+
+        public GetJoinRSSGridForAppResponsebyid GetJoinRSSGridForAppById(GetJoinRSSDataForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetJoinRSSGridForAppResponsebyid respObj = new GetJoinRSSGridForAppResponsebyid();
+            try
+            {
+                GetJoinRSSGridForAppTrans transObj = DALwcf.GetJoinRSSGridForAppById(reqObj.JoinRSSID,reqObj.AppUserID);
+
+                respObj.ListJoinRSS = transObj.ListJoinRSS;
+                respObj.Message = "Join RSS List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ListJoinRSS = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public GetSankalitBaithakVruttaDeatilsNamesResponse GetSankalitBaithakVruttaDeatilsNames(GetSankalitBaithakVruttaDeatilsNamesRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetSankalitBaithakVruttaDeatilsNamesResponse respObj = new GetSankalitBaithakVruttaDeatilsNamesResponse();
+            try
+            {
+                List<spGetSankalitBaithakVruttaDeatilsNamescount> name = DALwcf.GetSankalitBaithakVruttaDeatilsNames(reqObj);
+
+                respObj.listname = name;
+                respObj.Message = "Annual Baithak Ekatrit Vrutta Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.listname = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
             }
             return respObj;
         }
