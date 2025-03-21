@@ -461,6 +461,12 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "GetSankalitBaithakVruttaDeatilsNames", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         GetSankalitBaithakVruttaDeatilsNamesResponse GetSankalitBaithakVruttaDeatilsNames(GetSankalitBaithakVruttaDeatilsNamesRequest reqObj);
 
+        [WebInvoke(UriTemplate = "GetgeounitNamebyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetgeounitNamebyidResponse GetgeounitNamebyid(GetgeounitNamebyidRequest reqObj);
+
+        [WebInvoke(UriTemplate = "UpdategeounitNamebyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSwayamsevakDataForAppResponse UpdategeounitNamebyid(UpdategeounitNamebyidRequest reqObj);
+
         #endregion
     } 
 }

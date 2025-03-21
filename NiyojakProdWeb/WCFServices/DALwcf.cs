@@ -75,6 +75,7 @@ namespace NiyojakProdWeb
                             staticObj.showAnnualBaithak = drReader["IsShow"].ToString();
                             staticObj.DisplaySequence = Convert.ToInt32(drReader["DisplaySequence"]);
                             staticObj.ViewOnly = Convert.ToInt32(drReader["ViewOnly"]);
+                            staticObj.myear = drReader["myear"].ToString();
 
                             smList.Add(staticObj);
                         }
@@ -3030,7 +3031,7 @@ namespace NiyojakProdWeb
         }
 
         public static GetJoinRSSGridForAppTrans GetJoinRSSGridForApp(Int32 appUserID, String searchCriteria,
-                    Int32? geoUnitID, Int32? statusID, String joiningDateFrom, String joiningDateTo, Int32? fromage, Int32? toage, Int32? ismale)
+                    Int32? geoUnitID, Int32? statusID, String joiningDateFrom, String joiningDateTo, Int32? fromage, Int32? toage, Int32? ismale,String type)
         {
             GetJoinRSSGridForAppTrans transObj = new GetJoinRSSGridForAppTrans();
             List<JoinRSSBALwcf> lstJoinRSS = new List<JoinRSSBALwcf>();
@@ -3059,6 +3060,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@toage", toage);
                     cmd.Parameters.AddWithValue("@iJoiningDateFrom", joiningDateFrom);  // dd-MM-yyyy
                     cmd.Parameters.AddWithValue("@iJoiningDateTo", joiningDateTo);      // dd-MM-yyyy
+                    cmd.Parameters.AddWithValue("@type", type);      // dd-MM-yyyy
 
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
@@ -3270,7 +3272,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@oJoinRSSID", 0);
                     cmd.Parameters["@oJoinRSSID"].Direction = ParameterDirection.Output;
 
-                    cmd.ExecuteNonQuery();
+                    //cmd.ExecuteNonQuery();
                     oJoinRssID = Convert.ToInt32(cmd.Parameters["@oJoinRSSID"].Value.ToString());
 
                     using (IDataReader drReader = cmd.ExecuteReader())
@@ -8403,6 +8405,7 @@ namespace NiyojakProdWeb
                         cmd.Parameters.AddWithValue("@MandalID", objRequest.MandalID);
                         cmd.Parameters.AddWithValue("@VastiID", objRequest.VastiID);
                         cmd.Parameters.AddWithValue("@GramID", objRequest.GramID);
+                        cmd.Parameters.AddWithValue("@MobileNo", objRequest.MobileNo);
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.Connection = con;
                         cmd.CommandTimeout = 0;
@@ -9349,7 +9352,7 @@ namespace NiyojakProdWeb
                 string UserName = "niyojak";
                 string Password = "121212";
                 string sender = "VOWELD";
-                string tempid = "1607100000000250822";
+                string tempid = "1607100000000340901";
 
                 //&route=TA&msgtype=1&sms=Dear User,
 
@@ -9762,6 +9765,7 @@ namespace NiyojakProdWeb
                                 swObject.vasti = drReader["vasti"] != DBNull.Value ? drReader["vasti"].ToString() : "";
                                 swObject.gram = drReader["gram"] != DBNull.Value ? drReader["gram"].ToString() : "";
                                 swObject.mandal = drReader["mandal"] != DBNull.Value ? drReader["mandal"].ToString() : "";
+                                swObject.shakhaa = drReader["shakhaa"] != DBNull.Value ? drReader["shakhaa"].ToString() : "";
                                 
 
 
@@ -9779,6 +9783,84 @@ namespace NiyojakProdWeb
             }
         }
 
+
+        public static GetgeounitNamebyidResponse GetgeounitNamebyid(GetgeounitNamebyidRequest objRequest)
+        {
+            string refMsg = "";
+            String connectionString = CommonUtils.ConnectionString;
+            GetgeounitNamebyidResponse objname = new GetgeounitNamebyidResponse();
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "spGetgeounitNamebyid";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@GeoUnitID", objRequest.GeoUnitID);
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            while (drReader.Read())
+                            {
+                                objname.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(drReader["GeoUnitID"]) : 0;
+                                objname.GeoUnitName = drReader["GeoUnitName"] != DBNull.Value ? drReader["GeoUnitName"].ToString() : "";
+                                objname.GeoUnitNameHindi = drReader["GeoUnitNameHindi"] != DBNull.Value ? drReader["GeoUnitNameHindi"].ToString() : "";
+                                objname.GeoUnitNameMarathi = drReader["GeoUnitNameHindi"] != DBNull.Value ? drReader["GeoUnitNameHindi"].ToString() : "";
+                            }
+                        }
+                    }
+                    
+
+
+                    return objname;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+
+        public static void UpdategeounitNamebyid(UpdategeounitNamebyidRequest objRequest)
+        {
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "spUpdategeounitNamebyid";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@GeoUnitID", objRequest.GeoUnitID);
+                        cmd.Parameters.AddWithValue("@GeoUnitName", objRequest.GeoUnitName);
+                        cmd.Parameters.AddWithValue("@GeoUnitNameHindi", objRequest.GeoUnitNameHindi);
+                        cmd.Parameters.AddWithValue("@GeoUnitNameMarathi", objRequest.GeoUnitNameMarathi);
+                        cmd.Parameters.AddWithValue("@ParentBhaagID", objRequest.ParentBhaagID);
+                        cmd.Parameters.AddWithValue("@ParentGraamID", objRequest.ParentGraamID);
+                        cmd.Parameters.AddWithValue("@ParentMahaanagarID", objRequest.ParentMahaanagarID);
+                        cmd.Parameters.AddWithValue("@ParentMandalID", objRequest.ParentMandalID);
+                        cmd.Parameters.AddWithValue("@ParentNagarID", objRequest.ParentNagarID);
+                        cmd.Parameters.AddWithValue("@ParentVastiID", objRequest.ParentVastiID);
+                        cmd.Parameters.AddWithValue("@ParentVibhaagID", objRequest.ParentVibhaagID);
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
 
     }
 

@@ -414,6 +414,7 @@ namespace NiyojakProdWeb
         public Int32? toage { get; set; }
         public String JoiningDateFrom { get; set; }  // dd-MM-yyyy format
         public String JoiningDateTo { get; set; }    // dd-MM-yyyy format
+        public String type { get; set; }    // dd-MM-yyyy format
     }
 
     public class GetJoinRSSDataForAppRequest
@@ -1173,6 +1174,7 @@ namespace NiyojakProdWeb
         public Int32 geounitid { get; set; }
         public Int32 levelid { get; set; }
         public String Daayitva { get; set; }
+        public String MobileNo { get; set; }
 
         public Int32 Mahanagar { get; set; }
         public Int32 Vibhag { get; set; }
@@ -1360,6 +1362,27 @@ namespace NiyojakProdWeb
         public Int32? GeoUnitID { get; set; }
         public String type { get; set; }
 
+    }
+
+    public class GetgeounitNamebyidRequest
+    {
+        public Int32? GeoUnitID { get; set; }
+    }
+
+
+    public class UpdategeounitNamebyidRequest
+    {
+        public Int32? GeoUnitID { get; set; }
+        public String GeoUnitName { get; set; }
+        public String GeoUnitNameMarathi { get; set; }
+        public String GeoUnitNameHindi { get; set; }
+        public Int32? ParentMahaanagarID { get; set; }
+        public Int32? ParentVibhaagID { get; set; }
+        public Int32? ParentBhaagID { get; set; }
+        public Int32? ParentNagarID { get; set; }
+        public Int32? ParentMandalID { get; set; }
+        public Int32? ParentGraamID { get; set; }
+        public Int32? ParentVastiID { get; set; }
     }
 
 }

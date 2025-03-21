@@ -1420,7 +1420,18 @@ namespace NiyojakProdWeb
         public String vasti { get; set; }
         public String gram { get; set; }
         public String mandal { get; set; }
+        public String shakhaa { get; set; }
 
+    }
+
+    public class GetgeounitNamebyidResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public String GeoUnitName { get; set; }
+        public String GeoUnitNameMarathi { get; set; }
+        public String GeoUnitNameHindi { get; set; }
     }
 
 

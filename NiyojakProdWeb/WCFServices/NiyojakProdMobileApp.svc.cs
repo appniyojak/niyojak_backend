@@ -1020,7 +1020,7 @@ namespace NiyojakProdWeb
             try
             {
                 GetJoinRSSGridForAppTrans transObj = DALwcf.GetJoinRSSGridForApp(reqObj.AppUserID, reqObj.SearchCriteria,
-                        reqObj.GeoUnitID, reqObj.StatusID, reqObj.JoiningDateFrom, reqObj.JoiningDateTo, reqObj.fromage, reqObj.toage, reqObj.isgender);
+                        reqObj.GeoUnitID, reqObj.StatusID, reqObj.JoiningDateFrom, reqObj.JoiningDateTo, reqObj.fromage, reqObj.toage, reqObj.isgender, reqObj.type);
 
                 respObj.ListJoinRSS = transObj.ListJoinRSS;
                 respObj.ListJoinRSSByStatus = transObj.ListJoinRSSByStatus;
@@ -3306,6 +3306,46 @@ namespace NiyojakProdWeb
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "Success";
             }
+            return respObj;
+        }
+
+        public GetgeounitNamebyidResponse GetgeounitNamebyid(GetgeounitNamebyidRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetgeounitNamebyidResponse respObj = new GetgeounitNamebyidResponse();
+            try
+            {
+                respObj = DALwcf.GetgeounitNamebyid(reqObj);
+                respObj.Message = "Names";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public DeleteSwayamsevakDataForAppResponse UpdategeounitNamebyid(UpdategeounitNamebyidRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                DALwcf.UpdategeounitNamebyid(reqObj);
+                respObj.Message = "Names";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
             return respObj;
         }
 

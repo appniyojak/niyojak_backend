@@ -31,6 +31,7 @@ namespace NiyojakProdWeb
         public String Code { get; set; }
         public String CodeForDisplay { get; set; }
         public String showAnnualBaithak { get; set; }
+        public String myear { get; set; }
         public Int32? DisplaySequence { get; set; }
 
         public Int32? ViewOnly { get; set; }
