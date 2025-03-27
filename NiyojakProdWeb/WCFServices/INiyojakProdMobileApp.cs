@@ -467,6 +467,16 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "UpdategeounitNamebyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         DeleteSwayamsevakDataForAppResponse UpdategeounitNamebyid(UpdategeounitNamebyidRequest reqObj);
 
+        [WebInvoke(UriTemplate = "getvastiSarvekshan", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getVastisarvekshanResponse getvastiSarvekshan(getVastisarvekshanRequest reqObj);
+
+        [WebInvoke(UriTemplate = "vastiSarvekshanstep1", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan vastiSarvekshanstep1(VastisarvekshanRequest reqObj);
+
+        [WebInvoke(UriTemplate = "Vastisarvekshanmasterdata", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        VastisarvekshanmasterdataResponse Vastisarvekshanmasterdata(DeleteSwayamsevakDataForAppRequest reqObj);
+
+
         #endregion
-    } 
+    }
 }

@@ -1292,7 +1292,18 @@ namespace NiyojakProdWeb
                         reqObj.IsSankalpit, reqObj.SankalpAadhaar, reqObj.SankalpAadhaarSwayamsevakID,
                         reqObj.SankalpAadhaarShaakhaaID, reqObj.SankalpCompletionMonth,
                         reqObj.SankalpCompletionYear, reqObj.HasToli, reqObj.HasPaalak, reqObj.OtherOptionalVishay,
-                        reqObj.OptionalShaaririkVishayID, reqObj.ModifiedBy);
+                        reqObj.OptionalShaaririkVishayID, reqObj.ModifiedBy
+
+                        , reqObj.Sankalp1Aadhaar, reqObj.Sankalp1AadhaarSwayamsevakID,
+                        reqObj.Sankalp1AadhaarShaakhaaID, reqObj.Sankalp1CompletionMonth,
+                        reqObj.Sankalp1CompletionYear
+                        , reqObj.Sankalp2Aadhaar, reqObj.Sankalp2AadhaarSwayamsevakID,
+                        reqObj.Sankalp2AadhaarShaakhaaID, reqObj.Sankalp2CompletionMonth,
+                        reqObj.Sankalp2CompletionYear
+                        , reqObj.Sankalp3Aadhaar, reqObj.Sankalp3AadhaarSwayamsevakID,
+                        reqObj.Sankalp3AadhaarShaakhaaID, reqObj.Sankalp3CompletionMonth,
+                        reqObj.Sankalp3CompletionYear
+                        );
 
                 respObj.OutputShaakhaaID = oShaakhaakID;
                 respObj.Message = "Shaakhaa Saved Successfully ";
@@ -3338,6 +3349,73 @@ namespace NiyojakProdWeb
             {
                 DALwcf.UpdategeounitNamebyid(reqObj);
                 respObj.Message = "Names";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+
+        public saveabhiyaan vastiSarvekshanstep1(VastisarvekshanRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                DALwcf.vastiSarvekshanstep1(reqObj);
+                respObj.Message = "";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public getVastisarvekshanResponse getvastiSarvekshan(getVastisarvekshanRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getVastisarvekshanResponse respObj = new getVastisarvekshanResponse();
+            try
+            {
+                Data Data = DALwcf.getvastiSarvekshan(reqObj);
+
+                respObj.Vastisarvekshan = Data;
+                respObj.Message = "List Return";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public VastisarvekshanmasterdataResponse Vastisarvekshanmasterdata(DeleteSwayamsevakDataForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            VastisarvekshanmasterdataResponse respObj = new VastisarvekshanmasterdataResponse();
+            try
+            {
+                List<Vastisarvekshanmasterdata> data = DALwcf.Vastisarvekshanmasterdata(reqObj);
+
+                respObj.masterdata = data;
+                respObj.Message = "List Return";
                 respObj.Status = "200";
             }
             catch (Exception e)

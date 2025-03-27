@@ -1434,5 +1434,72 @@ namespace NiyojakProdWeb
         public String GeoUnitNameHindi { get; set; }
     }
 
+    public class getVastisarvekshanResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public Data Vastisarvekshan { get; set; }
+
+    }
+
+
+    public class Data
+    {
+        
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public string Lokasankhya { get; set; }
+        public int? beforeShakhaSaptahikIsOnNowOff { get; set; }
+        public int? VasticyacatuSima { get; set; }
+        public string googlemap { get; set; }
+        public string Vastitasajaraanyakaryakaram { get; set; }
+        public string balopaasanakendr { get; set; }
+        public int? agnishamandal { get; set; }
+        public int? Policethane { get; set; }
+        public string Vastitilasamajikaque { get; set; }
+        public string anyadhaarmik { get; set; }
+        public int? cuserid { get; set; }
+
+        public List<VastisarKuthalyavarsi> VastisarKuthalyavarsi { get; set; }
+        public List<VastisarJaagaranshreneesthiti> VastisarJaagaranshreneesthiti { get; set; }
+        public List<VastisarGatividhikaryasthiti> VastisarGatividhikaryasthiti { get; set; }
+        public List<VastisarVasahatprakara> VastisarVasahatprakara { get; set; }
+        public List<VastisarVividhaprakara> VastisarVividhaprakara { get; set; }
+        public List<VastisarKonatyaprantache> VastisarKonatyaprantache { get; set; }
+        public List<VastisarReligion> VastisarReligion { get; set; }
+        public List<Vastisarupaasana> Vastisarupaasana { get; set; }
+        public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
+        public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; }
+        public List<VastisarVastitamahatvacesana> VastisarVastitamahatvacesana { get; set; }
+        public List<VastisarVastitasajara> VastisarVastitasajara { get; set; }
+        public List<VastisarVastitilabalopasanakendra> VastisarVastitilabalopasanakendra { get; set; }
+        public List<VastisarMothevyavasayikakendra> VastisarMothevyavasayikakendra { get; set; }
+        public List<VastisarNirmanadhinamothe> VastisarNirmanadhinamothe { get; set; }
+        public List<VastisarMotherugnalaya> VastisarMotherugnalaya { get; set; }
+        public List<Vastisarschooltapasila> Vastisarschooltapasila { get; set; }
+        public List<Vastisarmaidan> Vastisarmaidan { get; set; }
+        public List<VastisarJahirakaryakramasambandhi> VastisarJahirakaryakramasambandhi { get; set; }
+        public List<VastisarVastitilasamajika> VastisarVastitilasamajika { get; set; }
+        public List<Vastisardhaarmiknetrtav> Vastisardhaarmiknetrtav { get; set; }
+        public List<Vastisardurjanshakti> Vastisardurjanshakti { get; set; }
+        public List<VastisarHinduvirayadi> VastisarHinduvirayadi { get; set; }
+    }
+
+    public class VastisarvekshanmasterdataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<Vastisarvekshanmasterdata> masterdata { get; set; }
+
+    }
+
+    public class Vastisarvekshanmasterdata
+    {
+        public int? id { get; set; }
+        public string typename { get; set; }
+        public string value { get; set; }
+        public int? parentid { get; set; }
+    }
+
 
 }

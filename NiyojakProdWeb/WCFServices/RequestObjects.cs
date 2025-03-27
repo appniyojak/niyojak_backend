@@ -536,6 +536,31 @@ namespace NiyojakProdWeb
         public String OtherOptionalVishay { get; set; }
         public Int32? OptionalShaaririkVishayID { get; set; }
         public Int32 ModifiedBy { get; set; }
+
+
+
+        public String Sankalp1Aadhaar { get; set; }
+        public Int32? Sankalp1AadhaarSwayamsevakID { get; set; }
+        public Int32? Sankalp1AadhaarShaakhaaID { get; set; }
+
+
+        public String Sankalp2Aadhaar { get; set; }
+        public Int32? Sankalp2AadhaarSwayamsevakID { get; set; }
+        public Int32? Sankalp2AadhaarShaakhaaID { get; set; }
+
+
+        public String Sankalp3Aadhaar { get; set; }
+        public Int32? Sankalp3AadhaarSwayamsevakID { get; set; }
+        public Int32? Sankalp3AadhaarShaakhaaID { get; set; }
+
+        public Int32? Sankalp1CompletionMonth { get; set; }
+        public Int32? Sankalp1CompletionYear { get; set; }
+
+        public Int32? Sankalp2CompletionMonth { get; set; }
+        public Int32? Sankalp2CompletionYear { get; set; }
+
+        public Int32? Sankalp3CompletionMonth { get; set; }
+        public Int32? Sankalp3CompletionYear { get; set; }
     }
 
     public class SaveShaakhaaCoordinatesForAppRequest
@@ -1385,4 +1410,303 @@ namespace NiyojakProdWeb
         public Int32? ParentVastiID { get; set; }
     }
 
-}
+
+    public class VastisarvekshanRequest
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public string Lokasankhya { get; set; }
+        public int? beforeShakhaSaptahikIsOnNowOff { get; set; }
+        public int? VasticyacatuSima { get; set; }
+        public string googlemap { get; set; }
+        public string Vastitasajaraanyakaryakaram { get; set; }
+        public int? isactive { get; set; }
+        public int? cuserid { get; set; }
+        public List<VastisarKuthalyavarsi> VastisarKuthalyavarsi { get; set; }
+        public List<VastisarJaagaranshreneesthiti> VastisarJaagaranshreneesthiti { get; set; }
+        public List<VastisarGatividhikaryasthiti> VastisarGatividhikaryasthiti { get; set; }
+        public List<VastisarVasahatprakara> VastisarVasahatprakara { get; set; }
+        public List<VastisarVividhaprakara> VastisarVividhaprakara { get; set; }
+        public List<VastisarKonatyaprantache> VastisarKonatyaprantache { get; set; }
+        public List<VastisarReligion> VastisarReligion { get; set; }
+        public List<Vastisarupaasana> Vastisarupaasana { get; set; }
+        public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
+        public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; }
+        public List<VastisarVastitamahatvacesana> VastisarVastitamahatvacesana { get; set; }
+
+    }
+
+
+    #region vastisarvekshan
+
+
+    public class Vastisarvekshan
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public string Lokasankhya { get; set; }
+        public int? beforeShakhaSaptahikIsOnNowOff { get; set; }
+        public int? VasticyacatuSima { get; set; }
+        public string googlemap { get; set; }
+        public string Vastitasajaraanyakaryakaram { get; set; }
+        public string balopaasanakendr { get; set; }
+        public int? agnishamandal { get; set; }
+        public int? Policethane { get; set; }
+        public string Vastitilasamajikaque { get; set; }
+        public string anyadhaarmik { get; set; }
+        public int? cuserid { get; set; }
+    }
+
+    public class VastisarKuthalyavarsi
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? id { get; set; }
+        public string Shaakhaa { get; set; }
+        public string Saptahik { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarJaagaranshreneesthiti
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? shreneeid { get; set; }
+        public string niyamitacalanareupakrama { get; set; }
+        public int? Varanvaritaid { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarGatividhikaryasthiti
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? gatividhiid { get; set; }
+        public string niyamitacalanareupakrama { get; set; }
+        public int? Varanvaritaid { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarVasahatprakara
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? prakarid { get; set; }
+        public string bhavanachenav { get; set; }
+        public int? samparksthitiid { get; set; }
+        public string samparksootr { get; set; }
+        public string doorabhaash { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarVividhaprakara
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? bhaashaid { get; set; }
+        public string Andaje { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarKonatyaprantache
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? praantid { get; set; }
+        public string Andaje { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarReligion
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? Konatyarilijanaceid { get; set; }
+        public string Andaje { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class Vastisarupaasana
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? upaasanasthalaid { get; set; }
+        public int? prakarid { get; set; }
+        public string sankhya { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class Vastisarsajjanshakti
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public string name { get; set; }
+        public string address { get; set; }
+        public string doorabhaash { get; set; }
+        public int? shreneeid { get; set; }
+        public int? samparksthitiid { get; set; }
+        public int? prabhaavkshetrid { get; set; }
+        public string Samparkasutranava { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarAnyaprabhavilokam
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public string name { get; set; }
+        public string address { get; set; }
+        public string doorabhaash { get; set; }
+        public int? shreneeid { get; set; }
+        public int? upshreneeid { get; set; }
+        public int? upshreneeid2 { get; set; }
+        public int? visheshid { get; set; }
+        public int? prabhaavkshetrid { get; set; }
+        public string Anyavisesamahiti { get; set; }
+        public int? samparksthitiid { get; set; }
+        public string Samparkasutranav { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarVastitamahatvacesana
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? id { get; set; }
+        public string ayojakasansthacinave { get; set; }
+        public string ayojakancinave { get; set; }
+        public string aayojaksamparksootr { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarVastitasajara
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? id { get; set; }
+        public string ayojakasansthacinave { get; set; }
+        public string ayojakancinave { get; set; }
+        public string aayojaksamparksootr { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarVastitilabalopasanakendra
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? shreneeid { get; set; }
+        public string name { get; set; }
+        public string konasathi { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarMothevyavasayikakendra
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? id { get; set; }
+        public string name { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarNirmanadhinamothe
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? id { get; set; }
+        public string name { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarMotherugnalaya
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? id { get; set; }
+        public string name { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class Vastisarschooltapasila
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? shaikshaniksansthaan { get; set; }
+        public int? prakaarid { get; set; }
+        public int? maadhyam { get; set; }
+        public int? chaalakprakaar { get; set; }
+        public string name { get; set; }
+        public string milkat { get; set; }
+        public int? isactive { get; set; }
+    }
+    //
+    public class Vastisarmaidan
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? id { get; set; }
+        public string name { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarJahirakaryakramasambandhi
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? prakaarid { get; set; }
+        public string name { get; set; }
+        public string shamta { get; set; }
+        public int? prakaarid2 { get; set; }
+        public int? nivasasathiupalabdha { get; set; }
+        public string nivaaskshamata { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarVastitilasamajika
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? id { get; set; }
+        public string name { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class Vastisardhaarmiknetrtav
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? id { get; set; }
+        public string name { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class Vastisardurjanshakti
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? prakar { get; set; }
+        public int? shiksha { get; set; }
+        public int? Gunha { get; set; }
+        public string name { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarHinduvirayadi
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? id { get; set; }
+        public string name { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class getVastisarvekshanRequest
+    {
+        public int? vastiid { get; set; }
+    }
+
+
+        #endregion
+
+
+    }
