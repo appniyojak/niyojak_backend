@@ -1471,7 +1471,7 @@ namespace NiyojakProdWeb
         public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
         public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; }
         public List<VastisarVastitamahatvacesana> VastisarVastitamahatvacesana { get; set; }
-        public List<VastisarVastitasajara> VastisarVastitasajara { get; set; }
+        public List<VastisarVastitasajaraSamajikkaryakram> VastisarVastitasajaraSamajikkaryakram { get; set; }
         public List<VastisarVastitilabalopasanakendra> VastisarVastitilabalopasanakendra { get; set; }
         public List<VastisarMothevyavasayikakendra> VastisarMothevyavasayikakendra { get; set; }
         public List<VastisarNirmanadhinamothe> VastisarNirmanadhinamothe { get; set; }

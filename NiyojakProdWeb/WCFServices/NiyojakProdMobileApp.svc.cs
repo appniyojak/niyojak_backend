@@ -3362,7 +3362,7 @@ namespace NiyojakProdWeb
 
 
 
-        public saveabhiyaan vastiSarvekshanstep1(VastisarvekshanRequest reqObj)
+        public saveabhiyaan vastiSarvekshanstep1(VastisarvekshanRequeststep1 reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
@@ -3416,6 +3416,46 @@ namespace NiyojakProdWeb
 
                 respObj.masterdata = data;
                 respObj.Message = "List Return";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public saveabhiyaan vastiSarvekshanstep2(VastisarvekshanRequeststep2 reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                DALwcf.vastiSarvekshanstep2(reqObj);
+                respObj.Message = "";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public saveabhiyaan vastiSarvekshanstep3(VastisarvekshanRequeststep3 reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                DALwcf.vastiSarvekshanstep3(reqObj);
+                respObj.Message = "";
                 respObj.Status = "200";
             }
             catch (Exception e)

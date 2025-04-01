@@ -9932,7 +9932,7 @@ namespace NiyojakProdWeb
         }
 
 
-        public static saveabhiyaan vastiSarvekshanstep1(VastisarvekshanRequest objRequest)
+        public static saveabhiyaan vastiSarvekshanstep1(VastisarvekshanRequeststep1 objRequest)
         {
             string refMsg = "";
             String connectionString = CommonUtils.ConnectionString;
@@ -9968,6 +9968,7 @@ namespace NiyojakProdWeb
                         cmd.Parameters.AddWithValue("@Vastisarsajjanshakti", CreateVastisarsajjanshaktiTable(objRequest.Vastisarsajjanshakti));
                         cmd.Parameters.AddWithValue("@VastisarAnyaprabhavilokam", CreateVastisarAnyaprabhavilokamTable(objRequest.VastisarAnyaprabhavilokam));
                         cmd.Parameters.AddWithValue("@VastisarVastitamahatvacesana", CreateVastisarVastitamahatvacesanaTable(objRequest.VastisarVastitamahatvacesana));
+                        cmd.Parameters.AddWithValue("@VastisarVastitasajaraSamajikkaryakram", CreateVastisarVastitasajaraSamajikkaryakramTable(objRequest.VastisarVastitasajaraSamajikkaryakram));
                         using (IDataReader drReader = cmd.ExecuteReader())
                         {
                             while (drReader.Read())
@@ -10191,6 +10192,36 @@ namespace NiyojakProdWeb
 
             return table;
         }
+        private static DataTable CreateVastisarVastitasajaraSamajikkaryakramTable(List<VastisarVastitasajaraSamajikkaryakram> list)
+        {
+            var dt = new DataTable();
+
+            // Add columns to the DataTable based on the class properties
+            dt.Columns.Add("pkid", typeof(int));
+            dt.Columns.Add("vastiid", typeof(int));
+            dt.Columns.Add("id", typeof(int));
+            dt.Columns.Add("ayojakasansthacinave", typeof(string));
+            dt.Columns.Add("ayojakancinave", typeof(string));
+            dt.Columns.Add("aayojaksamparksootr", typeof(string));
+            dt.Columns.Add("isactive", typeof(int));
+
+            // Populate the DataTable with the values from the list
+            foreach (var item in list)
+            {
+                dt.Rows.Add(
+                    item.pkid ?? 0,
+                    item.vastiid,
+                    item.id,
+                    item.ayojakasansthacinave,
+                    item.ayojakancinave,
+                    item.aayojaksamparksootr,
+                    item.isactive
+                );
+            }
+
+            return dt;
+        }
+
 
         public static Data getvastiSarvekshan(getVastisarvekshanRequest objRequest)
         {
@@ -10209,7 +10240,7 @@ namespace NiyojakProdWeb
             List<Vastisarsajjanshakti> objVastisarsajjanshakti = new List<Vastisarsajjanshakti>();
             List<VastisarAnyaprabhavilokam> objVastisarAnyaprabhavilokam = new List<VastisarAnyaprabhavilokam>();
             List<VastisarVastitamahatvacesana> objVastisarVastitamahatvacesana = new List<VastisarVastitamahatvacesana>();
-            List<VastisarVastitasajara> objVastisarVastitasajara = new List<VastisarVastitasajara>();
+            List<VastisarVastitasajaraSamajikkaryakram> objVastisarVastitasajara = new List<VastisarVastitasajaraSamajikkaryakram>();
             List<VastisarVastitilabalopasanakendra> objVastisarVastitilabalopasanakendra = new List<VastisarVastitilabalopasanakendra>();
             List<VastisarMothevyavasayikakendra> objVastisarMothevyavasayikakendra = new List<VastisarMothevyavasayikakendra>();
             List<VastisarNirmanadhinamothe> objVastisarNirmanadhinamothe = new List<VastisarNirmanadhinamothe>();
@@ -10412,7 +10443,7 @@ namespace NiyojakProdWeb
                             drReader.NextResult();
                             while (drReader.Read())
                             {
-                                VastisarVastitasajara obj = new VastisarVastitasajara();
+                                VastisarVastitasajaraSamajikkaryakram obj = new VastisarVastitasajaraSamajikkaryakram();
                                 obj.pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
                                 obj.vastiid = drReader["vastiid"] != DBNull.Value ? Convert.ToInt32(drReader["vastiid"]) : 0;
                                 obj.id = drReader["id"] != DBNull.Value ? Convert.ToInt32(drReader["id"]) : 0;
@@ -10579,7 +10610,7 @@ namespace NiyojakProdWeb
                         objname.Vastisarsajjanshakti = objVastisarsajjanshakti;
                         objname.VastisarAnyaprabhavilokam = objVastisarAnyaprabhavilokam;
                         objname.VastisarVastitamahatvacesana = objVastisarVastitamahatvacesana;
-                        objname.VastisarVastitasajara = objVastisarVastitasajara;
+                        objname.VastisarVastitasajaraSamajikkaryakram = objVastisarVastitasajara;
                         objname.VastisarVastitilabalopasanakendra = objVastisarVastitilabalopasanakendra;
                         objname.VastisarMothevyavasayikakendra = objVastisarMothevyavasayikakendra;
                         objname.VastisarNirmanadhinamothe = objVastisarNirmanadhinamothe;
@@ -10651,6 +10682,293 @@ namespace NiyojakProdWeb
                 throw e;
             }
         }
+
+        public static saveabhiyaan vastiSarvekshanstep2(VastisarvekshanRequeststep2 objRequest)
+        {
+            string refMsg = "";
+            String connectionString = CommonUtils.ConnectionString;
+            saveabhiyaan objname = new saveabhiyaan();
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "spvastiSarvekshanstep2";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@balopaasanakendr", objRequest.balopaasanakendr);
+                        cmd.Parameters.AddWithValue("@agnishamandal", objRequest.agnishamandal);
+                        cmd.Parameters.AddWithValue("@Policethane", objRequest.Policethane);
+                        cmd.Parameters.AddWithValue("@vastiid", objRequest.vastiid);
+                        cmd.Parameters.AddWithValue("@cuserid", objRequest.cuserid);
+                        cmd.Parameters.AddWithValue("@VastisarVastitilabalopasanakendra", CreateVastisarVastitilabalopasanakendraTable(objRequest.VastisarVastitilabalopasanakendra));
+                        cmd.Parameters.AddWithValue("@VastisarMothevyavasayikakendra", CreateVastisarMothevyavasayikakendraTable(objRequest.VastisarMothevyavasayikakendra));
+                        cmd.Parameters.AddWithValue("@VastisarNirmanadhinamothe", CreateVastisarNirmanadhinamotheTable(objRequest.VastisarNirmanadhinamothe));
+                        cmd.Parameters.AddWithValue("@VastisarMotherugnalaya", CreateVastisarMotherugnalayaTable(objRequest.VastisarMotherugnalaya));
+                        cmd.Parameters.AddWithValue("@Vastisarschooltapasila", CreateVastisarschooltapasilaTable(objRequest.Vastisarschooltapasila));
+                        cmd.Parameters.AddWithValue("@Vastisarmaidan", CreateVastisarmaidanTable(objRequest.Vastisarmaidan));
+                        cmd.Parameters.AddWithValue("@VastisarJahirakaryakramasambandhi", CreateVastisarJahirakaryakramasambandhiTable(objRequest.VastisarJahirakaryakramasambandhi));
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            while (drReader.Read())
+                            {
+                                objname.Message = drReader["Message"] != DBNull.Value ? drReader["Message"].ToString() : "";
+                            }
+                        }
+                    }
+
+                    return objname;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        private static DataTable CreateVastisarVastitilabalopasanakendraTable(List<VastisarVastitilabalopasanakendra> list)
+        {
+            var table = new DataTable();
+            table.Columns.Add("pkid", typeof(int));
+            table.Columns.Add("vastiid", typeof(int));
+            table.Columns.Add("shreneeid", typeof(int));
+            table.Columns.Add("name", typeof(string));
+            table.Columns.Add("konasathi", typeof(string));
+            table.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                table.Rows.Add(item.pkid ?? 0, item.vastiid ?? 0, item.shreneeid ?? 0, item.name, item.konasathi, item.isactive ?? 1);
+            }
+
+            return table;
+        }
+        private static DataTable CreateVastisarMothevyavasayikakendraTable(List<VastisarMothevyavasayikakendra> list)
+        {
+            var table = new DataTable();
+            table.Columns.Add("pkid", typeof(int));
+            table.Columns.Add("vastiid", typeof(int));
+            table.Columns.Add("id", typeof(int));
+            table.Columns.Add("name", typeof(string));
+            table.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                table.Rows.Add(item.pkid ?? 0, item.vastiid ?? 0, item.id ?? 0, item.name, item.isactive ?? 1);
+            }
+
+            return table;
+        }
+        private static DataTable CreateVastisarNirmanadhinamotheTable(List<VastisarNirmanadhinamothe> list)
+        {
+            var table = new DataTable();
+            table.Columns.Add("pkid", typeof(int));
+            table.Columns.Add("vastiid", typeof(int));
+            table.Columns.Add("id", typeof(int));
+            table.Columns.Add("name", typeof(string));
+            table.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                table.Rows.Add(item.pkid ?? 0, item.vastiid ?? 0, item.id ?? 0, item.name, item.isactive ?? 1);
+            }
+
+            return table;
+        }
+        private static DataTable CreateVastisarMotherugnalayaTable(List<VastisarMotherugnalaya> list)
+        {
+            var table = new DataTable();
+            table.Columns.Add("pkid", typeof(int));
+            table.Columns.Add("vastiid", typeof(int));
+            table.Columns.Add("id", typeof(int));
+            table.Columns.Add("name", typeof(string));
+            table.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                table.Rows.Add(item.pkid ?? 0, item.vastiid ?? 0, item.id ?? 0, item.name, item.isactive ?? 1);
+            }
+
+            return table;
+        }
+        private static DataTable CreateVastisarschooltapasilaTable(List<Vastisarschooltapasila> list)
+        {
+            var table = new DataTable();
+            table.Columns.Add("pkid", typeof(int));
+            table.Columns.Add("vastiid", typeof(int));
+            table.Columns.Add("shaikshaniksansthaan", typeof(int));
+            table.Columns.Add("prakaarid", typeof(int));
+            table.Columns.Add("maadhyam", typeof(int));
+            table.Columns.Add("chaalakprakaar", typeof(int));
+            table.Columns.Add("name", typeof(string));
+            table.Columns.Add("milkat", typeof(string));
+            table.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                table.Rows.Add(item.pkid ?? 0, item.vastiid ?? 0, item.shaikshaniksansthaan ?? 0, item.prakaarid ?? 0,
+                    item.maadhyam ?? 0, item.chaalakprakaar ?? 0, item.name, item.milkat, item.isactive ?? 1);
+            }
+
+            return table;
+        }
+        private static DataTable CreateVastisarmaidanTable(List<Vastisarmaidan> list)
+        {
+            var table = new DataTable();
+            table.Columns.Add("pkid", typeof(int));
+            table.Columns.Add("vastiid", typeof(int));
+            table.Columns.Add("id", typeof(int));
+            table.Columns.Add("name", typeof(string));
+            table.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                table.Rows.Add(item.pkid ?? 0, item.vastiid ?? 0, item.id ?? 0, item.name, item.isactive ?? 1);
+            }
+
+            return table;
+        }
+        private static DataTable CreateVastisarJahirakaryakramasambandhiTable(List<VastisarJahirakaryakramasambandhi> list)
+        {
+            var table = new DataTable();
+            table.Columns.Add("pkid", typeof(int));
+            table.Columns.Add("vastiid", typeof(int));
+            table.Columns.Add("prakaarid", typeof(int));
+            table.Columns.Add("name", typeof(string));
+            table.Columns.Add("shamta", typeof(string));
+            table.Columns.Add("prakaarid2", typeof(int));
+            table.Columns.Add("nivasasathiupalabdha", typeof(int));
+            table.Columns.Add("nivaaskshamata", typeof(string));
+            table.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                table.Rows.Add(item.pkid ?? 0, item.vastiid ?? 0, item.prakaarid ?? 0, item.name, item.shamta,
+                    item.prakaarid2 ?? 0, item.nivasasathiupalabdha ?? 0, item.nivaaskshamata, item.isactive ?? 1);
+            }
+
+            return table;
+        }
+
+        public static saveabhiyaan vastiSarvekshanstep3(VastisarvekshanRequeststep3 objRequest)
+        {
+            string refMsg = "";
+            String connectionString = CommonUtils.ConnectionString;
+            saveabhiyaan objname = new saveabhiyaan();
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "spvastiSarvekshanstep3";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@Vastitilasamajikaque", objRequest.Vastitilasamajikaque);
+                        cmd.Parameters.AddWithValue("@anyadhaarmik", objRequest.anyadhaarmik);
+                        cmd.Parameters.AddWithValue("@vastiid", objRequest.vastiid);
+                        cmd.Parameters.AddWithValue("@cuserid", objRequest.cuserid);
+                        cmd.Parameters.AddWithValue("@VastisarVastitilasamajika", CreateVastisarVastitilasamajikaTable(objRequest.VastisarVastitilasamajika));
+                        cmd.Parameters.AddWithValue("@Vastisardhaarmiknetrtav", CreateVastisardhaarmiknetrtavTable(objRequest.Vastisardhaarmiknetrtav));
+                        cmd.Parameters.AddWithValue("@Vastisardurjanshakti", CreateVastisardurjanshaktiTable(objRequest.Vastisardurjanshakti));
+                        cmd.Parameters.AddWithValue("@VastisarHinduvirayadi", CreateVastisarHinduvirayadiTable(objRequest.VastisarHinduvirayadi));
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            while (drReader.Read())
+                            {
+                                objname.Message = drReader["Message"] != DBNull.Value ? drReader["Message"].ToString() : "";
+                            }
+                        }
+                    }
+
+                    return objname;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        private static DataTable CreateVastisarVastitilasamajikaTable(List<VastisarVastitilasamajika> list)
+        {
+            var dt = new DataTable();
+            dt.Columns.Add("pkid", typeof(int));
+            dt.Columns.Add("vastiid", typeof(int));
+            dt.Columns.Add("id", typeof(int));
+            dt.Columns.Add("name", typeof(string));
+            dt.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                dt.Rows.Add(item.pkid, item.vastiid, item.id, item.name, item.isactive);
+            }
+
+            return dt;
+        }
+
+        private static DataTable CreateVastisardhaarmiknetrtavTable(List<Vastisardhaarmiknetrtav> list)
+        {
+            var dt = new DataTable();
+            dt.Columns.Add("pkid", typeof(int));
+            dt.Columns.Add("vastiid", typeof(int));
+            dt.Columns.Add("id", typeof(int));
+            dt.Columns.Add("name", typeof(string));
+            dt.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                dt.Rows.Add(item.pkid, item.vastiid, item.id, item.name, item.isactive);
+            }
+
+            return dt;
+        }
+
+        private static DataTable CreateVastisardurjanshaktiTable(List<Vastisardurjanshakti> list)
+        {
+            var dt = new DataTable();
+            dt.Columns.Add("pkid", typeof(int));
+            dt.Columns.Add("vastiid", typeof(int));
+            dt.Columns.Add("prakar", typeof(int));
+            dt.Columns.Add("shiksha", typeof(int));
+            dt.Columns.Add("Gunha", typeof(int));
+            dt.Columns.Add("name", typeof(string));
+            dt.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                dt.Rows.Add(item.pkid, item.vastiid, item.prakar, item.shiksha, item.Gunha, item.name, item.isactive);
+            }
+
+            return dt;
+        }
+
+        private static DataTable CreateVastisarHinduvirayadiTable(List<VastisarHinduvirayadi> list)
+        {
+            var dt = new DataTable();
+            dt.Columns.Add("pkid", typeof(int));
+            dt.Columns.Add("vastiid", typeof(int));
+            dt.Columns.Add("id", typeof(int));
+            dt.Columns.Add("name", typeof(string));
+            dt.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                dt.Rows.Add(item.pkid, item.vastiid, item.id, item.name, item.isactive);
+            }
+
+            return dt;
+        }
+
+
+
     }
 
 }

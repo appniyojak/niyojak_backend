@@ -93,7 +93,7 @@ namespace NiyojakProdWeb
         public Boolean? IsNoDaayitva { get; set; }
         public Boolean? IsPravaasi { get; set; }
         public Int32? SanghaPreritSansthaaID { get; set; }
-       
+
         public String SocialOrganizationName { get; set; }
         public String SortOrder { get; set; }
     }
@@ -438,7 +438,7 @@ namespace NiyojakProdWeb
         public Int32? AppUserID { get; set; }
         public Int32? AnnualBaithakTypeID { get; set; }
         public Int32? locid { get; set; }
-        public String type { get; set; }    
+        public String type { get; set; }
     }
 
     public class deleteAbhiyanRequest
@@ -1005,7 +1005,7 @@ namespace NiyojakProdWeb
         public Int32? AnnualBaithakTypeID { get; set; }
         public Int32? GeoUnitID { get; set; }
         public Int32? LocId { get; set; }
-        public string type { get; set; } 
+        public string type { get; set; }
     }
 
     public class GetAnnualBaithakShaakhaaVruttaForAppbyidRequest
@@ -1058,7 +1058,7 @@ namespace NiyojakProdWeb
         public Int32? ShishuAverage { get; set; }
         public Int32? SewaDivasKitiVela { get; set; }
         public Int32? ShaakhaaToliBaithakCount { get; set; }
-        
+
 
         public Int32? PatSankhyaa { get; set; }
         public Int32? SanghaDaayitvawaanSwCount { get; set; }
@@ -1182,7 +1182,7 @@ namespace NiyojakProdWeb
         public Int32? AnnualBaithakTypeID { get; set; }
 
         public Int32? GeoUnitID { get; set; }
-        
+
     }
 
     public class GetHelpVideosForAppRequest
@@ -1209,7 +1209,7 @@ namespace NiyojakProdWeb
         public Int32 MandalID { get; set; }
         public Int32 VastiID { get; set; }
         public Int32 GramID { get; set; }
- 
+
 
     }
 
@@ -1281,13 +1281,13 @@ namespace NiyojakProdWeb
 
     public class GruhasamparkVisheshVyaktiRequest
     {
-        
+
         public int AbhiyaanID { get; set; }
 
         public string SanstyaType { get; set; }
         public string Vishesh { get; set; }
         public int Mahanagar { get; set; }
-       
+
         public int Vibhag { get; set; }
 
         public int BhaagID { get; set; }
@@ -1296,8 +1296,8 @@ namespace NiyojakProdWeb
         public int MandalID { get; set; }
         public int VastiID { get; set; }
         public int GramID { get; set; }
-       
-        
+
+
     }
 
 
@@ -1351,7 +1351,7 @@ namespace NiyojakProdWeb
         public int iGeoUnitID { get; set; }
         public int iBaithakTypeID1 { get; set; }
         public int iBaithakTypeID2 { get; set; }
-        public int iBaithakTypeID3 { get; set; }    
+        public int iBaithakTypeID3 { get; set; }
         public string tulnakmakbindu { get; set; }
         public string bhougolikkaryastitisub { get; set; }
         public string mahanyekumanbassub { get; set; }
@@ -1411,7 +1411,7 @@ namespace NiyojakProdWeb
     }
 
 
-    public class VastisarvekshanRequest
+    public class VastisarvekshanRequeststep1
     {
         public int? pkid { get; set; }
         public int? vastiid { get; set; }
@@ -1433,7 +1433,36 @@ namespace NiyojakProdWeb
         public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
         public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; }
         public List<VastisarVastitamahatvacesana> VastisarVastitamahatvacesana { get; set; }
+        public List<VastisarVastitasajaraSamajikkaryakram> VastisarVastitasajaraSamajikkaryakram { get; set; }
 
+    }
+
+    public class VastisarvekshanRequeststep2
+    {
+        public int? vastiid { get; set; }
+        public string balopaasanakendr { get; set; }
+        public int? agnishamandal { get; set; }
+        public int? Policethane { get; set; }
+        public int? cuserid { get; set; }
+        public List<VastisarVastitilabalopasanakendra> VastisarVastitilabalopasanakendra { get; set; }
+        public List<VastisarMothevyavasayikakendra> VastisarMothevyavasayikakendra { get; set; }
+        public List<VastisarNirmanadhinamothe> VastisarNirmanadhinamothe { get; set; }
+        public List<VastisarMotherugnalaya> VastisarMotherugnalaya { get; set; }
+        public List<Vastisarschooltapasila> Vastisarschooltapasila { get; set; }
+        public List<Vastisarmaidan> Vastisarmaidan { get; set; }
+        public List<VastisarJahirakaryakramasambandhi> VastisarJahirakaryakramasambandhi { get; set; }
+    }
+
+    public class VastisarvekshanRequeststep3
+    {
+        public int? vastiid { get; set; }
+        public int? cuserid { get; set; }
+        public string Vastitilasamajikaque { get; set; }
+        public string anyadhaarmik { get; set; }
+        public List<VastisarVastitilasamajika> VastisarVastitilasamajika { get; set; }
+        public List<Vastisardhaarmiknetrtav> Vastisardhaarmiknetrtav { get; set; }
+        public List<Vastisardurjanshakti> Vastisardurjanshakti { get; set; }
+        public List<VastisarHinduvirayadi> VastisarHinduvirayadi { get; set; }
     }
 
 
@@ -1579,7 +1608,7 @@ namespace NiyojakProdWeb
         public int? isactive { get; set; }
     }
 
-    public class VastisarVastitasajara
+    public class VastisarVastitasajaraSamajikkaryakram
     {
         public int? pkid { get; set; }
         public int? vastiid { get; set; }
@@ -1589,7 +1618,7 @@ namespace NiyojakProdWeb
         public string aayojaksamparksootr { get; set; }
         public int? isactive { get; set; }
     }
-
+    //
     public class VastisarVastitilabalopasanakendra
     {
         public int? pkid { get; set; }
@@ -1661,7 +1690,7 @@ namespace NiyojakProdWeb
         public string nivaaskshamata { get; set; }
         public int? isactive { get; set; }
     }
-
+    //
     public class VastisarVastitilasamajika
     {
         public int? pkid { get; set; }
@@ -1706,7 +1735,7 @@ namespace NiyojakProdWeb
     }
 
 
-        #endregion
+    #endregion
 
 
-    }
+}

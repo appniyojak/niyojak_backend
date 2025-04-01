@@ -471,10 +471,16 @@ namespace NiyojakProdWeb
         getVastisarvekshanResponse getvastiSarvekshan(getVastisarvekshanRequest reqObj);
 
         [WebInvoke(UriTemplate = "vastiSarvekshanstep1", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        saveabhiyaan vastiSarvekshanstep1(VastisarvekshanRequest reqObj);
+        saveabhiyaan vastiSarvekshanstep1(VastisarvekshanRequeststep1 reqObj);
 
         [WebInvoke(UriTemplate = "Vastisarvekshanmasterdata", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         VastisarvekshanmasterdataResponse Vastisarvekshanmasterdata(DeleteSwayamsevakDataForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "vastiSarvekshanstep2", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan vastiSarvekshanstep2(VastisarvekshanRequeststep2 reqObj);
+
+        [WebInvoke(UriTemplate = "vastiSarvekshanstep3", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan vastiSarvekshanstep3(VastisarvekshanRequeststep3 reqObj);
 
 
         #endregion
