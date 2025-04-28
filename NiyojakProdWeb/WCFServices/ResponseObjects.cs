@@ -1458,6 +1458,10 @@ namespace NiyojakProdWeb
         public int? Policethane { get; set; }
         public string Vastitilasamajikaque { get; set; }
         public string anyadhaarmik { get; set; }
+        public string vastiShakhaType { get; set; }
+        public string vastiShakhaTypevalue { get; set; }
+        public string vastiShakhaPramukhName { get; set; }
+        public string vastiShakhaSamiti { get; set; }
         public int? cuserid { get; set; }
 
         public List<VastisarKuthalyavarsi> VastisarKuthalyavarsi { get; set; }
@@ -1499,6 +1503,7 @@ namespace NiyojakProdWeb
         public string typename { get; set; }
         public string value { get; set; }
         public int? parentid { get; set; }
+        public int? isother { get; set; }
     }
 
 

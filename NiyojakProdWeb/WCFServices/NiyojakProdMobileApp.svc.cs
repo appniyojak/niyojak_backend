@@ -3467,5 +3467,25 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public saveabhiyaan SendCustomNotification(SendCustomNotificationRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                DALwcf.SendCustomNotification(reqObj);
+                respObj.Message = "";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
     }
 }

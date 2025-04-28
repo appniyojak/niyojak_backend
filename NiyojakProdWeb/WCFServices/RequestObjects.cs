@@ -1417,23 +1417,39 @@ namespace NiyojakProdWeb
         public int? vastiid { get; set; }
         public string Lokasankhya { get; set; }
         public int? beforeShakhaSaptahikIsOnNowOff { get; set; }
-        public int? VasticyacatuSima { get; set; }
+        public string VasticyacatuSima { get; set; }
         public string googlemap { get; set; }
         public string Vastitasajaraanyakaryakaram { get; set; }
         public int? isactive { get; set; }
-        public int? cuserid { get; set; }
-        public List<VastisarKuthalyavarsi> VastisarKuthalyavarsi { get; set; }
-        public List<VastisarJaagaranshreneesthiti> VastisarJaagaranshreneesthiti { get; set; }
-        public List<VastisarGatividhikaryasthiti> VastisarGatividhikaryasthiti { get; set; }
-        public List<VastisarVasahatprakara> VastisarVasahatprakara { get; set; }
-        public List<VastisarVividhaprakara> VastisarVividhaprakara { get; set; }
-        public List<VastisarKonatyaprantache> VastisarKonatyaprantache { get; set; }
-        public List<VastisarReligion> VastisarReligion { get; set; }
-        public List<Vastisarupaasana> Vastisarupaasana { get; set; }
-        public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
-        public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; }
-        public List<VastisarVastitamahatvacesana> VastisarVastitamahatvacesana { get; set; }
-        public List<VastisarVastitasajaraSamajikkaryakram> VastisarVastitasajaraSamajikkaryakram { get; set; }
+        public int? cuserid { get; set; }       
+        public string vastiShakhaPramukhName { get; set; }
+        public int? vastiShakhaSamiti { get; set; }
+
+        public List<VastisarKuthalyavarsi> VastisarKuthalyavarsi { get; set; } = new List<VastisarKuthalyavarsi>();
+        public List<VastisarJaagaranshreneesthiti> VastisarJaagaranshreneesthiti { get; set; } = new List<VastisarJaagaranshreneesthiti>();
+        public List<VastisarGatividhikaryasthiti> VastisarGatividhikaryasthiti { get; set; } = new List<VastisarGatividhikaryasthiti>();
+        public List<VastisarVasahatprakara> VastisarVasahatprakara { get; set; } = new List<VastisarVasahatprakara>();
+        public List<VastisarVividhaprakara> VastisarVividhaprakara { get; set; } = new List<VastisarVividhaprakara>();
+        public List<VastisarKonatyaprantache> VastisarKonatyaprantache { get; set; } = new List<VastisarKonatyaprantache>();
+        public List<VastisarReligion> VastisarReligion { get; set; } = new List<VastisarReligion>();
+        public List<Vastisarupaasana> Vastisarupaasana { get; set; } = new List<Vastisarupaasana>();
+        public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; } = new List<Vastisarsajjanshakti>();
+        public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; } = new List<VastisarAnyaprabhavilokam>();
+        public List<VastisarVastitamahatvacesana> VastisarVastitamahatvacesana { get; set; } = new List<VastisarVastitamahatvacesana>();
+        public List<VastisarVastitasajaraSamajikkaryakram> VastisarVastitasajaraSamajikkaryakram { get; set; } = new List<VastisarVastitasajaraSamajikkaryakram>();
+
+        //public List<VastisarKuthalyavarsi> VastisarKuthalyavarsi { get; set; }
+        //public List<VastisarJaagaranshreneesthiti> VastisarJaagaranshreneesthiti { get; set; }
+        //public List<VastisarGatividhikaryasthiti> VastisarGatividhikaryasthiti { get; set; }
+        //public List<VastisarVasahatprakara> VastisarVasahatprakara { get; set; }
+        //public List<VastisarVividhaprakara> VastisarVividhaprakara { get; set; }
+        //public List<VastisarKonatyaprantache> VastisarKonatyaprantache { get; set; }
+        //public List<VastisarReligion> VastisarReligion { get; set; }
+        //public List<Vastisarupaasana> Vastisarupaasana { get; set; }
+        //public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
+        //public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; }
+        //public List<VastisarVastitamahatvacesana> VastisarVastitamahatvacesana { get; set; }
+        //public List<VastisarVastitasajaraSamajikkaryakram> VastisarVastitasajaraSamajikkaryakram { get; set; }
 
     }
 
@@ -1444,13 +1460,22 @@ namespace NiyojakProdWeb
         public int? agnishamandal { get; set; }
         public int? Policethane { get; set; }
         public int? cuserid { get; set; }
-        public List<VastisarVastitilabalopasanakendra> VastisarVastitilabalopasanakendra { get; set; }
-        public List<VastisarMothevyavasayikakendra> VastisarMothevyavasayikakendra { get; set; }
-        public List<VastisarNirmanadhinamothe> VastisarNirmanadhinamothe { get; set; }
-        public List<VastisarMotherugnalaya> VastisarMotherugnalaya { get; set; }
-        public List<Vastisarschooltapasila> Vastisarschooltapasila { get; set; }
-        public List<Vastisarmaidan> Vastisarmaidan { get; set; }
-        public List<VastisarJahirakaryakramasambandhi> VastisarJahirakaryakramasambandhi { get; set; }
+        //public List<VastisarVastitilabalopasanakendra> VastisarVastitilabalopasanakendra { get; set; }
+        //public List<VastisarMothevyavasayikakendra> VastisarMothevyavasayikakendra { get; set; }
+        //public List<VastisarNirmanadhinamothe> VastisarNirmanadhinamothe { get; set; }
+        //public List<VastisarMotherugnalaya> VastisarMotherugnalaya { get; set; }
+        //public List<Vastisarschooltapasila> Vastisarschooltapasila { get; set; }
+        //public List<Vastisarmaidan> Vastisarmaidan { get; set; }
+        //public List<VastisarJahirakaryakramasambandhi> VastisarJahirakaryakramasambandhi { get; set; }
+
+        public List<VastisarVastitilabalopasanakendra> VastisarVastitilabalopasanakendra { get; set; } = new List<VastisarVastitilabalopasanakendra>();
+        public List<VastisarMothevyavasayikakendra> VastisarMothevyavasayikakendra { get; set; } = new List<VastisarMothevyavasayikakendra>();
+        public List<VastisarNirmanadhinamothe> VastisarNirmanadhinamothe { get; set; } = new List<VastisarNirmanadhinamothe>();
+        public List<VastisarMotherugnalaya> VastisarMotherugnalaya { get; set; } = new List<VastisarMotherugnalaya>();
+        public List<Vastisarschooltapasila> Vastisarschooltapasila { get; set; } = new List<Vastisarschooltapasila>();
+        public List<Vastisarmaidan> Vastisarmaidan { get; set; } = new List<Vastisarmaidan>();
+        public List<VastisarJahirakaryakramasambandhi> VastisarJahirakaryakramasambandhi { get; set; } = new List<VastisarJahirakaryakramasambandhi>();
+        
     }
 
     public class VastisarvekshanRequeststep3
@@ -1459,10 +1484,27 @@ namespace NiyojakProdWeb
         public int? cuserid { get; set; }
         public string Vastitilasamajikaque { get; set; }
         public string anyadhaarmik { get; set; }
-        public List<VastisarVastitilasamajika> VastisarVastitilasamajika { get; set; }
-        public List<Vastisardhaarmiknetrtav> Vastisardhaarmiknetrtav { get; set; }
-        public List<Vastisardurjanshakti> Vastisardurjanshakti { get; set; }
-        public List<VastisarHinduvirayadi> VastisarHinduvirayadi { get; set; }
+        //public List<VastisarVastitilasamajika> VastisarVastitilasamajika { get; set; }
+        //public List<Vastisardhaarmiknetrtav> Vastisardhaarmiknetrtav { get; set; }
+        //public List<Vastisardurjanshakti> Vastisardurjanshakti { get; set; }
+        //public List<VastisarHinduvirayadi> VastisarHinduvirayadi { get; set; }
+
+        public List<VastisarVastitilasamajika> VastisarVastitilasamajika { get; set; } = new List<VastisarVastitilasamajika>();
+        public List<Vastisardhaarmiknetrtav> Vastisardhaarmiknetrtav { get; set; } = new List<Vastisardhaarmiknetrtav>();
+        public List<Vastisardurjanshakti> Vastisardurjanshakti { get; set; } = new List<Vastisardurjanshakti>();
+        public List<VastisarHinduvirayadi> VastisarHinduvirayadi { get; set; } = new List<VastisarHinduvirayadi>();
+    }
+
+
+    public class SendCustomNotificationRequest
+    {
+        public int? AppUserID { get; set; }
+        public int? GeoUnitID { get; set; }
+        public int? sendToBelowLevel { get; set; }
+        public string CustomMessage { get; set; }
+        public string type { get; set; } 
+        public string DayitvaIDs { get; set; } 
+        public string SanghapreritSansthaIds { get; set; } 
     }
 
 
@@ -1486,6 +1528,8 @@ namespace NiyojakProdWeb
         public int? cuserid { get; set; }
     }
 
+    //step1
+
     public class VastisarKuthalyavarsi
     {
         public int? pkid { get; set; }
@@ -1503,6 +1547,7 @@ namespace NiyojakProdWeb
         public int? shreneeid { get; set; }
         public string niyamitacalanareupakrama { get; set; }
         public int? Varanvaritaid { get; set; }
+        public string otherVaranvarita { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1513,6 +1558,7 @@ namespace NiyojakProdWeb
         public int? gatividhiid { get; set; }
         public string niyamitacalanareupakrama { get; set; }
         public int? Varanvaritaid { get; set; }
+        public string otherVaranvarita { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1560,6 +1606,7 @@ namespace NiyojakProdWeb
         public int? pkid { get; set; }
         public int? vastiid { get; set; }
         public int? upaasanasthalaid { get; set; }
+        public string otherupaasanasthala { get; set; }
         public int? prakarid { get; set; }
         public string sankhya { get; set; }
         public int? isactive { get; set; }
@@ -1576,7 +1623,10 @@ namespace NiyojakProdWeb
         public int? samparksthitiid { get; set; }
         public int? prabhaavkshetrid { get; set; }
         public string Samparkasutranava { get; set; }
+        public string sanstheCheNaav { get; set; }
+        public string sansthechaKuthalaPadavar { get; set; }
         public int? isactive { get; set; }
+        public int? visheshId { get; set; }
     }
 
     public class VastisarAnyaprabhavilokam
@@ -1594,6 +1644,9 @@ namespace NiyojakProdWeb
         public string Anyavisesamahiti { get; set; }
         public int? samparksthitiid { get; set; }
         public string Samparkasutranav { get; set; }
+        public string otherupshrenee { get; set; }
+        public string otherupshrenee2 { get; set; }
+        public string othervishesh { get; set; }
         public int? isactive { get; set; }
     }
 

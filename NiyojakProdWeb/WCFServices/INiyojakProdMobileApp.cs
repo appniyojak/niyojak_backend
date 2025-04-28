@@ -482,6 +482,9 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "vastiSarvekshanstep3", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         saveabhiyaan vastiSarvekshanstep3(VastisarvekshanRequeststep3 reqObj);
 
+        [WebInvoke(UriTemplate = "SendCustomNotification", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan SendCustomNotification(SendCustomNotificationRequest reqObj);
+
 
         #endregion
     }
