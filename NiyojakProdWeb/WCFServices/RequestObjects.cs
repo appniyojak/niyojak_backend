@@ -1579,6 +1579,7 @@ namespace NiyojakProdWeb
         public int? pkid { get; set; }
         public int? vastiid { get; set; }
         public int? bhaashaid { get; set; }
+        public string otherbhaasha { get; set; }
         public string Andaje { get; set; }
         public int? isactive { get; set; }
     }
