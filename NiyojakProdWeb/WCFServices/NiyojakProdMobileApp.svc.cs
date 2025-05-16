@@ -45,7 +45,7 @@ namespace NiyojakProdWeb
             ValidateAppUserResponse respObj = new ValidateAppUserResponse();
             try
             {
-                LogInData logInData = DALwcf.ValidateAppUser(reqObj.MobileNumber, reqObj.Password, reqObj.LastSyncTimeStamp,reqObj.otplogin,reqObj.token);
+                LogInData logInData = DALwcf.ValidateAppUser(reqObj.MobileNumber, reqObj.Password, reqObj.LastSyncTimeStamp, reqObj.otplogin, reqObj.token);
 
                 respObj.LogInData = logInData;
                 respObj.IsValidUser = true;
@@ -1294,15 +1294,15 @@ namespace NiyojakProdWeb
                         reqObj.SankalpCompletionYear, reqObj.HasToli, reqObj.HasPaalak, reqObj.OtherOptionalVishay,
                         reqObj.OptionalShaaririkVishayID, reqObj.ModifiedBy
 
-                        , reqObj.Sankalp1Aadhaar, reqObj.Sankalp1AadhaarSwayamsevakID,
-                        reqObj.Sankalp1AadhaarShaakhaaID, reqObj.Sankalp1CompletionMonth,
-                        reqObj.Sankalp1CompletionYear
-                        , reqObj.Sankalp2Aadhaar, reqObj.Sankalp2AadhaarSwayamsevakID,
-                        reqObj.Sankalp2AadhaarShaakhaaID, reqObj.Sankalp2CompletionMonth,
-                        reqObj.Sankalp2CompletionYear
-                        , reqObj.Sankalp3Aadhaar, reqObj.Sankalp3AadhaarSwayamsevakID,
-                        reqObj.Sankalp3AadhaarShaakhaaID, reqObj.Sankalp3CompletionMonth,
-                        reqObj.Sankalp3CompletionYear
+                        //, reqObj.Sankalp1Aadhaar, reqObj.Sankalp1AadhaarSwayamsevakID,
+                        //reqObj.Sankalp1AadhaarShaakhaaID, reqObj.Sankalp1CompletionMonth,
+                        //reqObj.Sankalp1CompletionYear
+                        //, reqObj.Sankalp2Aadhaar, reqObj.Sankalp2AadhaarSwayamsevakID,
+                        //reqObj.Sankalp2AadhaarShaakhaaID, reqObj.Sankalp2CompletionMonth,
+                        //reqObj.Sankalp2CompletionYear
+                        //, reqObj.Sankalp3Aadhaar, reqObj.Sankalp3AadhaarSwayamsevakID,
+                        //reqObj.Sankalp3AadhaarShaakhaaID, reqObj.Sankalp3CompletionMonth,
+                        //reqObj.Sankalp3CompletionYear
                         );
 
                 respObj.OutputShaakhaaID = oShaakhaakID;
@@ -2548,7 +2548,7 @@ namespace NiyojakProdWeb
             {
                 List<AnnualBaithakShaakhaaVruttaBALwcf> lstShaakhaaVrutta = DALwcf.GetAnnualBaithakShaakhaaVruttaForApp(
                         reqObj.AppUserID, reqObj.ShaharID, reqObj.NagarID, reqObj.AnnualBaithakTypeID,
-                        reqObj.GeoUnitID,reqObj.LocId,reqObj.type);
+                        reqObj.GeoUnitID, reqObj.LocId, reqObj.type);
 
                 respObj.ListShaakhaaVrutta = lstShaakhaaVrutta;
                 respObj.Message = "Annual Baithak Vrutta Returned ";
@@ -2804,7 +2804,7 @@ namespace NiyojakProdWeb
             try
             {
                 AnnualBaithakEkatritVruttaBALwcf ekatritVrutta = DALwcf.GetAnnualBaithakEkatritVruttaForApp(
-                        reqObj.AppUserID, reqObj.AnnualBaithakTypeID,reqObj.GeoUnitID);
+                        reqObj.AppUserID, reqObj.AnnualBaithakTypeID, reqObj.GeoUnitID);
 
                 respObj.EkatritVrutta = ekatritVrutta;
                 respObj.Message = "Annual Baithak Ekatrit Vrutta Returned ";
@@ -2992,7 +2992,7 @@ namespace NiyojakProdWeb
             }
             catch (Exception e)
             {
-             
+
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "403";
             }
@@ -3198,7 +3198,7 @@ namespace NiyojakProdWeb
             try
             {
                 List<AnnualBaithakShaakhaaVruttaBALwcf> lstShaakhaaVrutta = DALwcf.GetAnnualBaithakShaakhaaVruttaForAppbyid(
-                        reqObj.AppUserID, reqObj.AnnualBaithakShaakhaaVruttaID,  reqObj.AnnualBaithakTypeID,
+                        reqObj.AppUserID, reqObj.AnnualBaithakShaakhaaVruttaID, reqObj.AnnualBaithakTypeID,
                         reqObj.GeoUnitID);
 
                 respObj.ListShaakhaaVrutta = lstShaakhaaVrutta;
@@ -3242,8 +3242,8 @@ namespace NiyojakProdWeb
             {
                 var result = DALwcf.getofflinenotificationlist(reqObj.SwayamsevakID);
 
-                respObj.list = result.Item1; 
-                respObj.Notificationcount = result.Item2; 
+                respObj.list = result.Item1;
+                respObj.Notificationcount = result.Item2;
                 respObj.Message = "Offline Notification list";
                 respObj.Status = "Success";
             }
@@ -3283,7 +3283,7 @@ namespace NiyojakProdWeb
             GetJoinRSSGridForAppResponsebyid respObj = new GetJoinRSSGridForAppResponsebyid();
             try
             {
-                GetJoinRSSGridForAppTrans transObj = DALwcf.GetJoinRSSGridForAppById(reqObj.JoinRSSID,reqObj.AppUserID);
+                GetJoinRSSGridForAppTrans transObj = DALwcf.GetJoinRSSGridForAppById(reqObj.JoinRSSID, reqObj.AppUserID);
 
                 respObj.ListJoinRSS = transObj.ListJoinRSS;
                 respObj.Message = "Join RSS List Returned ";
@@ -3369,6 +3369,65 @@ namespace NiyojakProdWeb
             saveabhiyaan respObj = new saveabhiyaan();
             try
             {
+                string uploadsFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Files", "Vastisarvekshanforms");
+
+                //string uploadsFolder = context.Server.MapPath("~/applicationfile/docemp");
+
+                if (!Directory.Exists(uploadsFolder))
+                    Directory.CreateDirectory(uploadsFolder);
+
+                if (reqObj.isImage == 1)
+                {
+
+                    vastiimg data =DALwcf.getvastinameforimg(reqObj.vastiid ?? 0);
+
+                    string previousname = data.dname.Replace(" ", "_");
+                    if (previousname != "")
+                    {
+                        string fullPath = Path.Combine(uploadsFolder, previousname);
+
+                        if (File.Exists(fullPath))
+                        {
+                            File.Delete(fullPath);
+                        }
+                    }
+                    string name = data.vname.Replace(" ", "_") + "_googlemap";
+
+
+
+
+                    string filePath = Path.Combine(uploadsFolder, name);  // Adjust the path as needed
+
+                    // Determine the file extension from the Base64 string
+                    string fileExtension = GetFileExtensionFromBase64(reqObj.googlemap);
+
+
+                    if (string.IsNullOrEmpty(fileExtension))
+                    {
+                        respObj.Message = "Invalid file format";
+                        respObj.Status = "400";
+                        return respObj;
+                    }
+
+                    // Append the file extension to the random file name
+                    filePath += fileExtension;  // Complete file path with extension
+
+                    // Save the googlemap Base64 string as a file with random name and proper extension
+                    bool isFileSaved = SaveBase64File(reqObj.googlemap, filePath);
+
+                    if (isFileSaved)
+                    {
+                        reqObj.googlemap = name  + fileExtension;
+
+                    }
+                    else
+                    {
+                        reqObj.googlemap = "";
+                    }
+                }
+
+                 
+
                 DALwcf.vastiSarvekshanstep1(reqObj);
                 respObj.Message = "";
                 respObj.Status = "200";
@@ -3380,6 +3439,68 @@ namespace NiyojakProdWeb
             }
 
             return respObj;
+        }
+
+        public static string GetFileExtensionFromBase64(string base64String)
+        {
+            if (string.IsNullOrWhiteSpace(base64String))
+                return null;
+
+            try
+            {
+                if (!base64String.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
+                    return null;
+
+                int mimeStart = 5; // after "data:"
+                int mimeEnd = base64String.IndexOf(";", mimeStart);
+                if (mimeEnd < 0)
+                    return null;
+
+                string mimeType = base64String.Substring(mimeStart, mimeEnd - mimeStart).ToLower();
+
+                switch (mimeType)
+                {
+                    case "image/png": return ".png";
+                    case "image/jpeg": return ".jpg";
+                    case "image/jpg": return ".jpg";
+                    case "image/gif": return ".gif";
+                    case "application/pdf": return ".pdf";
+                    case "application/json": return ".json";
+                    case "application/msword": return ".doc";
+                    case "application/vnd.openxmlformats-officedocument.wordprocessingml.document": return ".docx";
+                    case "application/vnd.ms-excel": return ".xls";
+                    case "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": return ".xlsx";
+                    case "text/plain": return ".txt";
+                    default: return null; // Unknown MIME type
+                }
+            }
+            catch
+            {
+                return null; // Safely fail
+            }
+        }
+
+
+        public static bool SaveBase64File(string base64String, string filePath)
+        {
+            try
+            {
+                // Clean up the Base64 string if necessary (remove the metadata part)
+                string cleanBase64String = base64String.Split(',')[1].Trim();  // Strip out the metadata prefix like 'data:image/png;base64,'
+
+                // Convert Base64 string to byte array
+                byte[] fileBytes = Convert.FromBase64String(cleanBase64String);
+
+                // Save the byte array as a file
+                File.WriteAllBytes(filePath, fileBytes);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                // Handle error
+                Console.WriteLine("Error saving file: " + ex.Message);
+                return false;
+            }
         }
 
 

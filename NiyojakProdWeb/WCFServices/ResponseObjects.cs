@@ -1441,16 +1441,21 @@ namespace NiyojakProdWeb
         public Data Vastisarvekshan { get; set; }
 
     }
+    public class vastiimg
+    {
+        public String dname { get; set; }
+        public String vname { get; set; }
+    }
 
 
-    public class Data
+        public class Data
     {
         
         public int? pkid { get; set; }
         public int? vastiid { get; set; }
         public string Lokasankhya { get; set; }
         public int? beforeShakhaSaptahikIsOnNowOff { get; set; }
-        public int? VasticyacatuSima { get; set; }
+        public string VasticyacatuSima { get; set; }
         public string googlemap { get; set; }
         public string Vastitasajaraanyakaryakaram { get; set; }
         public string balopaasanakendr { get; set; }
@@ -1458,11 +1463,15 @@ namespace NiyojakProdWeb
         public int? Policethane { get; set; }
         public string Vastitilasamajikaque { get; set; }
         public string anyadhaarmik { get; set; }
-        public string vastiShakhaType { get; set; }
-        public string vastiShakhaTypevalue { get; set; }
         public string vastiShakhaPramukhName { get; set; }
         public string vastiShakhaSamiti { get; set; }
+        public string sarpanchaName { get; set; }
+        public string sarpanchDoorbhash { get; set; }
         public int? cuserid { get; set; }
+        public int? anyaVividhKshetracheKame { get; set; }
+        public int? isGavatilMumbaikar { get; set; }
+        public bool stepOneComplete { get; set; }
+        public bool stepTwoComplete { get; set; }
 
         public List<VastisarKuthalyavarsi> VastisarKuthalyavarsi { get; set; }
         public List<VastisarJaagaranshreneesthiti> VastisarJaagaranshreneesthiti { get; set; }
@@ -1487,6 +1496,12 @@ namespace NiyojakProdWeb
         public List<Vastisardhaarmiknetrtav> Vastisardhaarmiknetrtav { get; set; }
         public List<Vastisardurjanshakti> Vastisardurjanshakti { get; set; }
         public List<VastisarHinduvirayadi> VastisarHinduvirayadi { get; set; }
+
+        public List<VastisarvadiGharLoksankhya> VastisarvadiGharLoksankhya { get; set; }
+        public List<VastisarSewaPrakalpa> VastisarSewaPrakalpa { get; set; }
+        public List<VastisarvividhKshetaCheKam> VastisarvividhKshetaCheKam { get; set; }
+        public List<VastisarvividhSampradhaySatsangKendra> VastisarvividhSampradhaySatsangKendra { get; set; }
+        public List<VastisargavatilMumbaikar> VastisargavatilMumbaikar { get; set; }
     }
 
     public class VastisarvekshanmasterdataResponse

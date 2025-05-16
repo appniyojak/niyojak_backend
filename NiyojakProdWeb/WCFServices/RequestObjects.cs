@@ -539,28 +539,28 @@ namespace NiyojakProdWeb
 
 
 
-        public String Sankalp1Aadhaar { get; set; }
-        public Int32? Sankalp1AadhaarSwayamsevakID { get; set; }
-        public Int32? Sankalp1AadhaarShaakhaaID { get; set; }
+        //public String Sankalp1Aadhaar { get; set; }
+        //public Int32? Sankalp1AadhaarSwayamsevakID { get; set; }
+        //public Int32? Sankalp1AadhaarShaakhaaID { get; set; }
 
 
-        public String Sankalp2Aadhaar { get; set; }
-        public Int32? Sankalp2AadhaarSwayamsevakID { get; set; }
-        public Int32? Sankalp2AadhaarShaakhaaID { get; set; }
+        //public String Sankalp2Aadhaar { get; set; }
+        //public Int32? Sankalp2AadhaarSwayamsevakID { get; set; }
+        //public Int32? Sankalp2AadhaarShaakhaaID { get; set; }
 
 
-        public String Sankalp3Aadhaar { get; set; }
-        public Int32? Sankalp3AadhaarSwayamsevakID { get; set; }
-        public Int32? Sankalp3AadhaarShaakhaaID { get; set; }
+        //public String Sankalp3Aadhaar { get; set; }
+        //public Int32? Sankalp3AadhaarSwayamsevakID { get; set; }
+        //public Int32? Sankalp3AadhaarShaakhaaID { get; set; }
 
-        public Int32? Sankalp1CompletionMonth { get; set; }
-        public Int32? Sankalp1CompletionYear { get; set; }
+        //public Int32? Sankalp1CompletionMonth { get; set; }
+        //public Int32? Sankalp1CompletionYear { get; set; }
 
-        public Int32? Sankalp2CompletionMonth { get; set; }
-        public Int32? Sankalp2CompletionYear { get; set; }
+        //public Int32? Sankalp2CompletionMonth { get; set; }
+        //public Int32? Sankalp2CompletionYear { get; set; }
 
-        public Int32? Sankalp3CompletionMonth { get; set; }
-        public Int32? Sankalp3CompletionYear { get; set; }
+        //public Int32? Sankalp3CompletionMonth { get; set; }
+        //public Int32? Sankalp3CompletionYear { get; set; }
     }
 
     public class SaveShaakhaaCoordinatesForAppRequest
@@ -1424,6 +1424,14 @@ namespace NiyojakProdWeb
         public int? cuserid { get; set; }       
         public string vastiShakhaPramukhName { get; set; }
         public int? vastiShakhaSamiti { get; set; }
+        public int? stepOneComplete { get; set; }
+        public int? isImage { get; set; }
+        public int? isvasti { get; set; }
+        public int? anyaVividhKshetracheKame { get; set; }
+        public int? isGavatilMumbaikar { get; set; }
+
+        public string sarpanchaName { get; set; }
+        public string sarpanchDoorbhash { get; set; }
 
         public List<VastisarKuthalyavarsi> VastisarKuthalyavarsi { get; set; } = new List<VastisarKuthalyavarsi>();
         public List<VastisarJaagaranshreneesthiti> VastisarJaagaranshreneesthiti { get; set; } = new List<VastisarJaagaranshreneesthiti>();
@@ -1437,6 +1445,13 @@ namespace NiyojakProdWeb
         public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; } = new List<VastisarAnyaprabhavilokam>();
         public List<VastisarVastitamahatvacesana> VastisarVastitamahatvacesana { get; set; } = new List<VastisarVastitamahatvacesana>();
         public List<VastisarVastitasajaraSamajikkaryakram> VastisarVastitasajaraSamajikkaryakram { get; set; } = new List<VastisarVastitasajaraSamajikkaryakram>();
+
+
+        public List<VastisarvadiGharLoksankhya> VastisarvadiGharLoksankhya { get; set; } = new List<VastisarvadiGharLoksankhya>();
+        public List<VastisarSewaPrakalpa> VastisarSewaPrakalpa { get; set; } = new List<VastisarSewaPrakalpa>();
+        public List<VastisarvividhKshetaCheKam> VastisarvividhKshetaCheKam { get; set; } = new List<VastisarvividhKshetaCheKam>();
+        public List<VastisarvividhSampradhaySatsangKendra> VastisarvividhSampradhaySatsangKendra { get; set; } = new List<VastisarvividhSampradhaySatsangKendra>();
+        public List<VastisargavatilMumbaikar> VastisargavatilMumbaikar { get; set; } = new List<VastisargavatilMumbaikar>();
 
         //public List<VastisarKuthalyavarsi> VastisarKuthalyavarsi { get; set; }
         //public List<VastisarJaagaranshreneesthiti> VastisarJaagaranshreneesthiti { get; set; }
@@ -1460,6 +1475,7 @@ namespace NiyojakProdWeb
         public int? agnishamandal { get; set; }
         public int? Policethane { get; set; }
         public int? cuserid { get; set; }
+        public int? stepTwoComplete { get; set; }
         //public List<VastisarVastitilabalopasanakendra> VastisarVastitilabalopasanakendra { get; set; }
         //public List<VastisarMothevyavasayikakendra> VastisarMothevyavasayikakendra { get; set; }
         //public List<VastisarNirmanadhinamothe> VastisarNirmanadhinamothe { get; set; }
@@ -1535,8 +1551,11 @@ namespace NiyojakProdWeb
         public int? pkid { get; set; }
         public int? vastiid { get; set; }
         public int? id { get; set; }
+        public int? isshaakhaa { get; set; }
         public string Shaakhaa { get; set; }
         public string Saptahik { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string Prakar { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1548,6 +1567,8 @@ namespace NiyojakProdWeb
         public string niyamitacalanareupakrama { get; set; }
         public int? Varanvaritaid { get; set; }
         public string otherVaranvarita { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1559,6 +1580,8 @@ namespace NiyojakProdWeb
         public string niyamitacalanareupakrama { get; set; }
         public int? Varanvaritaid { get; set; }
         public string otherVaranvarita { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1571,6 +1594,8 @@ namespace NiyojakProdWeb
         public int? samparksthitiid { get; set; }
         public string samparksootr { get; set; }
         public string doorabhaash { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1581,6 +1606,7 @@ namespace NiyojakProdWeb
         public int? bhaashaid { get; set; }
         public string otherbhaasha { get; set; }
         public string Andaje { get; set; }
+        public string selectedDropdownValueName { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1590,6 +1616,7 @@ namespace NiyojakProdWeb
         public int? vastiid { get; set; }
         public int? praantid { get; set; }
         public string Andaje { get; set; }
+        public string selectedDropdownValueName { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1599,6 +1626,7 @@ namespace NiyojakProdWeb
         public int? vastiid { get; set; }
         public int? Konatyarilijanaceid { get; set; }
         public string Andaje { get; set; }
+        public string selectedDropdownValueName { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1610,6 +1638,8 @@ namespace NiyojakProdWeb
         public string otherupaasanasthala { get; set; }
         public int? prakarid { get; set; }
         public string sankhya { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1627,6 +1657,9 @@ namespace NiyojakProdWeb
         public string sanstheCheNaav { get; set; }
         public string sansthechaKuthalaPadavar { get; set; }
         public int? isactive { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
+        public string selectedDropdownValueName2 { get; set; }
         public int? visheshId { get; set; }
     }
 
@@ -1648,6 +1681,12 @@ namespace NiyojakProdWeb
         public string otherupshrenee { get; set; }
         public string otherupshrenee2 { get; set; }
         public string othervishesh { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
+        public string selectedDropdownValueName2 { get; set; }
+        public string selectedDropdownValueName3 { get; set; }
+        public string selectedDropdownValueName4 { get; set; }
+        public string selectedDropdownValueName5 { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1659,6 +1698,8 @@ namespace NiyojakProdWeb
         public string ayojakasansthacinave { get; set; }
         public string ayojakancinave { get; set; }
         public string aayojaksamparksootr { get; set; }
+        public string otherSajareSan { get; set; }
+        public string selectedDropdownValueName { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1670,6 +1711,8 @@ namespace NiyojakProdWeb
         public string ayojakasansthacinave { get; set; }
         public string ayojakancinave { get; set; }
         public string aayojaksamparksootr { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string otherKaryakram { get; set; }
         public int? isactive { get; set; }
     }
     //
@@ -1680,6 +1723,8 @@ namespace NiyojakProdWeb
         public int? shreneeid { get; set; }
         public string name { get; set; }
         public string konasathi { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string otherBalopasanaShreniName { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1689,6 +1734,7 @@ namespace NiyojakProdWeb
         public int? vastiid { get; set; }
         public int? id { get; set; }
         public string name { get; set; }
+        public string selectedDropdownValueName { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1698,6 +1744,7 @@ namespace NiyojakProdWeb
         public int? vastiid { get; set; }
         public int? id { get; set; }
         public string name { get; set; }
+        public string selectedDropdownValueName { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1707,6 +1754,7 @@ namespace NiyojakProdWeb
         public int? vastiid { get; set; }
         public int? id { get; set; }
         public string name { get; set; }
+        public string selectedDropdownValueName { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1719,7 +1767,12 @@ namespace NiyojakProdWeb
         public int? maadhyam { get; set; }
         public int? chaalakprakaar { get; set; }
         public string name { get; set; }
-        public string milkat { get; set; }
+        public int? milkat { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
+        public string selectedDropdownValueName2 { get; set; }
+        public string selectedDropdownValueName3 { get; set; }
+        public string selectedDropdownValueName4 { get; set; }
         public int? isactive { get; set; }
     }
     //
@@ -1729,6 +1782,7 @@ namespace NiyojakProdWeb
         public int? vastiid { get; set; }
         public int? id { get; set; }
         public string name { get; set; }
+        public string selectedDropdownValueName { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1742,6 +1796,9 @@ namespace NiyojakProdWeb
         public int? prakaarid2 { get; set; }
         public int? nivasasathiupalabdha { get; set; }
         public string nivaaskshamata { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
+        public string selectedDropdownValueName2 { get; set; }
         public int? isactive { get; set; }
     }
     //
@@ -1751,6 +1808,8 @@ namespace NiyojakProdWeb
         public int? vastiid { get; set; }
         public int? id { get; set; }
         public string name { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string otherNetrutwa { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1760,6 +1819,7 @@ namespace NiyojakProdWeb
         public int? vastiid { get; set; }
         public int? id { get; set; }
         public string name { get; set; }
+        public string selectedDropdownValueName { get; set; }
         public int? isactive { get; set; }
     }
 
@@ -1770,6 +1830,9 @@ namespace NiyojakProdWeb
         public int? prakar { get; set; }
         public int? shiksha { get; set; }
         public int? Gunha { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
+        public string selectedDropdownValueName2 { get; set; }
         public string name { get; set; }
         public int? isactive { get; set; }
     }
@@ -1780,12 +1843,71 @@ namespace NiyojakProdWeb
         public int? vastiid { get; set; }
         public int? id { get; set; }
         public string name { get; set; }
+        public string selectedDropdownValueName { get; set; }
         public int? isactive { get; set; }
     }
 
     public class getVastisarvekshanRequest
     {
         public int? vastiid { get; set; }
+        public int? isVasti { get; set; }
+        public Int32 AppUserID { get; set; }
+    }
+
+
+    ///
+    public class VastisarvadiGharLoksankhya
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public string vadiCheNav { get; set; }
+        public string andajeGhar { get; set; }
+        public string andajeLoksankhya { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarSewaPrakalpa
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? sewaPrakalpaPrakaarId { get; set; }
+        public int? sewaprakalpaChalvanariSansthaId { get; set; }
+        public string otherSewaPrakalpaPrakaar { get; set; }
+        public string otherSewaPrakalpaChalavinareShanstha { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarvividhKshetaCheKam
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }        
+        public string kaam { get; set; }
+        public string chalavnariSansthaSanghatamn { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisarvividhSampradhaySatsangKendra
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public int? aadhyatmikKendraId { get; set; }
+        public string isOtherAdhyatmitKendra { get; set; }
+        public string gaavPramukhName { get; set; }
+        public string samparkSootra { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public int? isactive { get; set; }
+    }
+
+    public class VastisargavatilMumbaikar
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; } 
+        public string sthaan { get; set; }
+        public string pramukhachrNaav { get; set; }
+        public string doorbhash { get; set; }
+        public int? isactive { get; set; }
     }
 
 

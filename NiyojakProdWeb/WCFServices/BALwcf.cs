@@ -769,32 +769,32 @@ namespace NiyojakProdWeb
         public Int32? ParentNagarID { get; set; }
         public Int32? ParentBhaagID { get; set; }
 
-        public String Sankalp1Aadhaar { get; set; }
-        public Int32? Sankalp1AadhaarSwayamsevakID { get; set; }
-        public String Sankalp1AadhaarSwayamsevakName { get; set; }
-        public Int32? Sankalp1AadhaarShaakhaaID { get; set; }
-        public String Sankalp1AadhaarShaakhaaName { get; set; }
+        //public String Sankalp1Aadhaar { get; set; }
+        //public Int32? Sankalp1AadhaarSwayamsevakID { get; set; }
+        //public String Sankalp1AadhaarSwayamsevakName { get; set; }
+        //public Int32? Sankalp1AadhaarShaakhaaID { get; set; }
+        //public String Sankalp1AadhaarShaakhaaName { get; set; }
 
-        public String Sankalp2Aadhaar { get; set; }
-        public Int32? Sankalp2AadhaarSwayamsevakID { get; set; }
-        public String Sankalp2AadhaarSwayamsevakName { get; set; }
-        public Int32? Sankalp2AadhaarShaakhaaID { get; set; }
-        public String Sankalp2AadhaarShaakhaaName { get; set; }
+        //public String Sankalp2Aadhaar { get; set; }
+        //public Int32? Sankalp2AadhaarSwayamsevakID { get; set; }
+        //public String Sankalp2AadhaarSwayamsevakName { get; set; }
+        //public Int32? Sankalp2AadhaarShaakhaaID { get; set; }
+        //public String Sankalp2AadhaarShaakhaaName { get; set; }
 
-        public String Sankalp3Aadhaar { get; set; }
-        public Int32? Sankalp3AadhaarSwayamsevakID { get; set; }
-        public String Sankalp3AadhaarSwayamsevakName { get; set; }
-        public Int32? Sankalp3AadhaarShaakhaaID { get; set; }
-        public String Sankalp3AadhaarShaakhaaName { get; set; }
+        //public String Sankalp3Aadhaar { get; set; }
+        //public Int32? Sankalp3AadhaarSwayamsevakID { get; set; }
+        //public String Sankalp3AadhaarSwayamsevakName { get; set; }
+        //public Int32? Sankalp3AadhaarShaakhaaID { get; set; }
+        //public String Sankalp3AadhaarShaakhaaName { get; set; }
 
-        public Int32? Sankalp1CompletionMonth { get; set; }
-        public Int32? Sankalp1CompletionYear { get; set; }
+        //public Int32? Sankalp1CompletionMonth { get; set; }
+        //public Int32? Sankalp1CompletionYear { get; set; }
 
-        public Int32? Sankalp2CompletionMonth { get; set; }
-        public Int32? Sankalp2CompletionYear { get; set; }
+        //public Int32? Sankalp2CompletionMonth { get; set; }
+        //public Int32? Sankalp2CompletionYear { get; set; }
 
-        public Int32? Sankalp3CompletionMonth { get; set; }
-        public Int32? Sankalp3CompletionYear { get; set; }
+        //public Int32? Sankalp3CompletionMonth { get; set; }
+        //public Int32? Sankalp3CompletionYear { get; set; }
     }
 
     public class ShaakhaaVruttaBALwcf
