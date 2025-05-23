@@ -485,6 +485,11 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "SendCustomNotification", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         saveabhiyaan SendCustomNotification(SendCustomNotificationRequest reqObj);
 
+        [WebInvoke(UriTemplate = "VastisarvekshanReport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        VastisarvekshanReportResponse VastisarvekshanReport(RefreshHomeScreenForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "NagarVastisarvekshanReport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        NagarVastisarvekshanReportResponse NagarVastisarvekshanReport(RefreshHomeScreenForAppRequest reqObj);
 
         #endregion
     }

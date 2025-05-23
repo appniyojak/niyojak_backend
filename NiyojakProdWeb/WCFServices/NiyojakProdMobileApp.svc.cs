@@ -3608,5 +3608,47 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public VastisarvekshanReportResponse VastisarvekshanReport(RefreshHomeScreenForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            VastisarvekshanReportResponse respObj = new VastisarvekshanReportResponse();
+            try
+            {
+                VastisarvekshanReport refreshData = DALwcf.VastisarvekshanReport(reqObj.AppUserID,reqObj.TargetGeoUnitID);
+
+                respObj.Vastisarvekshan = refreshData;
+                respObj.Message = "Vasti Sarvekshan Report Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Vastisarvekshan = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public NagarVastisarvekshanReportResponse NagarVastisarvekshanReport(RefreshHomeScreenForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            NagarVastisarvekshanReportResponse respObj = new NagarVastisarvekshanReportResponse();
+            try
+            {
+                NagarVastisarvekshanReport refreshData = DALwcf.NagarVastisarvekshanReport(reqObj.AppUserID, reqObj.TargetGeoUnitID);
+
+                respObj.NagarVastisarvekshanReport = refreshData;
+                respObj.Message = "Vasti Sarvekshan Report Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.NagarVastisarvekshanReport = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
     }
 }

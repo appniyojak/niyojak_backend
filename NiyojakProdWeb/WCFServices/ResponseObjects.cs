@@ -1489,13 +1489,13 @@ namespace NiyojakProdWeb
         public List<VastisarMothevyavasayikakendra> VastisarMothevyavasayikakendra { get; set; }
         public List<VastisarNirmanadhinamothe> VastisarNirmanadhinamothe { get; set; }
         public List<VastisarMotherugnalaya> VastisarMotherugnalaya { get; set; }
-        public List<Vastisarschooltapasila> Vastisarschooltapasila { get; set; }
-        public List<Vastisarmaidan> Vastisarmaidan { get; set; }
-        public List<VastisarJahirakaryakramasambandhi> VastisarJahirakaryakramasambandhi { get; set; }
-        public List<VastisarVastitilasamajika> VastisarVastitilasamajika { get; set; }
-        public List<Vastisardhaarmiknetrtav> Vastisardhaarmiknetrtav { get; set; }
-        public List<Vastisardurjanshakti> Vastisardurjanshakti { get; set; }
-        public List<VastisarHinduvirayadi> VastisarHinduvirayadi { get; set; }
+        public List<Vastisarschooltapasila> Vastisarschooltapasila { get; set; } 
+        public List<Vastisarmaidan> Vastisarmaidan { get; set; } 
+        public List<VastisarJahirakaryakramasambandhi> VastisarJahirakaryakramasambandhi { get; set; } 
+        public List<VastisarVastitilasamajika> VastisarVastitilasamajika { get; set; } 
+        public List<Vastisardhaarmiknetrtav> Vastisardhaarmiknetrtav { get; set; } 
+        public List<Vastisardurjanshakti> Vastisardurjanshakti { get; set; } 
+        public List<VastisarHinduvirayadi> VastisarHinduvirayadi { get; set; } 
 
         public List<VastisarvadiGharLoksankhya> VastisarvadiGharLoksankhya { get; set; }
         public List<VastisarSewaPrakalpa> VastisarSewaPrakalpa { get; set; }
@@ -1519,6 +1519,138 @@ namespace NiyojakProdWeb
         public string value { get; set; }
         public int? parentid { get; set; }
         public int? isother { get; set; }
+    }
+
+
+
+    public class VastisarvekshanReportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public VastisarvekshanReport Vastisarvekshan { get; set; }
+       
+
+    }
+
+
+    public class VastisarvekshanReport
+    {
+        public Int32? ShishuCount { get; set; }
+        public Int32? BaalCount { get; set; }
+        public Int32? TarunVidyaarthiCount { get; set; }
+        public Int32? TarunVyavasaayeeCount { get; set; }
+        public Int32? ProudhaVyavasaayeeCount { get; set; }
+        public Int32? UnknownAgeCount { get; set; }
+        public Int32? PratidnyitCount { get; set; }
+        public Int32? TrutiyaVarshaShikshitCount { get; set; }
+        public Int32? DwitiyaVarshaShikshitCount { get; set; }
+        public Int32? PrathamVarshaShikshitCount { get; set; }
+        public Int32? PraathamikShikshitCount { get; set; }
+        public Int32? PrarambhikShikshitCount { get; set; }
+        public Int32? NoShikshanCount { get; set; }
+        public Int32? DailyShaakhaaKaaryakartaaCount { get; set; }
+        public Int32? SaaptaahikMilanKaaryakartaaCount { get; set; }
+        public Int32? MaasikMilanKaaryakartaaCount { get; set; }
+        public Int32? VastiKaaryakartaaCount { get; set; }
+        public Int32? GraamKaaryakartaaCount { get; set; }
+        public Int32? MandalKaaryakartaaCount { get; set; }
+        public Int32? NagarKaaryakartaaCount { get; set; }
+        public Int32? ShaharKaaryakartaaCount { get; set; }
+        public Int32? BhaagKaaryakartaaCount { get; set; }
+        public Int32? VibhaagKaaryakartaaCount { get; set; }
+        public Int32? MahaanagarKaaryakartaaCount { get; set; }
+        public Int32? PraantKaaryakartaaCount { get; set; }
+        public Int32? KshetraKaaryakartaaCount { get; set; }
+        public Int32? AkhilBhaaratiyaKaaryakartaaCount { get; set; }
+        public Int32? PravaaseeKaaryakartaaCount { get; set; }
+        public Int32? TotalKaaryakartaaCount { get; set; }
+        public Int32? TotalSwayamsevakCount { get; set; }
+        public Int32? vastiSewaVastiCount { get; set; }
+        public Int32? vastiSamitiSadhyasyaCount { get; set; }
+        public String vastiPramukhName { get; set; }
+        public String vastichiLoksankhyaCount { get; set; }
+        public String vastiBhougolikSima { get; set; }
+        public String vastichaNakasha { get; set; }
+        public Int32? vastiFireBrigade { get; set; }
+        public Int32? vastiPoliceStation { get; set; }
+        public Int32? GatividhiKaaryakartaaCount { get; set; }
+        public Int32? AayaamKaaryakartaaCount { get; set; }
+        public Int32? SanghaPreritSansthaaKaaryakartaaCount { get; set; }
+        public Int32? SocialOrganizationKaaryakartaaCount { get; set; }
+
+
+        public List<ShaakhaaCountByVayogatforvastisarvekshan> sanghaKaryaStithiData { get; set; }
+
+        public List<VastisarVasahatprakara> vastiVasahatPrakar { get; set; }
+        public List<VastisarVividhaprakara> vastiVividhBhashaBolnare { get; set; }
+        public List<VastisarKonatyaprantache> vastiKontyaPraantache { get; set; }
+        public List<VastisarReligion> vastiKontyaReligion { get; set; }
+        public List<Vastisarupaasana> vastiUpasanaSthalInfo { get; set; }
+        public List<Vastisarsajjanshakti> vastiSajjanShaktiData { get; set; }
+        public List<VastisarAnyaprabhavilokam> vastiAnyaPrabhaviLok { get; set; }
+        public List<VastisarVastitamahatvacesana> vastitSajareHonareSan { get; set; }
+        public List<VastisarVastitasajaraSamajikkaryakram> vastiSamajikKaryakram { get; set; }
+        public List<VastisarGatividhikaryasthiti> vastiGatividhiUpkram { get; set; }
+        public List<VastisarJaagaranshreneesthiti> vastiJagranshreniInfo { get; set; }
+        public List<VastisarVastitilabalopasanakendra> vastiBalopasanaCenterInfo { get; set; }
+        public List<VastisarMothevyavasayikakendra> vastiMotheVyasayikCenterInfo { get; set; }
+        public List<VastisarNirmanadhinamothe> vastiMotheHospitalInfo { get; set; }
+
+
+        public List<Vastisarschooltapasila> vastiShaikshanikSansthaData { get; set; } 
+        public List<Vastisarmaidan> vastiMaidanListData { get; set; } 
+        public List<VastisarJahirakaryakramasambandhi> vastiKaryakramcheThikanData { get; set; } 
+        public List<VastisarVastitilasamajika> vastiSamajikGarajaData { get; set; } 
+        public List<Vastisardhaarmiknetrtav> vastiDharmiknetData { get; set; } 
+        public List<Vastisardurjanshakti> vastiDurjanShaktiData { get; set; } 
+        public List<VastisarHinduvirayadi> vastiHinduVeerListData { get; set; } 
+
+        public List<KaaryakartaaCountByGatividhi> ListKaaryakartaaCountByGatividhi { get; set; } 
+        public List<KaaryakartaaCountByAayaam> ListKaaryakartaaCountByAayaam { get; set; } 
+        public List<SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation> ListSanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation { get; set; } 
+        public List<SocialOrganizationKaaryakartaaCountByAreaOfOperation> ListSocialOrganizationKaaryakartaaCountByAreaOfOperation { get; set; } 
+        public List<SwayamsevakCountByStudentCategory> ListSwayamsevakCountByStudentCategory { get; set; } 
+        public List<SwayamsevakCountByVyavasaayeeCategory> ListSwayamsevakCountByVyavasaayeeCategory { get; set; } 
+
+    }
+
+    public class ShaakhaaCountByVayogatforvastisarvekshan
+    {
+        public Int32? VayogatID { get; set; }
+        public String VayogatCode { get; set; }
+        public Int32? ShaakhaaCount { get; set; }
+        public Int32? SankalpitShaakhaaCount { get; set; }
+        public Int32? SaaptaahikCount { get; set; }
+        public Int32? SankalpitSaaptaahikCount { get; set; }
+        public Int32? MaasikMilanCount { get; set; } 
+        public Int32? SankalpitMaasikMilanCount { get; set; } 
+        public String PurviShaakhaa { get; set; } 
+        public String PurviSaptahik { get; set; } 
+    }
+
+    public class NagarVastisarvekshanReportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public NagarVastisarvekshanReport NagarVastisarvekshanReport { get; set; }
+    }
+
+    public class NagarVastisarvekshanReport
+    {
+        public Int32? ekunnagar { get; set; }
+        public Int32? ekunvasti { get; set; }
+        public Int32? prathamiknagar { get; set; }
+        public Int32? prathamikvasti { get; set; }
+        public Int32? anyanagar { get; set; }
+        public Int32? anyavasti { get; set; }
+        public Int32? vistrutnagar { get; set; }
+        public Int32 vistrutvasti { get; set; } 
+        public Int32 completesarveynagar { get; set; } 
+        public Int32 completesarveyvasti { get; set; } 
+        public Int32 notstartedsarveynagar { get; set; } 
+        public Int32 notstartedsarveyvasti { get; set; } 
+        public Int32 startedprathamikvasti { get; set; } 
+        public Int32 startedprathamiknagar { get; set; } 
     }
 
 
