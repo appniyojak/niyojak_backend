@@ -3629,21 +3629,45 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public NagarVastisarvekshanReportResponse NagarVastisarvekshanReport(RefreshHomeScreenForAppRequest reqObj)
+        public NagarVastisarvekshanReportResponse NagarVastisarvekshanReport(GetSankalitBaithakVruttaDeatilsNamesRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
             NagarVastisarvekshanReportResponse respObj = new NagarVastisarvekshanReportResponse();
             try
             {
-                NagarVastisarvekshanReport refreshData = DALwcf.NagarVastisarvekshanReport(reqObj.AppUserID, reqObj.TargetGeoUnitID);
-
-                respObj.NagarVastisarvekshanReport = refreshData;
+                respObj = DALwcf.NagarVastisarvekshanReport(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0,reqObj.type);
+                //respObj.NagarVastisarvekshanReportwithname = refreshData.NagarVastisarvekshanReportwithname;
+                //respObj.vastiloksankhya = refreshData.vastiloksankhya;
+                //respObj.bhaasacount = refreshData.bhaasacount;
+                //respObj.vasahatprakar = refreshData.vasahatprakar;
+                //respObj.prantshiti = refreshData.prantshiti;
                 respObj.Message = "Vasti Sarvekshan Report Returned";
                 respObj.Status = "Success";
             }
             catch (Exception e)
             {
-                respObj.NagarVastisarvekshanReport = null;
+                respObj.NagarVastisarvekshanReportwithname = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+
+        public NagarVastisarvekshanReportformandalResponse NagarVastisarvekshanReportformandal(GetSankalitBaithakVruttaDeatilsNamesRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            NagarVastisarvekshanReportformandalResponse respObj = new NagarVastisarvekshanReportformandalResponse();
+            try
+            {
+                NagarVastisarvekshanReportformandalResponse refreshData = DALwcf.NagarVastisarvekshanReportformandal(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.type);
+                respObj.NagarVastisarvekshanReportwithname = refreshData.NagarVastisarvekshanReportwithname;
+                respObj.Message = "Vasti Sarvekshan Report Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.NagarVastisarvekshanReportwithname = null;
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "Success";
             }

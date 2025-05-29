@@ -489,7 +489,10 @@ namespace NiyojakProdWeb
         VastisarvekshanReportResponse VastisarvekshanReport(RefreshHomeScreenForAppRequest reqObj);
 
         [WebInvoke(UriTemplate = "NagarVastisarvekshanReport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        NagarVastisarvekshanReportResponse NagarVastisarvekshanReport(RefreshHomeScreenForAppRequest reqObj);
+        NagarVastisarvekshanReportResponse NagarVastisarvekshanReport(GetSankalitBaithakVruttaDeatilsNamesRequest reqObj);
+
+        [WebInvoke(UriTemplate = "NagarVastisarvekshanReportformandal", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        NagarVastisarvekshanReportformandalResponse NagarVastisarvekshanReportformandal(GetSankalitBaithakVruttaDeatilsNamesRequest reqObj);
 
         #endregion
     }

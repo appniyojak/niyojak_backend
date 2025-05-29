@@ -1568,6 +1568,8 @@ namespace NiyojakProdWeb
         public Int32? vastiSewaVastiCount { get; set; }
         public Int32? vastiSamitiSadhyasyaCount { get; set; }
         public String vastiPramukhName { get; set; }
+        public String sarpanchaName { get; set; }
+        public String sarpanchDoorbhash { get; set; }
         public String vastichiLoksankhyaCount { get; set; }
         public String vastiBhougolikSima { get; set; }
         public String vastichaNakasha { get; set; }
@@ -1610,7 +1612,14 @@ namespace NiyojakProdWeb
         public List<SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation> ListSanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation { get; set; } 
         public List<SocialOrganizationKaaryakartaaCountByAreaOfOperation> ListSocialOrganizationKaaryakartaaCountByAreaOfOperation { get; set; } 
         public List<SwayamsevakCountByStudentCategory> ListSwayamsevakCountByStudentCategory { get; set; } 
-        public List<SwayamsevakCountByVyavasaayeeCategory> ListSwayamsevakCountByVyavasaayeeCategory { get; set; } 
+        public List<SwayamsevakCountByVyavasaayeeCategory> ListSwayamsevakCountByVyavasaayeeCategory { get; set; }
+
+        public List<VastisarvadiGharLoksankhya> VastisarvadiGharLoksankhya { get; set; }
+        public List<VastisarSewaPrakalpa> VastisarSewaPrakalpa { get; set; }
+        public List<VastisarvividhKshetaCheKam> VastisarvividhKshetaCheKam { get; set; }
+        public List<VastisarvividhSampradhaySatsangKendra> VastisarvividhSampradhaySatsangKendra { get; set; }
+        public List<VastisargavatilMumbaikar> VastisargavatilMumbaikar { get; set; }
+
 
     }
 
@@ -1631,27 +1640,53 @@ namespace NiyojakProdWeb
     public class NagarVastisarvekshanReportResponse
     {
         public String Status { get; set; }
-        public String Message { get; set; }
-        public NagarVastisarvekshanReport NagarVastisarvekshanReport { get; set; }
+        public String Message { get; set; }       
+        public List<NagarVastisarvekshanReportwithname> NagarVastisarvekshanReportwithname { get; set; }
+        public vastiloksankhya vastiloksankhya { get; set; }
+        public List<valueCount> bhaasacount { get; set; }
+        public List<valueCount> vasahatprakar { get; set; }
+        public List<valueCount> prantshiti { get; set; }
     }
 
-    public class NagarVastisarvekshanReport
+    public class NagarVastisarvekshanReportwithname
     {
-        public Int32? ekunnagar { get; set; }
-        public Int32? ekunvasti { get; set; }
-        public Int32? prathamiknagar { get; set; }
-        public Int32? prathamikvasti { get; set; }
-        public Int32? anyanagar { get; set; }
-        public Int32? anyavasti { get; set; }
-        public Int32? vistrutnagar { get; set; }
-        public Int32 vistrutvasti { get; set; } 
-        public Int32 completesarveynagar { get; set; } 
-        public Int32 completesarveyvasti { get; set; } 
-        public Int32 notstartedsarveynagar { get; set; } 
-        public Int32 notstartedsarveyvasti { get; set; } 
-        public Int32 startedprathamikvasti { get; set; } 
-        public Int32 startedprathamiknagar { get; set; } 
+        public String name { get; set; }
+        public Int32? geounitid { get; set; }
+        public Int32? nagarcount { get; set; }
+        public Int32? vasticount { get; set; }
+        public Int32? nagar_step1_complete_count { get; set; }
+        public Int32? vasti_step1_complete_count { get; set; }
+        public Int32? nagar_step2_complete_count { get; set; }
+        public Int32 vasti_step2_complete_count { get; set; }
+        public Int32 nagar_step3_complete_count { get; set; }
+        public Int32 vasti_step3_complete_count { get; set; }
+        public Int32 nagar_step_started_count { get; set; }
+        public Int32 vasti_step_started_count { get; set; }
+        public Int32 nagar_all_steps_complete_count { get; set; }
+        public Int32 vasti_all_steps_complete_count { get; set; }
+        public Int32 nagar_steps_notstarted_count { get; set; }
+        public Int32 vasti_steps_notstarted_count { get; set; }
     }
 
+    public class vastiloksankhya
+    {
+        public Int32? LessThan8000 { get; set; }
+        public Int32? Between8000And12000 { get; set; }
+        public Int32? MoreThan12000 { get; set; }
+    }
+
+    public class valueCount
+    {
+        public Int32? Count { get; set; }
+        public String value { get; set; }
+    }
+
+
+    public class NagarVastisarvekshanReportformandalResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<NagarVastisarvekshanReportwithname> NagarVastisarvekshanReportwithname { get; set; }
+    }
 
 }
