@@ -11896,8 +11896,7 @@ namespace NiyojakProdWeb
                         }
 
                         ObjVastisarvekshanReport.vastiHinduVeerListData = svListu;
-
-
+                        
                         #region Gatividhi Kaaryakartaa Count
                         List<KaaryakartaaCountByGatividhi> lstCountByGatividhi = new List<KaaryakartaaCountByGatividhi>();
                         drReader.NextResult();
@@ -12111,7 +12110,7 @@ namespace NiyojakProdWeb
 
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
-                         
+
                         List<NagarVastisarvekshanReportwithname> objnamemain = new List<NagarVastisarvekshanReportwithname>();
                         while (drReader.Read())
                         {
@@ -12143,6 +12142,8 @@ namespace NiyojakProdWeb
                             objcount.LessThan8000 = drReader["LessThan8000"] != DBNull.Value ? Convert.ToInt32(drReader["LessThan8000"]) : 0;
                             objcount.Between8000And12000 = drReader["Between8000And12000"] != DBNull.Value ? Convert.ToInt32(drReader["Between8000And12000"]) : 0;
                             objcount.MoreThan12000 = drReader["MoreThan12000"] != DBNull.Value ? Convert.ToInt32(drReader["MoreThan12000"]) : 0;
+                            objcount.agnishamandal = drReader["agnishamandal"] != DBNull.Value ? Convert.ToInt32(drReader["agnishamandal"]) : 0;
+                            objcount.Policethane = drReader["Policethane"] != DBNull.Value ? Convert.ToInt32(drReader["Policethane"]) : 0;
                         }
                         ObjVastisarvekshanReport.vastiloksankhya = objcount;
 
@@ -12150,7 +12151,7 @@ namespace NiyojakProdWeb
                         List<valueCount> objbhaasacount = new List<valueCount>();
                         while (drReader.Read())
                         {
-                            valueCount objcnt = new valueCount();                           
+                            valueCount objcnt = new valueCount();
                             objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
                             objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
 
@@ -12182,7 +12183,446 @@ namespace NiyojakProdWeb
                         }
                         ObjVastisarvekshanReport.prantshiti = objprantshiti;
 
+                        ///
+                        drReader.NextResult();
+                        List<upasanaSthal> objupasanaSthal = new List<upasanaSthal>();
+                        while (drReader.Read())
+                        {
+                            upasanaSthal objupasana = new upasanaSthal();
+                            objupasana.vasticnt = drReader["vasticnt"] != DBNull.Value ? Convert.ToInt32(drReader["vasticnt"]) : 0;
+                            objupasana.tot = drReader["tot"] != DBNull.Value ? Convert.ToInt32(drReader["tot"]) : 0;
+                            objupasana.upaasanasthal = drReader["upaasanasthal"] != DBNull.Value ? drReader["upaasanasthal"].ToString() : "";
+                            objupasana.prakar = drReader["prakar"] != DBNull.Value ? drReader["prakar"].ToString() : "";
 
+                            objupasanaSthal.Add(objupasana);
+                        }
+                        ObjVastisarvekshanReport.upasanaSthal = objupasanaSthal;
+
+                        drReader.NextResult();
+                        List<sajjanShakkati> objsajjanShakkati = new List<sajjanShakkati>();
+                        while (drReader.Read())
+                        {
+                            sajjanShakkati objupasana = new sajjanShakkati();
+                            objupasana.vasticnt = drReader["vasticnt"] != DBNull.Value ? Convert.ToInt32(drReader["vasticnt"]) : 0;
+                            objupasana.sajjanshakkati = drReader["sajjanshakkati"] != DBNull.Value ? drReader["sajjanshakkati"].ToString() : "";
+                            objupasana.samparkashiti = drReader["samparkashiti"] != DBNull.Value ? drReader["samparkashiti"].ToString() : "";
+                            objupasana.prabhavishetra = drReader["prabhavishetra"] != DBNull.Value ? drReader["prabhavishetra"].ToString() : "";
+
+                            objsajjanShakkati.Add(objupasana);
+                        }
+                        ObjVastisarvekshanReport.sajjanshakkati = objsajjanShakkati;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.mahatvacesana = objtype;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype1 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype1.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.samajikkaryakram = objtype1;
+
+
+                        drReader.NextResult();
+                        List<valueCount> objtype2 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype2.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.balopasanakendra = objtype2;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype3 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype3.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.Mothevyavasayikakendra = objtype3;
+
+
+                        drReader.NextResult();
+                        List<valueCount> objtype4 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype4.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.Motherugnalaya = objtype4;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype5 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype5.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.schooltapasilaforschool = objtype5;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype6 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype6.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.schooltapasilaformedium = objtype6;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype7 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype7.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.schooltapasilaforclg = objtype7;
+
+
+                        drReader.NextResult();
+                        List<valueCount> objtype8 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objcnt.nivasasathiupalabdha = drReader["nivasasathiupalabdha"] != DBNull.Value ? Convert.ToInt32(drReader["nivasasathiupalabdha"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype8.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.Jahirakaryakramasambandhi = objtype8;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype9 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype9.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.dhaarmiknetrtav = objtype9;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype10 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype10.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.Vastitilasamajika = objtype10;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype11 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objcnt.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            objtype11.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.durjanshakti = objtype11;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype12 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+
+                            objtype12.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.Hinduvirayadi = objtype12;
+
+                        drReader.NextResult();
+                        List<valueCount> objtype13 = new List<valueCount>();
+                        while (drReader.Read())
+                        {
+                            valueCount objcnt = new valueCount();
+                            objcnt.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objcnt.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+
+
+                            objtype13.Add(objcnt);
+                        }
+                        ObjVastisarvekshanReport.maidan = objtype13;
+
+
+
+                        #region Shaakhaa Counts
+
+                        List<ShaakhaaCountByVayogatforvastisarvekshan> svList = new List<ShaakhaaCountByVayogatforvastisarvekshan>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            ShaakhaaCountByVayogatforvastisarvekshan svObject = new ShaakhaaCountByVayogatforvastisarvekshan();
+                            svObject.VayogatID = drReader["VayogatID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["VayogatID"]);
+                            svObject.VayogatCode = drReader["VayogatCode"] != DBNull.Value ? drReader["VayogatCode"].ToString() : "";
+                            svObject.ShaakhaaCount = drReader["ShaakhaaCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ShaakhaaCount"]);
+                            svObject.SankalpitShaakhaaCount = drReader["SankalpitShaakhaaCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["SankalpitShaakhaaCount"]);
+                            svObject.SaaptaahikCount = drReader["SaaptaahikCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["SaaptaahikCount"]);
+                            svObject.SankalpitSaaptaahikCount = drReader["SankalpitSaaptaahikCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["SankalpitSaaptaahikCount"]);
+                            svObject.MaasikMilanCount = drReader["MaasikMilanCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["MaasikMilanCount"]);
+                            svObject.SankalpitMaasikMilanCount = drReader["SankalpitMaasikMilanCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["SankalpitMaasikMilanCount"]);
+                            svObject.PurviShaakhaa = drReader["PurviShaakhaa"] != DBNull.Value ? drReader["PurviShaakhaa"].ToString() : "";
+                            svObject.PurviSaptahik = drReader["PurviSaptahik"] != DBNull.Value ? drReader["PurviSaptahik"].ToString() : "";
+
+
+                            svList.Add(svObject);
+                        }
+                        ObjVastisarvekshanReport.sanghaKaryaStithiData = svList;
+                        #endregion
+
+
+                        #region Gatividhi Kaaryakartaa Count
+                        List<KaaryakartaaCountByGatividhi> lstCountByGatividhi = new List<KaaryakartaaCountByGatividhi>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            KaaryakartaaCountByGatividhi objGatividhiCount = new KaaryakartaaCountByGatividhi();
+                            objGatividhiCount.GatividhiID = Convert.ToInt32(drReader["GatividhiID"]);
+                            objGatividhiCount.GatividhiName = drReader["GatividhiName"].ToString();
+                            objGatividhiCount.KaaryakartaaCount = (drReader["KaaryakartaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["KaaryakartaaCount"]));
+                            lstCountByGatividhi.Add(objGatividhiCount);
+                        }
+                        ObjVastisarvekshanReport.ListKaaryakartaaCountByGatividhi = lstCountByGatividhi;
+                        #endregion
+
+                        #region Aayaam Kaaryakartaa Count
+                        List<KaaryakartaaCountByAayaam> lstCountByAayaam = new List<KaaryakartaaCountByAayaam>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            KaaryakartaaCountByAayaam objAayaamCount = new KaaryakartaaCountByAayaam();
+                            objAayaamCount.AayaamID = Convert.ToInt32(drReader["AayaamID"]);
+                            objAayaamCount.AayaamName = drReader["AayaamName"].ToString();
+                            objAayaamCount.KaaryakartaaCount = (drReader["KaaryakartaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["KaaryakartaaCount"]));
+                            lstCountByAayaam.Add(objAayaamCount);
+                        }
+                        ObjVastisarvekshanReport.ListKaaryakartaaCountByAayaam = lstCountByAayaam;
+                        #endregion
+
+                        #region Kaaryakartaa Count By Sangha Prerit Sansthaa 
+                        List<SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation> lstSanghaPreritKaaryakartaa = new List<SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation objSanghaPreritKaaryakartaa = new SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation();
+                            objSanghaPreritKaaryakartaa.AreaOfOperationID = Convert.ToInt32(drReader["AreaOfOperationID"]);
+                            objSanghaPreritKaaryakartaa.AreaOfOperation = drReader["AreaOfOperation"].ToString();
+                            objSanghaPreritKaaryakartaa.KaaryakartaaCount = (drReader["KaaryakartaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["KaaryakartaaCount"]));
+                            lstSanghaPreritKaaryakartaa.Add(objSanghaPreritKaaryakartaa);
+                        }
+                        ObjVastisarvekshanReport.ListSanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation = lstSanghaPreritKaaryakartaa;
+                        #endregion
+
+                        #region Kaaryakartaa Count By Social Org
+                        List<SocialOrganizationKaaryakartaaCountByAreaOfOperation> lstSocialOrgKaaryakartaa = new List<SocialOrganizationKaaryakartaaCountByAreaOfOperation>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            SocialOrganizationKaaryakartaaCountByAreaOfOperation objSocialOrgKaaryakartaa = new SocialOrganizationKaaryakartaaCountByAreaOfOperation();
+                            objSocialOrgKaaryakartaa.MainAreaOfOperationID = Convert.ToInt32(drReader["MainAreaOfOperationID"]);
+                            objSocialOrgKaaryakartaa.AreaOfOperation = drReader["AreaOfOperation"].ToString();
+                            objSocialOrgKaaryakartaa.KaaryakartaaCount = (drReader["KaaryakartaaCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["KaaryakartaaCount"]));
+                            lstSocialOrgKaaryakartaa.Add(objSocialOrgKaaryakartaa);
+                        }
+                        ObjVastisarvekshanReport.ListSocialOrganizationKaaryakartaaCountByAreaOfOperation = lstSocialOrgKaaryakartaa;
+                        #endregion
+
+                        #region Student Count
+                        List<SwayamsevakCountByStudentCategory> lstStudentCount = new List<SwayamsevakCountByStudentCategory>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            SwayamsevakCountByStudentCategory objStudentCategory = new SwayamsevakCountByStudentCategory();
+                            objStudentCategory.StudentCategoryID = Convert.ToInt32(drReader["StudentCategoryID"]);
+                            objStudentCategory.StudentCategoryName = drReader["StudentCategoryName"].ToString();
+                            objStudentCategory.CountByStudentCategory = (drReader["CountByStudentCategory"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["CountByStudentCategory"]));
+                            lstStudentCount.Add(objStudentCategory);
+                        }
+                        ObjVastisarvekshanReport.ListSwayamsevakCountByStudentCategory = lstStudentCount;
+                        #endregion
+
+                        #region Vyavasaayee Count
+                        List<SwayamsevakCountByVyavasaayeeCategory> lstVyavasaayeeCount = new List<SwayamsevakCountByVyavasaayeeCategory>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            SwayamsevakCountByVyavasaayeeCategory objVyavasaayeeCategory = new SwayamsevakCountByVyavasaayeeCategory();
+                            objVyavasaayeeCategory.VyavasaayeeCategoryID = Convert.ToInt32(drReader["VyavasaayeeCategoryID"]);
+                            objVyavasaayeeCategory.VyavasaayeeCategoryName = drReader["VyavasaayeeCategoryName"].ToString();
+                            objVyavasaayeeCategory.CountByVyavasaayeeCategory = (drReader["CountByVyavasaayeeCategory"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["CountByVyavasaayeeCategory"]));
+                            lstVyavasaayeeCount.Add(objVyavasaayeeCategory);
+                        }
+                        ObjVastisarvekshanReport.ListSwayamsevakCountByVyavasaayeeCategory = lstVyavasaayeeCount;
+                        #endregion
+
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            NagarVastisarvekshanReportwithname objname = new NagarVastisarvekshanReportwithname();
+                            objname.nagarcount = drReader["nagarcount"] != DBNull.Value ? Convert.ToInt32(drReader["nagarcount"]) : 0;
+                            objname.vasticount = drReader["vasticount"] != DBNull.Value ? Convert.ToInt32(drReader["vasticount"]) : 0;
+                            objname.nagar_step1_complete_count = drReader["nagar_step1_complete_count"] != DBNull.Value ? Convert.ToInt32(drReader["nagar_step1_complete_count"]) : 0;
+                            objname.vasti_step1_complete_count = drReader["vasti_step1_complete_count"] != DBNull.Value ? Convert.ToInt32(drReader["vasti_step1_complete_count"]) : 0;
+                            objname.nagar_step2_complete_count = drReader["nagar_step2_complete_count"] != DBNull.Value ? Convert.ToInt32(drReader["nagar_step2_complete_count"]) : 0;
+                            objname.vasti_step2_complete_count = drReader["vasti_step2_complete_count"] != DBNull.Value ? Convert.ToInt32(drReader["vasti_step2_complete_count"]) : 0;
+                            objname.nagar_step3_complete_count = drReader["nagar_step3_complete_count"] != DBNull.Value ? Convert.ToInt32(drReader["nagar_step3_complete_count"]) : 0;
+                            objname.vasti_step3_complete_count = drReader["vasti_step3_complete_count"] != DBNull.Value ? Convert.ToInt32(drReader["vasti_step3_complete_count"]) : 0;
+                            objname.nagar_step_started_count = drReader["nagar_step_started_count"] != DBNull.Value ? Convert.ToInt32(drReader["nagar_step_started_count"]) : 0;
+                            objname.vasti_step_started_count = drReader["vasti_step_started_count"] != DBNull.Value ? Convert.ToInt32(drReader["vasti_step_started_count"]) : 0;
+                            objname.nagar_all_steps_complete_count = drReader["nagar_all_steps_complete_count"] != DBNull.Value ? Convert.ToInt32(drReader["nagar_all_steps_complete_count"]) : 0;
+                            objname.vasti_all_steps_complete_count = drReader["vasti_all_steps_complete_count"] != DBNull.Value ? Convert.ToInt32(drReader["vasti_all_steps_complete_count"]) : 0;
+                            objname.nagar_steps_notstarted_count = drReader["nagar_steps_notstarted_count"] != DBNull.Value ? Convert.ToInt32(drReader["nagar_steps_notstarted_count"]) : 0;
+                            objname.vasti_steps_notstarted_count = drReader["vasti_steps_notstarted_count"] != DBNull.Value ? Convert.ToInt32(drReader["vasti_steps_notstarted_count"]) : 0;
+
+                            objname.vasti_step1_complete_names = drReader["vasti_step1_complete_names"] != DBNull.Value ? drReader["vasti_step1_complete_names"].ToString() : "";
+                            objname.vasti_step2_complete_names = drReader["vasti_step2_complete_names"] != DBNull.Value ? drReader["vasti_step2_complete_names"].ToString() : "";
+                            objname.vasti_step3_complete_names = drReader["vasti_step3_complete_names"] != DBNull.Value ? drReader["vasti_step3_complete_names"].ToString() : "";
+                            objname.vasti_step_started_names = drReader["vasti_step_started_names"] != DBNull.Value ? drReader["vasti_step_started_names"].ToString() : "";
+                            objname.vasti_all_steps_complete_names = drReader["vasti_all_steps_complete_names"] != DBNull.Value ? drReader["vasti_all_steps_complete_names"].ToString() : "";
+                            objname.vasti_steps_notstarted_names = drReader["vasti_steps_notstarted_names"] != DBNull.Value ? drReader["vasti_steps_notstarted_names"].ToString() : "";
+
+                            ObjVastisarvekshanReport.NagarVastisarvekshanReportwithselectedlevel = objname;
+                        }
+                        List<valueCount> objreligion = new List<valueCount>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            valueCount objreli = new valueCount();
+                            objreli.Count = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objreli.sankhya = drReader["sankhya"] != DBNull.Value ? Convert.ToInt32(drReader["sankhya"]) : 0;
+                            objreli.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+                            objreligion.Add(objreli);
+                        }
+                        ObjVastisarvekshanReport.religion = objreligion;
+
+                        List<shreney> objgat = new List<shreney>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            shreney objreli = new shreney();
+                            objreli.vastiCount = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                           objreli.maintype = drReader["maintype"] != DBNull.Value ? drReader["maintype"].ToString() : "";
+                           objreli.subtype = drReader["subtype"] != DBNull.Value ? drReader["subtype"].ToString() : "";
+                            objgat.Add(objreli);
+                        }
+                        ObjVastisarvekshanReport.Gatividhi = objgat;
+
+                        List<shreney> objjag = new List<shreney>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            shreney objreli = new shreney();
+                            objreli.vastiCount = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objreli.maintype = drReader["maintype"] != DBNull.Value ? drReader["maintype"].ToString() : "";
+                            objreli.subtype = drReader["subtype"] != DBNull.Value ? drReader["subtype"].ToString() : "";
+                            objjag.Add(objreli);
+                        }
+                        ObjVastisarvekshanReport.jagran = objjag;
+
+                        List<shreney> obvasahatsamparkashiti = new List<shreney>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            shreney objreli = new shreney();
+                            objreli.vastiCount = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                            objreli.maintype = drReader["maintype"] != DBNull.Value ? drReader["maintype"].ToString() : "";
+                            objreli.subtype = drReader["subtype"] != DBNull.Value ? drReader["subtype"].ToString() : "";
+                            obvasahatsamparkashiti.Add(objreli);
+                        }
+                        ObjVastisarvekshanReport.vasahatsamparkashiti = obvasahatsamparkashiti;
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            vastiloksankhya obj = new vastiloksankhya();
+                            ObjVastisarvekshanReport.vastiloksankhya.ShishuCount = drReader["ShishuCount"] != DBNull.Value ? Convert.ToInt32(drReader["ShishuCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.BaalCount = drReader["BaalCount"] != DBNull.Value ? Convert.ToInt32(drReader["BaalCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.TarunVidyaarthiCount = drReader["TarunVidyaarthiCount"] != DBNull.Value ? Convert.ToInt32(drReader["TarunVidyaarthiCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.TarunVyavasaayeeCount = drReader["TarunVyavasaayeeCount"] != DBNull.Value ? Convert.ToInt32(drReader["TarunVyavasaayeeCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.ProudhaVyavasaayeeCount = drReader["ProudhaVyavasaayeeCount"] != DBNull.Value ? Convert.ToInt32(drReader["ProudhaVyavasaayeeCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.UnknownAgeCount = drReader["UnknownAgeCount"] != DBNull.Value ? Convert.ToInt32(drReader["UnknownAgeCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.PratidnyitCount = drReader["PratidnyitCount"] != DBNull.Value ? Convert.ToInt32(drReader["PratidnyitCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.TrutiyaVarshaShikshitCount = drReader["TrutiyaVarshaShikshitCount"] != DBNull.Value ? Convert.ToInt32(drReader["TrutiyaVarshaShikshitCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.DwitiyaVarshaShikshitCount = drReader["DwitiyaVarshaShikshitCount"] != DBNull.Value ? Convert.ToInt32(drReader["DwitiyaVarshaShikshitCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.PrathamVarshaShikshitCount = drReader["PrathamVarshaShikshitCount"] != DBNull.Value ? Convert.ToInt32(drReader["PrathamVarshaShikshitCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.PraathamikShikshitCount = drReader["PraathamikShikshitCount"] != DBNull.Value ? Convert.ToInt32(drReader["PraathamikShikshitCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.PrarambhikShikshitCount = drReader["PrarambhikShikshitCount"] != DBNull.Value ? Convert.ToInt32(drReader["PrarambhikShikshitCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.NoShikshanCount = drReader["NoShikshanCount"] != DBNull.Value ? Convert.ToInt32(drReader["NoShikshanCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.DailyShaakhaaKaaryakartaaCount = drReader["DailyShaakhaaKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["DailyShaakhaaKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.SaaptaahikMilanKaaryakartaaCount = drReader["SaaptaahikMilanKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["SaaptaahikMilanKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.MaasikMilanKaaryakartaaCount = drReader["MaasikMilanKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["MaasikMilanKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.VastiKaaryakartaaCount = drReader["VastiKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["VastiKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.GraamKaaryakartaaCount = drReader["GraamKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["GraamKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.MandalKaaryakartaaCount = drReader["MandalKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["MandalKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.NagarKaaryakartaaCount = drReader["NagarKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["NagarKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.ShaharKaaryakartaaCount = drReader["ShaharKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["ShaharKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.BhaagKaaryakartaaCount = drReader["BhaagKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["BhaagKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.VibhaagKaaryakartaaCount = drReader["VibhaagKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["VibhaagKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.MahaanagarKaaryakartaaCount = drReader["MahaanagarKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["MahaanagarKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.PraantKaaryakartaaCount = drReader["PraantKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["PraantKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.KshetraKaaryakartaaCount = drReader["KshetraKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["KshetraKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.AkhilBhaaratiyaKaaryakartaaCount = drReader["AkhilBhaaratiyaKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["AkhilBhaaratiyaKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.PravaaseeKaaryakartaaCount = drReader["PravaaseeKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["PravaaseeKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.TotalKaaryakartaaCount = drReader["TotalKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["TotalKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.TotalSwayamsevakCount = drReader["TotalSwayamsevakCount"] != DBNull.Value ? Convert.ToInt32(drReader["TotalSwayamsevakCount"]) : 0;
+                            
+                            ObjVastisarvekshanReport.vastiloksankhya.GatividhiKaaryakartaaCount = drReader["GatividhiKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["GatividhiKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.AayaamKaaryakartaaCount = drReader["AayaamKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["AayaamKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.SanghaPreritSansthaaKaaryakartaaCount = drReader["SanghaPreritSansthaaKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["SanghaPreritSansthaaKaaryakartaaCount"]) : 0;
+                            ObjVastisarvekshanReport.vastiloksankhya.SocialOrganizationKaaryakartaaCount = drReader["SocialOrganizationKaaryakartaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["SocialOrganizationKaaryakartaaCount"]) : 0;
+                         
+
+                        }
 
                     }
                     return ObjVastisarvekshanReport;
