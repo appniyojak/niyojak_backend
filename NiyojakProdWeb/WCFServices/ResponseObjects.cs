@@ -1662,6 +1662,8 @@ namespace NiyojakProdWeb
         public List<valueCount> Hinduvirayadi { get; set; }
         public List<valueCount> maidan { get; set; }
         public List<valueCount> religion { get; set; }
+        public List<valueCount> purviShakhaHoti { get; set; }
+        public List<valueCount> purviSptahikMilanHote { get; set; }
 
         public List<upasanaSthal> upasanaSthal { get; set; }//
         public List<sajjanShakkati> sajjanshakkati { get; set; }//
@@ -1710,6 +1712,15 @@ namespace NiyojakProdWeb
         public String vasti_all_steps_complete_names { get; set; }
         public String vasti_steps_notstarted_names { get; set; }
 
+
+        public Int32 mandalcount { get; set; }
+        public Int32 mandal_step1_complete_count { get; set; }
+        public Int32 mandal_step3_complete_count { get; set; }
+        public Int32 mandal_step_started_count { get; set; }
+        public Int32 mandal_all_steps_complete_count { get; set; }
+        public Int32 mandal_steps_notstarted_count { get; set; }
+
+
     }
 
     public class vastiloksankhya
@@ -1719,6 +1730,8 @@ namespace NiyojakProdWeb
         public Int32? MoreThan12000 { get; set; }
         public Int32? agnishamandal { get; set; }
         public Int32? Policethane { get; set; }
+        public Int32? vastiSamitiAheCount { get; set; }
+        public Int32? vastiPramukhCount { get; set; }
 
 
         public Int32? ShishuCount { get; set; }
@@ -1776,6 +1789,15 @@ namespace NiyojakProdWeb
         public String value { get; set; }
     }
 
+    public class valueCountformandal
+    {
+        public Int32? GramCount { get; set; }
+        public Int32? MandalCount { get; set; }
+        public Int32? sankhya { get; set; }
+        public Int32? karyasankhya { get; set; }
+        public String value { get; set; }
+    }
+
     public class shreney
     {
         public Int32? vastiCount { get; set; }
@@ -1805,7 +1827,83 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
-        public List<NagarVastisarvekshanReportwithname> NagarVastisarvekshanReportwithname { get; set; }
+        public List<NagarVastisarvekshanReportwithname> talukamandalsarvekshanReportwithname { get; set; }
+        public NagarVastisarvekshanReportwithname talukamandalsarvekshanReportwithselectedlevel { get; set; }
+        public loksankhyaformandal loksankhyaformandal { get; set; }
+        public valueCountformandal talukamandalHinduvirayadi { get; set; }
+        public valueCountformandal talukamandalMumbaikar { get; set; }
+        public valueCountformandal talukamandalvividhKshetaCheKam { get; set; }
+        public List<valueCountformandal> talukamandalmahatvacesana { get; set; }
+        public List<valueCountformandal> talukamandalSamajikkaryakram { get; set; }
+        public List<valueCountformandal> talukamandalupaasana { get; set; }
+        public List<valueCountformandal> talukamandalReligion { get; set; }
+        public List<sajjanShakkati> talukamandalsajjanshakkati { get; set; }
+        public List<mainsubtypemodel> talukamandaldurjanshakkati { get; set; }
+        public List<mainsubtypemodel> talukamandalSewaPrakalpa { get; set; }
+        public List<valueCountformandal> talukamandalvividhSampradhaySatsangKendra { get; set; }
+
+
+        public List<KaaryakartaaCountByGatividhi> talukamandalListKaaryakartaaCountByGatividhi { get; set; }
+        public List<KaaryakartaaCountByAayaam> talukamandalListKaaryakartaaCountByAayaam { get; set; }
+        public List<SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation> talukamandalListSanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation { get; set; }
+        public List<SocialOrganizationKaaryakartaaCountByAreaOfOperation> talukamandalListSocialOrganizationKaaryakartaaCountByAreaOfOperation { get; set; }
+        public List<SwayamsevakCountByStudentCategory> talukamandalListSwayamsevakCountByStudentCategory { get; set; }
+        public List<SwayamsevakCountByVyavasaayeeCategory> talukamandalListSwayamsevakCountByVyavasaayeeCategory { get; set; }
+
     }
+
+    public class mainsubtypemodel
+    {
+        public Int32? sankhya { get; set; }
+        public Int32? GramCount { get; set; }
+        public String maintype { get; set; }
+        public String subtype { get; set; }
+    }
+
+    public class loksankhyaformandal
+    {
+        public Int32? TotalKaaryakartaaCount { get; set; }
+        public Int32? PratidnyitCount { get; set; }
+        public Int32? mandalCount { get; set; }
+        public Int32? gramCount { get; set; }
+
+        public Int32? ShishuCount { get; set; }
+        public Int32? BaalCount { get; set; }
+        public Int32? TarunVidyaarthiCount { get; set; }
+        public Int32? TarunVyavasaayeeCount { get; set; }
+        public Int32? ProudhaVyavasaayeeCount { get; set; }
+        public Int32? UnknownAgeCount { get; set; }
+
+        public Int32? PrarambhikShikshitCount { get; set; }
+        public Int32? PraathamikShikshitCount { get; set; }
+        public Int32? PrathamVarshaShikshitCount { get; set; }
+        public Int32? DwitiyaVarshaShikshitCount { get; set; }
+        public Int32? TrutiyaVarshaShikshitCount { get; set; }
+        public Int32? NoShikshanCount { get; set; }
+
+        public Int32? DailyShaakhaaKaaryakartaaCount { get; set; }
+        public Int32? SaaptaahikMilanKaaryakartaaCount { get; set; }
+        public Int32? MaasikMilanKaaryakartaaCount { get; set; }
+        public Int32? totalSwayamsevakCount { get; set; }
+
+        public Int32? VastiKaaryakartaaCount { get; set; }
+        public Int32? GraamKaaryakartaaCount { get; set; }
+        public Int32? MandalKaaryakartaaCount { get; set; }
+        public Int32? NagarKaaryakartaaCount { get; set; }
+        public Int32? ShaharKaaryakartaaCount { get; set; }
+        public Int32? BhaagKaaryakartaaCount { get; set; }
+        public Int32? VibhaagKaaryakartaaCount { get; set; }
+        public Int32? MahaanagarKaaryakartaaCount { get; set; }
+        public Int32? PraantKaaryakartaaCount { get; set; }
+        public Int32? KshetraKaaryakartaaCount { get; set; }
+        public Int32? AkhilBhaaratiyaKaaryakartaaCount { get; set; }
+        public Int32? PravaaseeKaaryakartaaCount { get; set; }
+
+        public Int32? GatividhiKaaryakartaaCount { get; set; }
+        public Int32? AayaamKaaryakartaaCount { get; set; }
+        public Int32? SanghaPreritSansthaaKaaryakartaaCount { get; set; }
+        public Int32? SocialOrganizationKaaryakartaaCount { get; set; }
+    }
+
 
 }

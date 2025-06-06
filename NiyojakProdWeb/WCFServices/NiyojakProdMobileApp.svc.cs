@@ -3660,14 +3660,14 @@ namespace NiyojakProdWeb
             NagarVastisarvekshanReportformandalResponse respObj = new NagarVastisarvekshanReportformandalResponse();
             try
             {
-                NagarVastisarvekshanReportformandalResponse refreshData = DALwcf.NagarVastisarvekshanReportformandal(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.type);
-                respObj.NagarVastisarvekshanReportwithname = refreshData.NagarVastisarvekshanReportwithname;
+                respObj = DALwcf.NagarVastisarvekshanReportformandal(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.type);
+                //respObj.NagarVastisarvekshanReportwithname = refreshData.NagarVastisarvekshanReportwithname;
                 respObj.Message = "Vasti Sarvekshan Report Returned";
                 respObj.Status = "Success";
             }
             catch (Exception e)
             {
-                respObj.NagarVastisarvekshanReportwithname = null;
+                respObj.talukamandalsarvekshanReportwithname = null;
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "Success";
             }
