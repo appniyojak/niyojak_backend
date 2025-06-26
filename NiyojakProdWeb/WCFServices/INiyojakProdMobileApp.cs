@@ -494,6 +494,9 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "NagarVastisarvekshanReportformandal", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         NagarVastisarvekshanReportformandalResponse NagarVastisarvekshanReportformandal(GetSankalitBaithakVruttaDeatilsNamesRequest reqObj);
 
+        [WebInvoke(UriTemplate = "mandalVastisarvekshanReport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        mandalVastisarvekshanReportResponse mandalVastisarvekshanReport(mandalVastisarvekshanReportRequest reqObj);
+
         #endregion
     }
 }

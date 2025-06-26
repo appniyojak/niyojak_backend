@@ -3674,5 +3674,30 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+
+        public mandalVastisarvekshanReportResponse mandalVastisarvekshanReport(mandalVastisarvekshanReportRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            mandalVastisarvekshanReportResponse respObj = new mandalVastisarvekshanReportResponse();
+            try
+            {
+                respObj = DALwcf.mandalVastisarvekshanReport(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0);
+                //respObj.NagarVastisarvekshanReportwithname = refreshData.NagarVastisarvekshanReportwithname;
+                //respObj.vastiloksankhya = refreshData.vastiloksankhya;
+                //respObj.bhaasacount = refreshData.bhaasacount;
+                //respObj.vasahatprakar = refreshData.vasahatprakar;
+                //respObj.prantshiti = refreshData.prantshiti;
+                respObj.Message = "Vasti Sarvekshan Report Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
     }
 }

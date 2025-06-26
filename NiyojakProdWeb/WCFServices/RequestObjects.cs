@@ -1429,6 +1429,8 @@ namespace NiyojakProdWeb
         public int? isvasti { get; set; }
         public int? anyaVividhKshetracheKame { get; set; }
         public int? isGavatilMumbaikar { get; set; }
+        public string maleCount { get; set; }
+        public string femaleCount { get; set; }
 
         public string sarpanchaName { get; set; }
         public string sarpanchDoorbhash { get; set; }
@@ -1498,6 +1500,7 @@ namespace NiyojakProdWeb
     {
         public int? vastiid { get; set; }
         public int? cuserid { get; set; }
+        public int? isdurjanskhatti { get; set; }
         public string Vastitilasamajikaque { get; set; }
         public string anyadhaarmik { get; set; }
         //public List<VastisarVastitilasamajika> VastisarVastitilasamajika { get; set; }
@@ -1654,6 +1657,7 @@ namespace NiyojakProdWeb
         public int? samparksthitiid { get; set; }
         public int? prabhaavkshetrid { get; set; }
         public string Samparkasutranava { get; set; }
+       
         public string sanstheCheNaav { get; set; }
         public string sansthechaKuthalaPadavar { get; set; }
         public int? isactive { get; set; }
@@ -1661,6 +1665,7 @@ namespace NiyojakProdWeb
         public string selectedDropdownValueName1 { get; set; }
         public string selectedDropdownValueName2 { get; set; }
         public int? visheshId { get; set; }
+        public string samparkasutraMobileNumber { get; set; }
     }
 
     public class VastisarAnyaprabhavilokam
@@ -1688,6 +1693,7 @@ namespace NiyojakProdWeb
         public string selectedDropdownValueName4 { get; set; }
         public string selectedDropdownValueName5 { get; set; }
         public int? isactive { get; set; }
+        public string samparkaSutraDoorbhash { get; set; }
     }
 
     public class VastisarVastitamahatvacesana
@@ -1908,6 +1914,13 @@ namespace NiyojakProdWeb
         public string pramukhachrNaav { get; set; }
         public string doorbhash { get; set; }
         public int? isactive { get; set; }
+    }
+
+    public class mandalVastisarvekshanReportRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+
     }
 
 

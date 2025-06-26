@@ -1467,11 +1467,20 @@ namespace NiyojakProdWeb
         public string vastiShakhaSamiti { get; set; }
         public string sarpanchaName { get; set; }
         public string sarpanchDoorbhash { get; set; }
+        public string step1pendingpoints { get; set; }
+        public string step2pendingpoints { get; set; }
+        public string step3pendingpoints { get; set; }
         public int? cuserid { get; set; }
         public int? anyaVividhKshetracheKame { get; set; }
         public int? isGavatilMumbaikar { get; set; }
         public bool stepOneComplete { get; set; }
         public bool stepTwoComplete { get; set; }
+        public int isdurjanskhatti { get; set; }
+        public int step1completepercentage { get; set; }
+        public int step2completepercentage { get; set; }
+        public int step3completepercentage { get; set; }
+        public int maleCount { get; set; }
+        public int femaleCount { get; set; }
 
         public List<VastisarKuthalyavarsi> VastisarKuthalyavarsi { get; set; }
         public List<VastisarJaagaranshreneesthiti> VastisarJaagaranshreneesthiti { get; set; }
@@ -1667,6 +1676,7 @@ namespace NiyojakProdWeb
 
         public List<upasanaSthal> upasanaSthal { get; set; }//
         public List<sajjanShakkati> sajjanshakkati { get; set; }//
+        public List<sajjanShakkati> anyaprabhavilok { get; set; }//
 
         
         public List<ShaakhaaCountByVayogatforvastisarvekshan> sanghaKaryaStithiData { get; set; }
@@ -1704,6 +1714,8 @@ namespace NiyojakProdWeb
         public Int32 vasti_all_steps_complete_count { get; set; }
         public Int32 nagar_steps_notstarted_count { get; set; }
         public Int32 vasti_steps_notstarted_count { get; set; }
+        public Int32 nagar_step_total { get; set; }
+        public Int32 vasti_step_total { get; set; }
 
         public String vasti_step1_complete_names { get; set; }
         public String vasti_step2_complete_names { get; set; }
@@ -1732,6 +1744,8 @@ namespace NiyojakProdWeb
         public Int32? Policethane { get; set; }
         public Int32? vastiSamitiAheCount { get; set; }
         public Int32? vastiPramukhCount { get; set; }
+        public Int32? purviShakhaHotiCount { get; set; }
+        public Int32? purviSptahikMilanHoteCount { get; set; }
 
 
         public Int32? ShishuCount { get; set; }
@@ -1905,5 +1919,85 @@ namespace NiyojakProdWeb
         public Int32? SocialOrganizationKaaryakartaaCount { get; set; }
     }
 
+    public class valueCountforgram
+    {
+        public Int32? gramCount { get; set; }
+        public Int32? sankhya { get; set; }
+        public String value { get; set; }
+        public String subvalue { get; set; }
+    }
 
+    public class mandalVastisarvekshanReportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public mandalVastisarvekshanReportwithname mandalVastisarvekshanReportwithname { get; set; }
+        public mandalresponse mandaldata { get; set; }
+        public List<valueCountforgram> Hinduvirayadi { get; set; }
+        public List<valueCountforgram> mahatvacesana { get; set; }
+        public List<valueCountforgram> samajikkaryakram { get; set; }
+     //   public List<upasanaSthal> upasanaSthal { get; set; }//
+        public List<sajjanShakkati> sajjanshakkati { get; set; }//
+        public List<sajjanShakkati> anyaprabhavilok { get; set; }//
+        public List<valueCountforgram> durjanshakti { get; set; }
+        public List<valueCountforgram> upaasana { get; set; }
+        public List<valueCountforgram> sewaPrakalpa { get; set; }
+        public List<valueCountforgram> vividhKshetaCheKam { get; set; }
+        public List<valueCountforgram> vividhSampradhaySatsang { get; set; }
+        public loksankhyaformandal loksankhyaformandal { get; set; }
+    }
+
+    public class mandalresponse
+    {
+        public String mandalname { get; set; }
+        public String nagarname { get; set; }
+        public String bhagname { get; set; }
+        public String vibhagname { get; set; }
+        public Int32? greaterthen4000 { get; set; }
+        public Int32? Between2000And4000 { get; set; }
+        public Int32? Between1000And2000 { get; set; }
+        public Int32? Between5000And10000 { get; set; }
+        public Int32? Between3000And5000 { get; set; }
+        public Int32? Between1000And3000 { get; set; }
+        public Int32? LessThan1000 { get; set; }
+        public Int32? maleCountgreaterthen4000 { get; set; }
+        public Int32? maleCountBetween2000And4000 { get; set; }
+        public Int32? maleCountBetween1000And2000 { get; set; }
+        public Int32? maleCountBetween5000And10000 { get; set; }
+        public Int32? maleCountBetween3000And5000 { get; set; }
+        public Int32? maleCountBetween1000And3000 { get; set; }
+        public Int32? maleCountLessThan1000 { get; set; }
+        public Int32? mumbaikarCount { get; set; }
+    }
+
+
+    public class mandalVastisarvekshanReportwithname
+    {
+        public String name { get; set; }
+        public Int32? geounitid { get; set; }
+        public Int32? mandalcount { get; set; }
+        public Int32? gramcount { get; set; }
+        public Int32? mandal_step1_complete_count { get; set; }
+        public Int32? gram_step1_complete_count { get; set; }
+        public Int32? mandal_step2_complete_count { get; set; }
+        public Int32 gram_step2_complete_count { get; set; }
+        public Int32 mandal_step3_complete_count { get; set; }
+        public Int32 gram_step3_complete_count { get; set; }
+        public Int32 mandal_step_started_count { get; set; }
+        public Int32 gram_step_started_count { get; set; }
+        public Int32 mandal_all_steps_complete_count { get; set; }
+        public Int32 gram_all_steps_complete_count { get; set; }
+        public Int32 mandal_steps_notstarted_count { get; set; }
+        public Int32 gram_steps_notstarted_count { get; set; }
+        public Int32 mandal_step_total { get; set; }
+        public Int32 gram_step_total { get; set; }
+
+        public String gram_step1_complete_names { get; set; }
+        public String gram_step2_complete_names { get; set; }
+        public String gram_step3_complete_names { get; set; }
+        public String gram_step_started_names { get; set; }
+        public String gram_all_steps_complete_names { get; set; }
+        public String gram_steps_notstarted_names { get; set; }
+  
+    }
 }
