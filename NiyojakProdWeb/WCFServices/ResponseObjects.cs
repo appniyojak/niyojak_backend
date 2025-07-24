@@ -1731,6 +1731,9 @@ namespace NiyojakProdWeb
         public Int32 mandal_step_started_count { get; set; }
         public Int32 mandal_all_steps_complete_count { get; set; }
         public Int32 mandal_steps_notstarted_count { get; set; }
+        public Int32 mandalStepsNotstartedCount { get; set; }
+        public Int32 mandalStepStartedCount { get; set; }
+        public Int32 mandalAllStepsCompleteCount { get; set; }
 
 
     }
@@ -1945,6 +1948,16 @@ namespace NiyojakProdWeb
         public List<valueCountforgram> vividhKshetaCheKam { get; set; }
         public List<valueCountforgram> vividhSampradhaySatsang { get; set; }
         public loksankhyaformandal loksankhyaformandal { get; set; }
+        public List<valueCountforgram> Religion { get; set; }
+
+
+
+        public List<KaaryakartaaCountByGatividhi> KaaryakartaaCountByGatividhi { get; set; }
+        public List<KaaryakartaaCountByAayaam> KaaryakartaaCountByAayaam { get; set; }
+        public List<SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation> SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation { get; set; }
+        public List<SocialOrganizationKaaryakartaaCountByAreaOfOperation> SocialOrganizationKaaryakartaaCountByAreaOfOperation { get; set; }
+        public List<SwayamsevakCountByStudentCategory> SwayamsevakCountByStudentCategory { get; set; }
+        public List<SwayamsevakCountByVyavasaayeeCategory> SwayamsevakCountByVyavasaayeeCategory { get; set; }
     }
 
     public class mandalresponse

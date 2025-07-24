@@ -1094,7 +1094,8 @@ namespace NiyojakProdWeb
             try
             {
                 List<SewaVastiMasterBALwcf> svList = DALwcf.GetSewaVastiForApp(reqObj.AppUserID, reqObj.BhaagID,
-                        reqObj.ShaharID, reqObj.NagarID, reqObj.SewaVastiID, reqObj.MahanagarID, reqObj.VibhaagID, reqObj.MandalID, reqObj.GraamID, reqObj.VastiID);
+                        reqObj.ShaharID, reqObj.NagarID, reqObj.SewaVastiID, reqObj.MahanagarID, reqObj.VibhaagID,
+                        reqObj.MandalID, reqObj.GraamID, reqObj.VastiID);
 
                 respObj.SewaVastiList = svList;
                 respObj.Message = "Sewa Vasti List Returned ";
