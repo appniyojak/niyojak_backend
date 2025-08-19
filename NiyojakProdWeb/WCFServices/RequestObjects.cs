@@ -1666,6 +1666,12 @@ namespace NiyojakProdWeb
         public string selectedDropdownValueName2 { get; set; }
         public int? visheshId { get; set; }
         public string samparkasutraMobileNumber { get; set; }
+
+        public string shreneedhiName { get; set; }
+        public string samparksthitiName { get; set; }
+        public string prabhaavkshetrName { get; set; }
+        public string visheshname { get; set; }
+        public string vastiname { get; set; }
     }
 
     public class VastisarAnyaprabhavilokam
@@ -1920,9 +1926,26 @@ namespace NiyojakProdWeb
     {
         public Int32? AppUserID { get; set; }
         public Int32? GeoUnitID { get; set; }
+        public Int32?  isupnagarmandal { get; set; }
 
     }
 
+    public class updatevastimasndalparentRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? Upnagarid { get; set; }
+        public String vastiids { get; set; }
+        public String GeoUnitName { get; set; }
+        public String GeoUnitNameMarathi { get; set; }
+        public String GeoUnitNameHindi { get; set; }
+    }
+
+    public class pravbhavilokreq
+    {
+        public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; } = new List<Vastisarsajjanshakti>();
+        public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; } = new List<VastisarAnyaprabhavilokam>();
+    }
 
     #endregion
 

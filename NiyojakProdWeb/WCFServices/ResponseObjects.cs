@@ -2013,4 +2013,83 @@ namespace NiyojakProdWeb
         public String gram_steps_notstarted_names { get; set; }
   
     }
+
+
+    public class getupnagarmandalresponse
+    {
+        public Int32? GeoUnitID { get; set; } 
+        public Int32? ispresentinsurvey { get; set; } 
+        public Int32? IsSankalpit { get; set; } 
+        public String GeoUnitName { get; set; }
+        public String GeoUnitNameMarathi { get; set; }
+        public String GeoUnitNameHindi { get; set; }
+        public String Preferedname { get; set; }
+        public String FrequencyName { get; set; }
+        public String Vayogatname { get; set; }
+        public Int32 linkedUpaNagarID { get; set; }
+    }
+
+    public class VastiResponse
+    {
+        public int PkId { get; set; }
+        public int VastiId { get; set; }
+        public string Name { get; set; }
+        public string Address { get; set; }
+        public string Doorabhaash { get; set; }
+        public int ShreneeId { get; set; }
+        public int UpshreneeId { get; set; }
+        public int UpshreneeId2 { get; set; }
+        public int VisheshId { get; set; }
+        public int PrabhaavkshetrId { get; set; }
+        public string AnyaVishesMahiti { get; set; }
+        public int SamparkSthitiId { get; set; }
+        public string SamparkAsutraNav { get; set; }
+        public bool IsActive { get; set; }
+        public string OtherUpshrenee { get; set; }
+        public string OtherUpshrenee2 { get; set; }
+        public string OtherVishesh { get; set; }
+        public string SamparkaSutraDoorbhash { get; set; }
+
+        // Joined values (names from lookup tables)
+        public string VastiName { get; set; }
+        public string ShreneeName { get; set; }
+        public string UpshreneeName { get; set; }
+        public string Upshrenee2Name { get; set; }
+        public string VisheshName { get; set; }
+        public string PrabhaavKshetreName { get; set; }
+        public string SamparkSthit { get; set; }
+    }
+
+
+    public class upnagarmandalresponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public List<getupnagarmandalresponse> upnagarmandallist { get; set; }
+        public List<getupnagarmandalresponse> vastimandallist { get; set; }
+    }
+
+    public class etDataWhileAddUpdateUPLevelresponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<getupnagarmandalresponse> upnagarmandallist { get; set; }
+        public List<getupnagarmandalresponse> vastimandallist { get; set; }
+        public List<getupnagarmandalresponse> shakhaalist { get; set; }
+        public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
+        public List<VastiResponse> Vastisanyaprabhavi { get; set; }
+    }
+
+    public class Getsajjanskhatianyapravbhavilokresponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
+        public List<VastiResponse> Vastisanyaprabhavi { get; set; }
+    }
+
+
+
+
 }

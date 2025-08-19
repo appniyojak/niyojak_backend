@@ -3700,5 +3700,108 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+
+
+        public upnagarmandalresponse getupnagarmandaldataagainstnagar(mandalVastisarvekshanReportRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            upnagarmandalresponse respObj = new upnagarmandalresponse();
+            try
+            {
+                respObj = DALwcf.getupnagarmandaldataagainstnagar(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0);
+                respObj.Message = "List Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+
+        public DeleteSwayamsevakDataForAppResponse updatevastimasndalparent(updatevastimasndalparentRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                respObj = DALwcf.updatevastimasndalparent(reqObj);
+                respObj.Message = "Updated Successfully";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Failed";
+            }
+            return respObj;
+        }
+
+
+        public etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevel(mandalVastisarvekshanReportRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            etDataWhileAddUpdateUPLevelresponse respObj = new etDataWhileAddUpdateUPLevelresponse();
+            try
+            {
+                respObj = DALwcf.GetDataWhileAddUpdateUPLevel(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.isupnagarmandal ?? 0);
+                respObj.Message = "List Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+
+        public saveabhiyaan savesajjanskhatianyapravbhavilok(pravbhavilokreq reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+
+                DALwcf.savesajjanskhatianyapravbhavilok(reqObj);
+                respObj.Message = "";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public Getsajjanskhatianyapravbhavilokresponse Getsajjanskhatianyapravbhavilok(mandalVastisarvekshanReportRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            Getsajjanskhatianyapravbhavilokresponse respObj = new Getsajjanskhatianyapravbhavilokresponse();
+            try
+            {
+                respObj = DALwcf.Getsajjanskhatianyapravbhavilok(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.isupnagarmandal ?? 0);
+                respObj.Message = "List Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+
     }
 }

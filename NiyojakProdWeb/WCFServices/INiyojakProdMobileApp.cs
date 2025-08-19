@@ -497,6 +497,21 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "mandalVastisarvekshanReport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         mandalVastisarvekshanReportResponse mandalVastisarvekshanReport(mandalVastisarvekshanReportRequest reqObj);
 
+        [WebInvoke(UriTemplate = "getupnagarmandaldataagainstnagar", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        upnagarmandalresponse getupnagarmandaldataagainstnagar(mandalVastisarvekshanReportRequest reqObj);
+
+        [WebInvoke(UriTemplate = "updatevastimasndalparent", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSwayamsevakDataForAppResponse updatevastimasndalparent(updatevastimasndalparentRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetDataWhileAddUpdateUPLevel", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevel(mandalVastisarvekshanReportRequest reqObj);
+
+        [WebInvoke(UriTemplate = "savesajjanskhatianyapravbhavilok", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan savesajjanskhatianyapravbhavilok(pravbhavilokreq reqObj);
+
+        [WebInvoke(UriTemplate = "Getsajjanskhatianyapravbhavilok", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        Getsajjanskhatianyapravbhavilokresponse Getsajjanskhatianyapravbhavilok(mandalVastisarvekshanReportRequest reqObj);
+
         #endregion
     }
 }
