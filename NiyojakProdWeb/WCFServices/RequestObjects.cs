@@ -1927,6 +1927,7 @@ namespace NiyojakProdWeb
         public Int32? AppUserID { get; set; }
         public Int32? GeoUnitID { get; set; }
         public Int32?  isupnagarmandal { get; set; }
+        public Int32? isnagar { get; set; }
 
     }
 
@@ -1946,6 +1947,60 @@ namespace NiyojakProdWeb
         public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; } = new List<Vastisarsajjanshakti>();
         public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; } = new List<VastisarAnyaprabhavilokam>();
     }
+
+
+    public class VijayadashamiUtsav
+    {
+        public int? pkid { get; set; }
+        public int? GeoUnitID { get; set; }
+        public int? is_nagar { get; set; }
+        public int? shanchalan_zaleka { get; set; }
+        public int? shanchalan_sadan_zaleka { get; set; }
+        public int? shanchalan_ghosvandan_zaleka { get; set; }
+        public int? karyakram_nirdharit_vedhvar_zaleka { get; set; }
+        public int? vyakti_geet_khantasta_khoteka { get; set; }
+        public int? karaykram_hisob_24_tasa_purna_zaleka { get; set; }
+
+        public int? mukhya_atithi_id { get; set; }
+        public int? mukhya_atithi_is_sajjan_shakti { get; set; }
+
+        public string visitit_atithi_sajjan_shaktiids { get; set; }
+        public string visitit_atithi_anyaprabha_vi_lokamids { get; set; }
+
+        public string bhougolik_pratinidhatva_ids { get; set; }
+        public int? bhougolik_pratinidhatva_count { get; set; }
+
+        public string shakha_pratinidhatva_ids { get; set; }
+        public int? shakha_pratinidhatva_count { get; set; }
+
+        public string milan_pratinidhatva_ids { get; set; }
+        public int? milan_pratinidhatva_count { get; set; }
+
+        public string manasik_sangh_mandali_pratinidhatva_ids { get; set; }
+        public int? manasik_sangh_mandali_pratinidhatva_count { get; set; }
+
+        public int? anya_upastiti_matrushakti { get; set; }
+        public int? anya_upastiti_male { get; set; }
+
+        public Int32? AppUserID { get; set; }
+
+        public int? baal_pat { get; set; }
+        public int? baal_gan { get; set; }
+        public int? baal_anya { get; set; }
+
+        public int? Mahavidya_pat { get; set; }
+        public int? Mahavidya_gan { get; set; }
+        public int? Mahavidya_anya { get; set; }
+
+        public int? TarunVyav_pat { get; set; }
+        public int? TarunVyav_gan { get; set; }
+        public int? TarunVyav_anya { get; set; }
+
+        public int? ProudhVyav_pat { get; set; }
+        public int? ProudhVyav_gan { get; set; }
+        public int? ProudhVyav_anya { get; set; }
+    }
+
 
     #endregion
 

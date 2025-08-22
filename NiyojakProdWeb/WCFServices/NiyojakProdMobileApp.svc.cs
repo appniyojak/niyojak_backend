@@ -3803,5 +3803,47 @@ namespace NiyojakProdWeb
         }
 
 
+        public saveabhiyaan saveupdatevijayadashamiutsav(VijayadashamiUtsav reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+
+                DALwcf.saveupdatevijayadashamiutsav(reqObj);
+                respObj.Message = "";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public VijayadashamiUtsavResponse getvijayadashamiutsavbyid(mandalVastisarvekshanReportRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            VijayadashamiUtsavResponse respObj = new VijayadashamiUtsavResponse();
+            try
+            {
+                respObj = DALwcf.getvijayadashamiutsavbyid(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.isnagar ?? 0);
+                respObj.Message = "List Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+
     }
 }
