@@ -13783,7 +13783,7 @@ namespace NiyojakProdWeb
 
                         cmd.Parameters.AddWithValue("@Vastisarsajjanshakti", CreateVastisarsajjanshaktiTable(objRequest.Vastisarsajjanshakti));
                         cmd.Parameters.AddWithValue("@VastisarAnyaprabhavilokam", CreateVastisarAnyaprabhavilokamTable(objRequest.VastisarAnyaprabhavilokam));
-
+                        cmd.Parameters.AddWithValue("@isnagar", objRequest.isnagar);
                         using (IDataReader drReader = cmd.ExecuteReader())
                         {
                             while (drReader.Read())
@@ -13849,7 +13849,9 @@ namespace NiyojakProdWeb
                             objname.prabhaavkshetrName = drReader["prabhaavkshetrName"] != DBNull.Value ? drReader["prabhaavkshetrName"].ToString() : "";
                             objname.visheshname = drReader["visheshname"] != DBNull.Value ? drReader["visheshname"].ToString() : "";
                             objname.vastiname = drReader["vastiname"] != DBNull.Value ? drReader["vastiname"].ToString() : "";
-
+                            objname.selectedDropdownValueName = drReader["selectedName"] != DBNull.Value ? drReader["selectedName"].ToString() : "";
+                            objname.selectedDropdownValueName1 = drReader["selectedName1"] != DBNull.Value ? drReader["selectedName1"].ToString() : "";
+                            objname.selectedDropdownValueName2 = drReader["selectedName2"] != DBNull.Value ? drReader["selectedName2"].ToString() : "";
                             objlistrespc.Add(objname);
 
                         }
@@ -13888,7 +13890,12 @@ namespace NiyojakProdWeb
                             obj.VisheshName = drReader["visheshname"] != DBNull.Value ? drReader["visheshname"].ToString() : "";
                             obj.PrabhaavKshetreName = drReader["prabhaavkshetrname"] != DBNull.Value ? drReader["prabhaavkshetrname"].ToString() : "";
                             obj.SamparkSthit = drReader["samparksthit"] != DBNull.Value ? drReader["samparksthit"].ToString() : "";
-
+                            obj.selectedDropdownValueName = drReader["selectedName"] != DBNull.Value ? drReader["selectedName"].ToString() : "";
+                            obj.selectedDropdownValueName1 = drReader["selectedName1"] != DBNull.Value ? drReader["selectedName1"].ToString() : "";
+                            obj.selectedDropdownValueName2 = drReader["selectedName2"] != DBNull.Value ? drReader["selectedName2"].ToString() : "";
+                            obj.selectedDropdownValueName3 = drReader["selectedName3"] != DBNull.Value ? drReader["selectedName3"].ToString() : "";
+                            obj.selectedDropdownValueName4 = drReader["selectedName4"] != DBNull.Value ? drReader["selectedName4"].ToString() : "";
+                            obj.selectedDropdownValueName5 = drReader["selectedName5"] != DBNull.Value ? drReader["selectedName5"].ToString() : "";
                             // Add to list
                             objlistrespe.Add(obj);
 

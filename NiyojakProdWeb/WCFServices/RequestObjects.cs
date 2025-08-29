@@ -1946,6 +1946,7 @@ namespace NiyojakProdWeb
     {
         public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; } = new List<Vastisarsajjanshakti>();
         public List<VastisarAnyaprabhavilokam> VastisarAnyaprabhavilokam { get; set; } = new List<VastisarAnyaprabhavilokam>();
+        public Int32? isnagar { get; set; }
     }
 
 

@@ -2058,6 +2058,13 @@ namespace NiyojakProdWeb
         public string VisheshName { get; set; }
         public string PrabhaavKshetreName { get; set; }
         public string SamparkSthit { get; set; }
+
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
+        public string selectedDropdownValueName2 { get; set; }
+        public string selectedDropdownValueName3 { get; set; }
+        public string selectedDropdownValueName4 { get; set; }
+        public string selectedDropdownValueName5 { get; set; }
     }
 
 
