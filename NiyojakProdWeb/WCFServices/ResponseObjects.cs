@@ -303,7 +303,7 @@ namespace NiyojakProdWeb
         public List<JoinRSSByStatustypewise> ListJoinRSSByStatustypewise { get; set; }
     }
 
-    
+
 
     public class GetJoinRSSDataForAppResponse
     {
@@ -862,7 +862,7 @@ namespace NiyojakProdWeb
         public Int32? DwitiyaVarshaShikshitCount { get; set; }
         public Int32? PrathamVarshaShikshitCount { get; set; }
         public Int32? PraathamikShikshitCount { get; set; }
-        public Int32? PrarambhikShikshitCount{ get; set; }
+        public Int32? PrarambhikShikshitCount { get; set; }
         public Int32? NoShikshanCount { get; set; }
         public Int32? ShaakhaaKaaryakartaaCount { get; set; }
         public Int32? DailyShaakhaaKaaryakartaaCount { get; set; }
@@ -1061,9 +1061,9 @@ namespace NiyojakProdWeb
         public List<AnnualBaithakMukhyaMaargVruttaBALwcf> ListMukhyaMaargVrutta { get; set; }
     }
 
- 
 
- 
+
+
 
 
     public class getabhiyaan
@@ -1409,7 +1409,7 @@ namespace NiyojakProdWeb
         public List<spGetSankalitBaithakVruttaDeatilsNamescount> listname { get; set; }
     }
 
-    public class spGetSankalitBaithakVruttaDeatilsNamescount 
+    public class spGetSankalitBaithakVruttaDeatilsNamescount
     {
         public String nagar { get; set; }
         public String bhaag { get; set; }
@@ -1448,9 +1448,9 @@ namespace NiyojakProdWeb
     }
 
 
-        public class Data
+    public class Data
     {
-        
+
         public int? pkid { get; set; }
         public int? vastiid { get; set; }
         public string Lokasankhya { get; set; }
@@ -1498,13 +1498,13 @@ namespace NiyojakProdWeb
         public List<VastisarMothevyavasayikakendra> VastisarMothevyavasayikakendra { get; set; }
         public List<VastisarNirmanadhinamothe> VastisarNirmanadhinamothe { get; set; }
         public List<VastisarMotherugnalaya> VastisarMotherugnalaya { get; set; }
-        public List<Vastisarschooltapasila> Vastisarschooltapasila { get; set; } 
-        public List<Vastisarmaidan> Vastisarmaidan { get; set; } 
-        public List<VastisarJahirakaryakramasambandhi> VastisarJahirakaryakramasambandhi { get; set; } 
-        public List<VastisarVastitilasamajika> VastisarVastitilasamajika { get; set; } 
-        public List<Vastisardhaarmiknetrtav> Vastisardhaarmiknetrtav { get; set; } 
-        public List<Vastisardurjanshakti> Vastisardurjanshakti { get; set; } 
-        public List<VastisarHinduvirayadi> VastisarHinduvirayadi { get; set; } 
+        public List<Vastisarschooltapasila> Vastisarschooltapasila { get; set; }
+        public List<Vastisarmaidan> Vastisarmaidan { get; set; }
+        public List<VastisarJahirakaryakramasambandhi> VastisarJahirakaryakramasambandhi { get; set; }
+        public List<VastisarVastitilasamajika> VastisarVastitilasamajika { get; set; }
+        public List<Vastisardhaarmiknetrtav> Vastisardhaarmiknetrtav { get; set; }
+        public List<Vastisardurjanshakti> Vastisardurjanshakti { get; set; }
+        public List<VastisarHinduvirayadi> VastisarHinduvirayadi { get; set; }
 
         public List<VastisarvadiGharLoksankhya> VastisarvadiGharLoksankhya { get; set; }
         public List<VastisarSewaPrakalpa> VastisarSewaPrakalpa { get; set; }
@@ -1537,7 +1537,7 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public VastisarvekshanReport Vastisarvekshan { get; set; }
-       
+
 
     }
 
@@ -1608,19 +1608,19 @@ namespace NiyojakProdWeb
         public List<VastisarNirmanadhinamothe> vastiMotheHospitalInfo { get; set; }
 
 
-        public List<Vastisarschooltapasila> vastiShaikshanikSansthaData { get; set; } 
-        public List<Vastisarmaidan> vastiMaidanListData { get; set; } 
-        public List<VastisarJahirakaryakramasambandhi> vastiKaryakramcheThikanData { get; set; } 
-        public List<VastisarVastitilasamajika> vastiSamajikGarajaData { get; set; } 
-        public List<Vastisardhaarmiknetrtav> vastiDharmiknetData { get; set; } 
-        public List<Vastisardurjanshakti> vastiDurjanShaktiData { get; set; } 
-        public List<VastisarHinduvirayadi> vastiHinduVeerListData { get; set; } 
+        public List<Vastisarschooltapasila> vastiShaikshanikSansthaData { get; set; }
+        public List<Vastisarmaidan> vastiMaidanListData { get; set; }
+        public List<VastisarJahirakaryakramasambandhi> vastiKaryakramcheThikanData { get; set; }
+        public List<VastisarVastitilasamajika> vastiSamajikGarajaData { get; set; }
+        public List<Vastisardhaarmiknetrtav> vastiDharmiknetData { get; set; }
+        public List<Vastisardurjanshakti> vastiDurjanShaktiData { get; set; }
+        public List<VastisarHinduvirayadi> vastiHinduVeerListData { get; set; }
 
-        public List<KaaryakartaaCountByGatividhi> ListKaaryakartaaCountByGatividhi { get; set; } 
-        public List<KaaryakartaaCountByAayaam> ListKaaryakartaaCountByAayaam { get; set; } 
-        public List<SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation> ListSanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation { get; set; } 
-        public List<SocialOrganizationKaaryakartaaCountByAreaOfOperation> ListSocialOrganizationKaaryakartaaCountByAreaOfOperation { get; set; } 
-        public List<SwayamsevakCountByStudentCategory> ListSwayamsevakCountByStudentCategory { get; set; } 
+        public List<KaaryakartaaCountByGatividhi> ListKaaryakartaaCountByGatividhi { get; set; }
+        public List<KaaryakartaaCountByAayaam> ListKaaryakartaaCountByAayaam { get; set; }
+        public List<SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation> ListSanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation { get; set; }
+        public List<SocialOrganizationKaaryakartaaCountByAreaOfOperation> ListSocialOrganizationKaaryakartaaCountByAreaOfOperation { get; set; }
+        public List<SwayamsevakCountByStudentCategory> ListSwayamsevakCountByStudentCategory { get; set; }
         public List<SwayamsevakCountByVyavasaayeeCategory> ListSwayamsevakCountByVyavasaayeeCategory { get; set; }
 
         public List<VastisarvadiGharLoksankhya> VastisarvadiGharLoksankhya { get; set; }
@@ -1640,10 +1640,10 @@ namespace NiyojakProdWeb
         public Int32? SankalpitShaakhaaCount { get; set; }
         public Int32? SaaptaahikCount { get; set; }
         public Int32? SankalpitSaaptaahikCount { get; set; }
-        public Int32? MaasikMilanCount { get; set; } 
-        public Int32? SankalpitMaasikMilanCount { get; set; } 
-        public String PurviShaakhaa { get; set; } 
-        public String PurviSaptahik { get; set; } 
+        public Int32? MaasikMilanCount { get; set; }
+        public Int32? SankalpitMaasikMilanCount { get; set; }
+        public String PurviShaakhaa { get; set; }
+        public String PurviSaptahik { get; set; }
     }
 
     public class NagarVastisarvekshanReportResponse
@@ -1678,7 +1678,7 @@ namespace NiyojakProdWeb
         public List<sajjanShakkati> sajjanshakkati { get; set; }//
         public List<sajjanShakkati> anyaprabhavilok { get; set; }//
 
-        
+
         public List<ShaakhaaCountByVayogatforvastisarvekshan> sanghaKaryaStithiData { get; set; }
 
 
@@ -1939,7 +1939,7 @@ namespace NiyojakProdWeb
         public List<valueCountforgram> Hinduvirayadi { get; set; }
         public List<valueCountforgram> mahatvacesana { get; set; }
         public List<valueCountforgram> samajikkaryakram { get; set; }
-     //   public List<upasanaSthal> upasanaSthal { get; set; }//
+        //   public List<upasanaSthal> upasanaSthal { get; set; }//
         public List<sajjanShakkati> sajjanshakkati { get; set; }//
         public List<sajjanShakkati> anyaprabhavilok { get; set; }//
         public List<valueCountforgram> durjanshakti { get; set; }
@@ -2011,15 +2011,15 @@ namespace NiyojakProdWeb
         public String gram_step_started_names { get; set; }
         public String gram_all_steps_complete_names { get; set; }
         public String gram_steps_notstarted_names { get; set; }
-  
+
     }
 
 
     public class getupnagarmandalresponse
     {
-        public Int32? GeoUnitID { get; set; } 
-        public Int32? ispresentinsurvey { get; set; } 
-        public Int32? IsSankalpit { get; set; } 
+        public Int32? GeoUnitID { get; set; }
+        public Int32? ispresentinsurvey { get; set; }
+        public Int32? IsSankalpit { get; set; }
         public String GeoUnitName { get; set; }
         public String GeoUnitNameMarathi { get; set; }
         public String GeoUnitNameHindi { get; set; }
@@ -2043,6 +2043,7 @@ namespace NiyojakProdWeb
         public int PrabhaavkshetrId { get; set; }
         public string AnyaVishesMahiti { get; set; }
         public int SamparkSthitiId { get; set; }
+        public int isfemale { get; set; }
         public string SamparkAsutraNav { get; set; }
         public bool IsActive { get; set; }
         public string OtherUpshrenee { get; set; }
@@ -2102,7 +2103,7 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
 
-        public VijayadashamiUtsavDto VijayadashamiUtsav { get; set; } 
+        public VijayadashamiUtsavDto VijayadashamiUtsav { get; set; }
     }
 
 
@@ -2169,6 +2170,60 @@ namespace NiyojakProdWeb
         public int? ProudhVyav_gan { get; set; }
         public int? ProudhVyav_anya { get; set; }
     }
+
+
+    public class VijayadashamiUtsavReportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public VijayadashamiReport VijayadashamiReport { get; set; }
+        public List<VijayadashaminagarReport> Vijayadashaminagarlist { get; set; }
+    }
+
+    public class VijayadashamiReport
+    {
+        public int ekunpat { get; set; }
+        public int ekungan { get; set; }
+        public int ekunsanchalan { get; set; }
+        public int ekunupastiti { get; set; }
+
+        public int vartamansaakhapratinidhatva { get; set; }
+        public int vartamansapthahikpratinidhatva { get; set; }
+        public int vartamansanghmandalipratinidhatva { get; set; }
+
+        public int vasticountpratinidhatva { get; set; }
+        public int mandalcountpratinidhatva { get; set; }
+        public int gramcountpratinidhatva { get; set; }
+
+        public int mukhyaatithimale { get; set; }
+        public int mukhyaatithifemale { get; set; }
+
+        public int sadbavkaryafemale { get; set; }
+        public int sadbavkaryamale { get; set; }
+
+        public int sajjanskhatiuppasstitifemale { get; set; }
+        public int sajjanskhatiuppasstitimale { get; set; }
+
+        public int pramukhjhanuppasstitifemale { get; set; }
+        public int pramukhjhanuppasstitimale { get; set; }
+
+        public int anyanuppasstitifemale { get; set; }
+        public int anyauppasstitimale { get; set; }
+    }
+
+    public class VijayadashaminagarReport
+    {
+        public int karykakramcount { get; set; }
+        public int shanchalancount { get; set; }
+        public int karyakramnirdharitvedhvarcount { get; set; }
+        public int vyaktigeetkhantastakcount { get; set; }
+        public int shanchalanghosvandancount { get; set; }
+        public int skaraykramhisob24tasapurnacount { get; set; }
+        public string levelname { get; set; }
+    }
+
+
 
 
 

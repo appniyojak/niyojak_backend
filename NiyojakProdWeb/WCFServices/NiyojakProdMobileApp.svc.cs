@@ -3708,7 +3708,7 @@ namespace NiyojakProdWeb
             upnagarmandalresponse respObj = new upnagarmandalresponse();
             try
             {
-                respObj = DALwcf.getupnagarmandaldataagainstnagar(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0);
+                respObj = DALwcf.getupnagarmandaldataagainstnagar(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0,reqObj.isnagar ?? 0);
                 respObj.Message = "List Returned";
                 respObj.Status = "Success";
             }
@@ -3748,7 +3748,7 @@ namespace NiyojakProdWeb
             etDataWhileAddUpdateUPLevelresponse respObj = new etDataWhileAddUpdateUPLevelresponse();
             try
             {
-                respObj = DALwcf.GetDataWhileAddUpdateUPLevel(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.isupnagarmandal ?? 0);
+                respObj = DALwcf.GetDataWhileAddUpdateUPLevel(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.isnagar ?? 0);
                 respObj.Message = "List Returned";
                 respObj.Status = "Success";
             }
@@ -3832,6 +3832,25 @@ namespace NiyojakProdWeb
             try
             {
                 respObj = DALwcf.getvijayadashamiutsavbyid(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.isnagar ?? 0);
+                respObj.Message = "List Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public VijayadashamiUtsavReportResponse vijayadashamiutsavreport(mandalVastisarvekshanReportRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            VijayadashamiUtsavReportResponse respObj = new VijayadashamiUtsavReportResponse();
+            try
+            {
+                respObj = DALwcf.vijayadashamiutsavreport(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0);
                 respObj.Message = "List Returned";
                 respObj.Status = "Success";
             }

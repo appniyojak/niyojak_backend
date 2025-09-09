@@ -1665,6 +1665,7 @@ namespace NiyojakProdWeb
         public string selectedDropdownValueName1 { get; set; }
         public string selectedDropdownValueName2 { get; set; }
         public int? visheshId { get; set; }
+        public int? isfemale { get; set; }
         public string samparkasutraMobileNumber { get; set; }
 
         public string shreneedhiName { get; set; }
@@ -1700,6 +1701,7 @@ namespace NiyojakProdWeb
         public string selectedDropdownValueName5 { get; set; }
         public int? isactive { get; set; }
         public string samparkaSutraDoorbhash { get; set; }
+        public int? isfemale { get; set; }
     }
 
     public class VastisarVastitamahatvacesana
