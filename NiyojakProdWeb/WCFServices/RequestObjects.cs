@@ -1955,7 +1955,7 @@ namespace NiyojakProdWeb
     public class VijayadashamiUtsav
     {
         public int? pkid { get; set; }
-        public int? GeoUnitID { get; set; }
+        public string GeoUnitID { get; set; }
         public int? is_nagar { get; set; }
         public int? shanchalan_zaleka { get; set; }
         public int? shanchalan_sadan_zaleka { get; set; }
@@ -2003,6 +2003,15 @@ namespace NiyojakProdWeb
         public int? ProudhVyav_gan { get; set; }
         public int? ProudhVyav_anya { get; set; }
     }
+    public class getvijayadashamiutsavbyidRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public string GeoUnitID { get; set; }
+        public Int32? isupnagarmandal { get; set; }
+        public Int32? isnagar { get; set; }
+
+    }
+
 
 
     #endregion

@@ -9330,6 +9330,11 @@ namespace NiyojakProdWeb
         public static sendotpforforgetpassResponse sendotpforforgetpass(sendotpforforgetpassRequest objRequest)
         {
             string refMsg = "";
+            string APIAddress = "";
+            string UserName = "";
+            string Password = "";
+            string sender = "";
+            string tempid = "";
             String connectionString = CommonUtils.ConnectionString;
             sendotpforforgetpassResponse objabhi = new sendotpforforgetpassResponse();
             try
@@ -9354,12 +9359,17 @@ namespace NiyojakProdWeb
                                 objabhi.mnumber = drReader["mnumber"] != DBNull.Value ? drReader["mnumber"].ToString() : "";
                                 objabhi.Message = drReader["rtnMessage"] != DBNull.Value ? drReader["rtnMessage"].ToString() : "";
                                 objabhi.Otp = drReader["Otp"] != DBNull.Value ? drReader["Otp"].ToString() : "";
+                                APIAddress = drReader["APIAddress"] != DBNull.Value ? drReader["APIAddress"].ToString() : "";
+                                UserName = drReader["UserName"] != DBNull.Value ? drReader["UserName"].ToString() : "";
+                                Password = drReader["Password"] != DBNull.Value ? drReader["Password"].ToString() : "";
+                                sender = drReader["sender"] != DBNull.Value ? drReader["sender"].ToString() : "";
+                                tempid = drReader["tempid"] != DBNull.Value ? drReader["tempid"].ToString() : "";
                             }
                         }
                     }
                     if (objabhi.Status == "1")
                     {
-                        SendSMS(objabhi.mnumber, objabhi.Otp, objabhi.Message, ref refMsg);
+                        SendSMS(objabhi.mnumber, objabhi.Otp, objabhi.Message, APIAddress, UserName, Password, sender, tempid, ref refMsg);
                     }
 
 
@@ -9410,19 +9420,14 @@ namespace NiyojakProdWeb
         }
 
 
-        public static bool SendSMS(string MobileNo, string Otp, string SMSMsg, ref string refMsg)
+        public static bool SendSMS(string MobileNo, string Otp, string SMSMsg, string APIAddress, string UserName, string Password, string sender, string tempid, ref string refMsg)
         {
             string URL = "";
             try
             {
                 string url = "";
 
-                string APIAddress = "http://msgblast.in/index.php/smsapi/httpapi/?";
-                string UserName = "niyojak";
-                string Password = "121212";
-                string sender = "VOWELD";
-                string tempid = "1607100000000340901";
-
+               
                 //&route=TA&msgtype=1&sms=Dear User,
 
 
@@ -13492,7 +13497,7 @@ namespace NiyojakProdWeb
             }
         }
 
-        public static upnagarmandalresponse getupnagarmandaldataagainstnagar(Int32 appUserID, Int32? targetGeoUnitID,Int32 isnagar)
+        public static upnagarmandalresponse getupnagarmandaldataagainstnagar(Int32 appUserID, String targetGeoUnitID,Int32 isnagar)
         {
             upnagarmandalresponse Objresp = new upnagarmandalresponse();
             String connectionString = CommonUtils.ConnectionString;
@@ -13612,7 +13617,7 @@ namespace NiyojakProdWeb
         }
 
 
-        public static etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevel(Int32 appUserID, Int32? targetGeoUnitID,Int32? isupnagarmandal)
+        public static etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevel(Int32 appUserID, string targetGeoUnitID,Int32? isupnagarmandal)
         {
             etDataWhileAddUpdateUPLevelresponse Objresp = new etDataWhileAddUpdateUPLevelresponse();
             String connectionString = CommonUtils.ConnectionString;
@@ -14012,7 +14017,7 @@ namespace NiyojakProdWeb
         }
 
 
-        public static VijayadashamiUtsavResponse getvijayadashamiutsavbyid(Int32 appUserID, Int32? targetGeoUnitID, Int32? isnagar)
+        public static VijayadashamiUtsavResponse getvijayadashamiutsavbyid(Int32 appUserID, string targetGeoUnitID, Int32? isnagar)
         {
             VijayadashamiUtsavResponse Objresp = new VijayadashamiUtsavResponse();
             String connectionString = CommonUtils.ConnectionString;
@@ -14043,7 +14048,7 @@ namespace NiyojakProdWeb
                         {
 
                             objname.pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
-                            objname.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(drReader["GeoUnitID"]) : 0;
+                            objname.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? drReader["GeoUnitID"].ToString() : "";
                             objname.is_nagar = drReader["is_nagar"] != DBNull.Value ? Convert.ToInt32(drReader["is_nagar"]) : 0; 
 
                             objname.shanchalan_zaleka = drReader["shanchalan_zaleka"] != DBNull.Value ? Convert.ToInt32(drReader["shanchalan_zaleka"]) : 0;

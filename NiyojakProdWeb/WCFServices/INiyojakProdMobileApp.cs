@@ -498,13 +498,13 @@ namespace NiyojakProdWeb
         mandalVastisarvekshanReportResponse mandalVastisarvekshanReport(mandalVastisarvekshanReportRequest reqObj);
 
         [WebInvoke(UriTemplate = "getupnagarmandaldataagainstnagar", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        upnagarmandalresponse getupnagarmandaldataagainstnagar(mandalVastisarvekshanReportRequest reqObj);
+        upnagarmandalresponse getupnagarmandaldataagainstnagar(getvijayadashamiutsavbyidRequest reqObj);
 
         [WebInvoke(UriTemplate = "updatevastimasndalparent", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         DeleteSwayamsevakDataForAppResponse updatevastimasndalparent(updatevastimasndalparentRequest reqObj);
 
         [WebInvoke(UriTemplate = "GetDataWhileAddUpdateUPLevel", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevel(mandalVastisarvekshanReportRequest reqObj);
+        etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevel(getvijayadashamiutsavbyidRequest reqObj);
 
         [WebInvoke(UriTemplate = "savesajjanskhatianyapravbhavilok", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         saveabhiyaan savesajjanskhatianyapravbhavilok(pravbhavilokreq reqObj);
@@ -516,7 +516,7 @@ namespace NiyojakProdWeb
         saveabhiyaan saveupdatevijayadashamiutsav(VijayadashamiUtsav reqObj);
 
         [WebInvoke(UriTemplate = "getvijayadashamiutsavbyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        VijayadashamiUtsavResponse getvijayadashamiutsavbyid(mandalVastisarvekshanReportRequest reqObj);
+        VijayadashamiUtsavResponse getvijayadashamiutsavbyid(getvijayadashamiutsavbyidRequest reqObj);
 
         [WebInvoke(UriTemplate = "vijayadashamiutsavreport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         VijayadashamiUtsavReportResponse vijayadashamiutsavreport(mandalVastisarvekshanReportRequest reqObj);

@@ -3702,13 +3702,13 @@ namespace NiyojakProdWeb
 
 
 
-        public upnagarmandalresponse getupnagarmandaldataagainstnagar(mandalVastisarvekshanReportRequest reqObj)
+        public upnagarmandalresponse getupnagarmandaldataagainstnagar(getvijayadashamiutsavbyidRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
             upnagarmandalresponse respObj = new upnagarmandalresponse();
             try
             {
-                respObj = DALwcf.getupnagarmandaldataagainstnagar(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0,reqObj.isnagar ?? 0);
+                respObj = DALwcf.getupnagarmandaldataagainstnagar(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? "",reqObj.isnagar ?? 0);
                 respObj.Message = "List Returned";
                 respObj.Status = "Success";
             }
@@ -3742,13 +3742,13 @@ namespace NiyojakProdWeb
         }
 
 
-        public etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevel(mandalVastisarvekshanReportRequest reqObj)
+        public etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevel(getvijayadashamiutsavbyidRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
             etDataWhileAddUpdateUPLevelresponse respObj = new etDataWhileAddUpdateUPLevelresponse();
             try
             {
-                respObj = DALwcf.GetDataWhileAddUpdateUPLevel(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.isnagar ?? 0);
+                respObj = DALwcf.GetDataWhileAddUpdateUPLevel(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? "", reqObj.isnagar ?? 0);
                 respObj.Message = "List Returned";
                 respObj.Status = "Success";
             }
@@ -3825,13 +3825,13 @@ namespace NiyojakProdWeb
         }
 
 
-        public VijayadashamiUtsavResponse getvijayadashamiutsavbyid(mandalVastisarvekshanReportRequest reqObj)
+        public VijayadashamiUtsavResponse getvijayadashamiutsavbyid(getvijayadashamiutsavbyidRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
             VijayadashamiUtsavResponse respObj = new VijayadashamiUtsavResponse();
             try
             {
-                respObj = DALwcf.getvijayadashamiutsavbyid(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.isnagar ?? 0);
+                respObj = DALwcf.getvijayadashamiutsavbyid(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? "", reqObj.isnagar ?? 0);
                 respObj.Message = "List Returned";
                 respObj.Status = "Success";
             }

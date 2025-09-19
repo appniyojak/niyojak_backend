@@ -2110,7 +2110,7 @@ namespace NiyojakProdWeb
     public class VijayadashamiUtsavDto
     {
         public int pkid { get; set; }
-        public int GeoUnitID { get; set; }
+        public string GeoUnitID { get; set; }
         public int is_nagar { get; set; }
 
         public int shanchalan_zaleka { get; set; }
