@@ -2104,6 +2104,9 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
 
         public VijayadashamiUtsavDto VijayadashamiUtsav { get; set; }
+        public List<filedata> Adddata { get; set; }
+        public List<filedata> eventdata { get; set; }
+        public List<filedata> urldata { get; set; }
     }
 
 
@@ -2169,6 +2172,12 @@ namespace NiyojakProdWeb
         public int? ProudhVyav_pat { get; set; }
         public int? ProudhVyav_gan { get; set; }
         public int? ProudhVyav_anya { get; set; }
+    }
+
+    public class filedata
+    {
+        public String type { get; set; }
+        public String value { get; set; }
     }
 
 

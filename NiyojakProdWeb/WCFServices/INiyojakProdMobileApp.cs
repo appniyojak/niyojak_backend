@@ -521,6 +521,12 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "vijayadashamiutsavreport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         VijayadashamiUtsavReportResponse vijayadashamiutsavreport(mandalVastisarvekshanReportRequest reqObj);
 
+        [WebInvoke(UriTemplate = "savevijayadashamiutsavfiles", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan savevijayadashamiutsavfiles(vijayadashamiutsavfilesRequest reqObj);
+
+
+        [WebInvoke(UriTemplate = "Deletevijayadashamiutsavfiles", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSwayamsevakDataForAppResponse Deletevijayadashamiutsavfiles(DeletevijayadashamiutsavfilesRequest reqObj);
         #endregion
     }
 }

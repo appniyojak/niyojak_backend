@@ -16,6 +16,14 @@ namespace NiyojakProdWeb
     public class NiyojakProdMobileApp : INiyojakProdMobileApp
     {
 
+        public static string GenerateRandomAlphanumeric(int length)
+        {
+            const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            Random rand = new Random();
+            return new string(Enumerable.Repeat(chars, length)
+                .Select(s => s[rand.Next(s.Length)]).ToArray());
+        }
+
         protected void SetResponseHttpStatus(HttpStatusCode statusCode, string Description)
         {
             var context = WebOperationContext.Current;
@@ -3863,6 +3871,90 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public saveabhiyaan savevijayadashamiutsavfiles(vijayadashamiutsavfilesRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                string uploadsFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Files", "vijayadhasmifiles");
+
+                //string uploadsFolder = context.Server.MapPath("~/applicationfile/docemp");
+
+                if (!Directory.Exists(uploadsFolder))
+                    Directory.CreateDirectory(uploadsFolder);
+
+
+                string filename = "";
+
+
+                        
+                        string name = GenerateRandomAlphanumeric(6) + "_" + reqObj.type;
+
+                        string filePath = Path.Combine(uploadsFolder, name);  // Adjust the path as needed
+
+                        // Determine the file extension from the Base64 string
+                        string fileExtension = GetFileExtensionFromBase64(reqObj.filebase);
+
+
+                    if (string.IsNullOrEmpty(fileExtension))
+                    {
+                        respObj.Message = "Invalid file format";
+                        respObj.Status = "400";
+                        return respObj;
+                    }
+
+                    // Append the file extension to the random file name
+                    filePath += fileExtension;  // Complete file path with extension
+
+                    // Save the googlemap Base64 string as a file with random name and proper extension
+                    bool isFileSaved = SaveBase64File(reqObj.filebase, filePath);
+
+                    if (isFileSaved)
+                    {
+                            filename = name + fileExtension;
+                    }
+                    else
+                    {
+                             filename = "";
+                    }
+                
+
+
+
+                DALwcf.savevijayadashamiutsavfiles(reqObj.GeoUnitID, filename, reqObj.type);
+                respObj.Message = filename;
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public DeleteSwayamsevakDataForAppResponse Deletevijayadashamiutsavfiles(DeletevijayadashamiutsavfilesRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                DALwcf.Deletevijayadashamiutsavfiles(reqObj.filepath,reqObj.GeoUnitID);
+
+                respObj.Message = "Record Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
     }
 }

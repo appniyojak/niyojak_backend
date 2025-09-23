@@ -1956,6 +1956,9 @@ namespace NiyojakProdWeb
     {
         public int? pkid { get; set; }
         public string GeoUnitID { get; set; }
+
+        public string deletedata { get; set; }
+
         public int? is_nagar { get; set; }
         public int? shanchalan_zaleka { get; set; }
         public int? shanchalan_sadan_zaleka { get; set; }
@@ -2002,7 +2005,12 @@ namespace NiyojakProdWeb
         public int? ProudhVyav_pat { get; set; }
         public int? ProudhVyav_gan { get; set; }
         public int? ProudhVyav_anya { get; set; }
+        public List<string> urls { get; set; }
+
     }
+     
+
+
     public class getvijayadashamiutsavbyidRequest
     {
         public Int32? AppUserID { get; set; }
@@ -2012,7 +2020,18 @@ namespace NiyojakProdWeb
 
     }
 
+    public class vijayadashamiutsavfilesRequest
+    {
+        public String GeoUnitID { get; set; }
+        public String filebase { get; set; }
+        public String type { get; set; }
 
+    }
+    public class DeletevijayadashamiutsavfilesRequest
+    {
+        public String filepath { get; set; }
+        public String GeoUnitID { get; set; }
+    }
 
     #endregion
 

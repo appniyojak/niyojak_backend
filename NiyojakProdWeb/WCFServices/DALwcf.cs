@@ -13921,14 +13921,27 @@ namespace NiyojakProdWeb
 
         }
 
+     
+
+        private static DataTable CreateUrlTable(List<string> urls)
+        {
+            DataTable table = new DataTable();
+            table.Columns.Add("Url", typeof(string));
+            foreach (var url in urls)
+            {
+                table.Rows.Add(url);
+            }
+            return table;
+        }
 
         public static saveabhiyaan saveupdatevijayadashamiutsav(VijayadashamiUtsav objRequest)
         {
- 
+            List<string> urlsList = new List<string>();
             String connectionString = CommonUtils.ConnectionString;
             saveabhiyaan objname = new saveabhiyaan();
             try
             {
+
                 using (SqlConnection con = new SqlConnection(connectionString))
                 {
                     con.Open();
@@ -13940,10 +13953,30 @@ namespace NiyojakProdWeb
                         cmd.Connection = con;
                         cmd.CommandTimeout = 0;
 
+
+                        if (objRequest.urls != null)
+                        {
+                            foreach (var url in objRequest.urls)
+                            {
+                                if (!string.IsNullOrWhiteSpace(url))
+                                    urlsList.Add(url);
+                            }
+                        }
+
+
+                        cmd.Parameters.Add(new SqlParameter("@UrlTable", SqlDbType.Structured)
+                        {
+                            TypeName = "dbo.UrlTableType",
+                            Value = CreateUrlTable(urlsList)
+                        });
+
+
                         cmd.Parameters.AddWithValue("@pkid", objRequest.pkid);
                         cmd.Parameters.AddWithValue("@GeoUnitID", objRequest.GeoUnitID);  // kept as is since mixed case
 
                         cmd.Parameters.AddWithValue("@is_nagar", objRequest.is_nagar);
+
+                        cmd.Parameters.AddWithValue("@deletedata", objRequest.deletedata);
 
                         cmd.Parameters.AddWithValue("@shanchalan_zaleka", objRequest.shanchalan_zaleka);
                         cmd.Parameters.AddWithValue("@shanchalan_sadan_zaleka", objRequest.shanchalan_sadan_zaleka);
@@ -14113,8 +14146,51 @@ namespace NiyojakProdWeb
                         }
                         Objresp.VijayadashamiUtsav = objname;
 
+                        List<filedata> objlista = new List<filedata>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            filedata obj = new filedata();
+                            
+                            obj.type = drReader["type"] != DBNull.Value ? drReader["type"].ToString() : "";
+                            obj.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
 
-                        
+                            // Add to list
+                            objlista.Add(obj);
+
+                        }
+                        Objresp.Adddata = objlista;
+
+                        List<filedata> objlistb = new List<filedata>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            filedata obj = new filedata();
+
+                            obj.type = drReader["type"] != DBNull.Value ? drReader["type"].ToString() : "";
+                            obj.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            // Add to list
+                            objlistb.Add(obj);
+
+                        }
+                        Objresp.eventdata = objlistb;
+
+                        List<filedata> objlistc = new List<filedata>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            filedata obj = new filedata();
+
+                            obj.type = drReader["type"] != DBNull.Value ? drReader["type"].ToString() : "";
+                            obj.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+
+                            // Add to list
+                            objlistc.Add(obj);
+
+                        }
+                        Objresp.urldata = objlistc;
+
                     }
                     return Objresp;
                 }
@@ -14215,6 +14291,85 @@ namespace NiyojakProdWeb
 
 
         }
+
+
+        public static saveabhiyaan savevijayadashamiutsavfiles(string GeoUnitID, string filebase, string type)
+        {
+ 
+            String connectionString = CommonUtils.ConnectionString;
+            saveabhiyaan objname = new saveabhiyaan();
+            try
+            {
+
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "sp_savevijayadashamiutsavfiles";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+
+ 
+                        cmd.Parameters.AddWithValue("@GeoUnitID", GeoUnitID);
+                        cmd.Parameters.AddWithValue("@filepath", filebase);  // kept as is since mixed case
+
+                        cmd.Parameters.AddWithValue("@type", type);
+ 
+
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            while (drReader.Read())
+                            {
+                                objname.Message = drReader["Message"] != DBNull.Value ? drReader["Message"].ToString() : "";
+                            }
+                        }
+                    }
+
+
+
+                    return objname;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+
+        public static void Deletevijayadashamiutsavfiles(string filepath,string GeoUnitID)
+        {
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spDeletevijayadashamiutsavfiles";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@filepath", filepath);
+                    cmd.Parameters.AddWithValue("@GeoUnitID", GeoUnitID);
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
     }
 
 }
