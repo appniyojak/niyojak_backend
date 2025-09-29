@@ -2172,12 +2172,20 @@ namespace NiyojakProdWeb
         public int? ProudhVyav_pat { get; set; }
         public int? ProudhVyav_gan { get; set; }
         public int? ProudhVyav_anya { get; set; }
+
+        public string karyakramVaktaTask { get; set; }
+        public string karyakramVaktaName { get; set; }
+
+        public string utsavPhotoDesc { get; set; }
+        public string utsavAddPhotoDesc { get; set; }
+
     }
 
     public class filedata
     {
         public String type { get; set; }
         public String value { get; set; }
+        public String description { get; set; }
     }
 
 
@@ -2230,9 +2238,36 @@ namespace NiyojakProdWeb
         public int shanchalanghosvandancount { get; set; }
         public int skaraykramhisob24tasapurnacount { get; set; }
         public string levelname { get; set; }
+
+        public string karykakramcount_names { get; set; }
+        public string shanchalancount_names { get; set; }
+        public string karyakramnirdharitvedhvarcount_names { get; set; }
+        public string vyaktigeetkhantastakcount_names { get; set; }
+        public string shanchalanghosvandancount_names { get; set; }
+        public string skaraykramhisob24tasapurnacount_names { get; set; }
     }
 
 
+    public class upkhandupnagarreportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public List<Dataaaa> dataList { get; set; }
+    }
+
+
+    public class Dataaaa
+    {
+        public string GoUnitName { get; set; }
+        public int NagarCount { get; set; }
+        public int UpKhandCount { get; set; }
+        public int mapUpKhandCount { get; set; }
+        public int mapUpNagarCount { get; set; } 
+        public int UpNagarCount { get; set; } 
+        public int gramCount { get; set; } 
+        public int vastiCount { get; set; } 
+    }
 
 
 

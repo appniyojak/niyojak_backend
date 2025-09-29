@@ -1421,7 +1421,7 @@ namespace NiyojakProdWeb
         public string googlemap { get; set; }
         public string Vastitasajaraanyakaryakaram { get; set; }
         public int? isactive { get; set; }
-        public int? cuserid { get; set; }       
+        public int? cuserid { get; set; }
         public string vastiShakhaPramukhName { get; set; }
         public int? vastiShakhaSamiti { get; set; }
         public int? stepOneComplete { get; set; }
@@ -1493,7 +1493,7 @@ namespace NiyojakProdWeb
         public List<Vastisarschooltapasila> Vastisarschooltapasila { get; set; } = new List<Vastisarschooltapasila>();
         public List<Vastisarmaidan> Vastisarmaidan { get; set; } = new List<Vastisarmaidan>();
         public List<VastisarJahirakaryakramasambandhi> VastisarJahirakaryakramasambandhi { get; set; } = new List<VastisarJahirakaryakramasambandhi>();
-        
+
     }
 
     public class VastisarvekshanRequeststep3
@@ -1521,9 +1521,9 @@ namespace NiyojakProdWeb
         public int? GeoUnitID { get; set; }
         public int? sendToBelowLevel { get; set; }
         public string CustomMessage { get; set; }
-        public string type { get; set; } 
-        public string DayitvaIDs { get; set; } 
-        public string SanghapreritSansthaIds { get; set; } 
+        public string type { get; set; }
+        public string DayitvaIDs { get; set; }
+        public string SanghapreritSansthaIds { get; set; }
     }
 
 
@@ -1657,7 +1657,7 @@ namespace NiyojakProdWeb
         public int? samparksthitiid { get; set; }
         public int? prabhaavkshetrid { get; set; }
         public string Samparkasutranava { get; set; }
-       
+
         public string sanstheCheNaav { get; set; }
         public string sansthechaKuthalaPadavar { get; set; }
         public int? isactive { get; set; }
@@ -1896,7 +1896,7 @@ namespace NiyojakProdWeb
     public class VastisarvividhKshetaCheKam
     {
         public int? pkid { get; set; }
-        public int? vastiid { get; set; }        
+        public int? vastiid { get; set; }
         public string kaam { get; set; }
         public string chalavnariSansthaSanghatamn { get; set; }
         public int? isactive { get; set; }
@@ -1917,7 +1917,7 @@ namespace NiyojakProdWeb
     public class VastisargavatilMumbaikar
     {
         public int? pkid { get; set; }
-        public int? vastiid { get; set; } 
+        public int? vastiid { get; set; }
         public string sthaan { get; set; }
         public string pramukhachrNaav { get; set; }
         public string doorbhash { get; set; }
@@ -1928,7 +1928,7 @@ namespace NiyojakProdWeb
     {
         public Int32? AppUserID { get; set; }
         public Int32? GeoUnitID { get; set; }
-        public Int32?  isupnagarmandal { get; set; }
+        public Int32? isupnagarmandal { get; set; }
         public Int32? isnagar { get; set; }
 
     }
@@ -1983,6 +1983,10 @@ namespace NiyojakProdWeb
         public int? milan_pratinidhatva_count { get; set; }
 
         public string manasik_sangh_mandali_pratinidhatva_ids { get; set; }
+        public string karyakramVaktaTask { get; set; }
+        public string karyakramVaktaName { get; set; }
+        public string utsavPhotoDesc { get; set; }
+        public string utsavAddPhotoDesc { get; set; }
         public int? manasik_sangh_mandali_pratinidhatva_count { get; set; }
 
         public int? anya_upastiti_matrushakti { get; set; }
@@ -2005,10 +2009,10 @@ namespace NiyojakProdWeb
         public int? ProudhVyav_pat { get; set; }
         public int? ProudhVyav_gan { get; set; }
         public int? ProudhVyav_anya { get; set; }
-        public List<string> urls { get; set; }
+        public List<filedata> urls { get; set; }
 
     }
-     
+
 
 
     public class getvijayadashamiutsavbyidRequest
@@ -2031,6 +2035,13 @@ namespace NiyojakProdWeb
     {
         public String filepath { get; set; }
         public String GeoUnitID { get; set; }
+    }
+
+    public class upkhandupnagarreportRequest
+    {
+        public int iAppUserID { get; set; }
+        public int iGeoUnitID { get; set; }
+        public String type { get; set; }
     }
 
     #endregion
