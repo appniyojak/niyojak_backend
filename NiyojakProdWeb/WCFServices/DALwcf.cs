@@ -9007,7 +9007,7 @@ namespace NiyojakProdWeb
         }
 
 
-        private void LogException(string message)
+        public static void LogException(string message)
         {
             try
             {
@@ -13949,11 +13949,11 @@ namespace NiyojakProdWeb
             saveabhiyaan objname = new saveabhiyaan();
             try
             {
-
+                LogException("try gela" + DateTime.Now);
                 using (SqlConnection con = new SqlConnection(connectionString))
                 {
                     con.Open();
-
+                    LogException("con open" + DateTime.Now);
                     using (SqlCommand cmd = new SqlCommand())
                     {
                         cmd.CommandText = "sp_saveupdatevijayadashamiutsav";
@@ -13961,7 +13961,7 @@ namespace NiyojakProdWeb
                         cmd.Connection = con;
                         cmd.CommandTimeout = 0;
 
-
+                        LogException("sp instiatl" + DateTime.Now);
                         cmd.Parameters.AddWithValue("@UrlTable", CreateUrlTable(objRequest.urls));
 
 
@@ -14023,25 +14023,35 @@ namespace NiyojakProdWeb
                         cmd.Parameters.AddWithValue("@ProudhVyav_gan", objRequest.ProudhVyav_gan ?? (object)DBNull.Value);
                         cmd.Parameters.AddWithValue("@ProudhVyav_anya", objRequest.ProudhVyav_anya ?? (object)DBNull.Value);
 
+                        LogException("parametr assign" + DateTime.Now);
+                        //cmd.ExecuteReader();
 
-
+                        //    objname.Message = "save";
 
                         using (IDataReader drReader = cmd.ExecuteReader())
                         {
-                            while (drReader.Read())
+                            LogException("drReader" + DateTime.Now);
+                            if (drReader.Read())
                             {
-                                objname.Message = drReader["Message"] != DBNull.Value ? drReader["Message"].ToString() : "";
+                                LogException("drReader.Read" + DateTime.Now);
+                                objname.Message = drReader["Message"] != DBNull.Value ? drReader["Message"].ToString() : "No message from SP";
+                            }
+                            else
+                            {
+                                objname.Message = "No data returned from stored procedure";
+                                LogException("no msg" + DateTime.Now);
                             }
                         }
                     }
 
-
+                    LogException("return" + DateTime.Now + objname.Message);
 
                     return objname;
                 }
             }
             catch (Exception e)
             {
+                LogException("Exception" + DateTime.Now + e.Message);
                 throw e;
             }
         }
@@ -14263,6 +14273,14 @@ namespace NiyojakProdWeb
 
                             objname.anyanuppasstitifemale = drReader["anyanuppasstitifemale"] != DBNull.Value ? Convert.ToInt32(drReader["anyanuppasstitifemale"]) : 0;
                             objname.anyauppasstitimale = drReader["anyauppasstitimale"] != DBNull.Value ? Convert.ToInt32(drReader["anyauppasstitimale"]) : 0;
+
+ 
+                            objname.ekunfemale = drReader["ekunfemale"] != DBNull.Value ? Convert.ToInt32(drReader["ekunfemale"]) : 0;
+                            objname.ekunmale = drReader["ekunmale"] != DBNull.Value ? Convert.ToInt32(drReader["ekunmale"]) : 0;
+                            objname.ekumalenfemale = drReader["ekumalenfemale"] != DBNull.Value ? Convert.ToInt32(drReader["ekumalenfemale"]) : 0;
+                            objname.ekunganvash = drReader["ekunganvash"] != DBNull.Value ? Convert.ToInt32(drReader["ekunganvash"]) : 0;
+                            objname.ekunanya = drReader["ekunanya"] != DBNull.Value ? Convert.ToInt32(drReader["ekunanya"]) : 0;
+                            objname.ekunupastitisummary = drReader["ekunupastitisummary"] != DBNull.Value ? Convert.ToInt32(drReader["ekunupastitisummary"]) : 0;
                         }
                         Objresp.VijayadashamiReport = objname;
 
@@ -14277,6 +14295,8 @@ namespace NiyojakProdWeb
                             obj.vyaktigeetkhantastakcount = drReader["vyaktigeetkhantastakcount"] != DBNull.Value ? Convert.ToInt32(drReader["vyaktigeetkhantastakcount"]) : 0;
                             obj.shanchalanghosvandancount = drReader["shanchalanghosvandancount"] != DBNull.Value ? Convert.ToInt32(drReader["shanchalanghosvandancount"]) : 0;
                             obj.skaraykramhisob24tasapurnacount = drReader["skaraykramhisob24tasapurnacount"] != DBNull.Value ? Convert.ToInt32(drReader["skaraykramhisob24tasapurnacount"]) : 0;
+                            obj.shanchalansadandacount = drReader["shanchalansadandacount"] != DBNull.Value ? Convert.ToInt32(drReader["shanchalansadandacount"]) : 0;
+                            obj.shanchalansadandacount_names = drReader["shanchalansadandacount_names"] != DBNull.Value ? drReader["shanchalansadandacount_names"].ToString() : "";
                             obj.levelname = drReader["levelname"] != DBNull.Value ? drReader["levelname"].ToString() : "";
 
                             obj.karykakramcount_names = drReader["karykakramcount_names"] != DBNull.Value ? drReader["karykakramcount_names"].ToString() : "";

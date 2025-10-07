@@ -2227,6 +2227,14 @@ namespace NiyojakProdWeb
 
         public int anyanuppasstitifemale { get; set; }
         public int anyauppasstitimale { get; set; }
+ 
+            
+        public int ekunfemale { get; set; }
+        public int ekunmale { get; set; }
+        public int ekumalenfemale { get; set; }
+        public int ekunganvash { get; set; }
+        public int ekunanya { get; set; }
+        public int ekunupastitisummary { get; set; }
     }
 
     public class VijayadashaminagarReport
@@ -2237,6 +2245,8 @@ namespace NiyojakProdWeb
         public int vyaktigeetkhantastakcount { get; set; }
         public int shanchalanghosvandancount { get; set; }
         public int skaraykramhisob24tasapurnacount { get; set; }
+        public int shanchalansadandacount { get; set; }
+        public string shanchalansadandacount_names { get; set; }
         public string levelname { get; set; }
 
         public string karykakramcount_names { get; set; }

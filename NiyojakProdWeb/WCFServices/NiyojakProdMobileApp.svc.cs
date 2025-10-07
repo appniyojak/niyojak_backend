@@ -3818,18 +3818,21 @@ namespace NiyojakProdWeb
             saveabhiyaan respObj = new saveabhiyaan();
             try
             {
-
-                DALwcf.saveupdatevijayadashamiutsav(reqObj);
-                respObj.Message = "";
+                DALwcf.LogException("Starting saveupdatevijayadashamiutsav at " + DateTime.Now);
+                respObj = DALwcf.saveupdatevijayadashamiutsav(reqObj);
+                DALwcf.LogException("Completed saveupdatevijayadashamiutsav at " + DateTime.Now + " with message: " + respObj.Message);
+                respObj.Message = "hey";
                 respObj.Status = "200";
             }
             catch (Exception e)
             {
+                DALwcf.LogException("Exception in saveupdatevijayadashamiutsav at " + DateTime.Now + " - " + e.Message);
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "403";
             }
-
+            DALwcf.LogException("return respObj; " + DateTime.Now + " - " + respObj.Message);
             return respObj;
+
         }
 
 
@@ -3976,5 +3979,8 @@ namespace NiyojakProdWeb
             }
             return respObj;
         }
+
+
+       
     }
 }
