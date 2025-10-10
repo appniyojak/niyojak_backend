@@ -1656,6 +1656,7 @@ namespace NiyojakProdWeb
         public int? shreneeid { get; set; }
         public int? samparksthitiid { get; set; }
         public int? prabhaavkshetrid { get; set; }
+        public int? NagarID { get; set; }
         public string Samparkasutranava { get; set; }
 
         public string sanstheCheNaav { get; set; }
@@ -1684,6 +1685,7 @@ namespace NiyojakProdWeb
         public string doorabhaash { get; set; }
         public int? shreneeid { get; set; }
         public int? upshreneeid { get; set; }
+        public int? NagarID { get; set; }
         public int? upshreneeid2 { get; set; }
         public int? visheshid { get; set; }
         public int? prabhaavkshetrid { get; set; }

@@ -2032,6 +2032,7 @@ namespace NiyojakProdWeb
     public class VastiResponse
     {
         public int PkId { get; set; }
+        public int NagarID { get; set; }
         public int VastiId { get; set; }
         public string Name { get; set; }
         public string Address { get; set; }
@@ -2107,6 +2108,12 @@ namespace NiyojakProdWeb
         public List<filedata> Adddata { get; set; }
         public List<filedata> eventdata { get; set; }
         public List<filedata> urldata { get; set; }
+
+        public List<Vastisarsajjanshakti> mukhya_atithi_Vastisarsajjanshakti { get; set; }
+        public List<VastiResponse> mukhya_atithi_VastisarAnyaprabhavilokam { get; set; }
+
+        public List<Vastisarsajjanshakti> visitit_atithi_Vastisarsajjanshakti { get; set; }
+        public List<VastiResponse> visitit_atithi_VastisarAnyaprabhavilokam { get; set; }
     }
 
 
