@@ -14391,7 +14391,7 @@ namespace NiyojakProdWeb
                         {
 
                             objname.ekunpat = drReader["ekunpat"] != DBNull.Value ? Convert.ToInt32(drReader["ekunpat"]) : 0;
-                            objname.ekungan = drReader["ekungan"] != DBNull.Value ? Convert.ToInt32(drReader["ekungan"]) : 0;
+                            
                             objname.ekunsanchalan = drReader["ekunsanchalan"] != DBNull.Value ? Convert.ToInt32(drReader["ekunsanchalan"]) : 0;
                             objname.ekunupastiti = drReader["ekunupastiti"] != DBNull.Value ? Convert.ToInt32(drReader["ekunupastiti"]) : 0;
 
@@ -14415,18 +14415,12 @@ namespace NiyojakProdWeb
                             objname.pramukhjhanuppasstitifemale = drReader["pramukhjhanuppasstitifemale"] != DBNull.Value ? Convert.ToInt32(drReader["pramukhjhanuppasstitifemale"]) : 0;
                             objname.pramukhjhanuppasstitimale = drReader["pramukhjhanuppasstitimale"] != DBNull.Value ? Convert.ToInt32(drReader["pramukhjhanuppasstitimale"]) : 0;
 
-                            objname.anyanuppasstitifemale = drReader["anyanuppasstitifemale"] != DBNull.Value ? Convert.ToInt32(drReader["anyanuppasstitifemale"]) : 0;
-                            objname.anyauppasstitimale = drReader["anyauppasstitimale"] != DBNull.Value ? Convert.ToInt32(drReader["anyauppasstitimale"]) : 0;
-
-
-                            objname.ekunfemale = objname.mukhyaatithifemale + objname.sadbavkaryafemale + objname.sajjanskhatiuppasstitifemale + objname.pramukhjhanuppasstitifemale + objname.anyanuppasstitifemale;
-                            objname.ekunmale = objname.mukhyaatithimale + objname.sadbavkaryamale + objname.sajjanskhatiuppasstitimale + objname.pramukhjhanuppasstitimale + objname.anyauppasstitimale;
-                            objname.ekumalenfemale = objname.ekunfemale + objname.ekunmale;
-                            objname.ekunganvash = drReader["ekunganvash"] != DBNull.Value ? Convert.ToInt32(drReader["ekunganvash"]) : 0;
+                           
+                            
                             objname.ekunanya = drReader["ekunanya"] != DBNull.Value ? Convert.ToInt32(drReader["ekunanya"]) : 0;
-                            objname.ekunupastitisummary = objname.ekumalenfemale + objname.ekunganvash + objname.ekunanya;
+                           
                         }
-                        Objresp.VijayadashamiReport = objname;
+                        //Objresp.VijayadashamiReport = objname;
 
                         drReader.NextResult();
                         List<VijayadashaminagarReport> objlistrespc = new List<VijayadashaminagarReport>();
@@ -14454,6 +14448,24 @@ namespace NiyojakProdWeb
 
                         }
                         Objresp.Vijayadashaminagarlist = objlistrespc;
+
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            objname.ekunganvash = drReader["ekunganvash"] != DBNull.Value ? Convert.ToInt32(drReader["ekunganvash"]) : 0;
+                            objname.ekungan = drReader["ekunganvash"] != DBNull.Value ? Convert.ToInt32(drReader["ekunganvash"]) : 0;
+                            objname.ekunupastitisummary = objname.ekumalenfemale + objname.ekunganvash + objname.ekunanya;
+
+                            objname.anyanuppasstitifemale = drReader["anyanuppasstitifemale"] != DBNull.Value ? Convert.ToInt32(drReader["anyanuppasstitifemale"]) : 0;
+                            objname.anyauppasstitimale = drReader["anyauppasstitimale"] != DBNull.Value ? Convert.ToInt32(drReader["anyauppasstitimale"]) : 0;
+
+
+                            objname.ekunfemale = objname.mukhyaatithifemale + objname.sadbavkaryafemale + objname.sajjanskhatiuppasstitifemale + objname.pramukhjhanuppasstitifemale + objname.anyanuppasstitifemale;
+                            objname.ekunmale = objname.mukhyaatithimale + objname.sadbavkaryamale + objname.sajjanskhatiuppasstitimale + objname.pramukhjhanuppasstitimale + objname.anyauppasstitimale;
+                            objname.ekumalenfemale = objname.ekunfemale + objname.ekunmale;
+
+                        }
+                        Objresp.VijayadashamiReport = objname;
                     }
                     return Objresp;
                 }
@@ -14604,9 +14616,195 @@ namespace NiyojakProdWeb
 
         }
 
+
+        public static vijayadashamiReportResponse vijayadashamiReport(int appUserID, int targetGeoUnitID, string type)
+        {
+            vijayadashamiReportResponse ObjResp = new vijayadashamiReportResponse();
+            string connectionString = CommonUtils.ConnectionString;
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+                    SqlCommand cmd = new SqlCommand("sp_vijayadashami_report", con); // Replace with your actual SP name if different
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@iAppUserID", appUserID);
+                    cmd.Parameters.AddWithValue("@iTargetGeoUnitID", targetGeoUnitID);
+                    cmd.Parameters.AddWithValue("@type", type);
+
+                    using (IDataReader reader = cmd.ExecuteReader())
+                    {
+                        List<NagarReportData> resultList = new List<NagarReportData>();
+
+                        while (reader.Read())
+                        {
+                            var item = new NagarReportData
+                            {
+                                nagarId = reader["NagarID"] != DBNull.Value ? Convert.ToInt32(reader["NagarID"]) : 0,
+                                nagarName = reader["NagarName"]?.ToString(),
+
+                                baal = new ReportCategory
+                                {
+                                    pat = Convert.ToInt32(reader["Baal_Pat"]),
+                                    gan = Convert.ToInt32(reader["Baal_Gan"]),
+                                    anya = Convert.ToInt32(reader["Baal_Anya"]),
+                                    ekun = Convert.ToInt32(reader["Ekun_Baal"])
+                                },
+                                mahavidya = new ReportCategory
+                                {
+                                    pat = Convert.ToInt32(reader["Mahavidya_Pat"]),
+                                    gan = Convert.ToInt32(reader["Mahavidya_Gan"]),
+                                    anya = Convert.ToInt32(reader["Mahavidya_Anya"]),
+                                    ekun = Convert.ToInt32(reader["Ekun_Mahavidya"])
+                                },
+                                tarunVyav = new ReportCategory
+                                {
+                                    pat = Convert.ToInt32(reader["TarunVyav_Pat"]),
+                                    gan = Convert.ToInt32(reader["TarunVyav_Gan"]),
+                                    anya = Convert.ToInt32(reader["TarunVyav_Anya"]),
+                                    ekun = Convert.ToInt32(reader["Ekun_Tarun"])
+                                },
+                                proudhVyav = new ReportCategory
+                                {
+                                    pat = Convert.ToInt32(reader["ProudhVyav_Pat"]),
+                                    gan = Convert.ToInt32(reader["ProudhVyav_Gan"]),
+                                    anya = Convert.ToInt32(reader["ProudhVyav_Anya"]),
+                                    ekun = Convert.ToInt32(reader["Ekun_Proudh"])
+                                },
+                                totals = new Totals
+                                {
+                                    ekunPat = Convert.ToInt32(reader["Ekun_Pat"]),
+                                    ekunGan = Convert.ToInt32(reader["Ekun_Gan"]),
+                                    ekunAnya = Convert.ToInt32(reader["Ekun_Anya"]),
+                                    ekunEkun = Convert.ToInt32(reader["Ekun_Ekun"])
+                                }
+                            };
+
+                            resultList.Add(item);
+                        }
+
+                        ObjResp.status = true;
+                        ObjResp.data = resultList;
+                    }
+                }
+
+                return ObjResp;
+            }
+            catch (Exception ex)
+            {
+                throw ex; // Or handle more gracefully as needed
+            }
+        }
+
+
     }
 
 }
+
+
+
+
+
+//select a.GeoUnitID, is_nagar, baal_pat, baal_gan, baal_anya, isnull(baal_gan,0)+isnull(baal_anya,0) ekun_baal from vijayadashami_utsav a
+//inner join GeoUnitMaster b on a.GeoUnitID=b.GeoUnitID
+//where a.is_nagar !=13 and isnull(karyakram_nirdharit_vedhvar_zaleka,-1)!=-1
+
+
+
+//select* from levelmaster 
+
+//;WITH Mapped AS
+//(
+//    SELECT
+//        a.GeoUnitID,
+//        b.GeoUnitName AS GeoUnitNameEnglish,
+//        b.LevelID,
+        
+//        -- Baal
+//        ISNULL(a.baal_pat,0) AS baal_pat,
+//        ISNULL(a.baal_gan, 0) AS baal_gan,
+//         ISNULL(a.baal_anya, 0) AS baal_anya,
+//          ISNULL(a.baal_gan, 0) + ISNULL(a.baal_anya,0) AS ekun_baal,
+
+//        -- Mahavidya
+//        ISNULL(a.Mahavidya_pat,0) AS Mahavidya_pat,
+//        ISNULL(a.Mahavidya_gan, 0) AS Mahavidya_gan,
+//         ISNULL(a.Mahavidya_anya, 0) AS Mahavidya_anya,
+//          ISNULL(a.Mahavidya_gan, 0) + ISNULL(a.Mahavidya_anya,0) AS ekun_Mahavidya,
+
+//        -- TarunVyav
+//        ISNULL(a.TarunVyav_pat,0) AS TarunVyav_pat,
+//        ISNULL(a.TarunVyav_gan, 0) AS TarunVyav_gan,
+//         ISNULL(a.TarunVyav_anya, 0) AS TarunVyav_anya,
+//          ISNULL(a.TarunVyav_gan, 0) + ISNULL(a.TarunVyav_anya,0) AS ekun_Tarun,
+
+//        -- ProudhVyav
+//        ISNULL(a.ProudhVyav_pat,0) AS ProudhVyav_pat,
+//        ISNULL(a.ProudhVyav_gan, 0) AS ProudhVyav_gan,
+//         ISNULL(a.ProudhVyav_anya, 0) AS ProudhVyav_anya,
+//          ISNULL(a.ProudhVyav_gan, 0) + ISNULL(a.ProudhVyav_anya,0) AS ekun_Proudh,
+
+//        -- Total(sum of all sets)
+//        ISNULL(a.baal_pat,0) + ISNULL(a.Mahavidya_pat,0) + ISNULL(a.TarunVyav_pat,0) + ISNULL(a.ProudhVyav_pat,0) AS ekunpat,
+//        ISNULL(a.baal_gan, 0) + ISNULL(a.Mahavidya_gan,0) + ISNULL(a.TarunVyav_gan,0) + ISNULL(a.ProudhVyav_gan,0) AS ekungan,
+//         ISNULL(a.baal_anya, 0) + ISNULL(a.Mahavidya_anya,0) + ISNULL(a.TarunVyav_anya,0) + ISNULL(a.ProudhVyav_anya,0) AS ekunanya,
+//          (ISNULL(a.baal_pat, 0) + ISNULL(a.Mahavidya_pat, 0) + ISNULL(a.TarunVyav_pat, 0) + ISNULL(a.ProudhVyav_pat, 0))
+//        + (ISNULL(a.baal_gan,0) + ISNULL(a.Mahavidya_gan,0) + ISNULL(a.TarunVyav_gan,0) + ISNULL(a.ProudhVyav_gan,0))
+//        + (ISNULL(a.baal_anya,0) + ISNULL(a.Mahavidya_anya,0) + ISNULL(a.TarunVyav_anya,0) + ISNULL(a.ProudhVyav_anya,0)) AS ekunekun,
+
+//        -- Determine NagarID
+//        CASE
+//            WHEN b.LevelID = 6 THEN b.GeoUnitID  -- Nagar
+//            WHEN b.LevelID = 4 THEN b.ParentNagarID  -- Mandal belongs to Nagar
+//            WHEN b.LevelID = 2 THEN b.ParentNagarID  -- Vasti belongs to Nagar
+//            ELSE NULL
+//        END AS NagarID
+//    FROM vijayadashami_utsav a
+//    INNER JOIN GeoUnitMaster b ON a.GeoUnitID = b.GeoUnitID
+//    WHERE a.is_nagar != 13
+//      AND ISNULL(a.karyakram_nirdharit_vedhvar_zaleka,-1) != -1
+//)
+//SELECT
+//    n.GeoUnitID AS NagarID,
+//    n.GeoUnitName AS NagarName,
+
+//    -- Baal
+//    SUM(m.baal_pat) AS Baal_Pat,
+//    SUM(m.baal_gan) AS Baal_Gan,
+//    SUM(m.baal_anya) AS Baal_Anya,
+//    SUM(m.ekun_baal) AS Ekun_Baal,
+
+//    -- Mahavidya
+//    SUM(m.Mahavidya_pat) AS Mahavidya_Pat,
+//    SUM(m.Mahavidya_gan) AS Mahavidya_Gan,
+//    SUM(m.Mahavidya_anya) AS Mahavidya_Anya,
+//    SUM(m.ekun_Mahavidya) AS Ekun_Mahavidya,
+
+//    -- TarunVyav
+//    SUM(m.TarunVyav_pat) AS TarunVyav_Pat,
+//    SUM(m.TarunVyav_gan) AS TarunVyav_Gan,
+//    SUM(m.TarunVyav_anya) AS TarunVyav_Anya,
+//    SUM(m.ekun_Tarun) AS Ekun_Tarun,
+
+//    -- ProudhVyav
+//    SUM(m.ProudhVyav_pat) AS ProudhVyav_Pat,
+//    SUM(m.ProudhVyav_gan) AS ProudhVyav_Gan,
+//    SUM(m.ProudhVyav_anya) AS ProudhVyav_Anya,
+//    SUM(m.ekun_Proudh) AS Ekun_Proudh,
+
+//    -- Final totals
+//    SUM(m.ekunpat) AS Ekun_Pat,
+//    SUM(m.ekungan) AS Ekun_Gan,
+//    SUM(m.ekunanya) AS Ekun_Anya,
+//    SUM(m.ekunekun) AS Ekun_Ekun
+
+//FROM Mapped m
+//INNER JOIN GeoUnitMaster n ON m.NagarID = n.GeoUnitID
+//WHERE n.LevelID = 6
+//GROUP BY n.GeoUnitID, n.GeoUnitName
+//ORDER BY n.GeoUnitName;
 
 
 

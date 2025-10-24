@@ -2287,5 +2287,40 @@ namespace NiyojakProdWeb
     }
 
 
+    public class vijayadashamiReportResponse
+    {
+        public bool status { get; set; }
+        public List<NagarReportData> data { get; set; }
+    }
+
+    public class NagarReportData
+    {
+        public int nagarId { get; set; }
+        public string nagarName { get; set; }
+
+        public ReportCategory baal { get; set; }
+        public ReportCategory mahavidya { get; set; }
+        public ReportCategory tarunVyav { get; set; }
+        public ReportCategory proudhVyav { get; set; }
+        public Totals totals { get; set; }
+    }
+
+    public class ReportCategory
+    {
+        public int pat { get; set; }
+        public int gan { get; set; }
+        public int anya { get; set; }
+        public int ekun { get; set; }
+    }
+
+    public class Totals
+    {
+        public int ekunPat { get; set; }
+        public int ekunGan { get; set; }
+        public int ekunAnya { get; set; }
+        public int ekunEkun { get; set; }
+    }
+
+
 
 }
