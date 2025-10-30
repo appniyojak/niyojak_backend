@@ -3980,7 +3980,50 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public GetSwayamsevaksGruhResponse GetSwayamsevaksForGruh(GetSwayamsevaksForGruhRequest reqNewObj)
+        {
+            
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            GetSwayamsevaksGruhResponse respObj = new GetSwayamsevaksGruhResponse();
+            try
+            {
+                AbhiyanSwayamsevakModel swList = DALwcf.GetSwayamsevaksForGruh(reqNewObj);
 
-       
+                respObj.SwayamsevakList = swList;
+                respObj.Message = "Swayamsevak List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.SwayamsevakList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public SaveSwayamsevakAppPagesResponse SaveAbhiyanSwayamsevakForGruh(SaveAbhiyanSwayamsevakforGruh reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.SaveAbhiyanSwayamsevakForGruh(reqObj);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
     }
 }

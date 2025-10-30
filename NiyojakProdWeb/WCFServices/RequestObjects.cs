@@ -2047,6 +2047,43 @@ namespace NiyojakProdWeb
     }
 
     #endregion
+    public class GetSwayamsevaksForGruhRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public String SearchCriteria { get; set; }
+    }
 
+
+    public class SaveAbhiyanSwayamsevakforGruh
+    {
+
+        public String AbhiyanSwayamsevakID { get; set; }
+        public String AbhiyaanID { get; set; }
+        public String SwayamsevakID { get; set; }
+        public String MobileNo { get; set; }
+        public String full_name { get; set; }
+        public String samajik_sanstha { get; set; }
+        public String sanstha_name { get; set; }
+        public String LevelID { get; set; }
+        public String AbhiyanDaayitvaID { get; set; }
+        public String Email { get; set; }
+        public String SansthaPadh { get; set; }
+        public String DaayitvaName { get; set; }
+        public String LevelName { get; set; }  
+
+        public List<SaveAbhiyanSwayamsevakMappingforGruh> mappingforGruhs { get; set; }
+
+    }
+
+    public class SaveAbhiyanSwayamsevakMappingforGruh
+    {
+        public int MahanagarID { get; set; }
+        public int VibhaagID { get; set; }
+        public int BhaagID { get; set; }
+        public int NagarID { get; set; }
+        public int? MandalID { get; set; }
+        public String GramIDs { get; set; }
+        public String VastiIDs { get; set; }
+    }
 
 }

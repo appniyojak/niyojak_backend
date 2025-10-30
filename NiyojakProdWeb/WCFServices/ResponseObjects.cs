@@ -2321,6 +2321,12 @@ namespace NiyojakProdWeb
         public int ekunEkun { get; set; }
     }
 
+    public class GetSwayamsevaksGruhResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public AbhiyanSwayamsevakModel SwayamsevakList { get; set; }
 
+    }
 
 }
