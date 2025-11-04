@@ -2289,9 +2289,57 @@ namespace NiyojakProdWeb
 
     public class vijayadashamiReportResponse
     {
-        public bool status { get; set; }
+        public String Status { get; set; }
+        public String Message { get; set; }
         public List<NagarReportData> data { get; set; }
+        public List<NagarReportDataforsheet2> data2 { get; set; }
+        public List<NagarReportDataforsheet3> data3 { get; set; }
     }
+
+    public class NagarReportDataforsheet3
+    { 
+        public string vibhagname { get; set; }
+        public string bhagname { get; set; }
+        public string nagarname { get; set; }
+        public string bhougolik_pratinidhatva_names { get; set; }
+        public string shakha_pratinidhatva_names { get; set; }
+        public string milan_pratinidhatva_names { get; set; }
+        public string manasik_sangh_mandali_pratinidhatva_names { get; set; }
+    }
+
+    public class NagarReportDataforsheet2
+    {
+        public int GeoUnitID { get; set; }
+        public string GeoUnitName { get; set; }
+
+        public ReportCategoryforbhougolik bhougolik { get; set; }
+        public ReportCategoryforanya anyadetail { get; set; }
+
+         
+    }
+
+    public class ReportCategoryforbhougolik
+    {
+        public int totvastigram { get; set; }
+        public int pratinidhatvavastigram { get; set; }
+        public int totshaakhaa { get; set; }
+        public int pratinidhatvashaakhaa { get; set; }
+        public int totmilan { get; set; }
+        public int pratinidhatvamilan { get; set; }
+        public int totmanasik { get; set; }
+        public int pratinidhatvamanasik { get; set; }
+    }
+
+    public class ReportCategoryforanya
+    {
+        public int anya_upastiti_matrushakti { get; set; }
+        public int anya_upastiti_male { get; set; }
+        public int totalanya_upastiti { get; set; }
+        public int totalgan { get; set; }
+        public int totalanya { get; set; }
+        public int ekunupastiti { get; set; }
+    }
+
 
     public class NagarReportData
     {
@@ -2329,4 +2377,35 @@ namespace NiyojakProdWeb
 
     }
 
+    public class GetDataforGruhAbhiyaanResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public GetDataforGruhAbhiyaan Abhiyaandata { get; set; }
+        public List<abhiyaanmodel> Abhiyaanmodels { get; set; }
+    }
+
+
+
+    public class GetDataforGruhAbhiyaan
+    {
+        public string AbhiyaanDate { get; set; }
+        public int samparkitghar { get; set; }
+        public int vitaritkarpatra { get; set; }
+        public int pustakvikrisankhya { get; set; }
+        public int samparkhetusahbhagisankhya { get; set; }
+        public int samparkhetutolisankhya { get; set; }
+
+        public string visitit_atithi_sajjan_shaktiids { get; set; }
+        public string visitit_atithi_anyaprabha_vi_lokamids { get; set; }
+    }
+
+    public class abhiyaanmodel
+    {
+        public int AbhiyanSwayamsevakID { get; set; }
+        public int isSelected { get; set; }
+        public String MobileNo { get; set; }
+        public String full_name { get; set; }
+        public String DaayitvaName { get; set; }
+    }
 }

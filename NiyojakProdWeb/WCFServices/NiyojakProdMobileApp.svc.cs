@@ -4025,5 +4025,73 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public GetDataforGruhAbhiyaanResponse GetDataforGruhAbhiyaan(GetDataforGruhAbhiyaanRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetDataforGruhAbhiyaanResponse respObj = new GetDataforGruhAbhiyaanResponse();
+            try
+            {
+                GetDataforGruhAbhiyaanResponse abc = DALwcf.GetDataforGruhAbhiyaan(reqObj);
+
+                respObj.Abhiyaandata = abc.Abhiyaandata;
+                respObj.Abhiyaanmodels = abc.Abhiyaanmodels;
+                respObj.Message = "Data Get Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse SaveDataforGruhAbhiyaan(SaveDataforGruhAbhiyaanRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.SaveDataforGruhAbhiyaan(reqObj);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public vijayadashamiReportResponse vijayadashamiReport(GetSankalpForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            vijayadashamiReportResponse respObj = new vijayadashamiReportResponse();
+            try
+            {
+                vijayadashamiReportResponse abc = DALwcf.vijayadashamiReport(reqObj.GeoUnitID ?? 0, reqObj.AppUserID ?? 0);
+
+                respObj.data = abc.data;
+                respObj.data2 = abc.data2;
+                respObj.data3 = abc.data3;
+                respObj.Message = "Data Get Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
     }
 }

@@ -2086,4 +2086,28 @@ namespace NiyojakProdWeb
         public String VastiIDs { get; set; }
     }
 
+    public class GetDataforGruhAbhiyaanRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public String AbhiyaanDate { get; set; }
+    }
+    //// dd/MM/yyyy
+
+    public class SaveDataforGruhAbhiyaanRequest
+    {
+        public string AbhiyaanDate { get; set; }            // e.g. "22-10-2025"
+        public int GeoUnitID { get; set; }
+        public int SamparkitGhar { get; set; }
+        public int VitaritKarpatra { get; set; }
+        public int PustakVikriSankhya { get; set; }
+        public int SamparkhetuSahbhagiSankhya { get; set; }
+        public int SamparkhetuToliSankhya { get; set; }
+        public string VisititAtithiSajjanShaktiIDs { get; set; }   // comma-separated IDs
+        public string VisititAtithiAnyaPrabhaviLokamIDs { get; set; } // comma-separated IDs
+        public int AppUserID { get; set; }
+        public string AbhiyanSwayamsevakIDs { get; set; }   // comma-separated IDs
+    }
+
+
 }
