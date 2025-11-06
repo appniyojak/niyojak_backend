@@ -14589,6 +14589,7 @@ namespace NiyojakProdWeb
                         while (drReader.Read())
                         {
                             Dataaaa objname = new Dataaaa();
+                            objname.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(drReader["GeoUnitID"]) : 0;
                             objname.GoUnitName = drReader["GoUnitName"] != DBNull.Value ? drReader["GoUnitName"].ToString() : "";
                             objname.NagarCount = drReader["NagarCount"] != DBNull.Value ? Convert.ToInt32(drReader["NagarCount"]) : 0;
                             objname.UpKhandCount = drReader["UpKhandCount"] != DBNull.Value ? Convert.ToInt32(drReader["UpKhandCount"]) : 0;
@@ -14925,7 +14926,7 @@ namespace NiyojakProdWeb
                 using (SqlConnection con = new SqlConnection(connectionString))
                 {
                     con.Open();
-                    SqlCommand cmd = new SqlCommand("sp_vijayadashami_report", con); // Replace with your actual SP name if different
+                    SqlCommand cmd = new SqlCommand("sp_vijayadashami_report_main", con); // Replace with your actual SP name if different
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.CommandTimeout = 0;
                     cmd.Parameters.AddWithValue("@GeoUnitID", targetGeoUnitID);
@@ -14942,6 +14943,11 @@ namespace NiyojakProdWeb
                             {
                                 nagarId = reader["NagarID"] != DBNull.Value ? Convert.ToInt32(reader["NagarID"]) : 0,
                                 nagarName = reader["NagarName"]?.ToString(),
+                                stharname = reader["stharname"]?.ToString(),
+                                bhagname = reader["bhagname"]?.ToString(),
+                                vibhagname = reader["vibhagname"]?.ToString(),
+                                datafillname = reader["datafillname"]?.ToString(),
+
 
                                 baal = new ReportCategory
                                 {
@@ -14993,11 +14999,21 @@ namespace NiyojakProdWeb
                             {
                                 GeoUnitID = reader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(reader["GeoUnitID"]) : 0,
                                 GeoUnitName = reader["GeoUnitName"]?.ToString(),
+                                stharname = reader["stharname"] != DBNull.Value ? reader["stharname"].ToString() : "",
+                                bhagname = reader["bhagname"] != DBNull.Value ? reader["bhagname"].ToString() : "",
+                                vibhagname = reader["vibhagname"] != DBNull.Value ? reader["vibhagname"].ToString() : "",
+                                datafillname = reader["datafillname"]?.ToString(),
 
                                 bhougolik = new ReportCategoryforbhougolik
                                 {
                                     totvastigram = Convert.ToInt32(reader["totvastigram"]),
                                     pratinidhatvavastigram = Convert.ToInt32(reader["pratinidhatvavastigram"]),
+                                    DistinctParentMandalCount = Convert.ToInt32(reader["DistinctParentMandalCount"])
+                                },
+
+                                shakhaapthahikmilanprathi = new ReportCategoryforshakhaa
+                                {
+                                    
                                     totshaakhaa = Convert.ToInt32(reader["totshaakhaa"]),
                                     pratinidhatvashaakhaa = Convert.ToInt32(reader["pratinidhatvashaakhaa"]),
                                     totmilan = Convert.ToInt32(reader["totmilan"]),
@@ -15005,6 +15021,9 @@ namespace NiyojakProdWeb
                                     totmanasik = Convert.ToInt32(reader["totmanasik"]),
                                     pratinidhatvamanasik = Convert.ToInt32(reader["pratinidhatvamanasik"])
                                 },
+
+
+
                                 anyadetail = new ReportCategoryforanya
                                 {
                                     anya_upastiti_matrushakti = Convert.ToInt32(reader["anya_upastiti_matrushakti"]),
@@ -15027,6 +15046,7 @@ namespace NiyojakProdWeb
                         {
                             NagarReportDataforsheet3 obj = new NagarReportDataforsheet3();
                              
+                            obj.datafillname = reader["datafillname"] != DBNull.Value ? reader["datafillname"].ToString() : "";
                             obj.vibhagname = reader["vibhagname"] != DBNull.Value ? reader["vibhagname"].ToString() : "";
                             obj.bhagname = reader["bhagname"] != DBNull.Value ? reader["bhagname"].ToString() : "";
                             obj.nagarname = reader["nagarname"] != DBNull.Value ? reader["nagarname"].ToString() : "";
@@ -15034,6 +15054,7 @@ namespace NiyojakProdWeb
                             obj.shakha_pratinidhatva_names = reader["shakha_pratinidhatva_names"] != DBNull.Value ? reader["shakha_pratinidhatva_names"].ToString() : "";
                             obj.milan_pratinidhatva_names = reader["milan_pratinidhatva_names"] != DBNull.Value ? reader["milan_pratinidhatva_names"].ToString() : "";
                             obj.manasik_sangh_mandali_pratinidhatva_names = reader["manasik_sangh_mandali_pratinidhatva_names"] != DBNull.Value ? reader["manasik_sangh_mandali_pratinidhatva_names"].ToString() : "";
+                            obj.stharname = reader["stharname"] != DBNull.Value ? reader["stharname"].ToString() : "";
                         
 
 
@@ -15053,6 +15074,71 @@ namespace NiyojakProdWeb
                 throw ex; // Or handle more gracefully as needed
             }
         }
+
+
+        public static upkhandupnagarreportforreportResponse upkhandupnagarreportforexcel(int appUserID, int targetGeoUnitID, string type)
+        {
+            upkhandupnagarreportforreportResponse Objresp = new upkhandupnagarreportforreportResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spupkhandupnagarreportforexcel";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@iAppUserID", appUserID);
+                    cmd.Parameters.AddWithValue("@iTargetGeoUnitID", targetGeoUnitID);
+                    cmd.Parameters.AddWithValue("@type", type);
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+
+                        List<datanames> objlistrespc = new List<datanames>();
+                        while (drReader.Read())
+                        {
+                            datanames objname = new datanames();
+                            objname.GoUnitName = drReader["GoUnitName"] != DBNull.Value ? drReader["GoUnitName"].ToString() : "";
+                            objname.NagarNames = drReader["NagarNames"] != DBNull.Value ? drReader["NagarNames"].ToString() : "";
+                            objname.UpKhandNames = drReader["UpKhandNames"] != DBNull.Value ? drReader["UpKhandNames"].ToString() : "";
+                            objname.UpNagarNames = drReader["UpNagarNames"] != DBNull.Value ? drReader["UpNagarNames"].ToString() : "";
+                            objname.VastiNames = drReader["VastiNames"] != DBNull.Value ? drReader["VastiNames"].ToString() : "";
+                            objname.GramNames = drReader["GramNames"] != DBNull.Value ? drReader["GramNames"].ToString() : "";
+                            objname.MapUpNagarNames = drReader["MapUpNagarNames"] != DBNull.Value ? drReader["MapUpNagarNames"].ToString() : "";
+                            objname.MapUpKhandNames = drReader["MapUpKhandNames"] != DBNull.Value ? drReader["MapUpKhandNames"].ToString() : "";
+
+
+                            objlistrespc.Add(objname);
+
+                        }
+                        Objresp.dataname = objlistrespc;
+
+
+
+                    }
+                    return Objresp;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+
+        }
+
+
+
+
+
     }
 
 }

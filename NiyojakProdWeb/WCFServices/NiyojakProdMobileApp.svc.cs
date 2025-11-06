@@ -4093,5 +4093,24 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public upkhandupnagarreportforreportResponse upkhandupnagarreportforexcel(upkhandupnagarreportRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            upkhandupnagarreportforreportResponse respObj = new upkhandupnagarreportforreportResponse();
+            try
+            {
+                respObj = DALwcf.upkhandupnagarreportforexcel(reqObj.iAppUserID, reqObj.iGeoUnitID, reqObj.type);
+                respObj.Message = "List Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
     }
 }

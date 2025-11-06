@@ -2273,9 +2273,9 @@ namespace NiyojakProdWeb
         public List<Dataaaa> dataList { get; set; }
     }
 
-
     public class Dataaaa
     {
+        public int GeoUnitID { get; set; }
         public string GoUnitName { get; set; }
         public int NagarCount { get; set; }
         public int UpKhandCount { get; set; }
@@ -2283,7 +2283,28 @@ namespace NiyojakProdWeb
         public int mapUpNagarCount { get; set; } 
         public int UpNagarCount { get; set; } 
         public int gramCount { get; set; } 
-        public int vastiCount { get; set; } 
+        public int vastiCount { get; set; }
+    }
+
+
+    public class upkhandupnagarreportforreportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public List<datanames> dataname { get; set; }
+    }
+
+    public class datanames
+    {
+        public string GoUnitName { get; set; }
+        public string NagarNames { get; set; }
+        public string UpKhandNames { get; set; }
+        public string UpNagarNames { get; set; }
+        public string VastiNames { get; set; }
+        public string GramNames { get; set; }
+        public string MapUpNagarNames { get; set; }
+        public string MapUpKhandNames { get; set; }
     }
 
 
@@ -2298,6 +2319,7 @@ namespace NiyojakProdWeb
 
     public class NagarReportDataforsheet3
     { 
+        public string datafillname { get; set; } //added
         public string vibhagname { get; set; }
         public string bhagname { get; set; }
         public string nagarname { get; set; }
@@ -2305,6 +2327,7 @@ namespace NiyojakProdWeb
         public string shakha_pratinidhatva_names { get; set; }
         public string milan_pratinidhatva_names { get; set; }
         public string manasik_sangh_mandali_pratinidhatva_names { get; set; }
+        public string stharname { get; set; }
     }
 
     public class NagarReportDataforsheet2
@@ -2312,7 +2335,13 @@ namespace NiyojakProdWeb
         public int GeoUnitID { get; set; }
         public string GeoUnitName { get; set; }
 
+        public string stharname { get; set; } //added
+        public string bhagname { get; set; } //added
+        public string vibhagname { get; set; } //added
+        public string datafillname { get; set; } //added
+
         public ReportCategoryforbhougolik bhougolik { get; set; }
+        public ReportCategoryforshakhaa shakhaapthahikmilanprathi { get; set; }
         public ReportCategoryforanya anyadetail { get; set; }
 
          
@@ -2322,12 +2351,30 @@ namespace NiyojakProdWeb
     {
         public int totvastigram { get; set; }
         public int pratinidhatvavastigram { get; set; }
+        public int DistinctParentMandalCount { get; set; } //added
+
+        //public int totshaakhaa { get; set; }
+        //public int pratinidhatvashaakhaa { get; set; }
+        //public int totmilan { get; set; }
+        //public int pratinidhatvamilan { get; set; }
+        //public int totmanasik { get; set; }
+        //public int pratinidhatvamanasik { get; set; }
+
+    }
+
+    public class ReportCategoryforshakhaa 
+    {
+        //public int totvastigram { get; set; }
+        //public int pratinidhatvavastigram { get; set; }
+        //public int DistinctParentMandalCount { get; set; } //added
+
         public int totshaakhaa { get; set; }
         public int pratinidhatvashaakhaa { get; set; }
         public int totmilan { get; set; }
         public int pratinidhatvamilan { get; set; }
         public int totmanasik { get; set; }
         public int pratinidhatvamanasik { get; set; }
+      
     }
 
     public class ReportCategoryforanya
@@ -2345,6 +2392,10 @@ namespace NiyojakProdWeb
     {
         public int nagarId { get; set; }
         public string nagarName { get; set; }
+        public string stharname { get; set; } //added
+        public string bhagname { get; set; } //added
+        public string vibhagname { get; set; } //added
+        public string datafillname { get; set; } //added
 
         public ReportCategory baal { get; set; }
         public ReportCategory mahavidya { get; set; }

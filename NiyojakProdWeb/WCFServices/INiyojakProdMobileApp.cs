@@ -548,6 +548,9 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "vijayadashamiReport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         vijayadashamiReportResponse vijayadashamiReport(GetSankalpForAppRequest reqObj);
 
+        [WebInvoke(UriTemplate = "upkhandupnagarreportforexcel", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        upkhandupnagarreportforreportResponse upkhandupnagarreportforexcel(upkhandupnagarreportRequest reqObj);
+
         #endregion
     }
 }
