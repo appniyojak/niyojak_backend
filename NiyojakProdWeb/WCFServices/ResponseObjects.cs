@@ -1511,6 +1511,7 @@ namespace NiyojakProdWeb
         public List<VastisarvividhKshetaCheKam> VastisarvividhKshetaCheKam { get; set; }
         public List<VastisarvividhSampradhaySatsangKendra> VastisarvividhSampradhaySatsangKendra { get; set; }
         public List<VastisargavatilMumbaikar> VastisargavatilMumbaikar { get; set; }
+        public List<AbhiyaanKaryakarta> abhiyaanKaryakartaList { get; set; }
     }
 
     public class VastisarvekshanmasterdataResponse
@@ -2424,8 +2425,17 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
+        public int ispresentinassewak { get; set; }
         public AbhiyanSwayamsevakModel SwayamsevakList { get; set; }
 
+    }
+
+    public class AbhiyanSwayamsevakModel
+    {
+        public int AbhiyanSwayamsevakID { get; set; }
+        public int ispresentinassewak { get; set; }
+        public string ParticipantName { get; set; }
+        public string ParticipantNumber { get; set; }
     }
 
     public class GetDataforGruhAbhiyaanResponse
@@ -2433,7 +2443,9 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public GetDataforGruhAbhiyaan Abhiyaandata { get; set; }
-        public List<abhiyaanmodel> Abhiyaanmodels { get; set; }
+        public List<abhiyaanmodel> SwayamsevakList { get; set; }
+        public List<abhiyaanmodel> AbhiyaanList { get; set; }
+        public List<abhiyaanmodel> AbhiyanGruhToliList { get; set; }
     }
 
 
@@ -2453,10 +2465,27 @@ namespace NiyojakProdWeb
 
     public class abhiyaanmodel
     {
-        public int AbhiyanSwayamsevakID { get; set; }
-        public int isSelected { get; set; }
-        public String MobileNo { get; set; }
-        public String full_name { get; set; }
-        public String DaayitvaName { get; set; }
+        public int SwayamsevakID { get; set; }
+        public int isdefault { get; set; }
+        public String mobileno { get; set; }
+        public String FullName { get; set; }
+        public String daayitva { get; set; }
     }
+
+    public class checkexistsabhiyaankaryakartaresponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public int alreadyexists { get; set; }
+    }
+
+    public class addtotoliResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<abhiyaanmodel> SwayamsevakList { get; set; }
+        public List<abhiyaanmodel> AbhiyaanList { get; set; }
+        public List<abhiyaanmodel> AbhiyanGruhToliList { get; set; }
+    }
+
 }

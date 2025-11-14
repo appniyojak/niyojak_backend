@@ -284,6 +284,9 @@ namespace NiyojakProdWeb
                 respObj.SwayamsevakBasicInfo = null;
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "Success";
+
+                DALwcf.LogExceptionToDB("SGetSwayamsevakBasicInfoForApp", e, $"SwayamsevakID={reqObj}");
+
             }
 
             return respObj;
@@ -3388,7 +3391,7 @@ namespace NiyojakProdWeb
                 if (reqObj.isImage == 1)
                 {
 
-                    vastiimg data =DALwcf.getvastinameforimg(reqObj.vastiid ?? 0);
+                    vastiimg data = DALwcf.getvastinameforimg(reqObj.vastiid ?? 0);
 
                     string previousname = data.dname.Replace(" ", "_");
                     if (previousname != "")
@@ -3426,7 +3429,7 @@ namespace NiyojakProdWeb
 
                     if (isFileSaved)
                     {
-                        reqObj.googlemap = name  + fileExtension;
+                        reqObj.googlemap = name + fileExtension;
 
                     }
                     else
@@ -3435,7 +3438,7 @@ namespace NiyojakProdWeb
                     }
                 }
 
-                 
+
 
                 DALwcf.vastiSarvekshanstep1(reqObj);
                 respObj.Message = "";
@@ -3623,7 +3626,7 @@ namespace NiyojakProdWeb
             VastisarvekshanReportResponse respObj = new VastisarvekshanReportResponse();
             try
             {
-                VastisarvekshanReport refreshData = DALwcf.VastisarvekshanReport(reqObj.AppUserID,reqObj.TargetGeoUnitID);
+                VastisarvekshanReport refreshData = DALwcf.VastisarvekshanReport(reqObj.AppUserID, reqObj.TargetGeoUnitID);
 
                 respObj.Vastisarvekshan = refreshData;
                 respObj.Message = "Vasti Sarvekshan Report Returned";
@@ -3644,7 +3647,7 @@ namespace NiyojakProdWeb
             NagarVastisarvekshanReportResponse respObj = new NagarVastisarvekshanReportResponse();
             try
             {
-                respObj = DALwcf.NagarVastisarvekshanReport(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0,reqObj.type);
+                respObj = DALwcf.NagarVastisarvekshanReport(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? 0, reqObj.type);
                 //respObj.NagarVastisarvekshanReportwithname = refreshData.NagarVastisarvekshanReportwithname;
                 //respObj.vastiloksankhya = refreshData.vastiloksankhya;
                 //respObj.bhaasacount = refreshData.bhaasacount;
@@ -3716,7 +3719,7 @@ namespace NiyojakProdWeb
             upnagarmandalresponse respObj = new upnagarmandalresponse();
             try
             {
-                respObj = DALwcf.getupnagarmandaldataagainstnagar(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? "",reqObj.isnagar ?? 0);
+                respObj = DALwcf.getupnagarmandaldataagainstnagar(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? "", reqObj.isnagar ?? 0);
                 respObj.Message = "List Returned";
                 respObj.Status = "Success";
             }
@@ -3892,37 +3895,37 @@ namespace NiyojakProdWeb
                 string filename = "";
 
 
-                        
-                        string name = GenerateRandomAlphanumeric(6) + "_" + reqObj.type;
 
-                        string filePath = Path.Combine(uploadsFolder, name);  // Adjust the path as needed
+                string name = GenerateRandomAlphanumeric(6) + "_" + reqObj.type;
 
-                        // Determine the file extension from the Base64 string
-                        string fileExtension = GetFileExtensionFromBase64(reqObj.filebase);
+                string filePath = Path.Combine(uploadsFolder, name);  // Adjust the path as needed
+
+                // Determine the file extension from the Base64 string
+                string fileExtension = GetFileExtensionFromBase64(reqObj.filebase);
 
 
-                    if (string.IsNullOrEmpty(fileExtension))
-                    {
-                        respObj.Message = "Invalid file format";
-                        respObj.Status = "400";
-                        return respObj;
-                    }
+                if (string.IsNullOrEmpty(fileExtension))
+                {
+                    respObj.Message = "Invalid file format";
+                    respObj.Status = "400";
+                    return respObj;
+                }
 
-                    // Append the file extension to the random file name
-                    filePath += fileExtension;  // Complete file path with extension
+                // Append the file extension to the random file name
+                filePath += fileExtension;  // Complete file path with extension
 
-                    // Save the googlemap Base64 string as a file with random name and proper extension
-                    bool isFileSaved = SaveBase64File(reqObj.filebase, filePath);
+                // Save the googlemap Base64 string as a file with random name and proper extension
+                bool isFileSaved = SaveBase64File(reqObj.filebase, filePath);
 
-                    if (isFileSaved)
-                    {
-                            filename = name + fileExtension;
-                    }
-                    else
-                    {
-                             filename = "";
-                    }
-                
+                if (isFileSaved)
+                {
+                    filename = name + fileExtension;
+                }
+                else
+                {
+                    filename = "";
+                }
+
 
 
 
@@ -3946,7 +3949,7 @@ namespace NiyojakProdWeb
             DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
             try
             {
-                DALwcf.Deletevijayadashamiutsavfiles(reqObj.filepath,reqObj.GeoUnitID);
+                DALwcf.Deletevijayadashamiutsavfiles(reqObj.filepath, reqObj.GeoUnitID);
 
                 respObj.Message = "Record Deleted Successfully ";
                 respObj.Status = "Success";
@@ -3980,16 +3983,23 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public GetSwayamsevaksGruhResponse GetSwayamsevaksForGruh(GetSwayamsevaksForGruhRequest reqNewObj)
+        public GetSwayamsevaksGruhResponse GetSwayamsevaksForGruh(GetSwayamsevaksForGruhMRequest reqNewObj)
         {
-            
+
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
             GetSwayamsevaksGruhResponse respObj = new GetSwayamsevaksGruhResponse();
             try
             {
                 AbhiyanSwayamsevakModel swList = DALwcf.GetSwayamsevaksForGruh(reqNewObj);
 
+                respObj.ispresentinassewak = swList.ispresentinassewak;
                 respObj.SwayamsevakList = swList;
+
+                if (respObj.ispresentinassewak == -1)
+                {
+                    respObj.SwayamsevakList = null;
+                }
+
                 respObj.Message = "Swayamsevak List Returned ";
                 respObj.Status = "Success";
             }
@@ -4035,7 +4045,9 @@ namespace NiyojakProdWeb
                 GetDataforGruhAbhiyaanResponse abc = DALwcf.GetDataforGruhAbhiyaan(reqObj);
 
                 respObj.Abhiyaandata = abc.Abhiyaandata;
-                respObj.Abhiyaanmodels = abc.Abhiyaanmodels;
+                respObj.SwayamsevakList = abc.SwayamsevakList;
+                respObj.AbhiyaanList = abc.AbhiyaanList;
+                respObj.AbhiyanGruhToliList = abc.AbhiyanGruhToliList;
                 respObj.Message = "Data Get Successfully";
                 respObj.Status = "200";
             }
@@ -4112,5 +4124,93 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevelForGruh(getvijayadashamiutsavbyidRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            etDataWhileAddUpdateUPLevelresponse respObj = new etDataWhileAddUpdateUPLevelresponse();
+            try
+            {
+                respObj = DALwcf.GetDataWhileAddUpdateUPLevelForGruh(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? "", reqObj.isnagar ?? 0);
+                respObj.Message = "List Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+
+        public checkexistsabhiyaankaryakartaresponse checkexistsabhiyaankaryakarta(GetSwayamsevaksForGruhRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            checkexistsabhiyaankaryakartaresponse respObj = new checkexistsabhiyaankaryakartaresponse();
+            checkexistsabhiyaankaryakartaresponse respObja = new checkexistsabhiyaankaryakartaresponse();
+            try
+            {
+                respObja = DALwcf.checkexistsabhiyaankaryakarta(reqObj);
+
+
+                respObj.alreadyexists = respObja.alreadyexists;
+                respObj.Message = "List Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+
+        public SaveSwayamsevakAppPagesResponse saveabhiyaanKaryakarta(saveabhiyaanKaryakartaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.saveabhiyaanKaryakarta(reqObj);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public addtotoliResponse addtotoli(addtotoliRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            addtotoliResponse respObj = new addtotoliResponse();
+            try
+            {
+                addtotoliResponse abc = DALwcf.addtotoli(reqObj);
+                respObj.SwayamsevakList = abc.SwayamsevakList;
+                respObj.AbhiyaanList = abc.AbhiyaanList;
+                respObj.AbhiyanGruhToliList = abc.AbhiyanGruhToliList;
+                respObj.Message = "Data Get Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
     }
 }

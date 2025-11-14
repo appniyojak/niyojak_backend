@@ -533,7 +533,7 @@ namespace NiyojakProdWeb
         upkhandupnagarreportResponse upkhandupnagarreport(upkhandupnagarreportRequest reqObj);
 
         [WebInvoke(UriTemplate = "GetSwayamsevaksForGruh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        GetSwayamsevaksGruhResponse GetSwayamsevaksForGruh(GetSwayamsevaksForGruhRequest reqObj);
+        GetSwayamsevaksGruhResponse GetSwayamsevaksForGruh(GetSwayamsevaksForGruhMRequest reqObj);
 
         [WebInvoke(UriTemplate = "SaveAbhiyanSwayamsevakForGruh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         SaveSwayamsevakAppPagesResponse SaveAbhiyanSwayamsevakForGruh(SaveAbhiyanSwayamsevakforGruh reqObj);
@@ -550,6 +550,18 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "upkhandupnagarreportforexcel", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         upkhandupnagarreportforreportResponse upkhandupnagarreportforexcel(upkhandupnagarreportRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetDataWhileAddUpdateUPLevelForGruh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevelForGruh(getvijayadashamiutsavbyidRequest reqObj);
+
+        [WebInvoke(UriTemplate = "checkexistsabhiyaankaryakarta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        checkexistsabhiyaankaryakartaresponse checkexistsabhiyaankaryakarta(GetSwayamsevaksForGruhRequest reqObj);
+
+        [WebInvoke(UriTemplate = "saveabhiyaanKaryakarta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse saveabhiyaanKaryakarta(saveabhiyaanKaryakartaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "addtotoli", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        addtotoliResponse addtotoli(addtotoliRequest reqObj);
 
         #endregion
     }

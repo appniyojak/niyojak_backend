@@ -409,6 +409,8 @@ namespace NiyojakProdWeb
 
     }
 
+
+    
     public class SwayamsevakOtherInfoBALwcf
     {
         public Int32? SwayamsevakOtherInfoID { get; set; }
@@ -1833,48 +1835,10 @@ namespace NiyojakProdWeb
     }
 
 
-    public class AbhiyanSwayamsevakModel
-    {
-        public int AbhiyanSwayamsevakID { get; set; }
-        public int AbhiyanID { get; set; }
-        public int SwayamsevakID { get; set; }
-        public string ParticipantName { get; set; }
-        public string ParticipantNumber { get; set; }
-        public string SansthaType { get; set; }
-        public string SansthaName { get; set; }
-        public int LevelID { get; set; }
-        public int AbhiyaDaayitvaID { get; set; }
-        public string Email { get; set; }
-        public string SansthaPadh { get; set; }
-        public int GeoUnitID { get; set; }
-        public string DaayityaName { get; set; }
-        public int IsActive { get; set; }
-        public int PreferredLanguageID { get; set; }
-        public bool IsPresentInAbhiyaan { get; set; }
-        public bool IsPresentInAsSewak { get; set; }
-
-        public List<getAbhiyanSwayamsevakMappingforGruh> mapping { get; set; }
-    }
+    
 
 
-    public class getAbhiyanSwayamsevakMappingforGruh
-    {
-        public int MahanagarID { get; set; }
-        public int VibhaagID { get; set; }
-        public int BhaagID { get; set; }
-        public int NagarID { get; set; }
-        public int? MandalID { get; set; }
-        public String GramIDs { get; set; }
-        public String VastiIDs { get; set; }
-
-        public String MahanagarName { get; set; }
-        public String VibhaagName { get; set; }
-        public String BhaagName { get; set; }
-        public String NagarName { get; set; }
-        public String MandalName { get; set; }
-        public String VastiNames { get; set; }
-        public String GramNames { get; set; }
-    }
+    
 
 
 }

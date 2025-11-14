@@ -1449,6 +1449,8 @@ namespace NiyojakProdWeb
         public List<VastisarVastitasajaraSamajikkaryakram> VastisarVastitasajaraSamajikkaryakram { get; set; } = new List<VastisarVastitasajaraSamajikkaryakram>();
 
 
+        public List<AbhiyaanKaryakarta> abhiyaanKaryakartaList { get; set; } = new List<AbhiyaanKaryakarta>();
+
         public List<VastisarvadiGharLoksankhya> VastisarvadiGharLoksankhya { get; set; } = new List<VastisarvadiGharLoksankhya>();
         public List<VastisarSewaPrakalpa> VastisarSewaPrakalpa { get; set; } = new List<VastisarSewaPrakalpa>();
         public List<VastisarvividhKshetaCheKam> VastisarvividhKshetaCheKam { get; set; } = new List<VastisarvividhKshetaCheKam>();
@@ -1675,6 +1677,7 @@ namespace NiyojakProdWeb
         public string visheshname { get; set; }
         public string vastiname { get; set; }
     }
+
 
     public class VastisarAnyaprabhavilokam
     {
@@ -2058,33 +2061,11 @@ namespace NiyojakProdWeb
     {
 
         public String AbhiyanSwayamsevakID { get; set; }
-        public String AbhiyaanID { get; set; }
-        public String SwayamsevakID { get; set; }
-        public String MobileNo { get; set; }
-        public String full_name { get; set; }
-        public String samajik_sanstha { get; set; }
-        public String sanstha_name { get; set; }
-        public String LevelID { get; set; }
-        public String AbhiyanDaayitvaID { get; set; }
-        public String Email { get; set; }
-        public String SansthaPadh { get; set; }
-        public String DaayitvaName { get; set; }
-        public String LevelName { get; set; }  
-
-        public List<SaveAbhiyanSwayamsevakMappingforGruh> mappingforGruhs { get; set; }
-
+        public String Geounitid { get; set; }
+        public String AppUserID { get; set; }
     }
 
-    public class SaveAbhiyanSwayamsevakMappingforGruh
-    {
-        public int MahanagarID { get; set; }
-        public int VibhaagID { get; set; }
-        public int BhaagID { get; set; }
-        public int NagarID { get; set; }
-        public int? MandalID { get; set; }
-        public String GramIDs { get; set; }
-        public String VastiIDs { get; set; }
-    }
+
 
     public class GetDataforGruhAbhiyaanRequest
     {
@@ -2107,6 +2088,53 @@ namespace NiyojakProdWeb
         public string VisititAtithiAnyaPrabhaviLokamIDs { get; set; } // comma-separated IDs
         public int AppUserID { get; set; }
         public string AbhiyanSwayamsevakIDs { get; set; }   // comma-separated IDs
+    }
+
+
+    public class AbhiyaanKaryakarta
+    {
+        public int? pkid { get; set; }
+        public int geounitid { get; set; }
+        public int isvasti { get; set; }
+        public string name { get; set; }
+        public string mobileno { get; set; }
+        public string email { get; set; }
+        public int isfemale { get; set; }
+        public string sanstha { get; set; }
+        public string sansthaname { get; set; }
+        public string padh { get; set; }
+        public string daayitva { get; set; }
+        public int isactive { get; set; }
+        public int? isdefault { get; set; }
+    }
+
+    public class GetSwayamsevaksForGruhMRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? Geounitid { get; set; }
+        public String SearchCriteria { get; set; }
+    }
+
+    public class saveabhiyaanKaryakartaRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? Geounitid { get; set; }
+        public Int32? isvasti { get; set; }
+        public string name { get; set; }
+        public string mobileno { get; set; }
+        public string email { get; set; }
+        public int isfemale { get; set; }
+        public string sanstha { get; set; }
+        public string sansthaname { get; set; }
+        public string padh { get; set; }
+        public string daayitva { get; set; }
+    }
+
+    public class addtotoliRequest
+    { 
+        public Int32? GeoUnitID { get; set; }
+        public String AbhiyanSwayamsevakIDs { get; set; }
+        public String SwayamsevakIDs { get; set; }
     }
 
 
