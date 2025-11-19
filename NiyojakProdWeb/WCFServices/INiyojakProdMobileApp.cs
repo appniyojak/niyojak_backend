@@ -563,6 +563,17 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "addtotoli", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         addtotoliResponse addtotoli(addtotoliRequest reqObj);
 
+        [WebInvoke(UriTemplate = "getgeounitdataforabhiyaangruh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getgeounitdataforabhiyaanResponse getgeounitdataforabhiyaangruh(DeleteSwayamsevakDataForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "searchSwayamsevakforpramukh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        forpramukhResponse searchSwayamsevakforpramukh(GetSwayamsevaksForGruhRequest reqObj);
+
+
+
+        [WebInvoke(UriTemplate = "addpramukhtogruh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse addpramukhtogruh(addpramukhtogruhRequest reqObj);
+
         #endregion
     }
 }

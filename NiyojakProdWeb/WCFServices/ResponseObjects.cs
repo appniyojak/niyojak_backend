@@ -21,6 +21,7 @@ namespace NiyojakProdWeb
         public List<GeoUnitMasterBALwcf> GeoUnitList { get; set; }
         public UserDetailBALwcf UserData { get; set; }
         public List<AbhiyanSwayamsevakBALwcf> AbhiyanSwayamsevakData { get; set; }
+      
         //public List<AbhiyaanVruttaBALwcf> AbhiyaanVruttaList { get; set; }
         //public List<AbhiyaanParticipantBALwcf> AbhiyaanParticipantList { get; set; }
         //public List<AbhiyaanParticipantCountBALwcf> AbhiyaanParticipantCountList { get; set; }
@@ -2235,8 +2236,8 @@ namespace NiyojakProdWeb
 
         public int anyanuppasstitifemale { get; set; }
         public int anyauppasstitimale { get; set; }
- 
-            
+
+
         public int ekunfemale { get; set; }
         public int ekunmale { get; set; }
         public int ekumalenfemale { get; set; }
@@ -2281,9 +2282,9 @@ namespace NiyojakProdWeb
         public int NagarCount { get; set; }
         public int UpKhandCount { get; set; }
         public int mapUpKhandCount { get; set; }
-        public int mapUpNagarCount { get; set; } 
-        public int UpNagarCount { get; set; } 
-        public int gramCount { get; set; } 
+        public int mapUpNagarCount { get; set; }
+        public int UpNagarCount { get; set; }
+        public int gramCount { get; set; }
         public int vastiCount { get; set; }
     }
 
@@ -2319,7 +2320,7 @@ namespace NiyojakProdWeb
     }
 
     public class NagarReportDataforsheet3
-    { 
+    {
         public string datafillname { get; set; } //added
         public string vibhagname { get; set; }
         public string bhagname { get; set; }
@@ -2345,7 +2346,7 @@ namespace NiyojakProdWeb
         public ReportCategoryforshakhaa shakhaapthahikmilanprathi { get; set; }
         public ReportCategoryforanya anyadetail { get; set; }
 
-         
+
     }
 
     public class ReportCategoryforbhougolik
@@ -2363,7 +2364,7 @@ namespace NiyojakProdWeb
 
     }
 
-    public class ReportCategoryforshakhaa 
+    public class ReportCategoryforshakhaa
     {
         //public int totvastigram { get; set; }
         //public int pratinidhatvavastigram { get; set; }
@@ -2375,7 +2376,7 @@ namespace NiyojakProdWeb
         public int pratinidhatvamilan { get; set; }
         public int totmanasik { get; set; }
         public int pratinidhatvamanasik { get; set; }
-      
+
     }
 
     public class ReportCategoryforanya
@@ -2446,6 +2447,30 @@ namespace NiyojakProdWeb
         public List<abhiyaanmodel> SwayamsevakList { get; set; }
         public List<abhiyaanmodel> AbhiyaanList { get; set; }
         public List<abhiyaanmodel> AbhiyanGruhToliList { get; set; }
+        public List<abhiyaanmodel> pramukh { get; set; }
+        public List<PreviousDayModel> PreviousDay { get; set; }
+    }
+
+
+    public class PreviousDayModel
+    {
+        public string AbhiyaanDate { get; set; }
+        public int samparkitghar { get; set; }
+        public int vitaritkarpatra { get; set; }
+        public int pustakvikrisankhya { get; set; }
+        //public int samparkhetusahbhagisankhya { get; set; }
+        //public int samparkhetutolisankhya { get; set; }
+
+        public string ParticipantName { get; set; }
+        public int ParentMahaanagarID { get; set; }
+        public int ParentVibhaagID { get; set; }
+        public int ParentBhaagID { get; set; }
+        public int ParentNagarID { get; set; }
+        public int ParentMandalID { get; set; }
+        public int LevelID { get; set; }
+        public int CreatedUserID { get; set; }
+        public int TotalAtithiCount { get; set; }
+        public int GeoUnitID { get; set; }
     }
 
 
@@ -2456,6 +2481,7 @@ namespace NiyojakProdWeb
         public int samparkitghar { get; set; }
         public int vitaritkarpatra { get; set; }
         public int pustakvikrisankhya { get; set; }
+        public int ishide { get; set; }
         public int samparkhetusahbhagisankhya { get; set; }
         public int samparkhetutolisankhya { get; set; }
 
@@ -2488,4 +2514,17 @@ namespace NiyojakProdWeb
         public List<abhiyaanmodel> AbhiyanGruhToliList { get; set; }
     }
 
+    public class getgeounitdataforabhiyaanResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<GeoUnitMasterBALwcf> GeoUnitListforAbhiyaan { get; set; }
+
+    }
+    public class forpramukhResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<abhiyaanmodel> SwayamsevakList2 { get; set; }
+    }
 }

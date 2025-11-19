@@ -4048,6 +4048,8 @@ namespace NiyojakProdWeb
                 respObj.SwayamsevakList = abc.SwayamsevakList;
                 respObj.AbhiyaanList = abc.AbhiyaanList;
                 respObj.AbhiyanGruhToliList = abc.AbhiyanGruhToliList;
+                respObj.PreviousDay = abc.PreviousDay;
+                respObj.pramukh = abc.pramukh;
                 respObj.Message = "Data Get Successfully";
                 respObj.Status = "200";
             }
@@ -4202,6 +4204,78 @@ namespace NiyojakProdWeb
                 respObj.AbhiyaanList = abc.AbhiyaanList;
                 respObj.AbhiyanGruhToliList = abc.AbhiyanGruhToliList;
                 respObj.Message = "Data Get Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public getgeounitdataforabhiyaanResponse getgeounitdataforabhiyaangruh(DeleteSwayamsevakDataForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getgeounitdataforabhiyaanResponse respObj = new getgeounitdataforabhiyaanResponse();
+            try
+            {
+                getgeounitdataforabhiyaanResponse abc = DALwcf.getgeounitdataforabhiyaangruh(reqObj);
+                respObj.GeoUnitListforAbhiyaan = abc.GeoUnitListforAbhiyaan;
+                respObj.Message = "Data Get Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public forpramukhResponse searchSwayamsevakforpramukh(GetSwayamsevaksForGruhRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            forpramukhResponse respObj = new forpramukhResponse();
+            try
+            {
+                forpramukhResponse abc = DALwcf.searchSwayamsevakforpramukh(reqObj);
+                respObj.SwayamsevakList2 = abc.SwayamsevakList2;
+
+                //if (respObj.SwayamsevakList2[0].SwayamsevakID == 0 || respObj.SwayamsevakList2[0].SwayamsevakID == null)
+                //{
+                //    List<abhiyaanmodel> abcd = new List<abhiyaanmodel>();
+                //    respObj.SwayamsevakList2 = abcd;
+                //}
+
+                respObj.Message = "Data Get Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse addpramukhtogruh(addpramukhtogruhRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.addpramukhtogruh(reqObj);
+
+                respObj.Message = "Saved Successfully";
                 respObj.Status = "200";
             }
             catch (Exception e)

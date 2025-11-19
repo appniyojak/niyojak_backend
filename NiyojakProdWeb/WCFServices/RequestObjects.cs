@@ -2070,7 +2070,9 @@ namespace NiyojakProdWeb
     public class GetDataforGruhAbhiyaanRequest
     {
         public Int32 AppUserID { get; set; }
+        public Int32 ispramukh { get; set; }
         public Int32? GeoUnitID { get; set; }
+        public Int32? isswayamsevak { get; set; }
         public String AbhiyaanDate { get; set; }
     }
     //// dd/MM/yyyy
@@ -2135,6 +2137,13 @@ namespace NiyojakProdWeb
         public Int32? GeoUnitID { get; set; }
         public String AbhiyanSwayamsevakIDs { get; set; }
         public String SwayamsevakIDs { get; set; }
+    }
+
+    public class addpramukhtogruhRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? Geounitid { get; set; }
+        public String SwayamsevakID { get; set; }
     }
 
 
