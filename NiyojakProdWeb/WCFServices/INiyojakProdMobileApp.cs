@@ -574,6 +574,11 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "addpramukhtogruh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         SaveSwayamsevakAppPagesResponse addpramukhtogruh(addpramukhtogruhRequest reqObj);
 
+        [WebInvoke(UriTemplate = "updatedataforgruhabhiyaanaspramukh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse updatedataforgruhabhiyaanaspramukh(addpramukhtogruhvruttaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "gruhsamparkareport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        gruhsamparkareportResponse gruhsamparkareport(gruhsamparkareportRequest reqObj);
         #endregion
     }
 }

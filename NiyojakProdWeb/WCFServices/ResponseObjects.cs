@@ -2462,6 +2462,8 @@ namespace NiyojakProdWeb
         //public int samparkhetutolisankhya { get; set; }
 
         public string ParticipantName { get; set; }
+        public string visitit_atithi_sajjan_shaktiids { get; set; }
+        public string visitit_atithi_anyaprabha_vi_lokamids { get; set; }
         public int ParentMahaanagarID { get; set; }
         public int ParentVibhaagID { get; set; }
         public int ParentBhaagID { get; set; }
@@ -2527,4 +2529,37 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
         public List<abhiyaanmodel> SwayamsevakList2 { get; set; }
     }
+
+    public class tablemodel
+    {
+        public int samparkitghar { get; set; }
+        public int vitaritkarpatra { get; set; }
+        public int pustakvikrisankhya { get; set; }
+        public int attcount { get; set; }
+        public int TotalAtithiCount { get; set; }
+        public int Levelid { get; set; }
+        public string LevelName { get; set; }
+        public string AbhiyaanDate { get; set; }
+    }
+
+    public class table3model
+    {
+        public int vasticount { get; set; }
+        public int gramcount { get; set; }
+        public int nagarcount { get; set; }
+        public int mandalcount { get; set; }
+        public int Startedcount { get; set; } 
+        public string Vastiname { get; set; }
+        public string gramname { get; set; }
+        public string TypeName { get; set; }
+    }
+    public class gruhsamparkareportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<tablemodel> table1List { get; set; }
+        public List<tablemodel> table2List { get; set; }
+        public List<table3model> table3List { get; set; }
+    }
+
 }

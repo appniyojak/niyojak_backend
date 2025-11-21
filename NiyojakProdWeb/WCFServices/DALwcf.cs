@@ -14893,6 +14893,8 @@ namespace NiyojakProdWeb
                             obj.AbhiyaanDate = drReader["AbhiyaanDate"] != DBNull.Value ? drReader["AbhiyaanDate"].ToString() : "";
                             obj.ParticipantName = drReader["ParticipantName"] != DBNull.Value ? drReader["ParticipantName"].ToString() : "";
                             obj.AbhiyaanDate = drReader["AbhiyaanDate"] != DBNull.Value ? drReader["AbhiyaanDate"].ToString() : "";
+                            obj.visitit_atithi_anyaprabha_vi_lokamids = drReader["visitit_atithi_anyaprabha_vi_lokamids"] != DBNull.Value ? drReader["visitit_atithi_anyaprabha_vi_lokamids"].ToString() : "";
+                            obj.visitit_atithi_sajjan_shaktiids = drReader["visitit_atithi_sajjan_shaktiids"] != DBNull.Value ? drReader["visitit_atithi_sajjan_shaktiids"].ToString() : "";
                             obj.samparkitghar = drReader["samparkitghar"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["samparkitghar"]);
                             obj.vitaritkarpatra = drReader["vitaritkarpatra"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["vitaritkarpatra"]);
                             obj.pustakvikrisankhya = drReader["pustakvikrisankhya"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["pustakvikrisankhya"]);
@@ -15668,6 +15670,141 @@ namespace NiyojakProdWeb
             }
 
         }
+
+        public static bool updatedataforgruhabhiyaanaspramukh(addpramukhtogruhvruttaRequest model)
+        {
+
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spupdatedataforgruhabhiyaanaspramukh";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@AbhiyaanDate", model.AbhiyaanDate);
+                    cmd.Parameters.AddWithValue("@GeoUnitID", model.GeoUnitID);
+                    cmd.Parameters.AddWithValue("@iAppUserID", model.iAppUserID);
+                    cmd.Parameters.AddWithValue("@samparkhetusahbhagisankhya", model.samparkhetusahbhagisankhya);
+                    cmd.Parameters.AddWithValue("@samparkhetutolisankhya", model.samparkhetutolisankhya);
+                    cmd.Parameters.AddWithValue("@AbhiyanSwayamsevakIDs", model.AbhiyanSwayamsevakIDs);
+                    int total = cmd.ExecuteNonQuery();
+                    return true;
+
+                }
+            }
+
+            catch (Exception e)
+            {
+                throw e;
+                return false;
+            }
+
+        }
+
+        public static gruhsamparkareportResponse gruhsamparkareport(gruhsamparkareportRequest model)
+        {
+            gruhsamparkareportResponse Objmodel = new gruhsamparkareportResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spgruhsamparkareport";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@GeoUnitID", model.GeoUnitID ?? 0);
+                    cmd.Parameters.AddWithValue("@AppUserID", model.AppUserID);
+
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        List<tablemodel> swlist = new List<tablemodel>();
+                        while (drReader.Read())
+                        {
+                            tablemodel obj = new tablemodel();
+
+                            obj.samparkitghar = drReader["samparkitghar"] != DBNull.Value ? Convert.ToInt32(drReader["samparkitghar"]) : 0;
+                            obj.vitaritkarpatra = drReader["vitaritkarpatra"] != DBNull.Value ? Convert.ToInt32(drReader["vitaritkarpatra"]) : 0;
+                            obj.pustakvikrisankhya = drReader["pustakvikrisankhya"] != DBNull.Value ? Convert.ToInt32(drReader["pustakvikrisankhya"]) : 0;
+                            obj.attcount = drReader["attcount"] != DBNull.Value ? Convert.ToInt32(drReader["attcount"]) : 0;
+                            obj.TotalAtithiCount = drReader["TotalAtithiCount"] != DBNull.Value ? Convert.ToInt32(drReader["TotalAtithiCount"]) : 0;
+                            obj.Levelid = drReader["Levelid"] != DBNull.Value ? Convert.ToInt32(drReader["Levelid"]) : 0;
+                            obj.LevelName = drReader["LevelName"] != DBNull.Value ? drReader["LevelName"].ToString() : "";
+                            obj.AbhiyaanDate = drReader["AbhiyaanDate"] != DBNull.Value ? drReader["AbhiyaanDate"].ToString() : "";
+                            swlist.Add(obj);
+
+                        }
+                        Objmodel.table1List = swlist;
+                        List<tablemodel> objlistrespe = new List<tablemodel>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            tablemodel obj = new tablemodel();
+                            obj.samparkitghar = drReader["samparkitghar"] != DBNull.Value ? Convert.ToInt32(drReader["samparkitghar"]) : 0;
+                            obj.vitaritkarpatra = drReader["vitaritkarpatra"] != DBNull.Value ? Convert.ToInt32(drReader["vitaritkarpatra"]) : 0;
+                            obj.pustakvikrisankhya = drReader["pustakvikrisankhya"] != DBNull.Value ? Convert.ToInt32(drReader["pustakvikrisankhya"]) : 0;
+                            obj.attcount = drReader["attcount"] != DBNull.Value ? Convert.ToInt32(drReader["attcount"]) : 0;
+                            obj.TotalAtithiCount = drReader["TotalAtithiCount"] != DBNull.Value ? Convert.ToInt32(drReader["TotalAtithiCount"]) : 0;
+                            obj.Levelid = drReader["Levelid"] != DBNull.Value ? Convert.ToInt32(drReader["Levelid"]) : 0;
+                            obj.LevelName = drReader["LevelName"] != DBNull.Value ? drReader["LevelName"].ToString() : "";
+                            obj.AbhiyaanDate = drReader["AbhiyaanDate"] != DBNull.Value ? drReader["AbhiyaanDate"].ToString() : "";
+
+                            // Add to list
+                            objlistrespe.Add(obj);
+
+                        }
+                        Objmodel.table2List = objlistrespe;
+
+                        List<table3model> objlistresp = new List<table3model>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            table3model obj = new table3model();
+                            obj.vasticount = drReader["vasticount"] != DBNull.Value ? Convert.ToInt32(drReader["vasticount"]) : 0;
+                            obj.gramcount = drReader["gramcount"] != DBNull.Value ? Convert.ToInt32(drReader["gramcount"]) : 0;
+                            obj.nagarcount = drReader["nagarcount"] != DBNull.Value ? Convert.ToInt32(drReader["nagarcount"]) : 0;
+                            obj.mandalcount = drReader["mandalcount"] != DBNull.Value ? Convert.ToInt32(drReader["mandalcount"]) : 0;
+                            obj.Startedcount = drReader["Startedcount"] != DBNull.Value ? Convert.ToInt32(drReader["Startedcount"]) : 0;
+                            obj.Vastiname = drReader["Vastiname"] != DBNull.Value ? drReader["Vastiname"].ToString() : "";
+                            obj.gramname = drReader["gramname"] != DBNull.Value ? drReader["gramname"].ToString() : "";
+                            obj.TypeName = drReader["TypeName"] != DBNull.Value ? drReader["TypeName"].ToString() : "";
+
+                            // Add to list
+                            objlistresp.Add(obj);
+
+                        }
+                        Objmodel.table3List = objlistresp;
+
+
+                    }
+                    return Objmodel;
+
+                }
+            }
+
+            catch (Exception e)
+            {
+                throw e;
+
+            }
+
+        }
+
     }
 
 }

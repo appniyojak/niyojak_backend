@@ -2146,5 +2146,19 @@ namespace NiyojakProdWeb
         public String SwayamsevakID { get; set; }
     }
 
+    public class addpramukhtogruhvruttaRequest
+    {
+        public Int32 iAppUserID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? samparkhetusahbhagisankhya { get; set; }
+        public Int32? samparkhetutolisankhya { get; set; }
+        public String AbhiyaanDate { get; set; }
+        public String AbhiyanSwayamsevakIDs { get; set; }
+    }
 
+    public class gruhsamparkareportRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? GeoUnitID { get; set; } 
+    }
 }

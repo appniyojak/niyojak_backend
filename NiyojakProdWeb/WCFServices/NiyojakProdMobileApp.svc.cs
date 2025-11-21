@@ -4286,5 +4286,49 @@ namespace NiyojakProdWeb
 
             return respObj;
         }
+
+        public SaveSwayamsevakAppPagesResponse updatedataforgruhabhiyaanaspramukh(addpramukhtogruhvruttaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.updatedataforgruhabhiyaanaspramukh(reqObj);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public gruhsamparkareportResponse gruhsamparkareport(gruhsamparkareportRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            gruhsamparkareportResponse respObj = new gruhsamparkareportResponse();
+            try
+            {
+                gruhsamparkareportResponse abc = DALwcf.gruhsamparkareport(reqObj);
+                respObj.table1List = abc.table1List;
+                respObj.table2List = abc.table2List;
+                respObj.table3List = abc.table3List;
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
     }
 }
