@@ -543,7 +543,7 @@ namespace NiyojakProdWeb
         GetDataforGruhAbhiyaanResponse GetDataforGruhAbhiyaan(GetDataforGruhAbhiyaanRequest reqObj);
 
         [WebInvoke(UriTemplate = "SaveDataforGruhAbhiyaan", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        SaveSwayamsevakAppPagesResponse SaveDataforGruhAbhiyaan(SaveDataforGruhAbhiyaanRequest reqObj);
+        addgruhvruttaResponse SaveDataforGruhAbhiyaan(SaveDataforGruhAbhiyaanRequest reqObj);
 
         [WebInvoke(UriTemplate = "vijayadashamiReport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         vijayadashamiReportResponse vijayadashamiReport(GetSankalpForAppRequest reqObj);
@@ -579,6 +579,10 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "gruhsamparkareport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         gruhsamparkareportResponse gruhsamparkareport(gruhsamparkareportRequest reqObj);
+
+
+        [WebInvoke(UriTemplate = "GetAllAbhiyaanVruttaData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetDataforGruhAbhiyaanResponse GetAllAbhiyaanVruttaData(gruhsamparkareportRequest reqObj);
         #endregion
     }
 }

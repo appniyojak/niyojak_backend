@@ -252,7 +252,7 @@ namespace NiyojakProdWeb
                         logInData.AbhiyanSwayamsevakData = udObjectAbhiyanList;
 
 
-                        
+
 
                         #endregion
 
@@ -10262,7 +10262,7 @@ namespace NiyojakProdWeb
 
             foreach (var item in list)
             {
-                table.Rows.Add(item.pkid ?? 0,item.geounitid,item.isvasti,item.name,item.mobileno,item.email,item.isfemale,item.sanstha,item.sansthaname,item.padh,item.daayitva,item.isactive);
+                table.Rows.Add(item.pkid ?? 0, item.geounitid, item.isvasti, item.name, item.mobileno, item.email, item.isfemale, item.sanstha, item.sansthaname, item.padh, item.daayitva, item.isactive);
             }
 
             return table;
@@ -14266,8 +14266,8 @@ namespace NiyojakProdWeb
 
                         }
                         Objresp.urldata = objlistc;
-                        
-                      
+
+
 
                         List<VastiResponse> objlistrespe = new List<VastiResponse>();
                         drReader.NextResult();
@@ -14338,7 +14338,7 @@ namespace NiyojakProdWeb
                         }
                         Objresp.mukhya_atithi_Vastisarsajjanshakti = objVastisarsajjanshakti;
 
-                        
+
 
                         List<VastiResponse> objlistrespea = new List<VastiResponse>();
                         drReader.NextResult();
@@ -14455,7 +14455,7 @@ namespace NiyojakProdWeb
 
                             objname.ekunpat = drReader["ekunpat"] != DBNull.Value ? Convert.ToInt32(drReader["ekunpat"]) : 0;
                             objname.ekungan = drReader["ekungan"] != DBNull.Value ? Convert.ToInt32(drReader["ekungan"]) : 0;
-                            
+
                             objname.ekunsanchalan = drReader["ekunsanchalan"] != DBNull.Value ? Convert.ToInt32(drReader["ekunsanchalan"]) : 0;
                             objname.ekunupastiti = drReader["ekunupastiti"] != DBNull.Value ? Convert.ToInt32(drReader["ekunupastiti"]) : 0;
 
@@ -14479,10 +14479,10 @@ namespace NiyojakProdWeb
                             objname.pramukhjhanuppasstitifemale = drReader["pramukhjhanuppasstitifemale"] != DBNull.Value ? Convert.ToInt32(drReader["pramukhjhanuppasstitifemale"]) : 0;
                             objname.pramukhjhanuppasstitimale = drReader["pramukhjhanuppasstitimale"] != DBNull.Value ? Convert.ToInt32(drReader["pramukhjhanuppasstitimale"]) : 0;
 
-                           
-                            
+
+
                             objname.ekunanya = drReader["ekunanya"] != DBNull.Value ? Convert.ToInt32(drReader["ekunanya"]) : 0;
-                           
+
                         }
                         //Objresp.VijayadashamiReport = objname;
 
@@ -14518,7 +14518,7 @@ namespace NiyojakProdWeb
                         {
                             objname.ekunganvash = drReader["ekunganvash"] != DBNull.Value ? Convert.ToInt32(drReader["ekunganvash"]) : 0;
                             objname.ekungan = drReader["ekunganvash"] != DBNull.Value ? Convert.ToInt32(drReader["ekunganvash"]) : 0;
-                        
+
 
                             objname.anyanuppasstitifemale = drReader["anyanuppasstitifemale"] != DBNull.Value ? Convert.ToInt32(drReader["anyanuppasstitifemale"]) : 0;
                             objname.anyauppasstitimale = drReader["anyauppasstitimale"] != DBNull.Value ? Convert.ToInt32(drReader["anyauppasstitimale"]) : 0;
@@ -14690,14 +14690,14 @@ namespace NiyojakProdWeb
         public static AbhiyanSwayamsevakModel GetSwayamsevaksForGruh(GetSwayamsevaksForGruhMRequest reqObj)
         {
             AbhiyanSwayamsevakModel model = new AbhiyanSwayamsevakModel();
-            
+
             String connectionString = CommonUtils.ConnectionString;
             try
-            { 
+            {
                 using (SqlConnection con = new SqlConnection(connectionString))
                 {
                     con.Open();
-                     
+
                     SqlCommand cmd = new SqlCommand();
 
                     cmd.CommandText = "spGetSwayamsevaksForGruh";
@@ -14709,7 +14709,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iAppUserID", reqObj.AppUserID);
                     cmd.Parameters.AddWithValue("@iSearchCriteria", reqObj.SearchCriteria);
                     cmd.Parameters.AddWithValue("@Geounitid", reqObj.Geounitid);
- 
+
                     #endregion
 
                     using (IDataReader drReader = cmd.ExecuteReader())
@@ -14717,9 +14717,9 @@ namespace NiyojakProdWeb
 
                         while (drReader.Read())
                         {
-                            
+
                             model.ispresentinassewak = drReader["ispresentinassewak"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ispresentinassewak"]);
-                            
+
                         }
 
                         drReader.NextResult();
@@ -14728,12 +14728,12 @@ namespace NiyojakProdWeb
                         while (drReader.Read())
                         {
                             model.AbhiyanSwayamsevakID = drReader["AbhiyanSwayamsevakID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["AbhiyanSwayamsevakID"]);
-                            model.ispresentinassewak = drReader["ispresentinassewak"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ispresentinassewak"]); 
+                            model.ispresentinassewak = drReader["ispresentinassewak"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ispresentinassewak"]);
                             model.ParticipantName = drReader["ParticipantName"] == DBNull.Value ? string.Empty : drReader["ParticipantName"].ToString();
                             model.ParticipantNumber = drReader["ParticipantNumber"] == DBNull.Value ? string.Empty : drReader["ParticipantNumber"].ToString();
                         }
                         #endregion
-                        
+
 
                         return model;
                     }
@@ -14766,7 +14766,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@AbhiyanSwayamsevakID", sanghaShikshan.AbhiyanSwayamsevakID);
                     cmd.Parameters.AddWithValue("@Geounitid", sanghaShikshan.Geounitid);
                     cmd.Parameters.AddWithValue("@appuserid", sanghaShikshan.AppUserID);
-                   
+
                     int total = cmd.ExecuteNonQuery();
                     return true;
 
@@ -14840,7 +14840,7 @@ namespace NiyojakProdWeb
                         while (drReader.Read())
                         {
                             abhiyaanmodel obj = new abhiyaanmodel();
- 
+
                             obj.SwayamsevakID = drReader["SwayamsevakID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["SwayamsevakID"]);
                             obj.isdefault = drReader["isdefault"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["isdefault"]);
                             obj.mobileno = drReader["mobileno"] != DBNull.Value ? drReader["mobileno"].ToString() : "";
@@ -14891,6 +14891,7 @@ namespace NiyojakProdWeb
                             PreviousDayModel obj = new PreviousDayModel();
 
                             obj.AbhiyaanDate = drReader["AbhiyaanDate"] != DBNull.Value ? drReader["AbhiyaanDate"].ToString() : "";
+                            obj.GeoUnitName = drReader["GeoUnitName"] != DBNull.Value ? drReader["GeoUnitName"].ToString() : "";
                             obj.ParticipantName = drReader["ParticipantName"] != DBNull.Value ? drReader["ParticipantName"].ToString() : "";
                             obj.AbhiyaanDate = drReader["AbhiyaanDate"] != DBNull.Value ? drReader["AbhiyaanDate"].ToString() : "";
                             obj.visitit_atithi_anyaprabha_vi_lokamids = drReader["visitit_atithi_anyaprabha_vi_lokamids"] != DBNull.Value ? drReader["visitit_atithi_anyaprabha_vi_lokamids"].ToString() : "";
@@ -14900,7 +14901,7 @@ namespace NiyojakProdWeb
                             obj.pustakvikrisankhya = drReader["pustakvikrisankhya"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["pustakvikrisankhya"]);
                             //obj.samparkhetusahbhagisankhya = drReader["samparkhetusahbhagisankhya"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["samparkhetusahbhagisankhya"]);
                             //obj.samparkhetutolisankhya = drReader["samparkhetutolisankhya"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["samparkhetutolisankhya"]);
-                             
+
                             obj.ParentMahaanagarID = drReader["ParentMahaanagarID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ParentMahaanagarID"]);
                             obj.ParentVibhaagID = drReader["ParentVibhaagID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ParentVibhaagID"]);
                             obj.ParentBhaagID = drReader["ParentBhaagID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ParentBhaagID"]);
@@ -14942,8 +14943,9 @@ namespace NiyojakProdWeb
             }
         }
 
-        public static bool SaveDataforGruhAbhiyaan(SaveDataforGruhAbhiyaanRequest model)
+        public static addgruhvruttaResponse SaveDataforGruhAbhiyaan(SaveDataforGruhAbhiyaanRequest model)
         {
+            addgruhvruttaResponse obj = new addgruhvruttaResponse();
 
             String connectionString = CommonUtils.ConnectionString;
             try
@@ -14970,26 +14972,51 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@visitit_atithi_sajjan_shaktiids", model.VisititAtithiSajjanShaktiIDs ?? "");
                     cmd.Parameters.AddWithValue("@visitit_atithi_anyaprabha_vi_lokamids", model.VisititAtithiAnyaPrabhaviLokamIDs ?? "");
                     cmd.Parameters.AddWithValue("@iAppUserID", model.AppUserID);
+                    cmd.Parameters.AddWithValue("@ispramukh", model.ispramukh);
+                    cmd.Parameters.AddWithValue("@isswayamsevak", model.isswayamsevak);
                     //cmd.Parameters.AddWithValue("@AbhiyanSwayamsevakIDs", model.AbhiyanSwayamsevakIDs ?? "");
 
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        List<AbhiyanSwayamsevakBALwcf> udObjectAbhiyanList = new List<AbhiyanSwayamsevakBALwcf>();
+ 
+                        while (drReader.Read())
+                        {
+                            AbhiyanSwayamsevakBALwcf udObjectAbhiyan = new AbhiyanSwayamsevakBALwcf();
+                            udObjectAbhiyan.AbhiyanSwayamsevakID = Convert.ToInt32(drReader["AbhiyanSwayamsevakID"]);
+                            udObjectAbhiyan.FullName = drReader["FullName"].ToString();
+                            udObjectAbhiyan.MobileNumber = drReader["MobileNumber"].ToString();
+                            udObjectAbhiyan.Email = drReader["Email"].ToString();
+                            udObjectAbhiyan.PreferredLanguageID = (drReader["PreferredLanguageID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PreferredLanguageID"]));
+                            udObjectAbhiyan.PreferredLanguageCode = drReader["PreferredLanguageCode"].ToString();
+                            udObjectAbhiyan.GeoUnitID = (drReader["GeoUnitID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["GeoUnitID"]));
+                            udObjectAbhiyan.GeoUnitName = drReader["GeoUnitName"].ToString();
+                            udObjectAbhiyan.LevelName = drReader["LevelName"].ToString();
+                            udObjectAbhiyan.ParentBhaagID = (drReader["ParentBhaagID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentBhaagID"]));
+                            udObjectAbhiyan.ParentNagarID = (drReader["ParentNagarID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentNagarID"]));
+                            udObjectAbhiyan.ParentMandalID = (drReader["ParentMandalID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentMandalID"]));
+                            udObjectAbhiyan.AbhiyaDaayitvaID = (drReader["AbhiyaDaayitvaID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["AbhiyaDaayitvaID"]));
+                            udObjectAbhiyan.ParentMahaanagarID = (drReader["ParentMahaanagarID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentMahaanagarID"]));
+                            udObjectAbhiyan.ParentVibhaagID = (drReader["ParentVibhaagID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentVibhaagID"]));
+                            udObjectAbhiyan.DaayityaName = drReader["DaayityaName"].ToString();
+                            udObjectAbhiyanList.Add(udObjectAbhiyan);
+                        }
 
-
-                    int total = cmd.ExecuteNonQuery();
-                    return true;
-
+                        obj.AbhiyanSwayamsevakData = udObjectAbhiyanList;
+                    }
+                    return obj;
                 }
             }
 
             catch (Exception e)
             {
-                throw e;
-                return false;
+                throw e; 
             }
 
         }
 
 
-        public static vijayadashamiReportResponse vijayadashamiReport(int targetGeoUnitID,int AppUserID)
+        public static vijayadashamiReportResponse vijayadashamiReport(int targetGeoUnitID, int AppUserID)
         {
             vijayadashamiReportResponse ObjResp = new vijayadashamiReportResponse();
             string connectionString = CommonUtils.ConnectionString;
@@ -15086,7 +15113,7 @@ namespace NiyojakProdWeb
 
                                 shakhaapthahikmilanprathi = new ReportCategoryforshakhaa
                                 {
-                                    
+
                                     totshaakhaa = Convert.ToInt32(reader["totshaakhaa"]),
                                     pratinidhatvashaakhaa = Convert.ToInt32(reader["pratinidhatvashaakhaa"]),
                                     totmilan = Convert.ToInt32(reader["totmilan"]),
@@ -15105,7 +15132,7 @@ namespace NiyojakProdWeb
                                     totalgan = Convert.ToInt32(reader["totalgan"]),
                                     totalanya = Convert.ToInt32(reader["totalanya"]),
                                     ekunupastiti = Convert.ToInt32(reader["ekunupastiti"])
-                                } 
+                                }
                             };
 
                             swlist.Add(item);
@@ -15118,7 +15145,7 @@ namespace NiyojakProdWeb
                         while (reader.Read())
                         {
                             NagarReportDataforsheet3 obj = new NagarReportDataforsheet3();
-                             
+
                             obj.datafillname = reader["datafillname"] != DBNull.Value ? reader["datafillname"].ToString() : "";
                             obj.vibhagname = reader["vibhagname"] != DBNull.Value ? reader["vibhagname"].ToString() : "";
                             obj.bhagname = reader["bhagname"] != DBNull.Value ? reader["bhagname"].ToString() : "";
@@ -15128,7 +15155,7 @@ namespace NiyojakProdWeb
                             obj.milan_pratinidhatva_names = reader["milan_pratinidhatva_names"] != DBNull.Value ? reader["milan_pratinidhatva_names"].ToString() : "";
                             obj.manasik_sangh_mandali_pratinidhatva_names = reader["manasik_sangh_mandali_pratinidhatva_names"] != DBNull.Value ? reader["manasik_sangh_mandali_pratinidhatva_names"].ToString() : "";
                             obj.stharname = reader["stharname"] != DBNull.Value ? reader["stharname"].ToString() : "";
-                        
+
 
 
                             swlista.Add(obj);
@@ -15294,7 +15321,7 @@ namespace NiyojakProdWeb
                         }
                         Objresp.Vastisarsajjanshakti = objlistrespc;
 
-                       
+
                         List<VastiResponse> objlistrespe = new List<VastiResponse>();
                         drReader.NextResult();
                         while (drReader.Read())
@@ -15513,7 +15540,7 @@ namespace NiyojakProdWeb
             catch (Exception e)
             {
                 throw e;
-                 
+
             }
 
         }
@@ -15563,7 +15590,7 @@ namespace NiyojakProdWeb
                             guObj.ParentVastiID = drReader["ParentVastiID"] == DBNull.Value ? (int?)0 : Convert.ToInt32(drReader["ParentVastiID"]);
 
                             guLista.Add(guObj);
-                        } 
+                        }
                         #endregion
                         Objmodel.GeoUnitListforAbhiyaan = guLista;
 
@@ -15612,7 +15639,7 @@ namespace NiyojakProdWeb
                         {
                             abhiyaanmodel obj = new abhiyaanmodel();
 
-                            obj.SwayamsevakID = drReader["SwayamsevakID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["SwayamsevakID"]); 
+                            obj.SwayamsevakID = drReader["SwayamsevakID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["SwayamsevakID"]);
                             obj.mobileno = drReader["MobileNumber"] != DBNull.Value ? drReader["MobileNumber"].ToString() : "";
                             obj.FullName = drReader["FullName"] != DBNull.Value ? drReader["FullName"].ToString() : "";
                             obj.daayitva = drReader["DaayitvaName"] != DBNull.Value ? drReader["DaayitvaName"].ToString() : "";
@@ -15620,7 +15647,7 @@ namespace NiyojakProdWeb
 
                         }
                         Objmodel.SwayamsevakList2 = swlist;
-                       
+
 
                     }
                     return Objmodel;
@@ -15805,6 +15832,72 @@ namespace NiyojakProdWeb
 
         }
 
+
+        public static GetDataforGruhAbhiyaanResponse GetAllAbhiyaanVruttaData(gruhsamparkareportRequest reqObj)
+        {
+            GetDataforGruhAbhiyaanResponse model = new GetDataforGruhAbhiyaanResponse();
+
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spGetAllAbhiyaanVruttaData";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    #region Parameters
+                    cmd.Parameters.AddWithValue("@iAppUserID", reqObj.AppUserID);
+                    #endregion
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        #region Swayamsevaks
+                        List<PreviousDayModel> swlistd = new List<PreviousDayModel>();
+                        while (drReader.Read())
+                        {
+
+                            PreviousDayModel obj = new PreviousDayModel();
+
+                            obj.AbhiyaanDate = drReader["AbhiyaanDate"] != DBNull.Value ? drReader["AbhiyaanDate"].ToString() : "";
+                            obj.GeoUnitName = drReader["GeoUnitName"] != DBNull.Value ? drReader["GeoUnitName"].ToString() : "";
+                            obj.ParticipantName = drReader["ParticipantName"] != DBNull.Value ? drReader["ParticipantName"].ToString() : "";
+                            obj.AbhiyaanDate = drReader["AbhiyaanDate"] != DBNull.Value ? drReader["AbhiyaanDate"].ToString() : "";
+                            obj.visitit_atithi_anyaprabha_vi_lokamids = drReader["visitit_atithi_anyaprabha_vi_lokamids"] != DBNull.Value ? drReader["visitit_atithi_anyaprabha_vi_lokamids"].ToString() : "";
+                            obj.visitit_atithi_sajjan_shaktiids = drReader["visitit_atithi_sajjan_shaktiids"] != DBNull.Value ? drReader["visitit_atithi_sajjan_shaktiids"].ToString() : "";
+                            obj.samparkitghar = drReader["samparkitghar"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["samparkitghar"]);
+                            obj.vitaritkarpatra = drReader["vitaritkarpatra"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["vitaritkarpatra"]);
+                            obj.pustakvikrisankhya = drReader["pustakvikrisankhya"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["pustakvikrisankhya"]);
+                            //obj.samparkhetusahbhagisankhya = drReader["samparkhetusahbhagisankhya"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["samparkhetusahbhagisankhya"]);
+                            //obj.samparkhetutolisankhya = drReader["samparkhetutolisankhya"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["samparkhetutolisankhya"]);
+
+                            obj.ParentMahaanagarID = drReader["ParentMahaanagarID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ParentMahaanagarID"]);
+                            obj.ParentVibhaagID = drReader["ParentVibhaagID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ParentVibhaagID"]);
+                            obj.ParentBhaagID = drReader["ParentBhaagID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ParentBhaagID"]);
+                            obj.ParentNagarID = drReader["ParentNagarID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ParentNagarID"]);
+                            obj.ParentMandalID = drReader["ParentMandalID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ParentMandalID"]);
+                            obj.LevelID = drReader["LevelID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["LevelID"]);
+                            obj.CreatedUserID = drReader["CreatedUserID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["CreatedUserID"]);
+                            obj.TotalAtithiCount = drReader["TotalAtithiCount"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["TotalAtithiCount"]);
+                            obj.GeoUnitID = drReader["GeoUnitID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["GeoUnitID"]);
+                            swlistd.Add(obj);
+                        }
+                        #endregion
+                        model.PreviousDay = swlistd;
+                        return model;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
     }
 
 }

@@ -2455,6 +2455,7 @@ namespace NiyojakProdWeb
     public class PreviousDayModel
     {
         public string AbhiyaanDate { get; set; }
+        public string GeoUnitName { get; set; }
         public int samparkitghar { get; set; }
         public int vitaritkarpatra { get; set; }
         public int pustakvikrisankhya { get; set; }
@@ -2562,4 +2563,10 @@ namespace NiyojakProdWeb
         public List<table3model> table3List { get; set; }
     }
 
+    public class addgruhvruttaResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<AbhiyanSwayamsevakBALwcf> AbhiyanSwayamsevakData { get; set; }
+    }
 }

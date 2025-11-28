@@ -2090,6 +2090,9 @@ namespace NiyojakProdWeb
         public string VisititAtithiAnyaPrabhaviLokamIDs { get; set; } // comma-separated IDs
         public int AppUserID { get; set; }
         public string AbhiyanSwayamsevakIDs { get; set; }   // comma-separated IDs
+
+        public int ispramukh { get; set; }
+        public int isswayamsevak { get; set; }
     }
 
 

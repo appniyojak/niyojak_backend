@@ -4062,15 +4062,15 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public SaveSwayamsevakAppPagesResponse SaveDataforGruhAbhiyaan(SaveDataforGruhAbhiyaanRequest reqObj)
+        public addgruhvruttaResponse SaveDataforGruhAbhiyaan(SaveDataforGruhAbhiyaanRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            addgruhvruttaResponse respObj = new addgruhvruttaResponse();
             try
             {
-                DALwcf.SaveDataforGruhAbhiyaan(reqObj);
-
+                addgruhvruttaResponse abj = DALwcf.SaveDataforGruhAbhiyaan(reqObj);
+                respObj.AbhiyanSwayamsevakData = abj.AbhiyanSwayamsevakData;
                 respObj.Message = "Saved Successfully";
                 respObj.Status = "200";
             }
@@ -4320,6 +4320,27 @@ namespace NiyojakProdWeb
                 respObj.table2List = abc.table2List;
                 respObj.table3List = abc.table3List;
                 respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public GetDataforGruhAbhiyaanResponse GetAllAbhiyaanVruttaData(gruhsamparkareportRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetDataforGruhAbhiyaanResponse respObj = new GetDataforGruhAbhiyaanResponse();
+            try
+            {
+                GetDataforGruhAbhiyaanResponse abc = DALwcf.GetAllAbhiyaanVruttaData(reqObj);
+                respObj.PreviousDay = abc.PreviousDay;
+                respObj.Message = "Data Get Successfully";
                 respObj.Status = "200";
             }
             catch (Exception e)
