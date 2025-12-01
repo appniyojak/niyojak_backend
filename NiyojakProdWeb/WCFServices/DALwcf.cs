@@ -14687,9 +14687,9 @@ namespace NiyojakProdWeb
 
 
 
-        public static AbhiyanSwayamsevakModel GetSwayamsevaksForGruh(GetSwayamsevaksForGruhMRequest reqObj)
+        public static GetSwayamsevaksGruhResponse GetSwayamsevaksForGruh(GetSwayamsevaksForGruhMRequest reqObj)
         {
-            AbhiyanSwayamsevakModel model = new AbhiyanSwayamsevakModel();
+            GetSwayamsevaksGruhResponse model = new GetSwayamsevaksGruhResponse();
 
             String connectionString = CommonUtils.ConnectionString;
             try
@@ -14715,25 +14715,20 @@ namespace NiyojakProdWeb
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
 
-                        while (drReader.Read())
-                        {
 
-                            model.ispresentinassewak = drReader["ispresentinassewak"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ispresentinassewak"]);
-
-                        }
-
-                        drReader.NextResult();
-
+                        List<AbhiyanSwayamsevakModel> swlist = new List<AbhiyanSwayamsevakModel>();
                         #region Swayamsevaks
                         while (drReader.Read())
                         {
-                            model.AbhiyanSwayamsevakID = drReader["AbhiyanSwayamsevakID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["AbhiyanSwayamsevakID"]);
-                            model.ispresentinassewak = drReader["ispresentinassewak"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ispresentinassewak"]);
-                            model.ParticipantName = drReader["ParticipantName"] == DBNull.Value ? string.Empty : drReader["ParticipantName"].ToString();
-                            model.ParticipantNumber = drReader["ParticipantNumber"] == DBNull.Value ? string.Empty : drReader["ParticipantNumber"].ToString();
+                            AbhiyanSwayamsevakModel data = new AbhiyanSwayamsevakModel();
+                            data.AbhiyanSwayamsevakID = drReader["AbhiyanSwayamsevakID"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["AbhiyanSwayamsevakID"]);
+                            data.IsPresentInAsSewak = drReader["ispresentinassewak"] == DBNull.Value ? 0 : Convert.ToInt32(drReader["ispresentinassewak"]);
+                            data.ParticipantName = drReader["ParticipantName"] == DBNull.Value ? string.Empty : drReader["ParticipantName"].ToString();
+                            data.ParticipantNumber = drReader["ParticipantNumber"] == DBNull.Value ? string.Empty : drReader["ParticipantNumber"].ToString();
+                            swlist.Add(data);
                         }
                         #endregion
-
+                        model.SwayamsevakList = swlist;
 
                         return model;
                     }

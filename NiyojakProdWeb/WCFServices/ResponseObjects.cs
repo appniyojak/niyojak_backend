@@ -2427,14 +2427,14 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public int ispresentinassewak { get; set; }
-        public AbhiyanSwayamsevakModel SwayamsevakList { get; set; }
+        public List<AbhiyanSwayamsevakModel> SwayamsevakList { get; set; }
 
     }
 
     public class AbhiyanSwayamsevakModel
     {
         public int AbhiyanSwayamsevakID { get; set; }
-        public int ispresentinassewak { get; set; }
+        public int IsPresentInAsSewak { get; set; }
         public string ParticipantName { get; set; }
         public string ParticipantNumber { get; set; }
     }

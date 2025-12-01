@@ -3990,15 +3990,10 @@ namespace NiyojakProdWeb
             GetSwayamsevaksGruhResponse respObj = new GetSwayamsevaksGruhResponse();
             try
             {
-                AbhiyanSwayamsevakModel swList = DALwcf.GetSwayamsevaksForGruh(reqNewObj);
+                GetSwayamsevaksGruhResponse swList = DALwcf.GetSwayamsevaksForGruh(reqNewObj);
 
-                respObj.ispresentinassewak = swList.ispresentinassewak;
-                respObj.SwayamsevakList = swList;
-
-                if (respObj.ispresentinassewak == -1)
-                {
-                    respObj.SwayamsevakList = null;
-                }
+                respObj.ispresentinassewak = 0;
+                respObj.SwayamsevakList = swList.SwayamsevakList;
 
                 respObj.Message = "Swayamsevak List Returned ";
                 respObj.Status = "Success";
