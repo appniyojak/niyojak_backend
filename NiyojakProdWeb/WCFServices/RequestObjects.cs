@@ -101,6 +101,7 @@ namespace NiyojakProdWeb
     public class DeleteSwayamsevakDataForAppRequest
     {
         public Int32 SwayamsevakID { get; set; }
+        public Int32? isswayamsevak { get; set; }
     }
 
     public class SwayamsevakExportForAppRequest
@@ -2093,6 +2094,7 @@ namespace NiyojakProdWeb
 
         public int ispramukh { get; set; }
         public int isswayamsevak { get; set; }
+        public string swayamsevakIds { get; set; }
     }
 
 
@@ -2163,5 +2165,14 @@ namespace NiyojakProdWeb
     {
         public Int32 AppUserID { get; set; }
         public Int32? GeoUnitID { get; set; } 
+    }
+
+    public class addaddvisheshgruhRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public string AbhiyaanDate { get; set; }            // e.g. "22-10-2025"
+        public int GeoUnitID { get; set; }
+        public string VisititAtithiSajjanShaktiIDs { get; set; }   // comma-separated IDs
+        public string VisititAtithiAnyaPrabhaviLokamIDs { get; set; } // comma-separated IDs
     }
 }

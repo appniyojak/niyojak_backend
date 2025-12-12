@@ -583,6 +583,11 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "GetAllAbhiyaanVruttaData", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         GetDataforGruhAbhiyaanResponse GetAllAbhiyaanVruttaData(gruhsamparkareportRequest reqObj);
+
+        [WebInvoke(UriTemplate = "addvisheshgruh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse addvisheshgruh(addaddvisheshgruhRequest reqObj);
         #endregion
     }
 }
+
+

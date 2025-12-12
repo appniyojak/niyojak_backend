@@ -4335,7 +4335,29 @@ namespace NiyojakProdWeb
             {
                 GetDataforGruhAbhiyaanResponse abc = DALwcf.GetAllAbhiyaanVruttaData(reqObj);
                 respObj.PreviousDay = abc.PreviousDay;
+                respObj.PreviousDayOther = abc.PreviousDayOther;
                 respObj.Message = "Data Get Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse addvisheshgruh(addaddvisheshgruhRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.addvisheshgruh(model);
+
+                respObj.Message = "Saved Successfully";
                 respObj.Status = "200";
             }
             catch (Exception e)

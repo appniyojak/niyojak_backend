@@ -2080,7 +2080,7 @@ namespace NiyojakProdWeb
         public List<getupnagarmandalresponse> upnagarmandallist { get; set; }
         public List<getupnagarmandalresponse> vastimandallist { get; set; }
     }
-
+    //
     public class etDataWhileAddUpdateUPLevelresponse
     {
         public String Status { get; set; }
@@ -2090,8 +2090,9 @@ namespace NiyojakProdWeb
         public List<getupnagarmandalresponse> shakhaalist { get; set; }
         public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
         public List<VastiResponse> Vastisanyaprabhavi { get; set; }
+        public List<abhiyaanmodel> swayamsevaklistforgruh { get; set; }
     }
-
+    //
     public class Getsajjanskhatianyapravbhavilokresponse
     {
         public String Status { get; set; }
@@ -2449,6 +2450,7 @@ namespace NiyojakProdWeb
         public List<abhiyaanmodel> AbhiyanGruhToliList { get; set; }
         public List<abhiyaanmodel> pramukh { get; set; }
         public List<PreviousDayModel> PreviousDay { get; set; }
+        public List<PreviousDayModel> PreviousDayOther { get; set; }
     }
 
 
@@ -2459,8 +2461,8 @@ namespace NiyojakProdWeb
         public int samparkitghar { get; set; }
         public int vitaritkarpatra { get; set; }
         public int pustakvikrisankhya { get; set; }
-        //public int samparkhetusahbhagisankhya { get; set; }
-        //public int samparkhetutolisankhya { get; set; }
+        public int samparkhetusahbhagisankhya { get; set; }
+        public int samparkhetutolisankhya { get; set; }
 
         public string ParticipantName { get; set; }
         public string visitit_atithi_sajjan_shaktiids { get; set; }
@@ -2490,6 +2492,7 @@ namespace NiyojakProdWeb
 
         public string visitit_atithi_sajjan_shaktiids { get; set; }
         public string visitit_atithi_anyaprabha_vi_lokamids { get; set; }
+        public string swayamsevakIds { get; set; }
     }
 
     public class abhiyaanmodel
@@ -2538,6 +2541,8 @@ namespace NiyojakProdWeb
         public int pustakvikrisankhya { get; set; }
         public int attcount { get; set; }
         public int TotalAtithiCount { get; set; }
+        public int samparkhetusahbhagisankhya { get; set; }
+        public int samparkhetutolisankhya { get; set; }
         public int Levelid { get; set; }
         public string LevelName { get; set; }
         public string AbhiyaanDate { get; set; }
@@ -2549,6 +2554,8 @@ namespace NiyojakProdWeb
         public int gramcount { get; set; }
         public int nagarcount { get; set; }
         public int mandalcount { get; set; }
+        public int StartedNagarCount { get; set; }
+        public int StartedMandalCount { get; set; }
         public int Startedcount { get; set; } 
         public string Vastiname { get; set; }
         public string gramname { get; set; }
@@ -2569,4 +2576,5 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
         public List<AbhiyanSwayamsevakBALwcf> AbhiyanSwayamsevakData { get; set; }
     }
+
 }
