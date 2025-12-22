@@ -2175,4 +2175,10 @@ namespace NiyojakProdWeb
         public string VisititAtithiSajjanShaktiIDs { get; set; }   // comma-separated IDs
         public string VisititAtithiAnyaPrabhaviLokamIDs { get; set; } // comma-separated IDs
     }
+
+    public class removeswayamsevaktoliingruhabhiyaanRequest
+    {
+        public string ids { get; set; }
+        public Int32? GeoUnitID { get; set; }
+    }
 }

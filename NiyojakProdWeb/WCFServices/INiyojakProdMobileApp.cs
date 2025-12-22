@@ -586,6 +586,10 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "addvisheshgruh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         SaveSwayamsevakAppPagesResponse addvisheshgruh(addaddvisheshgruhRequest reqObj);
+
+        [WebInvoke(UriTemplate = "removeswayamsevaktoliingruhabhiyaan", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse removeswayamsevaktoliingruhabhiyaan(removeswayamsevaktoliingruhabhiyaanRequest reqObj);
+
         #endregion
     }
 }

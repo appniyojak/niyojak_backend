@@ -4314,6 +4314,8 @@ namespace NiyojakProdWeb
                 respObj.table1List = abc.table1List;
                 respObj.table2List = abc.table2List;
                 respObj.table3List = abc.table3List;
+                respObj.table4List = abc.table4List;
+                respObj.table5List = abc.table5List;
                 respObj.Message = "Saved Successfully";
                 respObj.Status = "200";
             }
@@ -4356,6 +4358,27 @@ namespace NiyojakProdWeb
             try
             {
                 DALwcf.addvisheshgruh(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse removeswayamsevaktoliingruhabhiyaan(removeswayamsevaktoliingruhabhiyaanRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.removeswayamsevaktoliingruhabhiyaan(model);
 
                 respObj.Message = "Saved Successfully";
                 respObj.Status = "200";

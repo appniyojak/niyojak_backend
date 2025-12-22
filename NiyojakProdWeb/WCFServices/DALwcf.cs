@@ -15794,12 +15794,18 @@ namespace NiyojakProdWeb
                             obj.samparkhetusahbhagisankhya = drReader["samparkhetusahbhagisankhya"] != DBNull.Value ? Convert.ToInt32(drReader["samparkhetusahbhagisankhya"]) : 0;
                             obj.LevelName = drReader["LevelName"] != DBNull.Value ? drReader["LevelName"].ToString() : "";
                             obj.AbhiyaanDate = drReader["AbhiyaanDate"] != DBNull.Value ? drReader["AbhiyaanDate"].ToString() : "";
+
+                            obj.ekunsamparkhetukaryakarta = drReader["ekunsamparkhetukaryakarta"] != DBNull.Value ? Convert.ToInt32(drReader["ekunsamparkhetukaryakarta"]) : 0;
+                            obj.femalecount = drReader["femalecount"] != DBNull.Value ? Convert.ToInt32(drReader["femalecount"]) : 0;
+                            obj.malecount = drReader["malecount"] != DBNull.Value ? Convert.ToInt32(drReader["malecount"]) : 0;
+                            obj.ekunswayamsevak = drReader["ekunswayamsevak"] != DBNull.Value ? Convert.ToInt32(drReader["ekunswayamsevak"]) : 0;
                             swlist.Add(obj);
 
                         }
                         Objmodel.table1List = swlist;
                         List<tablemodel> objlistrespe = new List<tablemodel>();
                         drReader.NextResult();
+
                         while (drReader.Read())
                         {
                             tablemodel obj = new tablemodel();
@@ -15813,6 +15819,10 @@ namespace NiyojakProdWeb
                             obj.AbhiyaanDate = drReader["AbhiyaanDate"] != DBNull.Value ? drReader["AbhiyaanDate"].ToString() : "";
                             obj.samparkhetutolisankhya = drReader["samparkhetutolisankhya"] != DBNull.Value ? Convert.ToInt32(drReader["samparkhetutolisankhya"]) : 0;
                             obj.samparkhetusahbhagisankhya = drReader["samparkhetusahbhagisankhya"] != DBNull.Value ? Convert.ToInt32(drReader["samparkhetusahbhagisankhya"]) : 0;
+                            obj.ekunsamparkhetukaryakarta = drReader["ekunsamparkhetukaryakarta"] != DBNull.Value ? Convert.ToInt32(drReader["ekunsamparkhetukaryakarta"]) : 0; ;
+                            obj.ekunswayamsevak = drReader["ekunswayamsevak"] != DBNull.Value ? Convert.ToInt32(drReader["ekunswayamsevak"]) : 0;
+                            obj.femalecount = null;
+                            obj.malecount = null;
                             // Add to list
                             objlistrespe.Add(obj);
 
@@ -15840,6 +15850,39 @@ namespace NiyojakProdWeb
 
                         }
                         Objmodel.table3List = objlistresp;
+
+
+                        List<table4model> objlistresp1 = new List<table4model>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            table4model obj = new table4model();
+                            obj.order = drReader["orderseq"] != DBNull.Value ? Convert.ToInt32(drReader["orderseq"]) : 0;
+                            obj.totalcount = drReader["totalcount"] != DBNull.Value ? Convert.ToInt32(drReader["totalcount"]) : 0;
+                            obj.startedcount = drReader["startedcount"] != DBNull.Value ? Convert.ToInt32(drReader["startedcount"]) : 0;
+                            obj.type = drReader["typename"] != DBNull.Value ? drReader["typename"].ToString() : "";
+                            obj.namelist = drReader["namelist"] != DBNull.Value ? drReader["namelist"].ToString() : "";
+
+                            // Add to list
+                            objlistresp1.Add(obj);
+
+                        }
+                        Objmodel.table4List = objlistresp1;
+
+                        List<table5model> objlistresp2 = new List<table5model>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            table5model obj = new table5model();
+                            obj.cnt = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
+                             
+                            obj.typename = drReader["typename"] != DBNull.Value ? drReader["typename"].ToString() : "";
+                            obj.shreneename = drReader["shreneename"] != DBNull.Value ? drReader["shreneename"].ToString() : "";
+                            // Add to list
+                            objlistresp2.Add(obj);
+
+                        }
+                        Objmodel.table5List = objlistresp2;
 
 
                     }
@@ -15981,6 +16024,40 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@GeoUnitID", model.GeoUnitID);
                     cmd.Parameters.AddWithValue("@visitit_atithi_sajjan_shaktiids", model.VisititAtithiSajjanShaktiIDs ?? "");
                     cmd.Parameters.AddWithValue("@visitit_atithi_anyaprabha_vi_lokamids", model.VisititAtithiAnyaPrabhaviLokamIDs ?? "");
+                    int total = cmd.ExecuteNonQuery();
+                    return true;
+
+                }
+            }
+
+            catch (Exception e)
+            {
+                throw e;
+                return false;
+            }
+
+        }
+
+        public static bool removeswayamsevaktoliingruhabhiyaan(removeswayamsevaktoliingruhabhiyaanRequest model)
+        {
+
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spremoveswayamsevaktoliingruhabhiyaan";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@ids", model.ids);
+                    cmd.Parameters.AddWithValue("@GeoUnitID", model.GeoUnitID);
                     int total = cmd.ExecuteNonQuery();
                     return true;
 

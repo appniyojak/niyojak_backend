@@ -2544,6 +2544,10 @@ namespace NiyojakProdWeb
         public int samparkhetusahbhagisankhya { get; set; }
         public int samparkhetutolisankhya { get; set; }
         public int Levelid { get; set; }
+        public int? ekunsamparkhetukaryakarta { get; set; }
+        public int? femalecount { get; set; }
+        public int? malecount { get; set; }
+        public int? ekunswayamsevak { get; set; }
         public string LevelName { get; set; }
         public string AbhiyaanDate { get; set; }
     }
@@ -2561,6 +2565,24 @@ namespace NiyojakProdWeb
         public string gramname { get; set; }
         public string TypeName { get; set; }
     }
+
+    public class table4model
+    {
+        public int order { get; set; }
+        public int totalcount { get; set; }
+        public int startedcount { get; set; } 
+        public string type { get; set; }
+        public string namelist { get; set; }
+    }
+
+    public class table5model
+    {
+        public int cnt { get; set; } 
+        public string typename { get; set; }
+        public string shreneename { get; set; }
+    }
+
+
     public class gruhsamparkareportResponse
     {
         public String Status { get; set; }
@@ -2568,6 +2590,8 @@ namespace NiyojakProdWeb
         public List<tablemodel> table1List { get; set; }
         public List<tablemodel> table2List { get; set; }
         public List<table3model> table3List { get; set; }
+        public List<table4model> table4List { get; set; }
+        public List<table5model> table5List { get; set; }
     }
 
     public class addgruhvruttaResponse
