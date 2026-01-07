@@ -585,10 +585,26 @@ namespace NiyojakProdWeb
         GetDataforGruhAbhiyaanResponse GetAllAbhiyaanVruttaData(gruhsamparkareportRequest reqObj);
 
         [WebInvoke(UriTemplate = "addvisheshgruh", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        SaveSwayamsevakAppPagesResponse addvisheshgruh(addaddvisheshgruhRequest reqObj);
+        addvisheshgruhResponse addvisheshgruh(addaddvisheshgruhRequest reqObj);
 
         [WebInvoke(UriTemplate = "removeswayamsevaktoliingruhabhiyaan", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         SaveSwayamsevakAppPagesResponse removeswayamsevaktoliingruhabhiyaan(removeswayamsevaktoliingruhabhiyaanRequest reqObj);
+
+
+        [WebInvoke(UriTemplate = "getdataforhindusanmelan", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getdataforhindusanmelanResponse getdataforhindusanmelan(getvijayadashamiutsavbyidRequest reqObj);
+
+        [WebInvoke(UriTemplate = "deletehindusanmelanfiles", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSwayamsevakDataForAppResponse deletehindusanmelanfiles(DeletevijayadashamiutsavfilesRequest reqObj);
+
+        [WebInvoke(UriTemplate = "savehindusanmelanfiles", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan savehindusanmelanfiles(vijayadashamiutsavfilesRequest reqObj);
+
+        [WebInvoke(UriTemplate = "savehindusanmelan", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse savehindusanmelan(savehindusanmelanRequest reqObj);
+
+        [WebInvoke(UriTemplate = "searchvisheshfromannya", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        searchvisheshfromannyaResponse searchvisheshfromannya(searchvisheshfromannyaRequest reqObj);
 
         #endregion
     }

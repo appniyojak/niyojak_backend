@@ -4316,6 +4316,8 @@ namespace NiyojakProdWeb
                 respObj.table3List = abc.table3List;
                 respObj.table4List = abc.table4List;
                 respObj.table5List = abc.table5List;
+                respObj.ekununiquekaryakarta = abc.ekununiquekaryakarta;
+                respObj.ekununiqueswayamsevak = abc.ekununiqueswayamsevak;
                 respObj.Message = "Saved Successfully";
                 respObj.Status = "200";
             }
@@ -4350,17 +4352,20 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public SaveSwayamsevakAppPagesResponse addvisheshgruh(addaddvisheshgruhRequest model)
+        public addvisheshgruhResponse addvisheshgruh(addaddvisheshgruhRequest model)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            addvisheshgruhResponse respObj = new addvisheshgruhResponse();
             try
             {
-                DALwcf.addvisheshgruh(model);
+                addvisheshgruhResponse abc = DALwcf.addvisheshgruh(model);
 
+                respObj.sajjan_shaktiids = abc.sajjan_shaktiids; 
+                respObj.anyaprabha_vi_lokamids = abc.anyaprabha_vi_lokamids;
+                respObj.Names = abc.Names;
                 respObj.Message = "Saved Successfully";
-                respObj.Status = "200";
+                respObj.Status = abc.Status;
             }
             catch (Exception e)
             {
@@ -4379,6 +4384,153 @@ namespace NiyojakProdWeb
             try
             {
                 DALwcf.removeswayamsevaktoliingruhabhiyaan(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public getdataforhindusanmelanResponse getdataforhindusanmelan(getvijayadashamiutsavbyidRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getdataforhindusanmelanResponse respObj = new getdataforhindusanmelanResponse();
+            try
+            {
+                respObj = DALwcf.getdataforhindusanmelan(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public DeleteSwayamsevakDataForAppResponse deletehindusanmelanfiles(DeletevijayadashamiutsavfilesRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                DALwcf.deletehindusanmelanfiles(reqObj.filepath, reqObj.GeoUnitID);
+
+                respObj.Message = "Record Deleted Successfully";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public saveabhiyaan savehindusanmelanfiles(vijayadashamiutsavfilesRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                string uploadsFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Files", "hindusanmelanfiles");
+
+                //string uploadsFolder = context.Server.MapPath("~/applicationfile/docemp");
+
+                if (!Directory.Exists(uploadsFolder))
+                    Directory.CreateDirectory(uploadsFolder);
+
+
+                string filename = "";
+
+
+
+                string name = GenerateRandomAlphanumeric(6) + "_" + reqObj.type;
+
+                string filePath = Path.Combine(uploadsFolder, name);  // Adjust the path as needed
+
+                // Determine the file extension from the Base64 string
+                string fileExtension = GetFileExtensionFromBase64(reqObj.filebase);
+
+
+                if (string.IsNullOrEmpty(fileExtension))
+                {
+                    respObj.Message = "Invalid file format";
+                    respObj.Status = "400";
+                    return respObj;
+                }
+
+                // Append the file extension to the random file name
+                filePath += fileExtension;  // Complete file path with extension
+
+                // Save the googlemap Base64 string as a file with random name and proper extension
+                bool isFileSaved = SaveBase64File(reqObj.filebase, filePath);
+
+                if (isFileSaved)
+                {
+                    filename = name + fileExtension;
+                }
+                else
+                {
+                    filename = "";
+                } 
+                DALwcf.savehindusanmelanfiles(reqObj.GeoUnitID, filename, reqObj.type);
+                respObj.Message = filename;
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse savehindusanmelan(savehindusanmelanRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.savehindusanmelan(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public searchvisheshfromannyaResponse searchvisheshfromannya(searchvisheshfromannyaRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            searchvisheshfromannyaResponse respObj = new searchvisheshfromannyaResponse();
+            try
+            {
+                respObj = DALwcf.searchvisheshfromannya(model);
 
                 respObj.Message = "Saved Successfully";
                 respObj.Status = "200";

@@ -1660,6 +1660,8 @@ namespace NiyojakProdWeb
         public int? samparksthitiid { get; set; }
         public int? prabhaavkshetrid { get; set; }
         public int? NagarID { get; set; }
+        public int? isMukhyadefault { get; set; }
+        public int? isVisheshdefault { get; set; }
         public string Samparkasutranava { get; set; }
 
         public string sanstheCheNaav { get; set; }
@@ -2181,4 +2183,36 @@ namespace NiyojakProdWeb
         public string ids { get; set; }
         public Int32? GeoUnitID { get; set; }
     }
+
+    public class savehindusanmelanRequest
+    {
+        public Int32 geounitid { get; set; }
+        public Int32 sajjanmukhyaatitiid { get; set; }
+        public Int32 annyamukhyaatitiid { get; set; }
+        public Int32 selectedgramcount { get; set; }
+        public Int32 malecount { get; set; }
+        public Int32 femalecount { get; set; }
+        public string sanmelandesc { get; set; }
+        public Int32 AppUserID { get; set; }
+        public string sajjanvisheshtiid { get; set; }
+        public string annyavisheshtiid { get; set; }
+        public string gramids { get; set; }
+        public List<filedata> urls { get; set; }
+        public List<hindusanmelanvattaType> hindusanmelanvatta { get; set; }
+    }
+
+    public class hindusanmelanvattaType
+    {
+        public int? pkid { get; set; }
+        public int geounitid { get; set; } 
+        public string name { get; set; }
+        public string desgination { get; set; } 
+        public int isactive { get; set; } 
+    }
+
+    public class searchvisheshfromannyaRequest
+    {
+        public String search { get; set; }
+    }
+
 }

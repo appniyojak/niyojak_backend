@@ -2054,6 +2054,8 @@ namespace NiyojakProdWeb
         public string OtherVishesh { get; set; }
         public string SamparkaSutraDoorbhash { get; set; }
 
+        public int? isMukhyadefault { get; set; }
+        public int? isVisheshdefault { get; set; }
         // Joined values (names from lookup tables)
         public string VastiName { get; set; }
         public string ShreneeName { get; set; }
@@ -2548,6 +2550,7 @@ namespace NiyojakProdWeb
         public int? femalecount { get; set; }
         public int? malecount { get; set; }
         public int? ekunswayamsevak { get; set; }
+        public int? ekuntotal { get; set; }
         public string LevelName { get; set; }
         public string AbhiyaanDate { get; set; }
     }
@@ -2587,6 +2590,8 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
+        public int ekununiquekaryakarta { get; set; }
+        public int ekununiqueswayamsevak { get; set; }
         public List<tablemodel> table1List { get; set; }
         public List<tablemodel> table2List { get; set; }
         public List<table3model> table3List { get; set; }
@@ -2599,6 +2604,58 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public List<AbhiyanSwayamsevakBALwcf> AbhiyanSwayamsevakData { get; set; }
+    }
+
+    public class addvisheshgruhResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public String Names { get; set; }
+        public String sajjan_shaktiids { get; set; }
+        public String anyaprabha_vi_lokamids { get; set; } 
+    }
+
+
+    public class getdataforhindusanmelanResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public String sanmelandesc { get; set; }
+        public int geounitid { get; set; }
+        public int selectedgramcount { get; set; }
+        public int malecount { get; set; }
+        public int femalecount { get; set; }
+
+        public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
+        public List<VastiResponse> Vastisanyaprabhavi { get; set; } 
+        public List<hindusammalen> hindusammalen { get; set; } 
+        public List<geounitdata> gramlist { get; set; } 
+        public List<filedata> urldata { get; set; } 
+        public List<filedata> imgdata { get; set; } 
+        public List<filedata> advimgdata { get; set; }  
+    }
+
+    public class hindusammalen
+    {
+        public String name { get; set; }
+        public String desgination { get; set; }
+    }
+
+    public class geounitdata
+    {
+        public int GeoUnitID { get; set; }
+        public int isdefault { get; set; }
+        public String GeoUnitName { get; set; }
+    }
+    public class searchvisheshfromannyaResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; } 
+
+        public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
+        public List<VastiResponse> Vastisanyaprabhavi { get; set; }
+        
     }
 
 }

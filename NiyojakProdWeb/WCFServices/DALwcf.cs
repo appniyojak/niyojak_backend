@@ -15000,6 +15000,9 @@ namespace NiyojakProdWeb
                         }
 
                         obj.AbhiyanSwayamsevakData = udObjectAbhiyanList;
+
+                         
+
                     }
                     return obj;
                 }
@@ -15821,6 +15824,7 @@ namespace NiyojakProdWeb
                             obj.samparkhetusahbhagisankhya = drReader["samparkhetusahbhagisankhya"] != DBNull.Value ? Convert.ToInt32(drReader["samparkhetusahbhagisankhya"]) : 0;
                             obj.ekunsamparkhetukaryakarta = drReader["ekunsamparkhetukaryakarta"] != DBNull.Value ? Convert.ToInt32(drReader["ekunsamparkhetukaryakarta"]) : 0; ;
                             obj.ekunswayamsevak = drReader["ekunswayamsevak"] != DBNull.Value ? Convert.ToInt32(drReader["ekunswayamsevak"]) : 0;
+                            obj.ekuntotal = obj.ekunswayamsevak + obj.ekunsamparkhetukaryakarta;
                             obj.femalecount = null;
                             obj.malecount = null;
                             // Add to list
@@ -15884,6 +15888,13 @@ namespace NiyojakProdWeb
                         }
                         Objmodel.table5List = objlistresp2;
 
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            Objmodel.ekununiquekaryakarta = drReader["ekununiquekaryakarta"] != DBNull.Value ? Convert.ToInt32(drReader["ekununiquekaryakarta"]) : 0;
+                            Objmodel.ekununiqueswayamsevak = drReader["ekununiqueswayamsevak"] != DBNull.Value ? Convert.ToInt32(drReader["ekununiqueswayamsevak"]) : 0;
+
+                        }
 
                     }
                     return Objmodel;
@@ -16001,8 +16012,9 @@ namespace NiyojakProdWeb
             }
         }
 
-        public static bool addvisheshgruh(addaddvisheshgruhRequest model)
+        public static addvisheshgruhResponse addvisheshgruh(addaddvisheshgruhRequest model)
         {
+            addvisheshgruhResponse abc = new addvisheshgruhResponse();
 
             String connectionString = CommonUtils.ConnectionString;
             try
@@ -16024,8 +16036,21 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@GeoUnitID", model.GeoUnitID);
                     cmd.Parameters.AddWithValue("@visitit_atithi_sajjan_shaktiids", model.VisititAtithiSajjanShaktiIDs ?? "");
                     cmd.Parameters.AddWithValue("@visitit_atithi_anyaprabha_vi_lokamids", model.VisititAtithiAnyaPrabhaviLokamIDs ?? "");
-                    int total = cmd.ExecuteNonQuery();
-                    return true;
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                       
+                        while (drReader.Read())
+                        {
+                            abc.Status = drReader["StatusCode"] != DBNull.Value ? drReader["StatusCode"].ToString() : "";
+                            abc.Names = drReader["Names"] != DBNull.Value ? drReader["Names"].ToString() : "";
+                            abc.sajjan_shaktiids = drReader["sajjan_shaktiids"] != DBNull.Value ? drReader["sajjan_shaktiids"].ToString() : "";
+                            abc.anyaprabha_vi_lokamids = drReader["anyaprabha_vi_lokamids"] != DBNull.Value ? drReader["anyaprabha_vi_lokamids"].ToString() : "";
+                        }
+                        
+                        
+
+                    }
+                    return abc;
 
                 }
             }
@@ -16033,7 +16058,7 @@ namespace NiyojakProdWeb
             catch (Exception e)
             {
                 throw e;
-                return false;
+               
             }
 
         }
@@ -16071,9 +16096,449 @@ namespace NiyojakProdWeb
             }
 
         }
+
+
+
+
+        public static getdataforhindusanmelanResponse getdataforhindusanmelan(getvijayadashamiutsavbyidRequest model)
+        {
+            getdataforhindusanmelanResponse Objresp = new getdataforhindusanmelanResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spgetdataforhindusanmelan";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@AppUserID", model.AppUserID);
+                    cmd.Parameters.AddWithValue("@geounitid", model.GeoUnitID); 
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+
+                  
+                        while (drReader.Read())
+                        {
+                            Objresp.sanmelandesc = drReader["sanmelandesc"] != DBNull.Value ? drReader["sanmelandesc"].ToString() : "";
+                            Objresp.geounitid = drReader["geounitid"] != DBNull.Value ? Convert.ToInt32(drReader["geounitid"]) : 0;
+                            Objresp.selectedgramcount = drReader["selectedgramcount"] != DBNull.Value ? Convert.ToInt32(drReader["selectedgramcount"]) : 0;
+                            Objresp.malecount = drReader["malecount"] != DBNull.Value ? Convert.ToInt32(drReader["malecount"]) : 0;
+                            Objresp.femalecount = drReader["femalecount"] != DBNull.Value ? Convert.ToInt32(drReader["femalecount"]) : 0;
+                        }
+                        drReader.NextResult();
+                        List<Vastisarsajjanshakti> objlistrespc = new List<Vastisarsajjanshakti>();
+                        while (drReader.Read())
+                        {
+                            Vastisarsajjanshakti objname = new Vastisarsajjanshakti();
+                            objname.pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
+                            objname.isMukhyadefault = drReader["isMukhyadefault"] != DBNull.Value ? Convert.ToInt32(drReader["isMukhyadefault"]) : 0;
+                            objname.isVisheshdefault = drReader["isVisheshdefault"] != DBNull.Value ? Convert.ToInt32(drReader["isVisheshdefault"]) : 0;
+                            objname.vastiid = drReader["vastiid"] != DBNull.Value ? Convert.ToInt32(drReader["vastiid"]) : 0;
+                            objname.name = drReader["name"] != DBNull.Value ? drReader["name"].ToString() : "";
+                            objname.address = drReader["address"] != DBNull.Value ? drReader["address"].ToString() : "";
+                            objname.doorabhaash = drReader["doorabhaash"] != DBNull.Value ? drReader["doorabhaash"].ToString() : "";
+                            objname.Samparkasutranava = drReader["Samparkasutranava"] != DBNull.Value ? drReader["Samparkasutranava"].ToString() : "";
+                            objname.sanstheCheNaav = drReader["sanstheCheNaav"] != DBNull.Value ? drReader["sanstheCheNaav"].ToString() : "";
+                            objname.sansthechaKuthalaPadavar = drReader["sansthechaKuthalaPadavar"] != DBNull.Value ? drReader["sansthechaKuthalaPadavar"].ToString() : "";
+                            objname.samparkasutraMobileNumber = drReader["samparkasutraMobileNumber"] != DBNull.Value ? drReader["samparkasutraMobileNumber"].ToString() : "";
+
+                            objname.shreneedhiName = drReader["shreneedhiName"] != DBNull.Value ? drReader["shreneedhiName"].ToString() : "";
+                            objname.samparksthitiName = drReader["samparksthitiName"] != DBNull.Value ? drReader["samparksthitiName"].ToString() : "";
+                            objname.prabhaavkshetrName = drReader["prabhaavkshetrName"] != DBNull.Value ? drReader["prabhaavkshetrName"].ToString() : "";
+                            objname.visheshname = drReader["visheshname"] != DBNull.Value ? drReader["visheshname"].ToString() : "";
+                            objname.vastiname = drReader["vastiname"] != DBNull.Value ? drReader["vastiname"].ToString() : "";
+                            objname.isfemale = drReader["isfemale"] != DBNull.Value ? Convert.ToInt32(drReader["isfemale"]) : 0;
+                            objlistrespc.Add(objname);
+
+                        }
+                        Objresp.Vastisarsajjanshakti = objlistrespc;
+
+
+                        List<VastiResponse> objlistrespe = new List<VastiResponse>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            VastiResponse obj = new VastiResponse();
+                            obj.PkId = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
+                            obj.isMukhyadefault = drReader["isMukhyadefault"] != DBNull.Value ? Convert.ToInt32(drReader["isMukhyadefault"]) : 0;
+                            obj.isVisheshdefault = drReader["isVisheshdefault"] != DBNull.Value ? Convert.ToInt32(drReader["isVisheshdefault"]) : 0;
+                            obj.VastiId = drReader["vastiid"] != DBNull.Value ? Convert.ToInt32(drReader["vastiid"]) : 0;
+                            obj.Name = drReader["name"] != DBNull.Value ? drReader["name"].ToString() : "";
+                            obj.Address = drReader["address"] != DBNull.Value ? drReader["address"].ToString() : "";
+                            obj.Doorabhaash = drReader["doorabhaash"] != DBNull.Value ? drReader["doorabhaash"].ToString() : "";
+                            obj.ShreneeId = drReader["shreneeid"] != DBNull.Value ? Convert.ToInt32(drReader["shreneeid"]) : 0;
+                            obj.UpshreneeId = drReader["upshreneeid"] != DBNull.Value ? Convert.ToInt32(drReader["upshreneeid"]) : 0;
+                            obj.UpshreneeId2 = drReader["upshreneeid2"] != DBNull.Value ? Convert.ToInt32(drReader["upshreneeid2"]) : 0;
+                            obj.VisheshId = drReader["visheshid"] != DBNull.Value ? Convert.ToInt32(drReader["visheshid"]) : 0;
+                            obj.PrabhaavkshetrId = drReader["prabhaavkshetrid"] != DBNull.Value ? Convert.ToInt32(drReader["prabhaavkshetrid"]) : 0;
+                            obj.AnyaVishesMahiti = drReader["Anyavisesamahiti"] != DBNull.Value ? drReader["Anyavisesamahiti"].ToString() : "";
+                            obj.SamparkSthitiId = drReader["samparksthitiid"] != DBNull.Value ? Convert.ToInt32(drReader["samparksthitiid"]) : 0;
+                            obj.SamparkAsutraNav = drReader["Samparkasutranav"] != DBNull.Value ? drReader["Samparkasutranav"].ToString() : "";
+                            obj.IsActive = drReader["isactive"] != DBNull.Value ? Convert.ToBoolean(drReader["isactive"]) : false;
+                            obj.OtherUpshrenee = drReader["otherupshrenee"] != DBNull.Value ? drReader["otherupshrenee"].ToString() : "";
+                            obj.OtherUpshrenee2 = drReader["otherupshrenee2"] != DBNull.Value ? drReader["otherupshrenee2"].ToString() : "";
+                            obj.OtherVishesh = drReader["othervishesh"] != DBNull.Value ? drReader["othervishesh"].ToString() : "";
+                            obj.SamparkaSutraDoorbhash = drReader["samparkaSutraDoorbhash"] != DBNull.Value ? drReader["samparkaSutraDoorbhash"].ToString() : "";
+
+                            // Related names
+                            obj.VastiName = drReader["vastiname"] != DBNull.Value ? drReader["vastiname"].ToString() : "";
+                            obj.ShreneeName = drReader["shreneename"] != DBNull.Value ? drReader["shreneename"].ToString() : "";
+                            obj.UpshreneeName = drReader["upshreneename"] != DBNull.Value ? drReader["upshreneename"].ToString() : "";
+                            obj.Upshrenee2Name = drReader["upshrenee2name"] != DBNull.Value ? drReader["upshrenee2name"].ToString() : "";
+                            obj.VisheshName = drReader["visheshname"] != DBNull.Value ? drReader["visheshname"].ToString() : "";
+                            obj.PrabhaavKshetreName = drReader["prabhaavkshetrname"] != DBNull.Value ? drReader["prabhaavkshetrname"].ToString() : "";
+                            obj.SamparkSthit = drReader["samparksthit"] != DBNull.Value ? drReader["samparksthit"].ToString() : "";
+                            obj.isfemale = drReader["isfemale"] != DBNull.Value ? Convert.ToInt32(drReader["isfemale"]) : 0;
+                            // Add to list
+                            objlistrespe.Add(obj);
+
+                        }
+                        Objresp.Vastisanyaprabhavi = objlistrespe;
+
+                        List<hindusammalen> list = new List<hindusammalen>();
+                        drReader.NextResult();
+
+                        while (drReader.Read())
+                        {
+                            hindusammalen obj = new hindusammalen();                           
+                            obj.name = drReader["name"] != DBNull.Value ? drReader["name"].ToString() : "";
+                            obj.desgination = drReader["desgination"] != DBNull.Value ? drReader["desgination"].ToString() : "";
+                            // Add to list
+                            list.Add(obj);
+
+                        }
+
+                        Objresp.hindusammalen = list;
+
+
+                        List<geounitdata> lista = new List<geounitdata>();
+                        drReader.NextResult();
+
+                        while (drReader.Read())
+                        {
+                            geounitdata obj = new geounitdata();
+                            obj.GeoUnitName = drReader["GeoUnitName"] != DBNull.Value ? drReader["GeoUnitName"].ToString() : "";
+                            obj.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(drReader["GeoUnitID"]) : 0;
+                            obj.isdefault = drReader["isdefault"] != DBNull.Value ? Convert.ToInt32(drReader["isdefault"]) : 0;
+                            // Add to list
+                            lista.Add(obj);
+
+                        }
+
+                        Objresp.gramlist = lista;
+
+
+                        List<filedata> objlista = new List<filedata>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            filedata obj = new filedata();
+
+                            obj.type = drReader["type"] != DBNull.Value ? drReader["type"].ToString() : "";
+                            obj.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+                            obj.description = drReader["description"] != DBNull.Value ? drReader["description"].ToString() : "";
+                            // Add to list
+                            objlista.Add(obj);
+
+                        }
+                        Objresp.urldata = objlista;
+
+                        List<filedata> objlistb = new List<filedata>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            filedata obj = new filedata();
+
+                            obj.type = drReader["type"] != DBNull.Value ? drReader["type"].ToString() : "";
+                            obj.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+                            obj.description = drReader["description"] != DBNull.Value ? drReader["description"].ToString() : "";
+                            // Add to list
+                            objlistb.Add(obj);
+
+                        }
+                        Objresp.imgdata = objlistb;
+
+                        List<filedata> objlistc = new List<filedata>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            filedata obj = new filedata();
+
+                            obj.type = drReader["type"] != DBNull.Value ? drReader["type"].ToString() : "";
+                            obj.value = drReader["value"] != DBNull.Value ? drReader["value"].ToString() : "";
+                            obj.description = drReader["description"] != DBNull.Value ? drReader["description"].ToString() : "";
+
+                            // Add to list
+                            objlistc.Add(obj);
+
+                        }
+                        Objresp.advimgdata = objlistc;
+
+                       
+                    }
+                    return Objresp;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+
+        }
+
+        public static void deletehindusanmelanfiles(string filepath, string GeoUnitID)
+        {
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spdeletehindusanmelanfiles";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@filepath", filepath);
+                    cmd.Parameters.AddWithValue("@GeoUnitID", GeoUnitID);
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        public static saveabhiyaan savehindusanmelanfiles(string GeoUnitID, string filebase, string type)
+        {
+
+            String connectionString = CommonUtils.ConnectionString;
+            saveabhiyaan objname = new saveabhiyaan();
+            try
+            {
+
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "spsavehindusanmelanfiles";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+
+
+                        cmd.Parameters.AddWithValue("@GeoUnitID", GeoUnitID);
+                        cmd.Parameters.AddWithValue("@filepath", filebase);  // kept as is since mixed case
+
+                        cmd.Parameters.AddWithValue("@type", type);
+
+
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            while (drReader.Read())
+                            {
+                                objname.Message = drReader["Message"] != DBNull.Value ? drReader["Message"].ToString() : "";
+                            }
+                        }
+                    }
+
+
+
+                    return objname;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        public static void savehindusanmelan(savehindusanmelanRequest obj)
+        {
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spspsavehindusanmelan";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@geounitid", obj.geounitid);
+                    cmd.Parameters.AddWithValue("@sajjanmukhyaatitiid", obj.sajjanmukhyaatitiid);
+                    cmd.Parameters.AddWithValue("@annyamukhyaatitiid", obj.annyamukhyaatitiid);
+                    cmd.Parameters.AddWithValue("@selectedgramcount", obj.selectedgramcount);
+                    cmd.Parameters.AddWithValue("@malecount", obj.malecount);
+                    cmd.Parameters.AddWithValue("@femalecount", obj.femalecount);
+                    cmd.Parameters.AddWithValue("@sanmelandesc", obj.sanmelandesc);
+                    cmd.Parameters.AddWithValue("@AppUserID", obj.AppUserID);
+                    cmd.Parameters.AddWithValue("@sajjanvisheshtiid", obj.sajjanvisheshtiid);
+                    cmd.Parameters.AddWithValue("@annyavisheshtiid", obj.annyavisheshtiid);
+                    cmd.Parameters.AddWithValue("@gramids", obj.gramids);
+                    cmd.Parameters.AddWithValue("@UrlTable", CreateUrlTable(obj.urls));
+                    cmd.Parameters.AddWithValue("@hindusanmelanvatta", CreatehindusanmelanvattaTable(obj.hindusanmelanvatta));
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+
+        private static DataTable CreatehindusanmelanvattaTable(List<hindusanmelanvattaType> list)
+        {
+            var table = new DataTable();
+
+            table.Columns.Add("pkid", typeof(int));
+            table.Columns.Add("geounitid", typeof(int)); 
+            table.Columns.Add("name", typeof(string));
+            table.Columns.Add("desgination", typeof(string)); 
+            table.Columns.Add("isactive", typeof(int));
+
+            foreach (var item in list)
+            {
+                table.Rows.Add(item.pkid ?? 0, item.geounitid,  item.name,  item.desgination, item.isactive);
+            }
+
+            return table;
+        }
+
+
+        public static searchvisheshfromannyaResponse searchvisheshfromannya(searchvisheshfromannyaRequest model)
+        {
+            searchvisheshfromannyaResponse Objresp = new searchvisheshfromannyaResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spsearchvisheshfromannya";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@search", model.search); 
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        List<Vastisarsajjanshakti> objlistrespc = new List<Vastisarsajjanshakti>();
+                        while (drReader.Read())
+                        {
+                            Vastisarsajjanshakti objname = new Vastisarsajjanshakti();
+                            objname.pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
+                            objname.isMukhyadefault = drReader["isMukhyadefault"] != DBNull.Value ? Convert.ToInt32(drReader["isMukhyadefault"]) : 0;
+                            objname.isVisheshdefault = drReader["isVisheshdefault"] != DBNull.Value ? Convert.ToInt32(drReader["isVisheshdefault"]) : 0;
+                            objname.vastiid = drReader["vastiid"] != DBNull.Value ? Convert.ToInt32(drReader["vastiid"]) : 0;
+                            objname.name = drReader["name"] != DBNull.Value ? drReader["name"].ToString() : "";
+                            objname.address = drReader["address"] != DBNull.Value ? drReader["address"].ToString() : "";
+                            objname.doorabhaash = drReader["doorabhaash"] != DBNull.Value ? drReader["doorabhaash"].ToString() : "";
+                            objname.Samparkasutranava = drReader["Samparkasutranava"] != DBNull.Value ? drReader["Samparkasutranava"].ToString() : "";
+                            objname.sanstheCheNaav = drReader["sanstheCheNaav"] != DBNull.Value ? drReader["sanstheCheNaav"].ToString() : "";
+                            objname.sansthechaKuthalaPadavar = drReader["sansthechaKuthalaPadavar"] != DBNull.Value ? drReader["sansthechaKuthalaPadavar"].ToString() : "";
+                            objname.samparkasutraMobileNumber = drReader["samparkasutraMobileNumber"] != DBNull.Value ? drReader["samparkasutraMobileNumber"].ToString() : "";
+
+                            objname.shreneedhiName = drReader["shreneedhiName"] != DBNull.Value ? drReader["shreneedhiName"].ToString() : "";
+                            objname.samparksthitiName = drReader["samparksthitiName"] != DBNull.Value ? drReader["samparksthitiName"].ToString() : "";
+                            objname.prabhaavkshetrName = drReader["prabhaavkshetrName"] != DBNull.Value ? drReader["prabhaavkshetrName"].ToString() : "";
+                            objname.visheshname = drReader["visheshname"] != DBNull.Value ? drReader["visheshname"].ToString() : "";
+                            objname.vastiname = drReader["vastiname"] != DBNull.Value ? drReader["vastiname"].ToString() : "";
+                            objname.isfemale = drReader["isfemale"] != DBNull.Value ? Convert.ToInt32(drReader["isfemale"]) : 0;
+                            objlistrespc.Add(objname);
+
+                        }
+                        Objresp.Vastisarsajjanshakti = objlistrespc;
+
+
+                        List<VastiResponse> objlistrespe = new List<VastiResponse>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            VastiResponse obj = new VastiResponse();
+                            obj.PkId = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
+                            obj.isMukhyadefault = drReader["isMukhyadefault"] != DBNull.Value ? Convert.ToInt32(drReader["isMukhyadefault"]) : 0;
+                            obj.isVisheshdefault = drReader["isVisheshdefault"] != DBNull.Value ? Convert.ToInt32(drReader["isVisheshdefault"]) : 0;
+                            obj.VastiId = drReader["vastiid"] != DBNull.Value ? Convert.ToInt32(drReader["vastiid"]) : 0;
+                            obj.Name = drReader["name"] != DBNull.Value ? drReader["name"].ToString() : "";
+                            obj.Address = drReader["address"] != DBNull.Value ? drReader["address"].ToString() : "";
+                            obj.Doorabhaash = drReader["doorabhaash"] != DBNull.Value ? drReader["doorabhaash"].ToString() : "";
+                            obj.ShreneeId = drReader["shreneeid"] != DBNull.Value ? Convert.ToInt32(drReader["shreneeid"]) : 0;
+                            obj.UpshreneeId = drReader["upshreneeid"] != DBNull.Value ? Convert.ToInt32(drReader["upshreneeid"]) : 0;
+                            obj.UpshreneeId2 = drReader["upshreneeid2"] != DBNull.Value ? Convert.ToInt32(drReader["upshreneeid2"]) : 0;
+                            obj.VisheshId = drReader["visheshid"] != DBNull.Value ? Convert.ToInt32(drReader["visheshid"]) : 0;
+                            obj.PrabhaavkshetrId = drReader["prabhaavkshetrid"] != DBNull.Value ? Convert.ToInt32(drReader["prabhaavkshetrid"]) : 0;
+                            obj.AnyaVishesMahiti = drReader["Anyavisesamahiti"] != DBNull.Value ? drReader["Anyavisesamahiti"].ToString() : "";
+                            obj.SamparkSthitiId = drReader["samparksthitiid"] != DBNull.Value ? Convert.ToInt32(drReader["samparksthitiid"]) : 0;
+                            obj.SamparkAsutraNav = drReader["Samparkasutranav"] != DBNull.Value ? drReader["Samparkasutranav"].ToString() : "";
+                            obj.IsActive = drReader["isactive"] != DBNull.Value ? Convert.ToBoolean(drReader["isactive"]) : false;
+                            obj.OtherUpshrenee = drReader["otherupshrenee"] != DBNull.Value ? drReader["otherupshrenee"].ToString() : "";
+                            obj.OtherUpshrenee2 = drReader["otherupshrenee2"] != DBNull.Value ? drReader["otherupshrenee2"].ToString() : "";
+                            obj.OtherVishesh = drReader["othervishesh"] != DBNull.Value ? drReader["othervishesh"].ToString() : "";
+                            obj.SamparkaSutraDoorbhash = drReader["samparkaSutraDoorbhash"] != DBNull.Value ? drReader["samparkaSutraDoorbhash"].ToString() : "";
+
+                            // Related names
+                            obj.VastiName = drReader["vastiname"] != DBNull.Value ? drReader["vastiname"].ToString() : "";
+                            obj.ShreneeName = drReader["shreneename"] != DBNull.Value ? drReader["shreneename"].ToString() : "";
+                            obj.UpshreneeName = drReader["upshreneename"] != DBNull.Value ? drReader["upshreneename"].ToString() : "";
+                            obj.Upshrenee2Name = drReader["upshrenee2name"] != DBNull.Value ? drReader["upshrenee2name"].ToString() : "";
+                            obj.VisheshName = drReader["visheshname"] != DBNull.Value ? drReader["visheshname"].ToString() : "";
+                            obj.PrabhaavKshetreName = drReader["prabhaavkshetrname"] != DBNull.Value ? drReader["prabhaavkshetrname"].ToString() : "";
+                            obj.SamparkSthit = drReader["samparksthit"] != DBNull.Value ? drReader["samparksthit"].ToString() : "";
+                            obj.isfemale = drReader["isfemale"] != DBNull.Value ? Convert.ToInt32(drReader["isfemale"]) : 0;
+                            // Add to list
+                            objlistrespe.Add(obj);
+
+                        }
+                        Objresp.Vastisanyaprabhavi = objlistrespe;
+
+                    }
+                    return Objresp;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+
+        }
     }
 
 }
+ 
 
 
 
