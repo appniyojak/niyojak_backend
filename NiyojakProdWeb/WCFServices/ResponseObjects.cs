@@ -21,7 +21,7 @@ namespace NiyojakProdWeb
         public List<GeoUnitMasterBALwcf> GeoUnitList { get; set; }
         public UserDetailBALwcf UserData { get; set; }
         public List<AbhiyanSwayamsevakBALwcf> AbhiyanSwayamsevakData { get; set; }
-      
+
         //public List<AbhiyaanVruttaBALwcf> AbhiyaanVruttaList { get; set; }
         //public List<AbhiyaanParticipantBALwcf> AbhiyaanParticipantList { get; set; }
         //public List<AbhiyaanParticipantCountBALwcf> AbhiyaanParticipantCountList { get; set; }
@@ -2563,7 +2563,7 @@ namespace NiyojakProdWeb
         public int mandalcount { get; set; }
         public int StartedNagarCount { get; set; }
         public int StartedMandalCount { get; set; }
-        public int Startedcount { get; set; } 
+        public int Startedcount { get; set; }
         public string Vastiname { get; set; }
         public string gramname { get; set; }
         public string TypeName { get; set; }
@@ -2573,14 +2573,14 @@ namespace NiyojakProdWeb
     {
         public int order { get; set; }
         public int totalcount { get; set; }
-        public int startedcount { get; set; } 
+        public int startedcount { get; set; }
         public string type { get; set; }
         public string namelist { get; set; }
     }
 
     public class table5model
     {
-        public int cnt { get; set; } 
+        public int cnt { get; set; }
         public string typename { get; set; }
         public string shreneename { get; set; }
     }
@@ -2612,7 +2612,7 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
         public String Names { get; set; }
         public String sajjan_shaktiids { get; set; }
-        public String anyaprabha_vi_lokamids { get; set; } 
+        public String anyaprabha_vi_lokamids { get; set; }
     }
 
 
@@ -2622,24 +2622,29 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
 
         public String sanmelandesc { get; set; }
+        public String advDesc { get; set; }
+        public String imgDesc { get; set; }
         public int geounitid { get; set; }
         public int selectedgramcount { get; set; }
         public int malecount { get; set; }
         public int femalecount { get; set; }
 
         public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
-        public List<VastiResponse> Vastisanyaprabhavi { get; set; } 
-        public List<hindusammalen> hindusammalen { get; set; } 
-        public List<geounitdata> gramlist { get; set; } 
-        public List<filedata> urldata { get; set; } 
-        public List<filedata> imgdata { get; set; } 
-        public List<filedata> advimgdata { get; set; }  
+        public List<VastiResponse> Vastisanyaprabhavi { get; set; }
+        public List<hindusammalen> hindusammalen { get; set; }
+        public List<geounitdata> gramlist { get; set; }
+        public List<filedata> urldata { get; set; }
+        public List<filedata> imgdata { get; set; }
+        public List<filedata> advimgdata { get; set; }
     }
 
     public class hindusammalen
     {
         public String name { get; set; }
         public String desgination { get; set; }
+        public int geounitid { get; set; }
+        public int pkid { get; set; }
+        public int isactive { get; set; }
     }
 
     public class geounitdata
@@ -2651,11 +2656,280 @@ namespace NiyojakProdWeb
     public class searchvisheshfromannyaResponse
     {
         public String Status { get; set; }
-        public String Message { get; set; } 
+        public String Message { get; set; }
 
         public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
         public List<VastiResponse> Vastisanyaprabhavi { get; set; }
-        
+
+    }
+
+    public class hindusanmelanreportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public List<Data1> table1 { get; set; }
+        public otherData otherinfo { get; set; }
+        public bhougolikpratiData bhougolikprati { get; set; }
+        public samajdata samaj { get; set; }
+    }
+
+    public class Data1
+    {
+        public String LevelMarathi { get; set; }
+        public int sanmelancount { get; set; }
+        public String sanmelancountnames { get; set; }
+        public int totalcount { get; set; }
+        public String totalcountnames { get; set; }
+        public int grammprati { get; set; }
+        public String grammpratinames { get; set; }
+        public int totalmale { get; set; }
+        public String totalmalenames { get; set; }
+        public int totalfemale { get; set; }
+        public String totalfemalenames { get; set; }
+        public int specialpersontotalcount { get; set; }
+        public String specialpersontotalcountnames { get; set; }
+        public int ekunfinalcount { get; set; }
+        public String ekunfinalcountnames { get; set; }
+    }
+
+    public class otherData
+    { 
+        public int urlCount { get; set; }
+        public String urlCountnames { get; set; }
+        public int imgCount { get; set; }
+        public String imgCountnames { get; set; }
+        public int advCount { get; set; }
+        public String advCountnames { get; set; }
+    }
+
+    public class bhougolikpratiData
+    {
+        public int totalmandalCount { get; set; }
+        public int totalmandalStartedcount { get; set; }
+        public int totalgramCount { get; set; }
+        public int pratigramcount { get; set; }
+        public int totalvasti { get; set; }
+        public int vastiStartedcount { get; set; }
+
+    }
+
+    public class samajdata
+    {
+        public int mukhyaatithifemale { get; set; }
+        public int mukhyaatithimale { get; set; }
+        public int sadbavkaryafemale { get; set; }
+        public int sadbavkaryamale { get; set; }
+        public int sajjanskhatiuppasstitifemale { get; set; }
+        public int sajjanskhatiuppasstitimale { get; set; }
+        public int pramukhjhanuppasstitifemale { get; set; }
+        public int pramukhjhanuppasstitimale { get; set; }
+        public int ekuntotalmale { get; set; }
+        public int ekuntotalfemale { get; set; }
+    }
+
+
+
+    public class VastisarVekshanResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<VasahatModel> VasahatList { get; set; }
+        public List<SajjanModel> SajjanList { get; set; }
+        public List<AnyaModel> AnyaList { get; set; }
+        public List<MahatvaCesanaModel> MahatvaCesanaList { get; set; }
+        public List<SamajikKaryakramModel> SamajikKaryakramList { get; set; }
+        public List<MotheVyavasayiModel> MotheVyavasayiList { get; set; }
+        public List<MotherUgnalayaModel> MotherUgnalayaList { get; set; }
+        public List<SchoolModel> SchoolList { get; set; }
+        public List<MaidanModel> MaidanList { get; set; }
+        public List<KaryakramModel> KaryakramList { get; set; }
+        public List<DharmikModel> DharmikList { get; set; }
+        public List<DurjanModel> DurjanList { get; set; }
+        public List<HinduVirayadiModel> HinduVirayadiList { get; set; }
+    }
+
+    public class VasahatModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+        public string Prakar { get; set; }
+        public string BhavanacheNav { get; set; }
+        public string SamparkSthiti { get; set; }
+        public string SamparkSootr { get; set; }
+        public string Doorabhaash { get; set; }
+    }
+    public class SajjanModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+        public string Name { get; set; }
+        public string Address { get; set; }
+        public string Doorabhaash { get; set; }
+        public string Shrenee { get; set; }
+        public string SamparkSthiti { get; set; }
+        public string Prabhaavkshetr { get; set; }
+        public string Gender { get; set; }
+    }
+
+    public class AnyaModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string Name { get; set; }
+        public string Address { get; set; }
+        public string Doorabhaash { get; set; }
+
+        public string Shrenee { get; set; }
+        public string Upshrenee { get; set; }
+        public string Upshrenee2 { get; set; }
+        public string Vishesh { get; set; }
+        public string Prabhaavkshetr { get; set; }
+
+        public string AnyavisesaMahiti { get; set; }
+        public string SamparkSthiti { get; set; }
+        public string SamparkSutraNav { get; set; }
+
+        public string OtherUpshrenee { get; set; }
+        public string OtherUpshrenee2 { get; set; }
+        public string OtherVishesh { get; set; }
+        public string SamparkaSutraDoorbhash { get; set; }
+
+        public string Gender { get; set; }
+    }
+    public class MahatvaCesanaModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string Saan { get; set; }
+        public string AyojakaSansthaChiNaav { get; set; }
+        public string AyojakanchiNaav { get; set; }
+        public string AyojakSamparkSootr { get; set; }
+        public string OtherSajareSan { get; set; }
+    }
+    public class SamajikKaryakramModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string Saan { get; set; }
+        public string AyojakaSansthaChiNaav { get; set; }
+        public string AyojakanchiNaav { get; set; }
+        public string AyojakSamparkSootr { get; set; }
+        public string OtherKaryakram { get; set; }
+    }
+    public class MotheVyavasayiModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string Kendra { get; set; }
+        public string Name { get; set; }
+    }
+    public class MotherUgnalayaModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string Prakalpa { get; set; }
+        public string Name { get; set; }
+    }
+    public class SchoolModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string ShaikshanikSansthaan { get; set; }
+        public string Prakaar { get; set; }
+        public string Maadhyam { get; set; }
+        public string ChaalakPrakaar { get; set; }
+
+        public string Name { get; set; }
+        public string Milkat { get; set; }
+    }
+    public class MaidanModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string Name { get; set; }
+    }
+    public class KaryakramModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string Prakaar { get; set; }
+        public string Name { get; set; }
+        public string Shamta { get; set; }
+        public string NivasaSathiUpalabdha { get; set; }
+        public string NivaasKshamata { get; set; }
+    }
+    public class DharmikModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string DhaarmikNetritva { get; set; }
+        public string Name { get; set; }
+    }
+    public class DurjanModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string Name { get; set; }
+        public string Prakar { get; set; }
+        public string Shiksha { get; set; }
+        public string Gunha { get; set; }
+    }
+    public class HinduVirayadiModel
+    {
+        public string VibhagName { get; set; }
+        public string BhaagJilhaName { get; set; }
+        public string NagarTalukaName { get; set; }
+        public string MandalName { get; set; }
+        public string VastigramName { get; set; }
+
+        public string Name { get; set; }
     }
 
 }

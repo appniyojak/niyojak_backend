@@ -2037,6 +2037,7 @@ namespace NiyojakProdWeb
         public String GeoUnitID { get; set; }
         public String filebase { get; set; }
         public String type { get; set; }
+        public String Desc { get; set; }
 
     }
     public class DeletevijayadashamiutsavfilesRequest
@@ -2197,6 +2198,8 @@ namespace NiyojakProdWeb
         public string sajjanvisheshtiid { get; set; }
         public string annyavisheshtiid { get; set; }
         public string gramids { get; set; }
+        public string imgDesc { get; set; }
+        public string advDesc { get; set; }
         public List<filedata> urls { get; set; }
         public List<hindusanmelanvattaType> hindusanmelanvatta { get; set; }
     }
@@ -2213,6 +2216,26 @@ namespace NiyojakProdWeb
     public class searchvisheshfromannyaRequest
     {
         public String search { get; set; }
+        public int geounitid { get; set; } //added
+    }
+
+    public class savevisheshfromannyaRequest
+    {
+        public string sajjanvisheshtiid { get; set; }
+        public string annyavisheshtiid { get; set; }
+        public Int32? sajjanmukhyaatitiid { get; set; }
+        public Int32? annyamukhyaatitiid { get; set; }
+        public Int32? geounitid { get; set; }
+        public Int32? AppUserID { get; set; }
+    }
+
+    public class vastisarvekshandatadumpRequest
+    {
+        public Int32? AppUserID { get; set; }
+        public string type { get; set; }
+        //vasahat sajjan anya mahatvacesana samajikkaryakram  mothevyavasayi motherugnalaya school maidan karyakram dhaarmik durjan hinduvirayadi
+        public Int32? GeoUnitID { get; set; } 
+
     }
 
 }

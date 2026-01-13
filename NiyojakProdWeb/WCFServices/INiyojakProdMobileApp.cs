@@ -606,6 +606,14 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "searchvisheshfromannya", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         searchvisheshfromannyaResponse searchvisheshfromannya(searchvisheshfromannyaRequest reqObj);
 
+        [WebInvoke(UriTemplate = "savevisheshfromannya", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse savevisheshfromannya(savevisheshfromannyaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "hindusanmelanreport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        hindusanmelanreportResponse hindusanmelanreport(getvijayadashamiutsavbyidRequest reqObj);
+
+        [WebInvoke(UriTemplate = "VastisarVekshanDataDump", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        VastisarVekshanResponse VastisarVekshanDataDump(vastisarvekshandatadumpRequest reqObj);
         #endregion
     }
 }

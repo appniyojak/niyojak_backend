@@ -14012,11 +14012,13 @@ namespace NiyojakProdWeb
             saveabhiyaan objname = new saveabhiyaan();
             try
             {
-                LogException("try gela" + DateTime.Now);
+
+
                 using (SqlConnection con = new SqlConnection(connectionString))
                 {
                     con.Open();
-                    LogException("con open" + DateTime.Now);
+
+
                     using (SqlCommand cmd = new SqlCommand())
                     {
                         cmd.CommandText = "sp_saveupdatevijayadashamiutsav";
@@ -14024,7 +14026,8 @@ namespace NiyojakProdWeb
                         cmd.Connection = con;
                         cmd.CommandTimeout = 0;
 
-                        LogException("sp instiatl" + DateTime.Now);
+
+
                         cmd.Parameters.AddWithValue("@UrlTable", CreateUrlTable(objRequest.urls));
 
 
@@ -14086,28 +14089,33 @@ namespace NiyojakProdWeb
                         cmd.Parameters.AddWithValue("@ProudhVyav_gan", objRequest.ProudhVyav_gan ?? (object)DBNull.Value);
                         cmd.Parameters.AddWithValue("@ProudhVyav_anya", objRequest.ProudhVyav_anya ?? (object)DBNull.Value);
 
-                        LogException("parametr assign" + DateTime.Now);
+
+
                         //cmd.ExecuteReader();
 
                         //    objname.Message = "save";
 
                         using (IDataReader drReader = cmd.ExecuteReader())
                         {
-                            LogException("drReader" + DateTime.Now);
+
+
                             if (drReader.Read())
                             {
-                                LogException("drReader.Read" + DateTime.Now);
+
+
                                 objname.Message = drReader["Message"] != DBNull.Value ? drReader["Message"].ToString() : "No message from SP";
                             }
                             else
                             {
                                 objname.Message = "No data returned from stored procedure";
-                                LogException("no msg" + DateTime.Now);
+
+
                             }
                         }
                     }
 
-                    LogException("return" + DateTime.Now + objname.Message);
+
+
 
                     return objname;
                 }
@@ -14976,7 +14984,7 @@ namespace NiyojakProdWeb
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
                         List<AbhiyanSwayamsevakBALwcf> udObjectAbhiyanList = new List<AbhiyanSwayamsevakBALwcf>();
- 
+
                         while (drReader.Read())
                         {
                             AbhiyanSwayamsevakBALwcf udObjectAbhiyan = new AbhiyanSwayamsevakBALwcf();
@@ -15001,7 +15009,7 @@ namespace NiyojakProdWeb
 
                         obj.AbhiyanSwayamsevakData = udObjectAbhiyanList;
 
-                         
+
 
                     }
                     return obj;
@@ -15010,7 +15018,7 @@ namespace NiyojakProdWeb
 
             catch (Exception e)
             {
-                throw e; 
+                throw e;
             }
 
         }
@@ -15382,7 +15390,7 @@ namespace NiyojakProdWeb
                     }
 
 
-                    
+
 
                     Objresp.upnagarmandallist = null;
                     Objresp.vastimandallist = null;
@@ -15630,7 +15638,7 @@ namespace NiyojakProdWeb
             }
 
         }
-         
+
 
         public static forpramukhResponse searchSwayamsevakforpramukh(GetSwayamsevaksForGruhRequest model)
         {
@@ -15879,7 +15887,7 @@ namespace NiyojakProdWeb
                         {
                             table5model obj = new table5model();
                             obj.cnt = drReader["cnt"] != DBNull.Value ? Convert.ToInt32(drReader["cnt"]) : 0;
-                             
+
                             obj.typename = drReader["typename"] != DBNull.Value ? drReader["typename"].ToString() : "";
                             obj.shreneename = drReader["shreneename"] != DBNull.Value ? drReader["shreneename"].ToString() : "";
                             // Add to list
@@ -16038,7 +16046,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@visitit_atithi_anyaprabha_vi_lokamids", model.VisititAtithiAnyaPrabhaviLokamIDs ?? "");
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
-                       
+
                         while (drReader.Read())
                         {
                             abc.Status = drReader["StatusCode"] != DBNull.Value ? drReader["StatusCode"].ToString() : "";
@@ -16046,8 +16054,8 @@ namespace NiyojakProdWeb
                             abc.sajjan_shaktiids = drReader["sajjan_shaktiids"] != DBNull.Value ? drReader["sajjan_shaktiids"].ToString() : "";
                             abc.anyaprabha_vi_lokamids = drReader["anyaprabha_vi_lokamids"] != DBNull.Value ? drReader["anyaprabha_vi_lokamids"].ToString() : "";
                         }
-                        
-                        
+
+
 
                     }
                     return abc;
@@ -16058,7 +16066,7 @@ namespace NiyojakProdWeb
             catch (Exception e)
             {
                 throw e;
-               
+
             }
 
         }
@@ -16120,15 +16128,17 @@ namespace NiyojakProdWeb
                     cmd.CommandTimeout = 0;
 
                     cmd.Parameters.AddWithValue("@AppUserID", model.AppUserID);
-                    cmd.Parameters.AddWithValue("@geounitid", model.GeoUnitID); 
+                    cmd.Parameters.AddWithValue("@geounitid", model.GeoUnitID);
 
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
 
-                  
+
                         while (drReader.Read())
                         {
                             Objresp.sanmelandesc = drReader["sanmelandesc"] != DBNull.Value ? drReader["sanmelandesc"].ToString() : "";
+                            Objresp.imgDesc = drReader["imgDesc"] != DBNull.Value ? drReader["imgDesc"].ToString() : "";
+                            Objresp.advDesc = drReader["advDesc"] != DBNull.Value ? drReader["advDesc"].ToString() : "";
                             Objresp.geounitid = drReader["geounitid"] != DBNull.Value ? Convert.ToInt32(drReader["geounitid"]) : 0;
                             Objresp.selectedgramcount = drReader["selectedgramcount"] != DBNull.Value ? Convert.ToInt32(drReader["selectedgramcount"]) : 0;
                             Objresp.malecount = drReader["malecount"] != DBNull.Value ? Convert.ToInt32(drReader["malecount"]) : 0;
@@ -16209,9 +16219,13 @@ namespace NiyojakProdWeb
 
                         while (drReader.Read())
                         {
-                            hindusammalen obj = new hindusammalen();                           
+                            hindusammalen obj = new hindusammalen();
+                            obj.pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
+                            obj.geounitid = drReader["geounitid"] != DBNull.Value ? Convert.ToInt32(drReader["geounitid"]) : 0;
+                            obj.isactive = drReader["isactive"] != DBNull.Value ? Convert.ToInt32(drReader["isactive"]) : 0;
                             obj.name = drReader["name"] != DBNull.Value ? drReader["name"].ToString() : "";
                             obj.desgination = drReader["desgination"] != DBNull.Value ? drReader["desgination"].ToString() : "";
+
                             // Add to list
                             list.Add(obj);
 
@@ -16283,7 +16297,7 @@ namespace NiyojakProdWeb
                         }
                         Objresp.advimgdata = objlistc;
 
-                       
+
                     }
                     return Objresp;
                 }
@@ -16326,7 +16340,7 @@ namespace NiyojakProdWeb
             }
         }
 
-        public static saveabhiyaan savehindusanmelanfiles(string GeoUnitID, string filebase, string type)
+        public static saveabhiyaan savehindusanmelanfiles(string GeoUnitID, string filebase, string type, string desc)
         {
 
             String connectionString = CommonUtils.ConnectionString;
@@ -16349,7 +16363,7 @@ namespace NiyojakProdWeb
                         cmd.Parameters.AddWithValue("@GeoUnitID", GeoUnitID);
                         cmd.Parameters.AddWithValue("@filepath", filebase);  // kept as is since mixed case
 
-                        cmd.Parameters.AddWithValue("@type", type);
+                        cmd.Parameters.AddWithValue("@type", type); 
 
 
                         using (IDataReader drReader = cmd.ExecuteReader())
@@ -16386,7 +16400,7 @@ namespace NiyojakProdWeb
                     SqlCommand cmd = new SqlCommand();
 
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.CommandText = "spspsavehindusanmelan";
+                    cmd.CommandText = "spsavehindusanmelan";
                     cmd.Connection = con;
                     cmd.CommandTimeout = 0;
 
@@ -16401,6 +16415,8 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@sajjanvisheshtiid", obj.sajjanvisheshtiid);
                     cmd.Parameters.AddWithValue("@annyavisheshtiid", obj.annyavisheshtiid);
                     cmd.Parameters.AddWithValue("@gramids", obj.gramids);
+                    cmd.Parameters.AddWithValue("@advDesc", obj.advDesc);
+                    cmd.Parameters.AddWithValue("@imgDesc", obj.imgDesc);
                     cmd.Parameters.AddWithValue("@UrlTable", CreateUrlTable(obj.urls));
                     cmd.Parameters.AddWithValue("@hindusanmelanvatta", CreatehindusanmelanvattaTable(obj.hindusanmelanvatta));
                     cmd.ExecuteNonQuery();
@@ -16418,14 +16434,14 @@ namespace NiyojakProdWeb
             var table = new DataTable();
 
             table.Columns.Add("pkid", typeof(int));
-            table.Columns.Add("geounitid", typeof(int)); 
+            table.Columns.Add("geounitid", typeof(int));
             table.Columns.Add("name", typeof(string));
-            table.Columns.Add("desgination", typeof(string)); 
+            table.Columns.Add("desgination", typeof(string));
             table.Columns.Add("isactive", typeof(int));
 
             foreach (var item in list)
             {
-                table.Rows.Add(item.pkid ?? 0, item.geounitid,  item.name,  item.desgination, item.isactive);
+                table.Rows.Add(item.pkid ?? 0, item.geounitid, item.name, item.desgination, item.isactive);
             }
 
             return table;
@@ -16451,7 +16467,8 @@ namespace NiyojakProdWeb
                     cmd.Connection = con;
                     cmd.CommandTimeout = 0;
 
-                    cmd.Parameters.AddWithValue("@search", model.search); 
+                    cmd.Parameters.AddWithValue("@search", model.search);
+                    cmd.Parameters.AddWithValue("@geounitid", model.geounitid);
 
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
@@ -16535,10 +16552,467 @@ namespace NiyojakProdWeb
 
 
         }
+
+
+
+
+        public static void savevisheshfromannya(savevisheshfromannyaRequest obj)
+        {
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spsavevisheshfromannya";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@geounitid", obj.geounitid);
+                    cmd.Parameters.AddWithValue("@sajjanmukhyaatitiid", obj.sajjanmukhyaatitiid);
+                    cmd.Parameters.AddWithValue("@annyamukhyaatitiid", obj.annyamukhyaatitiid);
+                    cmd.Parameters.AddWithValue("@AppUserID", obj.AppUserID);
+                    cmd.Parameters.AddWithValue("@sajjanvisheshtiid", obj.sajjanvisheshtiid);
+                    cmd.Parameters.AddWithValue("@annyavisheshtiid", obj.annyavisheshtiid);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        public static hindusanmelanreportResponse hindusanmelanreport(getvijayadashamiutsavbyidRequest model)
+        {
+
+            String connectionString = CommonUtils.ConnectionString;
+            hindusanmelanreportResponse objname = new hindusanmelanreportResponse();
+            try
+            {
+
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand())
+                    {
+                        cmd.CommandText = "sphindusanmelanreport";
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Connection = con;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@GeoUnitID", model.GeoUnitID);
+                        cmd.Parameters.AddWithValue("@AppUserID", model.AppUserID);
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+
+                            List<Data1> objlistrespe = new List<Data1>();
+                            while (drReader.Read())
+                            {
+                                Data1 obj = new Data1();
+                                obj.LevelMarathi = drReader["LevelMarathi"] != DBNull.Value ? drReader["LevelMarathi"].ToString() : "";
+                                obj.sanmelancountnames = drReader["sanmelancountnames"] != DBNull.Value ? drReader["sanmelancountnames"].ToString() : "";
+                                obj.grammpratinames = drReader["grammpratinames"] != DBNull.Value ? drReader["grammpratinames"].ToString() : "";
+                                obj.totalcount = drReader["totalcount"] != DBNull.Value ? Convert.ToInt32(drReader["totalcount"]) : 0;
+                                obj.sanmelancount = drReader["sanmelancount"] != DBNull.Value ? Convert.ToInt32(drReader["sanmelancount"]) : 0;
+                                obj.grammprati = drReader["grammprati"] != DBNull.Value ? Convert.ToInt32(drReader["grammprati"]) : 0;
+                                obj.totalmale = drReader["totalmale"] != DBNull.Value ? Convert.ToInt32(drReader["totalmale"]) : 0;
+                                obj.totalfemale = drReader["totalfemale"] != DBNull.Value ? Convert.ToInt32(drReader["totalfemale"]) : 0;
+                                obj.specialpersontotalcount = drReader["specialpersontotalcount"] != DBNull.Value ? Convert.ToInt32(drReader["specialpersontotalcount"]) : 0;
+                                objlistrespe.Add(obj);
+                            }
+                            objname.table1 = objlistrespe;
+                            drReader.NextResult();
+                            otherData adv = new otherData();
+                            while (drReader.Read())
+                            {
+
+                                adv.urlCount = drReader["urlCount"] != DBNull.Value ? Convert.ToInt32(drReader["urlCount"]) : 0;
+                                adv.imgCount = drReader["imgCount"] != DBNull.Value ? Convert.ToInt32(drReader["imgCount"]) : 0;
+                                adv.advCount = drReader["advCount"] != DBNull.Value ? Convert.ToInt32(drReader["advCount"]) : 0;
+                                adv.urlCountnames = drReader["urlCountNames"] != DBNull.Value ? drReader["urlCountNames"].ToString() : "";
+                                adv.imgCountnames = drReader["imgCountNames"] != DBNull.Value ? drReader["imgCountNames"].ToString() : "";
+                                adv.advCountnames = drReader["advCountNames"] != DBNull.Value ? drReader["advCountNames"].ToString() : "";
+                            }
+                            objname.otherinfo = adv;
+
+
+
+                            bhougolikpratiData abc = new bhougolikpratiData();
+                            drReader.NextResult();
+                            while (drReader.Read())
+                            {
+
+                                abc.totalmandalCount = drReader["totalmandalCount"] != DBNull.Value ? Convert.ToInt32(drReader["totalmandalCount"]) : 0;
+                                abc.totalmandalStartedcount = drReader["totalmandalStartedcount"] != DBNull.Value ? Convert.ToInt32(drReader["totalmandalStartedcount"]) : 0;
+                                abc.totalgramCount = drReader["totalgramCount"] != DBNull.Value ? Convert.ToInt32(drReader["totalgramCount"]) : 0;
+                                abc.pratigramcount = drReader["pratigramcount"] != DBNull.Value ? Convert.ToInt32(drReader["pratigramcount"]) : 0;
+                                abc.totalvasti = drReader["totalvasti"] != DBNull.Value ? Convert.ToInt32(drReader["totalvasti"]) : 0;
+                                abc.vastiStartedcount = drReader["vastiStartedcount"] != DBNull.Value ? Convert.ToInt32(drReader["vastiStartedcount"]) : 0;
+
+                            }
+                            objname.bhougolikprati = abc;
+
+                            samajdata abcd = new samajdata();
+                            drReader.NextResult();
+                            while (drReader.Read())
+                            {
+                                abcd.mukhyaatithifemale = drReader["mukhyaatithifemale"] != DBNull.Value ? Convert.ToInt32(drReader["mukhyaatithifemale"]) : 0;
+                                abcd.mukhyaatithimale = drReader["mukhyaatithimale"] != DBNull.Value ? Convert.ToInt32(drReader["mukhyaatithimale"]) : 0;
+                                abcd.sadbavkaryafemale = drReader["sadbavkaryafemale"] != DBNull.Value ? Convert.ToInt32(drReader["sadbavkaryafemale"]) : 0;
+                                abcd.sadbavkaryamale = drReader["sadbavkaryamale"] != DBNull.Value ? Convert.ToInt32(drReader["sadbavkaryamale"]) : 0;
+                                abcd.sajjanskhatiuppasstitifemale = drReader["sajjanskhatiuppasstitifemale"] != DBNull.Value ? Convert.ToInt32(drReader["sajjanskhatiuppasstitifemale"]) : 0;
+                                abcd.sajjanskhatiuppasstitimale = drReader["sajjanskhatiuppasstitimale"] != DBNull.Value ? Convert.ToInt32(drReader["sajjanskhatiuppasstitimale"]) : 0;
+                                abcd.pramukhjhanuppasstitimale = drReader["pramukhjhanuppasstitimale"] != DBNull.Value ? Convert.ToInt32(drReader["pramukhjhanuppasstitimale"]) : 0;
+                                abcd.pramukhjhanuppasstitifemale = drReader["pramukhjhanuppasstitifemale"] != DBNull.Value ? Convert.ToInt32(drReader["pramukhjhanuppasstitifemale"]) : 0;
+                                abcd.ekuntotalmale = abcd.mukhyaatithimale + abcd.sadbavkaryamale + abcd.sajjanskhatiuppasstitimale + abcd.pramukhjhanuppasstitimale;
+                                abcd.ekuntotalfemale = abcd.mukhyaatithifemale + abcd.sadbavkaryafemale + abcd.sajjanskhatiuppasstitifemale + abcd.pramukhjhanuppasstitifemale;
+                            }
+                            objname.samaj = abcd;
+
+                        }
+                    }
+
+
+
+                    return objname;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
+
+        public static VastisarVekshanResponse VastisarVekshanDataDump(vastisarvekshandatadumpRequest model)
+        {
+            VastisarVekshanResponse response = new VastisarVekshanResponse();
+
+            using (SqlConnection con = new SqlConnection(CommonUtils.ConnectionString))
+            using (SqlCommand cmd = new SqlCommand("spvastisarvekshandatadump", con))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add("@GeoUnitID", SqlDbType.Int).Value = model.GeoUnitID;
+                cmd.Parameters.Add("@appuserid", SqlDbType.Int).Value = model.AppUserID;
+                cmd.Parameters.Add("@type", SqlDbType.NVarChar).Value = model.type;
+
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    string type = model.type.ToLower();
+
+                    /* ===================== VASAHAT ===================== */
+                    if (type == "vasahat")
+                    {
+                        response.VasahatList = new List<VasahatModel>();
+                        while (dr.Read())
+                        {
+                            response.VasahatList.Add(new VasahatModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Prakar = dr["prakar"].ToString(),
+                                BhavanacheNav = dr["bhavanachenav"].ToString(),
+                                SamparkSthiti = dr["samparksthiti"].ToString(),
+                                SamparkSootr = dr["samparksootr"].ToString(),
+                                Doorabhaash = dr["doorabhaash"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== SAJJAN ===================== */
+                    if (type == "sajjan")
+                    {
+                        response.SajjanList = new List<SajjanModel>();
+                        while (dr.Read())
+                        {
+                            response.SajjanList.Add(new SajjanModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Name = dr["name"].ToString(),
+                                Address = dr["address"].ToString(),
+                                Doorabhaash = dr["doorabhaash"].ToString(),
+                                Shrenee = dr["shrenee"].ToString(),
+                                SamparkSthiti = dr["samparksthiti"].ToString(),
+                                Prabhaavkshetr = dr["prabhaavkshetr"].ToString(),
+                                Gender = dr["Gender"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== ANYA ===================== */
+                    if (type == "anya")
+                    {
+                        response.AnyaList = new List<AnyaModel>();
+                        while (dr.Read())
+                        {
+                            response.AnyaList.Add(new AnyaModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Name = dr["name"].ToString(),
+                                Address = dr["address"].ToString(),
+                                Doorabhaash = dr["doorabhaash"].ToString(),
+                                Shrenee = dr["shrenee"].ToString(),
+                                Upshrenee = dr["upshrenee"].ToString(),
+                                Upshrenee2 = dr["upshrenee2"].ToString(),
+                                Vishesh = dr["vishesh"].ToString(),
+                                Prabhaavkshetr = dr["prabhaavkshetr"].ToString(),
+                                AnyavisesaMahiti = dr["Anyavisesamahiti"].ToString(),
+                                SamparkSthiti = dr["samparksthiti"].ToString(),
+                                SamparkSutraNav = dr["Samparkasutranav"].ToString(),
+                                OtherUpshrenee = dr["otherupshrenee"].ToString(),
+                                OtherUpshrenee2 = dr["otherupshrenee2"].ToString(),
+                                OtherVishesh = dr["othervishesh"].ToString(),
+                                SamparkaSutraDoorbhash = dr["samparkaSutraDoorbhash"].ToString(),
+                                Gender = dr["Gender"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== MAHATVA CESANA ===================== */
+                    if (type == "mahatvacesana")
+                    {
+                        response.MahatvaCesanaList = new List<MahatvaCesanaModel>();
+                        while (dr.Read())
+                        {
+                            response.MahatvaCesanaList.Add(new MahatvaCesanaModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Saan = dr["saan"].ToString(),
+                                AyojakaSansthaChiNaav = dr["ayojakasansthacinave"].ToString(),
+                                AyojakanchiNaav = dr["ayojakancinave"].ToString(),
+                                AyojakSamparkSootr = dr["aayojaksamparksootr"].ToString(),
+                                OtherSajareSan = dr["otherSajareSan"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== SAMAJIK KARYAKRAM ===================== */
+                    if (type == "samajikkaryakram")
+                    {
+                        response.SamajikKaryakramList = new List<SamajikKaryakramModel>();
+                        while (dr.Read())
+                        {
+                            response.SamajikKaryakramList.Add(new SamajikKaryakramModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Saan = dr["saan"].ToString(),
+                                AyojakaSansthaChiNaav = dr["ayojakasansthacinave"].ToString(),
+                                AyojakanchiNaav = dr["ayojakancinave"].ToString(),
+                                AyojakSamparkSootr = dr["aayojaksamparksootr"].ToString(),
+                                OtherKaryakram = dr["otherKaryakram"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== MOTHE VYAVASAYI ===================== */
+                    if (type == "mothevyavasayi")
+                    {
+                        response.MotheVyavasayiList = new List<MotheVyavasayiModel>();
+                        while (dr.Read())
+                        {
+                            response.MotheVyavasayiList.Add(new MotheVyavasayiModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Kendra = dr["kendra"].ToString(),
+                                Name = dr["name"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== MOTHER UGNALAYA ===================== */
+                    if (type == "motherugnalaya")
+                    {
+                        response.MotherUgnalayaList = new List<MotherUgnalayaModel>();
+                        while (dr.Read())
+                        {
+                            response.MotherUgnalayaList.Add(new MotherUgnalayaModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Prakalpa = dr["prakalpa"].ToString(),
+                                Name = dr["name"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== SCHOOL ===================== */
+                    if (type == "school")
+                    {
+                        response.SchoolList = new List<SchoolModel>();
+                        while (dr.Read())
+                        {
+                            response.SchoolList.Add(new SchoolModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                ShaikshanikSansthaan = dr["shaikshaniksansthaan"].ToString(),
+                                Prakaar = dr["prakaar"].ToString(),
+                                Maadhyam = dr["maadhyam"].ToString(),
+                                ChaalakPrakaar = dr["chaalakprakaar"].ToString(),
+                                Name = dr["name"].ToString(),
+                                Milkat = dr["milkat"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== MAIDAN ===================== */
+                    if (type == "maidan")
+                    {
+                        response.MaidanList = new List<MaidanModel>();
+                        while (dr.Read())
+                        {
+                            response.MaidanList.Add(new MaidanModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Name = dr["name"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== KARYAKRAM ===================== */
+                    if (type == "karyakram")
+                    {
+                        response.KaryakramList = new List<KaryakramModel>();
+                        while (dr.Read())
+                        {
+                            response.KaryakramList.Add(new KaryakramModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Prakaar = dr["prakaar"].ToString(),
+                                Name = dr["name"].ToString(),
+                                Shamta = dr["shamta"].ToString(),
+                                NivasaSathiUpalabdha = dr["nivasasathiupalabdha"].ToString(),
+                                NivaasKshamata = dr["nivaaskshamata"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== DHARMIK ===================== */
+                    if (type == "dhaarmik")
+                    {
+                        response.DharmikList = new List<DharmikModel>();
+                        while (dr.Read())
+                        {
+                            response.DharmikList.Add(new DharmikModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                DhaarmikNetritva = dr["dhaarmiknetrtav"].ToString(),
+                                Name = dr["name"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== DURJAN ===================== */
+                    if (type == "durjan")
+                    {
+                        response.DurjanList = new List<DurjanModel>();
+                        while (dr.Read())
+                        {
+                            response.DurjanList.Add(new DurjanModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Name = dr["name"].ToString(),
+                                Prakar = dr["prakar"].ToString(),
+                                Shiksha = dr["shiksha"].ToString(),
+                                Gunha = dr["Gunha"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+
+                    /* ===================== HINDU VIRAYADI ===================== */
+                    if (type == "hinduvirayadi")
+                    {
+                        response.HinduVirayadiList = new List<HinduVirayadiModel>();
+                        while (dr.Read())
+                        {
+                            response.HinduVirayadiList.Add(new HinduVirayadiModel
+                            {
+                                VibhagName = dr["vibhagname"].ToString(),
+                                BhaagJilhaName = dr["bhaagjilhaname"].ToString(),
+                                NagarTalukaName = dr["nagartalukaname"].ToString(),
+                                MandalName = dr["mandalname"].ToString(),
+                                VastigramName = dr["vastigramname"].ToString(),
+                                Name = dr["name"].ToString()
+                            });
+                        }
+                        return response;
+                    }
+                }
+            }
+
+            return response;
+        }
+
+
     }
 
 }
- 
+
 
 
 

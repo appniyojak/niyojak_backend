@@ -4489,7 +4489,7 @@ namespace NiyojakProdWeb
                 {
                     filename = "";
                 } 
-                DALwcf.savehindusanmelanfiles(reqObj.GeoUnitID, filename, reqObj.type);
+                DALwcf.savehindusanmelanfiles(reqObj.GeoUnitID, filename, reqObj.type, reqObj.Desc);
                 respObj.Message = filename;
                 respObj.Status = "200";
             }
@@ -4531,6 +4531,69 @@ namespace NiyojakProdWeb
             try
             {
                 respObj = DALwcf.searchvisheshfromannya(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse savevisheshfromannya(savevisheshfromannyaRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.savevisheshfromannya(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public hindusanmelanreportResponse hindusanmelanreport(getvijayadashamiutsavbyidRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            hindusanmelanreportResponse respObj = new hindusanmelanreportResponse();
+            try
+            {
+                respObj = DALwcf.hindusanmelanreport(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public VastisarVekshanResponse VastisarVekshanDataDump(vastisarvekshandatadumpRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            VastisarVekshanResponse respObj = new VastisarVekshanResponse();
+            try
+            {
+                respObj = DALwcf.VastisarVekshanDataDump(model);
 
                 respObj.Message = "Saved Successfully";
                 respObj.Status = "200";
