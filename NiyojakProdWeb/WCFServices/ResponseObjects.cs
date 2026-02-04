@@ -2694,7 +2694,7 @@ namespace NiyojakProdWeb
     }
 
     public class otherData
-    { 
+    {
         public int urlCount { get; set; }
         public String urlCountnames { get; set; }
         public int imgCount { get; set; }
@@ -2930,6 +2930,119 @@ namespace NiyojakProdWeb
         public string VastigramName { get; set; }
 
         public string Name { get; set; }
+    }
+
+    public class respgetreleasenote
+    {
+
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public releasenote notes { get; set; }
+    }
+
+    public class releasenote
+    {
+        public String englishtext { get; set; }
+        public String marathitext { get; set; }
+        public String hinditext { get; set; }
+        public String releasedate { get; set; }
+    }
+
+    public class getsadbhavbaithakbyidResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public data1 Masterdata { get; set; }
+        public List<data2> nagardata { get; set; }
+
+    }
+
+    public class data1
+    {
+        public String geoname { get; set; }
+        public int pkid { get; set; }
+        public String programdate { get; set; }
+        public String stharname { get; set; }
+        public int shatapdistharlevelid { get; set; }
+        public int geounitid { get; set; }
+        public String name { get; set; }
+        public int ParentMahaanagarID { get; set; }
+        public int ParentVibhaagID { get; set; }
+        public int ParentBhaagID { get; set; }
+        public int ParentNagarID { get; set; } 
+        public int ParentGraamID { get; set; }
+        public int ParentMandalID { get; set; }
+        public int ParentVastiID { get; set; }
+        public int geolevelid { get; set; }
+        public int ParentUpaNagarID { get; set; }
+
+    }
+
+    public class data2
+    {
+        public int GeoUnitID { get; set; }
+        public int chkstatus { get; set; }
+        public String geoname { get; set; }
+    }
+
+
+    public class chkbhaitakexistsResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<data2> nagardata { get; set; }
+
+    }
+
+    public class getallsadbhavbaithakResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+         
+        public List<data1> Masterdata { get; set; }
+
+    }
+
+
+    public class getsadbhavbaithakvruttaResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public String programdate { get; set; }
+        public String name { get; set; }
+        public String geoname { get; set; }
+        public String stharname { get; set; }
+        public int pkid { get; set; }
+        public int shatapdistharlevelid { get; set; }
+        public int geounitid { get; set; } 
+
+        public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
+        public List<VastiResponse> Vastisanyaprabhavi { get; set; } 
+    }
+
+
+    public class sadbhavbaithakreportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public List<mainrep> data { get; set; }
+    }
+
+    public class mainrep
+    {
+        public string levelname { get; set; }
+        public int? baithakcount { get; set; }
+        public int? namecount { get; set; }
+        public int? totalmalecount { get; set; }
+        public int? presentmale { get; set; }
+        public int? totalfemalecount { get; set; }
+        public int? presentfemale { get; set; }
+        public int? totalcount { get; set; }
+        public int? totalpresentcount { get; set; }
+
     }
 
 }

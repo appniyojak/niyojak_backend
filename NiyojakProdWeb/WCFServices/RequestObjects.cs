@@ -2183,6 +2183,7 @@ namespace NiyojakProdWeb
     {
         public string ids { get; set; }
         public Int32? GeoUnitID { get; set; }
+        public Int32? AppUserID { get; set; }
     }
 
     public class savehindusanmelanRequest
@@ -2237,5 +2238,54 @@ namespace NiyojakProdWeb
         public Int32? GeoUnitID { get; set; } 
 
     }
+
+
+    public class createupdatesadbhavbaithakRequest
+    {
+        public string date { get; set; }
+        public string name { get; set; }
+        public string nagarids { get; set; }
+        public Int32? pkid { get; set; }
+        public Int32? levelid { get; set; }
+        public Int32? geounitid { get; set; }
+        public Int32? appuserid { get; set; }
+    }
+
+
+    public class chkbhaitakexistsRequest
+    {
+        public string date { get; set; }
+        public Int32? geounitid { get; set; }
+        public Int32? stharid { get; set; }
+        public Int32? appuserid { get; set; }
+    }
+
+    public class getallsadbhavbaithakRequest
+    {
+        public string date { get; set; }
+        public Int32? levelid { get; set; }
+        public Int32? appuserid { get; set; }
+    }
+
+
+    public class sadbhavbaithakvruttaRequest
+    { 
+        public Int32 pkid { get; set; }
+        public string sajjanids { get; set; }
+        public string annyaids { get; set; } 
+        public List<sadbhavbaithaknamesType> sadbhavbaithaknames { get; set; }
+    }
+
+    public class sadbhavbaithaknamesType
+    {
+        public int? pkid { get; set; } 
+        public string name { get; set; }
+        public int fksadbhavbaithakmasterid { get; set; }
+        public int isactive { get; set; }
+    }
+
+
+
+   
 
 }

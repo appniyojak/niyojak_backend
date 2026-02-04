@@ -83,6 +83,7 @@ namespace NiyojakProdWeb
         public Int32? ParentGraamID { get; set; }
         public Int32? ParentVastiID { get; set; }
         public Int32? canEdit { get; set; }
+        public Int32? ParentUpaNagarID { get; set; }
         public Boolean? HasGraaminKshetra { get; set; }
     }
 
@@ -289,6 +290,7 @@ namespace NiyojakProdWeb
         public Int32 PraantID { get; set; }
         public String FullName { get; set; }
         public String MobileNumber { get; set; }
+        public String BirthDateStr { get; set; }
         public String Email { get; set; }
         public Int32? LinkedGeoUnitID { get; set; }
         public String LinkedGeoUnitName { get; set; }
@@ -484,7 +486,7 @@ namespace NiyojakProdWeb
         public String TwitterHandle { get; set; }
         public String InstagramHandle { get; set; }
         public String KooHandle { get; set; }
-        public String MaxDaayitva { get; set; }
+        public String MaxDaayitva { get; set; } 
         public Boolean? HasBeenVistaarak { get; set; }
         public Boolean? HasBeenPrachaarak { get; set; }
         public Int32? VistaarakWeekCount { get; set; }

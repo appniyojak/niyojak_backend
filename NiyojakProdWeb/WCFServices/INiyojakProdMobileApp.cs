@@ -614,6 +614,36 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "VastisarVekshanDataDump", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         VastisarVekshanResponse VastisarVekshanDataDump(vastisarvekshandatadumpRequest reqObj);
+
+        [WebInvoke(UriTemplate = "getreleasenote", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
+        respgetreleasenote getreleasenote();
+
+
+        [WebInvoke(UriTemplate = "deletesadbhavbaithak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse deletesadbhavbaithak(removeswayamsevaktoliingruhabhiyaanRequest reqObj);
+
+        [WebInvoke(UriTemplate = "createupdatesadbhavbaithak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse createupdatesadbhavbaithak(createupdatesadbhavbaithakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "getsadbhavbaithakbyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getsadbhavbaithakbyidResponse getsadbhavbaithakbyid(removeswayamsevaktoliingruhabhiyaanRequest reqObj);
+
+
+        [WebInvoke(UriTemplate = "chkbhaitakexists", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        chkbhaitakexistsResponse chkbhaitakexists(chkbhaitakexistsRequest reqObj);
+
+        [WebInvoke(UriTemplate = "getallsadbhavbaithak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getallsadbhavbaithakResponse getallsadbhavbaithak(getallsadbhavbaithakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "getsadbhavbaithakvrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getsadbhavbaithakvruttaResponse getsadbhavbaithakvrutta(removeswayamsevaktoliingruhabhiyaanRequest reqObj);
+
+        [WebInvoke(UriTemplate = "savesadbhavbaithakvrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan savesadbhavbaithakvrutta(sadbhavbaithakvruttaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "sadbhavbaithakreport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        sadbhavbaithakreportResponse sadbhavbaithakreport();
+
         #endregion
     }
 }
