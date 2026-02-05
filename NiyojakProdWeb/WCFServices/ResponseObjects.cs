@@ -2953,7 +2953,7 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
 
-        public data1 Masterdata { get; set; }
+        public List<data1> Masterdata { get; set; }
         public List<data2> nagardata { get; set; }
 
     }
@@ -3020,6 +3020,7 @@ namespace NiyojakProdWeb
 
         public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
         public List<VastiResponse> Vastisanyaprabhavi { get; set; } 
+        public List<sadbhavbaithaknamesType> names { get; set; } 
     }
 
 
@@ -3044,5 +3045,8 @@ namespace NiyojakProdWeb
         public int? totalpresentcount { get; set; }
 
     }
+
+
+    
 
 }
