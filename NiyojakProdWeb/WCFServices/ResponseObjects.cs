@@ -1323,6 +1323,7 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public String ForceLogout { get; set; }
+        public int isForceLogout { get; set; }
     }
 
     public class chkdates
@@ -2726,6 +2727,8 @@ namespace NiyojakProdWeb
         public int pramukhjhanuppasstitimale { get; set; }
         public int ekuntotalmale { get; set; }
         public int ekuntotalfemale { get; set; }
+        public int malecount { get; set; }
+        public int femalecount { get; set; }
     }
 
 
@@ -2955,22 +2958,24 @@ namespace NiyojakProdWeb
 
         public List<data1> Masterdata { get; set; }
         public List<data2> nagardata { get; set; }
+        public List<data3> bhaitakdata { get; set; }
 
     }
 
     public class data1
     {
-        public String geoname { get; set; }
         public int pkid { get; set; }
-        public String programdate { get; set; }
-        public String stharname { get; set; }
         public int shatapdistharlevelid { get; set; }
+        public String stharname { get; set; }
         public int geounitid { get; set; }
+        public String kendraname { get; set; }
+
+        public String geoname { get; set; }
         public String name { get; set; }
         public int ParentMahaanagarID { get; set; }
         public int ParentVibhaagID { get; set; }
         public int ParentBhaagID { get; set; }
-        public int ParentNagarID { get; set; } 
+        public int ParentNagarID { get; set; }
         public int ParentGraamID { get; set; }
         public int ParentMandalID { get; set; }
         public int ParentVastiID { get; set; }
@@ -2986,6 +2991,19 @@ namespace NiyojakProdWeb
         public String geoname { get; set; }
     }
 
+    public class data3
+    {
+        public String programdate { get; set; }
+        public String stharname { get; set; }
+        public String kendraname { get; set; }
+        public int male { get; set; }
+        public int pkid { get; set; }
+        public int female { get; set; }
+        public int totmalefemale { get; set; }
+        public int peoplecount { get; set; }
+    }
+
+
 
     public class chkbhaitakexistsResponse
     {
@@ -2999,7 +3017,7 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
-         
+
         public List<data1> Masterdata { get; set; }
 
     }
@@ -3011,16 +3029,16 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
 
         public String programdate { get; set; }
+        public int peoplecount { get; set; }
         public String name { get; set; }
         public String geoname { get; set; }
         public String stharname { get; set; }
         public int pkid { get; set; }
         public int shatapdistharlevelid { get; set; }
-        public int geounitid { get; set; } 
+        public int geounitid { get; set; }
 
         public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
         public List<VastiResponse> Vastisanyaprabhavi { get; set; } 
-        public List<sadbhavbaithaknamesType> names { get; set; } 
     }
 
 
@@ -3035,6 +3053,9 @@ namespace NiyojakProdWeb
     public class mainrep
     {
         public string levelname { get; set; }
+        public string baithakname { get; set; }
+        public string startedname { get; set; }
+        public string remainingname { get; set; }
         public int? baithakcount { get; set; }
         public int? namecount { get; set; }
         public int? totalmalecount { get; set; }
@@ -3043,10 +3064,62 @@ namespace NiyojakProdWeb
         public int? presentfemale { get; set; }
         public int? totalcount { get; set; }
         public int? totalpresentcount { get; set; }
+        public int? startedcnt { get; set; }
+        public int? remainingcnt { get; set; }
 
     }
 
+    public class GetGeoHierarchyDataResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<GeoHierarchy> GeoHierarchyData { get; set; }
 
-    
+    }
+
+    public class GeoHierarchy
+    {
+        public int NagarID { get; set; }
+
+        public string NagarName { get; set; }
+
+        public List<string> VastiNames { get; set; } = new List<string>();
+
+        public List<UpnagarModel> Upnagars { get; set; } = new List<UpnagarModel>();
+
+        public List<UpkhandModel> Upkhands { get; set; } = new List<UpkhandModel>();
+
+        public List<MandalModel> Mandals { get; set; } = new List<MandalModel>();
+    }
+
+    public class UpnagarModel
+    {
+        public string UpnagarName { get; set; }
+
+        public List<string> MappedVastis { get; set; } = new List<string>();
+    }
+
+    public class UpkhandModel
+    {
+        public string UpkhandName { get; set; }
+
+        public List<string> MappedMandals { get; set; } = new List<string>();
+    }
+
+    public class MandalModel
+    {
+        public string MandalName { get; set; }
+
+        public List<string> GraamNames { get; set; } = new List<string>();
+    }
+
+    public class savesadbhavbaithakvruttaResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+         
+        public List<data3> bhaitakdata { get; set; }
+
+    }
 
 }

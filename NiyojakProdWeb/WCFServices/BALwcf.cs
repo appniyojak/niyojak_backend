@@ -1387,6 +1387,9 @@ namespace NiyojakProdWeb
         public Int32? SewaDivasKitiVela { get; set; }
 
 
+        public Int32? viewOnly { get; set; }
+
+
         public String PrantName { get; set; }
         public String MahaanagarName { get; set; }
         public String VibhaagName { get; set; }

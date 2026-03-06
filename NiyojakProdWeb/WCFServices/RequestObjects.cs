@@ -2241,8 +2241,7 @@ namespace NiyojakProdWeb
 
 
     public class createupdatesadbhavbaithakRequest
-    {
-        public string date { get; set; }
+    { 
         public string name { get; set; }
         public string nagarids { get; set; }
         public Int32? pkid { get; set; }
@@ -2253,8 +2252,7 @@ namespace NiyojakProdWeb
 
 
     public class chkbhaitakexistsRequest
-    {
-        public string date { get; set; }
+    { 
         public Int32? geounitid { get; set; }
         public Int32? stharid { get; set; }
         public Int32? appuserid { get; set; }
@@ -2262,8 +2260,8 @@ namespace NiyojakProdWeb
     }
 
     public class getallsadbhavbaithakRequest
-    {
-        public string date { get; set; }
+    { 
+        public Int32? geounitid { get; set; }
         public Int32? levelid { get; set; }
         public Int32? appuserid { get; set; }
     }
@@ -2272,21 +2270,27 @@ namespace NiyojakProdWeb
     public class sadbhavbaithakvruttaRequest
     { 
         public Int32 pkid { get; set; }
+        public Int32 peoplecount { get; set; }
+        public Int32 appuserid { get; set; }
         public string sajjanids { get; set; }
         public string annyaids { get; set; } 
-        public List<sadbhavbaithaknamesType> sadbhavbaithaknames { get; set; }
+       
     }
 
-    public class sadbhavbaithaknamesType
+
+    public class createbaithakRequest
+    { 
+        public Int32? id { get; set; } 
+        public Int32? appuserid { get; set; }
+        public string date { get; set; }
+    }
+
+    public class deletesadbhavbaithakRequest
     {
-        public int? pkid { get; set; } 
-        public string name { get; set; }
-        public int fksadbhavbaithakmasterid { get; set; }
-        public int isactive { get; set; }
+        public string type { get; set; } //kendra/vrutta
+        public Int32? id { get; set; }
     }
 
 
-
-   
 
 }
