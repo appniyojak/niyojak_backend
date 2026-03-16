@@ -618,6 +618,7 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "getreleasenote", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
         respgetreleasenote getreleasenote();
 
+
         [WebInvoke(UriTemplate = "getallsadbhavkendra", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         getallsadbhavbaithakResponse getallsadbhavkendra(getallsadbhavbaithakRequest reqObj);
 
@@ -647,8 +648,42 @@ namespace NiyojakProdWeb
         sadbhavbaithakreportResponse sadbhavbaithakreport(getallsadbhavbaithakRequest mdl);
 
         [WebInvoke(UriTemplate = "getallsadbhavkendrabaithak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        savesadbhavbaithakvruttaResponse getallsadbhavkendrabaithak(gruhsamparkareportRequest reqObj);
+        savesadbhavbaithakvruttaResponse getallsadbhavkendrabaithak(getallsadbhavbaithakRequest reqObj);
 
+        #endregion
+
+
+        #region
+        [WebInvoke(UriTemplate = "getallpramukhjan", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getallsadbhavbaithakResponse getallpramukhjan(getallsadbhavbaithakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "chkpramukhjanexists", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        chkbhaitakexistsResponse chkpramukhjanexists(chkbhaitakexistsRequest reqObj);
+
+        [WebInvoke(UriTemplate = "createupdatepramukhjankendra", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse createupdatepramukhjankendra(createupdatesadbhavbaithakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "getpramukhjankendrabyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getsadbhavbaithakbyidResponse getpramukhjankendrabyid(removeswayamsevaktoliingruhabhiyaanRequest reqObj);
+
+        [WebInvoke(UriTemplate = "createpramukhjanbaithak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse createpramukhjanbaithak(createbaithakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "getpramukhjanvrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getsadbhavbaithakvruttaResponse getpramukhjanvrutta(removeswayamsevaktoliingruhabhiyaanRequest reqObj);
+
+        [WebInvoke(UriTemplate = "savepramukhjanvrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        savesadbhavbaithakvruttaResponse savepramukhjanvrutta(sadbhavbaithakvruttaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "deletepramukhjan", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse deletepramukhjan(deletesadbhavbaithakRequest reqObj);
+
+
+        [WebInvoke(UriTemplate = "pramukhjanreport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        sadbhavbaithakreportResponse pramukhjanreport(getallsadbhavbaithakRequest mdl);
+
+        [WebInvoke(UriTemplate = "getallpramukhjankendra", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        savesadbhavbaithakvruttaResponse getallpramukhjankendra(getallsadbhavbaithakRequest reqObj);
         #endregion
     }
 }

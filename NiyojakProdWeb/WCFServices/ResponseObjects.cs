@@ -2209,6 +2209,7 @@ namespace NiyojakProdWeb
 
         public VijayadashamiReport VijayadashamiReport { get; set; }
         public List<VijayadashaminagarReport> Vijayadashaminagarlist { get; set; }
+      
     }
 
     public class VijayadashamiReport
@@ -2248,6 +2249,8 @@ namespace NiyojakProdWeb
         public int ekunganvash { get; set; }
         public int ekunanya { get; set; }
         public int ekunupastitisummary { get; set; }
+
+        public otherData otherinfo { get; set; }
     }
 
     public class VijayadashaminagarReport

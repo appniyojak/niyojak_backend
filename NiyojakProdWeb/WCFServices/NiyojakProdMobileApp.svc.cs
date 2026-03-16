@@ -4775,7 +4775,7 @@ namespace NiyojakProdWeb
 
                 respObj.Message = "";
                 respObj.bhaitakdata= respObja.bhaitakdata;
-                respObj.Status = "200";
+                respObj.Status = respObja.Status;
             }
             catch (Exception e)
             {
@@ -4829,7 +4829,7 @@ namespace NiyojakProdWeb
         }
 
 
-        public savesadbhavbaithakvruttaResponse getallsadbhavkendrabaithak(gruhsamparkareportRequest reqObj)
+        public savesadbhavbaithakvruttaResponse getallsadbhavkendrabaithak(getallsadbhavbaithakRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
@@ -4853,6 +4853,231 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        
+
+        #region
+
+        public getallsadbhavbaithakResponse getallpramukhjan(getallsadbhavbaithakRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getallsadbhavbaithakResponse respObj = new getallsadbhavbaithakResponse();
+            try
+            {
+                respObj = DALwcf.getallpramukhjan(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public chkbhaitakexistsResponse chkpramukhjanexists(chkbhaitakexistsRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            chkbhaitakexistsResponse respObj = new chkbhaitakexistsResponse();
+            try
+            {
+                respObj = DALwcf.chkpramukhjanexists(model);
+
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse createupdatepramukhjankendra(createupdatesadbhavbaithakRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                respObj = DALwcf.createupdatepramukhjankendra(model);
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public getsadbhavbaithakbyidResponse getpramukhjankendrabyid(removeswayamsevaktoliingruhabhiyaanRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getsadbhavbaithakbyidResponse respObj = new getsadbhavbaithakbyidResponse();
+            try
+            {
+                respObj = DALwcf.getpramukhjankendrabyid(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public SaveSwayamsevakAppPagesResponse createpramukhjanbaithak(createbaithakRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                respObj = DALwcf.createpramukhjanbaithak(model);
+
+
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+
+
+
+
+        public getsadbhavbaithakvruttaResponse getpramukhjanvrutta(removeswayamsevaktoliingruhabhiyaanRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getsadbhavbaithakvruttaResponse respObj = new getsadbhavbaithakvruttaResponse();
+            try
+            {
+                respObj = DALwcf.getpramukhjanvrutta(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+
+        public savesadbhavbaithakvruttaResponse savepramukhjanvrutta(sadbhavbaithakvruttaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            savesadbhavbaithakvruttaResponse respObj = new savesadbhavbaithakvruttaResponse();
+            savesadbhavbaithakvruttaResponse respObja = new savesadbhavbaithakvruttaResponse();
+            try
+            {
+
+                respObja = DALwcf.savepramukhjanvrutta(reqObj);
+
+                respObj.Message = "";
+                respObj.bhaitakdata = respObja.bhaitakdata;
+                respObj.Status = respObja.Status;
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse deletepramukhjan(deletesadbhavbaithakRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.deletepramukhjan(model);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public sadbhavbaithakreportResponse pramukhjanreport(getallsadbhavbaithakRequest mdl)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            sadbhavbaithakreportResponse respObj = new sadbhavbaithakreportResponse();
+            try
+            {
+                respObj = DALwcf.pramukhjanreport(mdl);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public savesadbhavbaithakvruttaResponse getallpramukhjankendra(getallsadbhavbaithakRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            savesadbhavbaithakvruttaResponse respObj = new savesadbhavbaithakvruttaResponse();
+            savesadbhavbaithakvruttaResponse respObja = new savesadbhavbaithakvruttaResponse();
+            try
+            {
+
+                respObja = DALwcf.getallpramukhjankendra(reqObj);
+
+                respObj.Message = "";
+                respObj.bhaitakdata = respObja.bhaitakdata;
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        #endregion
 
     }
 }

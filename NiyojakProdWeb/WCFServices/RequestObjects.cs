@@ -2274,6 +2274,7 @@ namespace NiyojakProdWeb
         public Int32 appuserid { get; set; }
         public string sajjanids { get; set; }
         public string annyaids { get; set; } 
+        public string date { get; set; } 
        
     }
 
