@@ -15210,8 +15210,8 @@ namespace NiyojakProdWeb
 
         public static List<GeoHierarchy> upkhandupnagarreportforexcel(int appUserID, int targetGeoUnitID, string type)
         {
-            var result = new Dictionary<int, GeoHierarchy>();
-            String connectionString = CommonUtils.ConnectionString;
+            var result = new Dictionary<int, GeoHierarchy>(); 
+             String connectionString = CommonUtils.ConnectionString;
             try
             {
                 //using (MySqlConnection con = new MySqlConnection(connectionString))
@@ -15322,6 +15322,25 @@ namespace NiyojakProdWeb
                         }
                     }
                 }
+
+                // Add unmapped vastis as a separate Upnagar with empty name
+                foreach (var geo in result.Values)
+                {
+                    var mappedVastis = geo.Upnagars.SelectMany(u => u.MappedVastis).ToHashSet();
+                    var unmappedVastis = geo.VastiNames.Where(v => !mappedVastis.Contains(v)).ToList();
+
+                    if (unmappedVastis.Any())
+                    {
+                        geo.Upnagars.Add(new UpnagarModel
+                        {
+                            UpnagarName = "",
+                            MappedVastis = unmappedVastis
+                        });
+                    }
+                }
+
+               
+
                 return new List<GeoHierarchy>(result.Values);
             }
             catch (Exception e)

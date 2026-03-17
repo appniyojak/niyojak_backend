@@ -2,7 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using System.Web; 
+using Newtonsoft.Json;
+using System.Runtime.Serialization;
 
 namespace NiyojakProdWeb
 {
@@ -3080,39 +3082,56 @@ namespace NiyojakProdWeb
 
     }
 
+    [DataContract] // Required for WCF serialization
     public class GeoHierarchy
     {
+        [DataMember]
         public int NagarID { get; set; }
 
+        [DataMember]
         public string NagarName { get; set; }
 
+        // This will NOT be serialized in WCF JSON response
+        [IgnoreDataMember]
         public List<string> VastiNames { get; set; } = new List<string>();
 
+        [DataMember]
         public List<UpnagarModel> Upnagars { get; set; } = new List<UpnagarModel>();
 
+        [DataMember]
         public List<UpkhandModel> Upkhands { get; set; } = new List<UpkhandModel>();
 
+        [DataMember]
         public List<MandalModel> Mandals { get; set; } = new List<MandalModel>();
     }
 
+    [DataContract]
     public class UpnagarModel
     {
+        [DataMember]
         public string UpnagarName { get; set; }
 
+        [DataMember]
         public List<string> MappedVastis { get; set; } = new List<string>();
     }
 
+    [DataContract]
     public class UpkhandModel
     {
+        [DataMember]
         public string UpkhandName { get; set; }
 
+        [DataMember]
         public List<string> MappedMandals { get; set; } = new List<string>();
     }
 
+    [DataContract]
     public class MandalModel
     {
+        [DataMember]
         public string MandalName { get; set; }
 
+        [DataMember]
         public List<string> GraamNames { get; set; } = new List<string>();
     }
 
