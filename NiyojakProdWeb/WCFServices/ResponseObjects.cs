@@ -3144,4 +3144,27 @@ namespace NiyojakProdWeb
 
     }
 
+
+    public class getyuvasangammasterResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public List<data9> Dataa { get; set; } 
+
+    }
+
+    public class data9
+    {
+        public int pkid { get; set; }
+        public String yuvadate { get; set; }
+        public int shatapdistharlevelid { get; set; }
+        public int geounitid { get; set; }
+        public String trailids { get; set; }
+        public String name { get; set; }
+        public int isstarted { get; set; }
+        public String TrailNames { get; set; }
+    }
+
+
 }

@@ -685,6 +685,19 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "getallpramukhjankendra", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         savesadbhavbaithakvruttaResponse getallpramukhjankendra(getallsadbhavbaithakRequest reqObj);
         #endregion
+
+        [WebInvoke(UriTemplate = "getyuvasangammaster", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getyuvasangammasterResponse getyuvasangammaster(getallsadbhavbaithakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "createyuvasangammaster", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse createyuvasangammaster(createyuvasangammasterreq reqObj);
+
+        [WebInvoke(UriTemplate = "updateyuvasangammasterdate", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse updateyuvasangammasterdate(createbaithakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "deleteyuvasangammaster", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse deleteyuvasangammaster(abc reqObj);
+
     }
 }
 

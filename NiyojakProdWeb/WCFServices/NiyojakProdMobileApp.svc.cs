@@ -5079,5 +5079,86 @@ namespace NiyojakProdWeb
 
         #endregion
 
+        public getyuvasangammasterResponse getyuvasangammaster(getallsadbhavbaithakRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getyuvasangammasterResponse respObj = new getyuvasangammasterResponse();
+            try
+            {
+                respObj = DALwcf.getyuvasangammaster(model);
+
+                respObj.Status = "200";
+                respObj.Message = "";
+
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse createyuvasangammaster(createyuvasangammasterreq model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                respObj = DALwcf.createyuvasangammaster(model);
+
+
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse updateyuvasangammasterdate(createbaithakRequest model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                respObj = DALwcf.updateyuvasangammasterdate(model);
+
+
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+        public SaveSwayamsevakAppPagesResponse deleteyuvasangammaster(abc model)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                respObj = DALwcf.deleteyuvasangammaster(model);
+
+
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
     }
 }

@@ -2141,7 +2141,7 @@ namespace NiyojakProdWeb
     }
 
     public class addtotoliRequest
-    { 
+    {
         public Int32? GeoUnitID { get; set; }
         public String AbhiyanSwayamsevakIDs { get; set; }
         public String SwayamsevakIDs { get; set; }
@@ -2167,7 +2167,7 @@ namespace NiyojakProdWeb
     public class gruhsamparkareportRequest
     {
         public Int32 AppUserID { get; set; }
-        public Int32? GeoUnitID { get; set; } 
+        public Int32? GeoUnitID { get; set; }
     }
 
     public class addaddvisheshgruhRequest
@@ -2208,10 +2208,10 @@ namespace NiyojakProdWeb
     public class hindusanmelanvattaType
     {
         public int? pkid { get; set; }
-        public int geounitid { get; set; } 
+        public int geounitid { get; set; }
         public string name { get; set; }
-        public string desgination { get; set; } 
-        public int isactive { get; set; } 
+        public string desgination { get; set; }
+        public int isactive { get; set; }
     }
 
     public class searchvisheshfromannyaRequest
@@ -2235,13 +2235,13 @@ namespace NiyojakProdWeb
         public Int32? AppUserID { get; set; }
         public string type { get; set; }
         //vasahat sajjan anya mahatvacesana samajikkaryakram  mothevyavasayi motherugnalaya school maidan karyakram dhaarmik durjan hinduvirayadi
-        public Int32? GeoUnitID { get; set; } 
+        public Int32? GeoUnitID { get; set; }
 
     }
 
 
     public class createupdatesadbhavbaithakRequest
-    { 
+    {
         public string name { get; set; }
         public string nagarids { get; set; }
         public Int32? pkid { get; set; }
@@ -2252,7 +2252,7 @@ namespace NiyojakProdWeb
 
 
     public class chkbhaitakexistsRequest
-    { 
+    {
         public Int32? geounitid { get; set; }
         public Int32? stharid { get; set; }
         public Int32? appuserid { get; set; }
@@ -2260,7 +2260,7 @@ namespace NiyojakProdWeb
     }
 
     public class getallsadbhavbaithakRequest
-    { 
+    {
         public Int32? geounitid { get; set; }
         public Int32? levelid { get; set; }
         public Int32? appuserid { get; set; }
@@ -2268,20 +2268,20 @@ namespace NiyojakProdWeb
 
 
     public class sadbhavbaithakvruttaRequest
-    { 
+    {
         public Int32 pkid { get; set; }
         public Int32 peoplecount { get; set; }
         public Int32 appuserid { get; set; }
         public string sajjanids { get; set; }
-        public string annyaids { get; set; } 
-        public string date { get; set; } 
-       
+        public string annyaids { get; set; }
+        public string date { get; set; }
+
     }
 
 
     public class createbaithakRequest
-    { 
-        public Int32? id { get; set; } 
+    {
+        public Int32? id { get; set; }
         public Int32? appuserid { get; set; }
         public string date { get; set; }
     }
@@ -2292,6 +2292,20 @@ namespace NiyojakProdWeb
         public Int32? id { get; set; }
     }
 
+    public class abc
+    {
+        public int id { get; set; }
+    }
 
+    public class createyuvasangammasterreq
+    {
+        public string yuvadate { get; set; }
+        public string shatapdistharlevelid { get; set; }
+        public int geounitid { get; set; }
+        public string trailids { get; set; }
+        public string name { get; set; }
+        public int cuserid { get; set; }
+        public string nagarids { get; set; }
+    }
 
 }

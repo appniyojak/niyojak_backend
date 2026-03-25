@@ -18427,6 +18427,184 @@ namespace NiyojakProdWeb
 
         #endregion
 
+        public static getyuvasangammasterResponse getyuvasangammaster(getallsadbhavbaithakRequest model)
+        {
+            getyuvasangammasterResponse Objresp = new getyuvasangammasterResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spgetyuvasangammaster";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@geounitid", model.geounitid);
+                    cmd.Parameters.AddWithValue("@shatapdistharlevelid", model.levelid);
+                    cmd.Parameters.AddWithValue("@cuserid", model.appuserid);
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+
+                        List<data9> objlistrespe = new List<data9>();
+
+                        while (drReader.Read())
+                        {
+                            data9 objname = new data9();
+
+                            objname.pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
+                            objname.yuvadate = drReader["yuvadate"] != DBNull.Value ? drReader["yuvadate"].ToString() : ""; 
+                            objname.shatapdistharlevelid = drReader["shatapdistharlevelid"] != DBNull.Value ? Convert.ToInt32(drReader["shatapdistharlevelid"]) : 0;
+                            objname.geounitid = drReader["geounitid"] != DBNull.Value ? Convert.ToInt32(drReader["geounitid"]) : 0;
+                            objname.isstarted = drReader["isstarted"] != DBNull.Value ? Convert.ToInt32(drReader["isstarted"]) : 0;
+                            objname.trailids = drReader["trailids"] != DBNull.Value ? drReader["trailids"].ToString() : ""; 
+                            objname.name = drReader["name"] != DBNull.Value ? drReader["name"].ToString() : ""; 
+                            objname.TrailNames = drReader["TrailNames"] != DBNull.Value ? drReader["TrailNames"].ToString() : ""; 
+
+                            objlistrespe.Add(objname);
+                        }
+                        Objresp.Dataa = objlistrespe;
+
+
+                    }
+                    return Objresp;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+        }
+        public static SaveSwayamsevakAppPagesResponse createyuvasangammaster(createyuvasangammasterreq model)
+        {
+            SaveSwayamsevakAppPagesResponse Objresp = new SaveSwayamsevakAppPagesResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spcreateyuvasangammaster";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@yuvadate", model.yuvadate);
+                    cmd.Parameters.AddWithValue("@shatapdistharlevelid", model.shatapdistharlevelid);
+                    cmd.Parameters.AddWithValue("@geounitid", model.geounitid);
+                    cmd.Parameters.AddWithValue("@trailids", model.trailids);
+                    cmd.Parameters.AddWithValue("@name", model.name);
+                    cmd.Parameters.AddWithValue("@cuserid", model.cuserid);
+                    cmd.Parameters.AddWithValue("@nagarids", model.nagarids);
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        while (drReader.Read())
+                        {
+                            Objresp.Message = drReader["msg"] != DBNull.Value ? drReader["msg"].ToString() : "";
+                            Objresp.Status = drReader["statuscode"] != DBNull.Value ? drReader["statuscode"].ToString() : "";
+
+                        }
+                    }
+                    return Objresp;
+                }
+            }
+
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+        }
+        public static SaveSwayamsevakAppPagesResponse updateyuvasangammasterdate(createbaithakRequest model)
+        {
+            SaveSwayamsevakAppPagesResponse Objresp = new SaveSwayamsevakAppPagesResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spupdateyuvasangammasterdate";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@pkid", model.id);
+                    cmd.Parameters.AddWithValue("@date", model.date);
+                    cmd.Parameters.AddWithValue("@appuserid", model.appuserid);
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        while (drReader.Read())
+                        {
+                            Objresp.Message = drReader["msg"] != DBNull.Value ? drReader["msg"].ToString() : "";
+                            Objresp.Status = drReader["statuscode"] != DBNull.Value ? drReader["statuscode"].ToString() : "";
+
+                        }
+                    }
+                    return Objresp;
+                }
+            }
+
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+        }
+        public static SaveSwayamsevakAppPagesResponse deleteyuvasangammaster(abc model)
+        {
+            SaveSwayamsevakAppPagesResponse Objresp = new SaveSwayamsevakAppPagesResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spdeleteyuvasangammaster";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@id", model.id);
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        while (drReader.Read())
+                        {
+                            Objresp.Message = drReader["msg"] != DBNull.Value ? drReader["msg"].ToString() : "";
+                            Objresp.Status = drReader["statuscode"] != DBNull.Value ? drReader["statuscode"].ToString() : "";
+
+                        }
+                    }
+                    return Objresp;
+                }
+            }
+
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+        }
 
 
 
