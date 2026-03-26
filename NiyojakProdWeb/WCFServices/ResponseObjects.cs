@@ -3167,4 +3167,93 @@ namespace NiyojakProdWeb
     }
 
 
+    public class getyuvasangamreportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public List<yuvareport> yuvrpt { get; set; }
+
+    }
+
+    public class yuvareport
+    {
+        public string levelname { get; set; }
+        public int ekunyuva { get; set; }
+        public int pendingyuva { get; set; }
+        public int completeyuva { get; set; }
+
+        public int yuvaexpectmaha { get; set; }
+        public int yuvapresentmaha { get; set; }
+        public int yuvaexpecttarun { get; set; }
+        public int yuvapresenttarun { get; set; }
+        public int yuvaexpectmandal { get; set; }
+        public int yuvapresentmandal { get; set; }
+        public int yuvaexpectpradhyapak { get; set; }
+        public int yuvapresentpradhyapak { get; set; }
+
+        public int mahaexpectmaha { get; set; }
+        public int mahapresentmaha { get; set; }
+        public int mahaexpectvasti { get; set; }
+        public int mahapresentvasti { get; set; }
+
+        public int ekunexcept { get; set; }
+        public int ekunpresent { get; set; }
+
+        public int yuvasangampresentmahashaakha { get; set; }
+        public int yuvasangampresentmahashaakhasankalpit { get; set; }
+        public int yuvasangampresentvartmantarun { get; set; }
+        public int yuvasangampresentvartmantarunsankalpit { get; set; }
+
+        public int yuvasangamexceptmahashaakha { get; set; }
+        public int yuvasangamexceptmahashaakhasankalpit { get; set; }
+        public int yuvasangamexceptvartmantarun { get; set; }
+        public int yuvasangamexceptvartmantarunsankalpit { get; set; }
+
+        public string ekunyuvaname { get; set; }
+        public string pendingyuvaname { get; set; }
+        public string completeyuvaname { get; set; }
+    }
+
+    public class getyuvavruttaResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public getyuvavruttadataResponse vruttadata { get; set; }
+    }
+
+    public class getyuvavruttadataResponse
+    {
+
+        public int fkmasterid { get; set; }
+        public int yuvaexpectmaha { get; set; }
+        public int yuvapresentmaha { get; set; }
+        public int yuvaexpecttarun { get; set; }
+        public int yuvapresenttarun { get; set; }
+        public int yuvaexpectmandal { get; set; }
+        public int yuvapresentmandal { get; set; }
+        public int yuvaexpectpradhyapak { get; set; }
+        public int yuvapresentpradhyapak { get; set; }
+        public int mahaexpectmaha { get; set; }
+        public int mahapresentmaha { get; set; }
+        public int mahaexpectvasti { get; set; }
+        public int mahapresentvasti { get; set; }
+        public string yuvadesc { get; set; }
+
+        public List<shakkhaalist> presentmahalist { get; set; }
+        public List<shakkhaalist> sankalpitmahalist { get; set; }
+        public List<shakkhaalist> presenttarunlist { get; set; }
+        public List<shakkhaalist> sankalpittarunlist { get; set; }
+        public List<yuvaspeaker> yuvaaspeaker { get; set; }
+    }
+
+    public class shakkhaalist
+    {
+        public int GeoUnitID { get; set; }
+        public int iselected { get; set; }
+        public string freqname { get; set; }
+        public string Shaakhaaname { get; set; }
+    }
+
+   
 }

@@ -698,6 +698,15 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "deleteyuvasangammaster", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         SaveSwayamsevakAppPagesResponse deleteyuvasangammaster(abc reqObj);
 
+        [WebInvoke(UriTemplate = "getyuvasangamvrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getyuvavruttaResponse getyuvasangamvrutta(chkbhaitakexistsRequest reqObj);
+
+        [WebInvoke(UriTemplate = "saveyuvasangamvrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan saveyuvasangamvrutta(yuvavruttasaveRequeststep reqObj);
+
+        [WebInvoke(UriTemplate = "yuvasangamreport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getyuvasangamreportResponse yuvasangamreport(getallsadbhavbaithakRequest mdl);
+
     }
 }
 

@@ -2308,4 +2308,41 @@ namespace NiyojakProdWeb
         public string nagarids { get; set; }
     }
 
+
+    public class yuvavruttasaveRequeststep
+    {
+        public int pkid { get; set; }
+        public int yuvaexpectmaha { get; set; }
+        public int yuvapresentmaha { get; set; }
+        public int yuvaexpecttarun { get; set; }
+        public int yuvapresenttarun { get; set; }
+        public int yuvaexpectmandal { get; set; }
+        public int yuvapresentmandal { get; set; }
+        public int yuvaexpectpradhyapak { get; set; }
+        public int yuvapresentpradhyapak { get; set; }
+        public int mahaexpectmaha { get; set; }
+        public int mahapresentmaha { get; set; }
+        public int mahaexpectvasti { get; set; }
+        public int mahapresentvasti { get; set; }
+        public int cuserid { get; set; }
+        public string yuvadesc { get; set; }
+        public string yuvasangampresentmahashaakha { get; set; }
+        public string yuvasangampresentmahashaakhasankalpit { get; set; }
+        public string yuvasangampresentvartmantarun { get; set; }
+        public string yuvasangampresentvartmantarunsankalpit { get; set; }
+
+        public List<yuvaspeaker> yuvaspeakerList { get; set; } = new List<yuvaspeaker>();
+    }
+
+    public class yuvaspeaker
+    {
+        public string name { get; set; }
+        public string daaitva { get; set; }
+        public string annyaname { get; set; }
+        public int prakarid { get; set; }
+        public int gatividhid { get; set; }
+        public int isannya { get; set; }
+    }
+
+   
 }

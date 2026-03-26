@@ -18606,9 +18606,302 @@ namespace NiyojakProdWeb
 
         }
 
+        public static getyuvavruttaResponse getyuvasangamvrutta(chkbhaitakexistsRequest model)
+        {
+            getyuvavruttaResponse Objresp = new getyuvavruttaResponse();
+            getyuvavruttadataResponse abc = new getyuvavruttadataResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spgetyuvasangamvrutta";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@pkid", model.id); 
+                    cmd.Parameters.AddWithValue("@cuserid", model.appuserid);
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        while (drReader.Read())
+                        {
+                            abc.fkmasterid = drReader["fkmasterid"] != DBNull.Value ? Convert.ToInt32(drReader["fkmasterid"]) : 0;
+                            abc.yuvaexpectmaha = drReader["yuvaexpectmaha"] != DBNull.Value ? Convert.ToInt32(drReader["yuvaexpectmaha"]) : 0;
+                            abc.yuvapresentmaha = drReader["yuvapresentmaha"] != DBNull.Value ? Convert.ToInt32(drReader["yuvapresentmaha"]) : 0;
+                            abc.yuvaexpecttarun = drReader["yuvaexpecttarun"] != DBNull.Value ? Convert.ToInt32(drReader["yuvaexpecttarun"]) : 0;
+                            abc.yuvapresenttarun = drReader["yuvapresenttarun"] != DBNull.Value ? Convert.ToInt32(drReader["yuvapresenttarun"]) : 0;
+                            abc.yuvaexpectmandal = drReader["yuvaexpectmandal"] != DBNull.Value ? Convert.ToInt32(drReader["yuvaexpectmandal"]) : 0;
+                            abc.yuvapresentmandal = drReader["yuvapresentmandal"] != DBNull.Value ? Convert.ToInt32(drReader["yuvapresentmandal"]) : 0;
+                            abc.yuvaexpectpradhyapak = drReader["yuvaexpectpradhyapak"] != DBNull.Value ? Convert.ToInt32(drReader["yuvaexpectpradhyapak"]) : 0;
+                            abc.yuvapresentpradhyapak = drReader["yuvapresentpradhyapak"] != DBNull.Value ? Convert.ToInt32(drReader["yuvapresentpradhyapak"]) : 0;
+                            abc.mahaexpectmaha = drReader["mahaexpectmaha"] != DBNull.Value ? Convert.ToInt32(drReader["mahaexpectmaha"]) : 0;
+                            abc.mahapresentmaha = drReader["mahapresentmaha"] != DBNull.Value ? Convert.ToInt32(drReader["mahapresentmaha"]) : 0;
+                            abc.mahaexpectvasti = drReader["mahaexpectvasti"] != DBNull.Value ? Convert.ToInt32(drReader["mahaexpectvasti"]) : 0;
+                            abc.mahapresentvasti = drReader["mahapresentvasti"] != DBNull.Value ? Convert.ToInt32(drReader["mahapresentvasti"]) : 0;
+                            abc.yuvadesc = drReader["yuvadesc"] != DBNull.Value ? drReader["yuvadesc"].ToString() : "";
+                        }
+                        Objresp.vruttadata = abc;
+                        drReader.NextResult();
+                        List<shakkhaalist> objlistrespe = new List<shakkhaalist>();
+                        while (drReader.Read())
+                        {
+                            shakkhaalist objname = new shakkhaalist();
+
+                            objname.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(drReader["GeoUnitID"]) : 0;
+                            objname.iselected = drReader["iselected"] != DBNull.Value ? Convert.ToInt32(drReader["iselected"]) : 0;
+                            objname.freqname = drReader["freqname"] != DBNull.Value ? drReader["freqname"].ToString() : "";
+                            objname.Shaakhaaname = drReader["Shaakhaaname"] != DBNull.Value ? drReader["Shaakhaaname"].ToString() : "";
+                           
+                            objlistrespe.Add(objname);
+                        }
+                        Objresp.vruttadata.presentmahalist = objlistrespe;
+                        drReader.NextResult();
+
+                        List<shakkhaalist> objlistrespea = new List<shakkhaalist>();
+
+                        while (drReader.Read())
+                        {
+                            shakkhaalist objname = new shakkhaalist();
+
+                            objname.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(drReader["GeoUnitID"]) : 0;
+                            objname.iselected = drReader["iselected"] != DBNull.Value ? Convert.ToInt32(drReader["iselected"]) : 0;
+                            objname.freqname = drReader["freqname"] != DBNull.Value ? drReader["freqname"].ToString() : "";
+                            objname.Shaakhaaname = drReader["Shaakhaaname"] != DBNull.Value ? drReader["Shaakhaaname"].ToString() : "";
+
+                            objlistrespea.Add(objname);
+                        }
+                        Objresp.vruttadata.sankalpitmahalist = objlistrespea;
+                        drReader.NextResult();
+
+                        List<shakkhaalist> objlistrespeb = new List<shakkhaalist>();
+
+                        while (drReader.Read())
+                        {
+                            shakkhaalist objname = new shakkhaalist();
+
+                            objname.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(drReader["GeoUnitID"]) : 0;
+                            objname.iselected = drReader["iselected"] != DBNull.Value ? Convert.ToInt32(drReader["iselected"]) : 0;
+                            objname.freqname = drReader["freqname"] != DBNull.Value ? drReader["freqname"].ToString() : "";
+                            objname.Shaakhaaname = drReader["Shaakhaaname"] != DBNull.Value ? drReader["Shaakhaaname"].ToString() : "";
+
+                            objlistrespeb.Add(objname);
+                        }
+                        Objresp.vruttadata.presenttarunlist = objlistrespeb;
+                        drReader.NextResult();
+
+                        List<shakkhaalist> objlistrespec = new List<shakkhaalist>();
+
+                        while (drReader.Read())
+                        {
+                            shakkhaalist objname = new shakkhaalist();
+
+                            objname.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(drReader["GeoUnitID"]) : 0;
+                            objname.iselected = drReader["iselected"] != DBNull.Value ? Convert.ToInt32(drReader["iselected"]) : 0;
+                            objname.freqname = drReader["freqname"] != DBNull.Value ? drReader["freqname"].ToString() : "";
+                            objname.Shaakhaaname = drReader["Shaakhaaname"] != DBNull.Value ? drReader["Shaakhaaname"].ToString() : "";
+
+                            objlistrespec.Add(objname);
+                        }
+                        Objresp.vruttadata.sankalpittarunlist = objlistrespec;
+
+                        drReader.NextResult();
+
+                        List<yuvaspeaker> objlistresped = new List<yuvaspeaker>();
+
+                        while (drReader.Read())
+                        {
+                            yuvaspeaker objname = new yuvaspeaker();
+
+                            objname.name = drReader["name"] != DBNull.Value ? drReader["name"].ToString() : "";
+                            objname.daaitva = drReader["daaitva"] != DBNull.Value ? drReader["daaitva"].ToString() : "";
+                            objname.annyaname = drReader["annyaname"] != DBNull.Value ? drReader["annyaname"].ToString() : "";
+                            objname.prakarid = drReader["prakarid"] != DBNull.Value ? Convert.ToInt32(drReader["prakarid"]) : 0;
+                            objname.gatividhid = drReader["gatividhid"] != DBNull.Value ? Convert.ToInt32(drReader["gatividhid"]) : 0;
+                            objname.isannya = drReader["isannya"] != DBNull.Value ? Convert.ToInt32(drReader["isannya"]) : 0;
+
+                            objlistresped.Add(objname);
+                        }
+                        Objresp.vruttadata.yuvaaspeaker = objlistresped;
+
+                    }
+                    return Objresp;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+        }
+
+        public static saveabhiyaan saveyuvasangamvrutta(yuvavruttasaveRequeststep objRequest)
+        {
+            saveabhiyaan objname = new saveabhiyaan();
+            string connectionString = CommonUtils.ConnectionString;
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmd = new SqlCommand("spsaveyuvasangamvrutta", con))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.CommandTimeout = 0;
+
+                        // Simple scalar/int parameters
+                        cmd.Parameters.AddWithValue("@pkid", objRequest.pkid);
+                        cmd.Parameters.AddWithValue("@yuvaexpectmaha", objRequest.yuvaexpectmaha);
+                        cmd.Parameters.AddWithValue("@yuvapresentmaha", objRequest.yuvapresentmaha);
+                        cmd.Parameters.AddWithValue("@yuvaexpecttarun", objRequest.yuvaexpecttarun);
+                        cmd.Parameters.AddWithValue("@yuvapresenttarun", objRequest.yuvapresenttarun);
+                        cmd.Parameters.AddWithValue("@yuvaexpectmandal", objRequest.yuvaexpectmandal);
+                        cmd.Parameters.AddWithValue("@yuvapresentmandal", objRequest.yuvapresentmandal);
+                        cmd.Parameters.AddWithValue("@yuvaexpectpradhyapak", objRequest.yuvaexpectpradhyapak);
+                        cmd.Parameters.AddWithValue("@yuvapresentpradhyapak", objRequest.yuvapresentpradhyapak);
+                        cmd.Parameters.AddWithValue("@mahaexpectmaha", objRequest.mahaexpectmaha);
+                        cmd.Parameters.AddWithValue("@mahapresentmaha", objRequest.mahapresentmaha);
+                        cmd.Parameters.AddWithValue("@mahaexpectvasti", objRequest.mahaexpectvasti);
+                        cmd.Parameters.AddWithValue("@mahapresentvasti", objRequest.mahapresentvasti);
+
+                        cmd.Parameters.AddWithValue("@yuvadesc", objRequest.yuvadesc ?? string.Empty);
+                        cmd.Parameters.AddWithValue("@cuserid", objRequest.cuserid);
+
+                        cmd.Parameters.AddWithValue("@yuvasangampresentmahashaakha", objRequest.yuvasangampresentmahashaakha ?? string.Empty);
+                        cmd.Parameters.AddWithValue("@yuvasangampresentmahashaakhasankalpit", objRequest.yuvasangampresentmahashaakhasankalpit ?? string.Empty);
+                        cmd.Parameters.AddWithValue("@yuvasangampresentvartmantarun", objRequest.yuvasangampresentvartmantarun ?? string.Empty);
+                        cmd.Parameters.AddWithValue("@yuvasangampresentvartmantarunsankalpit", objRequest.yuvasangampresentvartmantarunsankalpit ?? string.Empty);
+
+                        // Table-valued parameter
+                        SqlParameter tvpParam = cmd.Parameters.AddWithValue("@yuvaspeaker", CreateYuvaspeakerTable(objRequest.yuvaspeakerList));
+                        tvpParam.SqlDbType = SqlDbType.Structured;
+                        tvpParam.TypeName = "dbo.yuvasangamspeakerType";
+
+                        // Execute stored procedure
+                        using (IDataReader drReader = cmd.ExecuteReader())
+                        {
+                            // Optionally read returned values if SP returns anything
+                            // Example:
+                            // if (drReader.Read()) objname.pkid = Convert.ToInt32(drReader["pkid"]);
+                        }
+                    }
+                }
+
+                return objname;
+            }
+            catch (Exception ex)
+            {
+                throw; // optionally log ex.Message
+            }
+        }
+
+        private static DataTable CreateYuvaspeakerTable(List<yuvaspeaker> list)
+        {
+            var table = new DataTable();
+            table.Columns.Add("name", typeof(string));
+            table.Columns.Add("daaitva", typeof(string));
+            table.Columns.Add("prakarid", typeof(int));
+            table.Columns.Add("gatividhid", typeof(int));
+            table.Columns.Add("isannya", typeof(int));
+            table.Columns.Add("annyaname", typeof(string));
+
+            foreach (var item in list)
+            {
+                table.Rows.Add(item.name, item.daaitva, item.prakarid, item.gatividhid,item.isannya,item.annyaname);
+            }
+
+            return table;
+        }
+
+        public static getyuvasangamreportResponse yuvasangamreport(getallsadbhavbaithakRequest mdl)
+        {
+            getyuvasangamreportResponse Objresp = new getyuvasangamreportResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spyuvasangamreport";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@geounitid", mdl.geounitid);
+                    cmd.Parameters.AddWithValue("@appuserid", mdl.appuserid);
 
 
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        List<yuvareport> objlistrespc = new List<yuvareport>();
+                        while (drReader.Read())
+                        {
+                            yuvareport objname = new yuvareport();
 
+                            objname.levelname = drReader["levelname"] != DBNull.Value ? drReader["levelname"].ToString() : "";
+                            objname.ekunyuva = drReader["ekunyuva"] != DBNull.Value ? Convert.ToInt32(drReader["ekunyuva"]) : 0;
+                            objname.pendingyuva = drReader["pendingyuva"] != DBNull.Value ? Convert.ToInt32(drReader["pendingyuva"]) : 0;
+                            objname.completeyuva = drReader["completeyuva"] != DBNull.Value ? Convert.ToInt32(drReader["completeyuva"]) : 0;
+
+                            objname.yuvaexpectmaha = drReader["yuvaexpectmaha"] != DBNull.Value ? Convert.ToInt32(drReader["yuvaexpectmaha"]) : 0;
+                            objname.yuvapresentmaha = drReader["yuvapresentmaha"] != DBNull.Value ? Convert.ToInt32(drReader["yuvapresentmaha"]) : 0;
+                            objname.yuvaexpecttarun = drReader["yuvaexpecttarun"] != DBNull.Value ? Convert.ToInt32(drReader["yuvaexpecttarun"]) : 0;
+                            objname.yuvapresenttarun = drReader["yuvapresenttarun"] != DBNull.Value ? Convert.ToInt32(drReader["yuvapresenttarun"]) : 0;
+                            objname.yuvaexpectmandal = drReader["yuvaexpectmandal"] != DBNull.Value ? Convert.ToInt32(drReader["yuvaexpectmandal"]) : 0;
+                            objname.yuvapresentmandal = drReader["yuvapresentmandal"] != DBNull.Value ? Convert.ToInt32(drReader["yuvapresentmandal"]) : 0;
+                            objname.yuvaexpectpradhyapak = drReader["yuvaexpectpradhyapak"] != DBNull.Value ? Convert.ToInt32(drReader["yuvaexpectpradhyapak"]) : 0;
+                            objname.yuvapresentpradhyapak = drReader["yuvapresentpradhyapak"] != DBNull.Value ? Convert.ToInt32(drReader["yuvapresentpradhyapak"]) : 0;
+
+                            objname.mahaexpectmaha = drReader["mahaexpectmaha"] != DBNull.Value ? Convert.ToInt32(drReader["mahaexpectmaha"]) : 0;
+                            objname.mahapresentmaha = drReader["mahapresentmaha"] != DBNull.Value ? Convert.ToInt32(drReader["mahapresentmaha"]) : 0;
+                            objname.mahaexpectvasti = drReader["mahaexpectvasti"] != DBNull.Value ? Convert.ToInt32(drReader["mahaexpectvasti"]) : 0;
+                            objname.mahapresentvasti = drReader["mahapresentvasti"] != DBNull.Value ? Convert.ToInt32(drReader["mahapresentvasti"]) : 0;
+
+                            objname.ekunexcept = drReader["ekunexcept"] != DBNull.Value ? Convert.ToInt32(drReader["ekunexcept"]) : 0;
+                            objname.ekunpresent = drReader["ekunpresent"] != DBNull.Value ? Convert.ToInt32(drReader["ekunpresent"]) : 0;
+
+                            objname.yuvasangampresentmahashaakha = drReader["yuvasangampresentmahashaakha"] != DBNull.Value ? Convert.ToInt32(drReader["yuvasangampresentmahashaakha"]) : 0;
+                            objname.yuvasangampresentmahashaakhasankalpit = drReader["yuvasangampresentmahashaakhasankalpit"] != DBNull.Value ? Convert.ToInt32(drReader["yuvasangampresentmahashaakhasankalpit"]) : 0;
+                            objname.yuvasangampresentvartmantarun = drReader["yuvasangampresentvartmantarun"] != DBNull.Value ? Convert.ToInt32(drReader["yuvasangampresentvartmantarun"]) : 0;
+                            objname.yuvasangampresentvartmantarunsankalpit = drReader["yuvasangampresentvartmantarunsankalpit"] != DBNull.Value ? Convert.ToInt32(drReader["yuvasangampresentvartmantarunsankalpit"]) : 0;
+
+                            objname.yuvasangamexceptmahashaakha = drReader["yuvasangamexceptmahashaakha"] != DBNull.Value ? Convert.ToInt32(drReader["yuvasangamexceptmahashaakha"]) : 0;
+                            objname.yuvasangamexceptmahashaakhasankalpit = drReader["yuvasangamexceptmahashaakhasankalpit"] != DBNull.Value ? Convert.ToInt32(drReader["yuvasangamexceptmahashaakhasankalpit"]) : 0;
+                            objname.yuvasangamexceptvartmantarun = drReader["yuvasangamexceptvartmantarun"] != DBNull.Value ? Convert.ToInt32(drReader["yuvasangamexceptvartmantarun"]) : 0;
+                            objname.yuvasangamexceptvartmantarunsankalpit = drReader["yuvasangamexceptvartmantarunsankalpit"] != DBNull.Value ? Convert.ToInt32(drReader["yuvasangamexceptvartmantarunsankalpit"]) : 0;
+
+                            objname.ekunyuvaname = drReader["ekunyuvaname"] != DBNull.Value ? drReader["ekunyuvaname"].ToString() : "";
+                            objname.pendingyuvaname = drReader["pendingyuvaname"] != DBNull.Value ? drReader["pendingyuvaname"].ToString() : "";
+                            objname.completeyuvaname = drReader["completeyuvaname"] != DBNull.Value ? drReader["completeyuvaname"].ToString() : "";
+
+                            objlistrespc.Add(objname);
+
+                        }
+                        Objresp.yuvrpt = objlistrespc;
+                    }
+                    return Objresp;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+
+        }
     }
 
 }
