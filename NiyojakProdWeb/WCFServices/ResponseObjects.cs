@@ -2122,6 +2122,7 @@ namespace NiyojakProdWeb
 
         public List<Vastisarsajjanshakti> visitit_atithi_Vastisarsajjanshakti { get; set; }
         public List<VastiResponse> visitit_atithi_VastisarAnyaprabhavilokam { get; set; }
+        public geodata geodatalist { get; set; }
     }
 
 
@@ -2198,6 +2199,7 @@ namespace NiyojakProdWeb
 
     public class filedata
     {
+        public int pkid { get; set; }
         public String type { get; set; }
         public String value { get; set; }
         public String description { get; set; }
@@ -2642,8 +2644,18 @@ namespace NiyojakProdWeb
         public List<filedata> urldata { get; set; }
         public List<filedata> imgdata { get; set; }
         public List<filedata> advimgdata { get; set; }
+        public geodata geodata { get; set; }
     }
 
+    public class geodata
+    {
+            public string GeoUnitID { get; set; }
+            public int ParentMahaanagarID { get; set; }
+            public int ParentVibhaagID { get; set; }
+            public int ParentBhaagID { get; set; }
+            public int ParentNagarID { get; set; }
+            public int LevelID { get; set; }
+    }
     public class hindusammalen
     {
         public String name { get; set; }
@@ -3122,7 +3134,7 @@ namespace NiyojakProdWeb
         public string UpkhandName { get; set; }
 
         [DataMember]
-        public List<string> MappedMandals { get; set; } = new List<string>();
+        public List<MandalModel> MappedMandals { get; set; } = new List<MandalModel>();
     }
 
     [DataContract]
@@ -3209,6 +3221,15 @@ namespace NiyojakProdWeb
         public int yuvasangamexceptmahashaakhasankalpit { get; set; }
         public int yuvasangamexceptvartmantarun { get; set; }
         public int yuvasangamexceptvartmantarunsankalpit { get; set; }
+
+
+        public int yuvasangampresentshaakha { get; set; }
+        public int yuvasangampresentsankalpitshaakha { get; set; }
+        public int yuvasangamexceptshaakha { get; set; }
+        public int yuvasangamexceptvartmansankalpit { get; set; }
+        public int totalyuvasangampresentshaakha { get; set; }
+        public int totalyuvasangamexceptshaakha { get; set; }
+
 
         public string ekunyuvaname { get; set; }
         public string pendingyuvaname { get; set; }

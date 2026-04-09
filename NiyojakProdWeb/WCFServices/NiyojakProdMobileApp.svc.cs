@@ -3846,7 +3846,7 @@ namespace NiyojakProdWeb
             VijayadashamiUtsavResponse respObj = new VijayadashamiUtsavResponse();
             try
             {
-                respObj = DALwcf.getvijayadashamiutsavbyid(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? "", reqObj.isnagar ?? 0);
+                respObj = DALwcf.getvijayadashamiutsavbyid(reqObj.AppUserID ?? 0, reqObj.GeoUnitID ?? "", reqObj.isnagar ?? 0, reqObj.pkid ?? 0);
                 respObj.Message = "List Returned";
                 respObj.Status = "Success";
             }
@@ -3892,46 +3892,65 @@ namespace NiyojakProdWeb
                 if (!Directory.Exists(uploadsFolder))
                     Directory.CreateDirectory(uploadsFolder);
 
+                if (!string.IsNullOrEmpty(reqObj.newfilebase))
+                {
+                    // Full path of the old file
+                    string oldFilePath = Path.Combine(uploadsFolder, reqObj.filebase);
+
+                    // Delete the old file if it exists
+                    if (File.Exists(oldFilePath))
+                    {
+                        File.Delete(oldFilePath); // replacing your deletephoto method
+                    }
+
+                    // Update the file name to the new one
+                    reqObj.filebase = reqObj.newfilebase;
+                }
 
                 string filename = "";
 
 
-
-                string name = GenerateRandomAlphanumeric(6) + "_" + reqObj.type;
-
-                string filePath = Path.Combine(uploadsFolder, name);  // Adjust the path as needed
-
-                // Determine the file extension from the Base64 string
-                string fileExtension = GetFileExtensionFromBase64(reqObj.filebase);
-
-
-                if (string.IsNullOrEmpty(fileExtension))
+                if (reqObj.isimg == 1)
                 {
-                    respObj.Message = "Invalid file format";
-                    respObj.Status = "400";
-                    return respObj;
-                }
+                    string name = GenerateRandomAlphanumeric(6) + "_" + reqObj.type;
 
-                // Append the file extension to the random file name
-                filePath += fileExtension;  // Complete file path with extension
+                    string filePath = Path.Combine(uploadsFolder, name);  // Adjust the path as needed
 
-                // Save the googlemap Base64 string as a file with random name and proper extension
-                bool isFileSaved = SaveBase64File(reqObj.filebase, filePath);
+                    // Determine the file extension from the Base64 string
+                    string fileExtension = GetFileExtensionFromBase64(reqObj.filebase);
 
-                if (isFileSaved)
-                {
-                    filename = name + fileExtension;
+
+                    if (string.IsNullOrEmpty(fileExtension))
+                    {
+                        respObj.Message = "Invalid file format";
+                        respObj.Status = "400";
+                        return respObj;
+                    }
+
+                    // Append the file extension to the random file name
+                    filePath += fileExtension;  // Complete file path with extension
+
+                    // Save the googlemap Base64 string as a file with random name and proper extension
+                    bool isFileSaved = SaveBase64File(reqObj.filebase, filePath);
+
+                    if (isFileSaved)
+                    {
+                        filename = name + fileExtension;
+                    }
+                    else
+                    {
+                        filename = "";
+                    }
                 }
                 else
                 {
-                    filename = "";
+                    filename = reqObj.filebase;
                 }
 
 
 
-
-                DALwcf.savevijayadashamiutsavfiles(reqObj.GeoUnitID, filename, reqObj.type);
-                respObj.Message = filename;
+                respObj = DALwcf.savevijayadashamiutsavfiles(reqObj.GeoUnitID, filename, reqObj.type, reqObj.pkid ?? 0);
+                respObj.Message = respObj.Message;
                 respObj.Status = "200";
             }
             catch (Exception e)
@@ -4461,41 +4480,63 @@ namespace NiyojakProdWeb
                 if (!Directory.Exists(uploadsFolder))
                     Directory.CreateDirectory(uploadsFolder);
 
+                if (!string.IsNullOrEmpty(reqObj.newfilebase))
+                {
+                    // Full path of the old file
+                    string oldFilePath = Path.Combine(uploadsFolder, reqObj.filebase);
+
+                    // Delete the old file if it exists
+                    if (File.Exists(oldFilePath))
+                    {
+                        File.Delete(oldFilePath); // replacing your deletephoto method
+                    }
+
+                    // Update the file name to the new one
+                    reqObj.filebase = reqObj.newfilebase;
+                }
+
 
                 string filename = "";
 
 
-
-                string name = GenerateRandomAlphanumeric(6) + "_" + reqObj.type;
-
-                string filePath = Path.Combine(uploadsFolder, name);  // Adjust the path as needed
-
-                // Determine the file extension from the Base64 string
-                string fileExtension = GetFileExtensionFromBase64(reqObj.filebase);
-
-
-                if (string.IsNullOrEmpty(fileExtension))
+                if (reqObj.isimg == 1)
                 {
-                    respObj.Message = "Invalid file format";
-                    respObj.Status = "400";
-                    return respObj;
-                }
+                    string name = GenerateRandomAlphanumeric(6) + "_" + reqObj.type;
 
-                // Append the file extension to the random file name
-                filePath += fileExtension;  // Complete file path with extension
+                    string filePath = Path.Combine(uploadsFolder, name);  // Adjust the path as needed
 
-                // Save the googlemap Base64 string as a file with random name and proper extension
-                bool isFileSaved = SaveBase64File(reqObj.filebase, filePath);
+                    // Determine the file extension from the Base64 string
+                    string fileExtension = GetFileExtensionFromBase64(reqObj.filebase);
 
-                if (isFileSaved)
-                {
-                    filename = name + fileExtension;
+
+                    if (string.IsNullOrEmpty(fileExtension))
+                    {
+                        respObj.Message = "Invalid file format";
+                        respObj.Status = "400";
+                        return respObj;
+                    }
+
+                    // Append the file extension to the random file name
+                    filePath += fileExtension;  // Complete file path with extension
+
+                    // Save the googlemap Base64 string as a file with random name and proper extension
+                    bool isFileSaved = SaveBase64File(reqObj.filebase, filePath);
+
+                    if (isFileSaved)
+                    {
+                        filename = name + fileExtension;
+                    }
+                    else
+                    {
+                        filename = "";
+                    }
                 }
                 else
                 {
-                    filename = "";
+                    filename = reqObj.filebase;
                 }
-                DALwcf.savehindusanmelanfiles(reqObj.GeoUnitID, filename, reqObj.type, reqObj.Desc);
+
+                DALwcf.savehindusanmelanfiles(reqObj.GeoUnitID, filename, reqObj.type, reqObj.Desc, reqObj.pkid ?? 0);
                 respObj.Message = filename;
                 respObj.Status = "200";
             }
@@ -4681,7 +4722,7 @@ namespace NiyojakProdWeb
             SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
             try
             {
-                respObj= DALwcf.createupdatesadbhavkendra(model);
+                respObj = DALwcf.createupdatesadbhavkendra(model);
             }
             catch (Exception e)
             {
@@ -4760,7 +4801,7 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-      
+
 
         public savesadbhavbaithakvruttaResponse savesadbhavbaithakvrutta(sadbhavbaithakvruttaRequest reqObj)
         {
@@ -4774,7 +4815,7 @@ namespace NiyojakProdWeb
                 respObja = DALwcf.savesadbhavbaithakvrutta(reqObj);
 
                 respObj.Message = "";
-                respObj.bhaitakdata= respObja.bhaitakdata;
+                respObj.bhaitakdata = respObja.bhaitakdata;
                 respObj.Status = respObja.Status;
             }
             catch (Exception e)
@@ -4853,7 +4894,7 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        
+
 
         #region
 
@@ -5131,7 +5172,7 @@ namespace NiyojakProdWeb
             {
                 respObj = DALwcf.updateyuvasangammasterdate(model);
                 respObj.Message = respObj.Message;
-               respObj.Status = respObj.Status;
+                respObj.Status = respObj.Status;
             }
             catch (Exception e)
             {

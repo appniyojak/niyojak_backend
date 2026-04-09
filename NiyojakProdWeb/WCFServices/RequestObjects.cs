@@ -30,8 +30,8 @@ namespace NiyojakProdWeb
 
     public class GetSwayamsevaksForAppGridRequest
     {
-        public Int32 AppUserID { get; set; }
-        public String SearchCriteria { get; set; }
+        public Int32? AppUserID { get; set; }
+        public String SearchCriteria { get; set; } = null;
         public Int32? BloodGroupID { get; set; }
         public Int32? MotherTongueID { get; set; }
         public Int32? ShaakhaaExperienceYearID { get; set; }
@@ -46,18 +46,18 @@ namespace NiyojakProdWeb
         public Boolean? NoShoes { get; set; }
         public Boolean? NoSocks { get; set; }
         public Boolean? NoDanda { get; set; }
-        public String VehicleType { get; set; }
+        public String VehicleType { get; set; } = null;
         public Boolean? HasDriver { get; set; }
-        public String SanghaShikshanCode { get; set; }
+        public String SanghaShikshanCode { get; set; } = null;
         public Int32? SanghaShikshanYearFrom { get; set; }
         public Int32? SanghaShikshanYearTo { get; set; }
         public Boolean? HasBeenOTCShikshak { get; set; }
-        public String MukhyaShaaririkVishayCodes { get; set; }
-        public String AnyaShaaririkVishayCodes { get; set; }
-        public String PrathamVaadyaCodes { get; set; }
-        public String DwitiyaVaadyaCodes { get; set; }
-        public String TrutiyaVaadyaCodes { get; set; }
-        public String AnyaVaadyaCodes { get; set; }
+        public String MukhyaShaaririkVishayCodes { get; set; } = null;
+        public String AnyaShaaririkVishayCodes { get; set; } = null;
+        public String PrathamVaadyaCodes { get; set; } = null;
+        public String DwitiyaVaadyaCodes { get; set; } = null;
+        public String TrutiyaVaadyaCodes { get; set; } = null;
+        public String AnyaVaadyaCodes { get; set; } = null;
         public Boolean? IsUnderstandLipiPrathamVaadya { get; set; }
         public Boolean? IsUnderstandLipiDwitiyaVaadya { get; set; }
         public Boolean? IsUnderstandLipiTrutiyaVaadya { get; set; }
@@ -68,24 +68,24 @@ namespace NiyojakProdWeb
         public Int32? RachanaaCountAnyaVaadya { get; set; }
         public Int32? OccupationCategoryID { get; set; }
         public Int32? EducationUniversityID { get; set; }
-        public String EducationUniversityName { get; set; }
+        public String EducationUniversityName { get; set; } = null;
         public Int32? EducationInstitutionID { get; set; }
-        public String EducationInstitutionName { get; set; }
+        public String EducationInstitutionName { get; set; } = null;
         public Int32? EducationProgramID { get; set; }
-        public String EducationProgramName { get; set; }
+        public String EducationProgramName { get; set; } = null;
         public Int32? EducationCourseID { get; set; }
-        public String EducationCourseName { get; set; }
+        public String EducationCourseName { get; set; } = null;
         public Int32? EducationStandardID { get; set; }
-        public String EducationStandardName { get; set; }
-        public String GovernmentDepartment { get; set; }
-        public String Designation { get; set; }
-        public String OfficeLocation { get; set; }
-        public String WeeklyOffDayIDs { get; set; }
-        public String OrganizationName { get; set; }
-        public String IndustryVertical { get; set; }
-        public String OrganizationAtRetirement { get; set; }
-        public String DesignationAtRetirement { get; set; }
-        public String DepartmentAtRetirement { get; set; }
+        public String EducationStandardName { get; set; } = null;
+        public String GovernmentDepartment { get; set; } = null;
+        public String Designation { get; set; } = null;
+        public String OfficeLocation { get; set; } = null;
+        public String WeeklyOffDayIDs { get; set; } = null;
+        public String OrganizationName { get; set; } = null;
+        public String IndustryVertical { get; set; } = null;
+        public String OrganizationAtRetirement { get; set; } = null;
+        public String DesignationAtRetirement { get; set; } = null;
+        public String DepartmentAtRetirement { get; set; } = null;
         public Int32? DaayitvaForID { get; set; }
         public Int32? DaayitvaID { get; set; }
         public Int32? DaayitvaLevelID { get; set; }
@@ -94,8 +94,30 @@ namespace NiyojakProdWeb
         public Boolean? IsPravaasi { get; set; }
         public Int32? SanghaPreritSansthaaID { get; set; }
 
-        public String SocialOrganizationName { get; set; }
-        public String SortOrder { get; set; }
+        public String SocialOrganizationName { get; set; } = null;
+        public String SortOrder { get; set; } = null;
+        /// <summary>
+        /// /added
+        /// </summary>
+        /// 
+        public bool? HasBeenVistaarak { get; set; }
+        public bool? HasBeenPrachaarak { get; set; }
+
+        public bool? HasShaakhaaSanchaalanExperience { get; set; }
+        public bool? HasBaalShaakhaaExperience { get; set; }
+        public bool? HasTarunVidyaarthiShaakhaaExperience { get; set; }
+        public bool? HasTarunVyavasaayeeShaakhaaExperience { get; set; }
+        public bool? HasProudhaVyavasaayeeShaakhaaExperience { get; set; }
+
+        public bool? HasFacebook { get; set; }
+        public bool? HasInstagram { get; set; }
+        public bool? HasTwitter { get; set; }
+        public string FacebookUsage { get; set; } = null;
+        public string InstagramUsage { get; set; } = null;
+        public string TwitterUsage { get; set; } = null;
+        public string AreaOfInterestIDs { get; set; } = null;
+        public string AreaOfExpertiseIDs { get; set; } = null;
+
     }
 
     public class DeleteSwayamsevakDataForAppRequest
@@ -484,8 +506,8 @@ namespace NiyojakProdWeb
         public Int32? ModifiedBy { get; set; }
         public Int32? geounitid { get; set; }
     }
-
-    public class DeleteSewaVastiForAppRequest
+   
+public class DeleteSewaVastiForAppRequest
     {
         public Int32 SewaVastiID { get; set; }
     }
@@ -1336,6 +1358,9 @@ namespace NiyojakProdWeb
         public string msg { get; set; }
         public string file { get; set; }
         public string ext { get; set; }
+        public string name { get; set; } = string.Empty; //added
+        public string mobile { get; set; } = string.Empty; //added
+        public string daayitva { get; set; } = string.Empty; //added
 
     }
 
@@ -2029,6 +2054,7 @@ namespace NiyojakProdWeb
         public string GeoUnitID { get; set; }
         public Int32? isupnagarmandal { get; set; }
         public Int32? isnagar { get; set; }
+        public Int32? pkid { get; set; }
 
     }
 
@@ -2038,6 +2064,9 @@ namespace NiyojakProdWeb
         public String filebase { get; set; }
         public String type { get; set; }
         public String Desc { get; set; }
+        public String newfilebase { get; set; } = string.Empty;
+        public int? pkid { get; set; } = 0;
+        public int? isimg { get; set; } = 0;
 
     }
     public class DeletevijayadashamiutsavfilesRequest
@@ -2264,6 +2293,7 @@ namespace NiyojakProdWeb
         public Int32? geounitid { get; set; }
         public Int32? levelid { get; set; }
         public Int32? appuserid { get; set; }
+        public Int32? isdatewise { get; set; }
     }
 
 

@@ -200,6 +200,27 @@ namespace NiyojakProdWeb
         public String GatividhiName { get; set; }
         public String AayaamName { get; set; }
         public Boolean? can_edit { get; set; }
+        public double percentage { get; set; }
+
+        public List<pendindpoints> pendindpoints { get; set; }
+    }
+
+    public class pendindpoints
+    {
+        public String module { get; set; }
+        public List<string> pkeys { get; set; }
+
+    }
+    
+
+
+    public class tempdto
+    {
+        public Int32? pkmoduleid { get; set; }
+        public String modulename { get; set; }
+        public Int32? fkmoduleid { get; set; }
+        public String keyname { get; set; }
+        public Int32? id { get; set; }
     }
 
     public class DaayitvaDataAsString
