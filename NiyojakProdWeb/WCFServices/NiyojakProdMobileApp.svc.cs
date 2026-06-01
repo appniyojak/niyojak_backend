@@ -1390,7 +1390,11 @@ namespace NiyojakProdWeb
                         reqObj.AbhyaagatCount, reqObj.IsDoneDeepBreathing, reqObj.IsDoneDandaPrahaar,
                         reqObj.IsDoneSooryaNamaskaar, reqObj.IsDoneSanchalanAbhyaas, reqObj.IsDoneSaanghikGeet,
                         reqObj.IsDoneAmrutaVachan, reqObj.IsDoneSubhaashit, reqObj.IsOptionalShaaririk,
-                        reqObj.IsOptionalOther, reqObj.Remark, reqObj.ModifiedBy);
+                        reqObj.IsOptionalOther, reqObj.Remark, reqObj.ModifiedBy, reqObj.NewShishuCount,reqObj.NewBaalVidyaarthiCount,
+                        reqObj.NewTarunVidyaarthiCount,reqObj.NewTarunVyavasaayeeCount,reqObj.NewProudhaVyavasaayeeCount,reqObj.PravasiKaryakartaCount,
+                        reqObj.AnyaPravasiKaryakartaCount,reqObj.matruskatiCount,reqObj.newmatruskatiCount, reqObj.BoudhikDaysId,reqObj.AnyaBoudhikDays,reqObj.SewaDaysId,
+                        reqObj.IsDoneUrdhvapad,reqObj.IsDoneBoodhKatha,reqObj.IsDoneBoudhikDays,reqObj.IsDoneSewaDays
+                        );
 
                 respObj.OutputShaakhaaVruttaID = oShaakhaakVruttaID;
                 respObj.Message = "Shaakhaa Vrutta Saved Successfully ";
@@ -5268,5 +5272,121 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+
+
+        #region Shaakhaa Vistar
+
+        public saveabhiyaan saveshakhaavistar(SaveShaakhaaAppDataRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                respObj = DALwcf.saveshakhaavistar(reqObj);
+                 
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "500";
+            }
+
+            return respObj;
+
+        }
+
+        public GetShaakhaasForAppGridResponse GetvistarShaakhaasForAppGrid(GetShaakhaasForAppGridRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetShaakhaasForAppGridResponse respObj = new GetShaakhaasForAppGridResponse();
+            try
+            {
+                List<ShaakhaaMasterBALwcf> skList = DALwcf.GetvistarShaakhaasForAppGrid(reqObj.AppUserID, reqObj.GeoUnitID,reqObj.ShaakhaaName);
+
+                respObj.ShaakhaaList = skList;
+                respObj.Message = "Shaakhaa List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ShaakhaaList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+
+        }
+
+        public GetvistarShaakhaaVruttaListForAppResponse GetVistarShaakhaaVruttaListForApp(GetvistarShaakhaaVruttaListForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetvistarShaakhaaVruttaListForAppResponse respObj = new GetvistarShaakhaaVruttaListForAppResponse();
+            try
+            {
+                respObj = DALwcf.GetVistarShaakhaaVruttaListForApp(reqObj);
+                 
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Vrutta = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public saveabhiyaan SaveVistarShaakhaaVrutta(SavevistarShaakhaaVruttaForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                 DALwcf.SaveVistarShaakhaaVrutta(reqObj);
+                 
+                respObj.Message = "Shaakhaa Vrutta Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            { 
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public getspGetVistarShaakhaaVruttaReportaResponse GetVistarShaakhaaVruttaReport(getreq reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getspGetVistarShaakhaaVruttaReportaResponse respObj = new getspGetVistarShaakhaaVruttaReportaResponse();
+            try
+            {
+                respObj = DALwcf.GetVistarShaakhaaVruttaReport(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        #endregion
+
+
     }
 }
+ 

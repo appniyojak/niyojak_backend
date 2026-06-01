@@ -707,6 +707,27 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "yuvasangamreport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         getyuvasangamreportResponse yuvasangamreport(getallsadbhavbaithakRequest mdl);
 
+
+
+
+        #region Shaakhaa Vistar
+
+        [WebInvoke(UriTemplate = "saveshakhaavistar", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan saveshakhaavistar(SaveShaakhaaAppDataRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetvistarShaakhaasForAppGrid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetShaakhaasForAppGridResponse GetvistarShaakhaasForAppGrid(GetShaakhaasForAppGridRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetVistarShaakhaaVruttaListForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetvistarShaakhaaVruttaListForAppResponse GetVistarShaakhaaVruttaListForApp(GetvistarShaakhaaVruttaListForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SaveVistarShaakhaaVrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan SaveVistarShaakhaaVrutta(SavevistarShaakhaaVruttaForAppRequest reqObj);
+
+
+        [WebInvoke(UriTemplate = "GetVistarShaakhaaVruttaReport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getspGetVistarShaakhaaVruttaReportaResponse GetVistarShaakhaaVruttaReport(getreq reqObj);
+        #endregion
     }
 }
 

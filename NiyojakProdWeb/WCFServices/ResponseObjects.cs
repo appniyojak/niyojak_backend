@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web; 
+using System.Web;
 using Newtonsoft.Json;
 using System.Runtime.Serialization;
 
@@ -24,10 +24,26 @@ namespace NiyojakProdWeb
         public UserDetailBALwcf UserData { get; set; }
         public List<AbhiyanSwayamsevakBALwcf> AbhiyanSwayamsevakData { get; set; }
 
-        //public List<AbhiyaanVruttaBALwcf> AbhiyaanVruttaList { get; set; }
+        public ddl ddldata { get; set; }
         //public List<AbhiyaanParticipantBALwcf> AbhiyaanParticipantList { get; set; }
         //public List<AbhiyaanParticipantCountBALwcf> AbhiyaanParticipantCountList { get; set; }
         //public List<AbhiyaanAttendanceBALwcf> AbhiyaanAttendanceList { get; set; }
+    }
+
+    public class ddl
+    {
+        public int LevelID { get; set; }
+        public int ismandal { get; set; }
+        public int isvasti { get; set; }
+        public int? GeoUnitID { get; set; }
+        public int? ParentMahaanagarID { get; set; }
+        public int? ParentVibhaagID { get; set; }
+        public int? ParentBhaagID { get; set; }
+        public int? ParentNagarID { get; set; }
+        public int? ParentUpaNagarID { get; set; }
+        public int? ParentMandalID { get; set; }
+        public int? ParentGraamID { get; set; }
+        public int? ParentVastiID { get; set; }
     }
 
     public class ValidateAppUserResponse
@@ -908,7 +924,41 @@ namespace NiyojakProdWeb
         public Int32? SanghaMandaliCount { get; set; }
         public List<AppVersionBALwcf> AppVersion { get; set; }
         public List<YesterdayVruttaSummary> ListYesterdayVruttaSummary { get; set; }
+        public List<getcount> BloodGroup { get; set; }
+        public List<getcount> MotherTongue { get; set; }
+        public List<getcount> AreaOfInterest { get; set; }
+        public List<getcount> AreaOfExpertise { get; set; }
+        public List<getcount> sangaayu { get; set; }
+        public List<getcount> goshwad { get; set; }
+        public Ganavesh GanaveshData { get; set; }
+        public Vehicle VehicleData { get; set; }
+    }
 
+    public class getcount
+    {
+        public String CodeForDisplay { get; set; }
+        public int cnt { get; set; }
+    }
+
+    public class Ganavesh
+    {
+        public int IsGanaveshComplete { get; set; }
+        public int HasCap { get; set; }
+        public int HasShirt { get; set; }
+        public int HasPant { get; set; }
+        public int HasBelt { get; set; }
+        public int HasShoes { get; set; }
+        public int HasSocks { get; set; }
+        public int IsYearNotFilled { get; set; }
+        public int HasDanda { get; set; }
+    }
+
+    public class Vehicle
+    {
+        public int Has2WVehicle { get; set; }
+        public int Has3WVehicle { get; set; }
+        public int Has4WVehicle { get; set; }
+        public int HasVehicleDriver { get; set; }
     }
 
     public class YesterdayVruttaSummary
@@ -2199,7 +2249,7 @@ namespace NiyojakProdWeb
 
     public class filedata
     {
-        public int pkid { get; set; }
+        public int? pkid { get; set; }
         public String type { get; set; }
         public String value { get; set; }
         public String description { get; set; }
@@ -2213,7 +2263,7 @@ namespace NiyojakProdWeb
 
         public VijayadashamiReport VijayadashamiReport { get; set; }
         public List<VijayadashaminagarReport> Vijayadashaminagarlist { get; set; }
-      
+
     }
 
     public class VijayadashamiReport
@@ -2649,12 +2699,13 @@ namespace NiyojakProdWeb
 
     public class geodata
     {
-            public string GeoUnitID { get; set; }
-            public int ParentMahaanagarID { get; set; }
-            public int ParentVibhaagID { get; set; }
-            public int ParentBhaagID { get; set; }
-            public int ParentNagarID { get; set; }
-            public int LevelID { get; set; }
+        public string GeoUnitID { get; set; }
+        public int ParentMahaanagarID { get; set; }
+        public int ParentVibhaagID { get; set; }
+        public int ParentBhaagID { get; set; }
+        public int ParentUpnagarID { get; set; }
+        public int ParentNagarID { get; set; }
+        public int LevelID { get; set; }
     }
     public class hindusammalen
     {
@@ -3055,7 +3106,7 @@ namespace NiyojakProdWeb
         public int geounitid { get; set; }
 
         public List<Vastisarsajjanshakti> Vastisarsajjanshakti { get; set; }
-        public List<VastiResponse> Vastisanyaprabhavi { get; set; } 
+        public List<VastiResponse> Vastisanyaprabhavi { get; set; }
     }
 
 
@@ -3151,7 +3202,7 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
-         
+
         public List<data3> bhaitakdata { get; set; }
 
     }
@@ -3162,7 +3213,7 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
 
-        public List<data9> Dataa { get; set; } 
+        public List<data9> Dataa { get; set; }
 
     }
 
@@ -3276,5 +3327,125 @@ namespace NiyojakProdWeb
         public string Shaakhaaname { get; set; }
     }
 
-   
+
+    public class tempdata
+    {
+        public int? pkid { get; set; }
+        public String type { get; set; }
+        public String value { get; set; }
+        public String description { get; set; }
+        public List<tempdata> childtempdata { get; set; }
+
+    }
+
+    public class GetvistarShaakhaaVruttaListForAppResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public vistarShaakhaaVrutta Vrutta { get; set; }
+    }
+
+    public class vistarShaakhaaVrutta
+    {
+        public Int32? ShaakhaaVruttaID { get; set; }
+
+        public Int32? PraantID { get; set; }
+
+        public Int32? ShaakhaaID { get; set; }
+
+        public string ShaakhaaName { get; set; }
+
+        public DateTime? VruttaDate { get; set; }
+
+        public string VruttaDateStr { get; set; }
+
+        public Int32? ShishuCount { get; set; }
+
+        public Int32? NewShishuCount { get; set; }
+
+        public Int32? BaalVidyaarthiCount { get; set; }
+
+        public Int32? NewBaalVidyaarthiCount { get; set; }
+
+        public Int32? TarunVidyaarthiCount { get; set; }
+
+        public Int32? NewTarunVidyaarthiCount { get; set; }
+
+        public Int32? TarunVyavasaayeeCount { get; set; }
+
+        public Int32? NewTarunVyavasaayeeCount { get; set; }
+
+        public Int32? ProudhaVyavasaayeeCount { get; set; }
+
+        public Int32? NewProudhaVyavasaayeeCount { get; set; }
+
+        public Int32? matruskatiCount { get; set; }
+
+        public Int32? newmatruskatiCount { get; set; }
+
+        public Int32? totalCount { get; set; }
+
+        public Int32? newtotalCount { get; set; }
+
+        public Int32? AbhyaagatCount { get; set; }
+
+        public bool? IsOptionalShaaririk { get; set; }
+
+        public bool? IsOptionalOther { get; set; }
+
+        public string Remark { get; set; }
+
+        public bool? IsDoneDeepBreathing { get; set; }
+
+        public bool? IsDoneDandaPrahaar { get; set; }
+
+        public bool? IsDoneSooryaNamaskaar { get; set; }
+
+        public bool? IsDoneSanchalanAbhyaas { get; set; }
+
+        public bool? IsDoneSaanghikGeet { get; set; }
+
+        public bool? IsDoneAmrutaVachan { get; set; }
+
+        public bool? IsDoneSubhaashit { get; set; }
+
+        public Int32? BoudhikDaysId { get; set; }
+
+        public string SewaDaysId { get; set; }
+
+        public bool? IsDoneUrdhvapad { get; set; }
+
+        public bool? IsDoneBoodhKatha { get; set; }
+
+        public bool? IsDoneBoudhikDays { get; set; }
+
+        public bool? IsDoneSewaDays { get; set; }
+
+        public string AnyaBoudhikDays { get; set; }
+
+        public Int32? PravasiKaryakartaCount { get; set; }
+
+        public Int32? AnyaPravasiKaryakartaCount { get; set; }
+    }
+
+    public class getspGetVistarShaakhaaVruttaReportaResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public GetVistarShaakhaaVruttaReport vruttadata { get; set; }
+    }
+
+    public class GetVistarShaakhaaVruttaReport
+    { 
+        public Int32? TodayTotalCnt { get; set; }
+        public Int32? TodayNewTotalCnt { get; set; }
+        public Int32? YesterdayTotalCnt { get; set; }
+        public Int32? YesterdayNewTotalCnt { get; set; }
+        public Int32? ThisWeekTotalCnt { get; set; }
+        public Int32? ThisWeekNewTotalCnt { get; set; }
+        public Int32? LastWeekTotalCnt { get; set; }
+        public Int32? LastWeekNewTotalCnt { get; set; }
+        public Int32? Mid { get; set; }
+
+    }
 }

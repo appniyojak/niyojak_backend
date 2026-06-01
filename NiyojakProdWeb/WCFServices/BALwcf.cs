@@ -35,7 +35,7 @@ namespace NiyojakProdWeb
         public Int32? DisplaySequence { get; set; }
 
         public Int32? ViewOnly { get; set; }
-        
+
     }
 
     public class StateMasterBALwcf
@@ -108,6 +108,8 @@ namespace NiyojakProdWeb
         public String DaayitvaName { get; set; }
         public Int32? DaayitvaForID { get; set; }
         public String DaayitvaForCode { get; set; }
+        public Int32? levelid { get; set; }
+        public String trail { get; set; }
     }
 
     public class EducationUniversityBALwcf
@@ -175,6 +177,7 @@ namespace NiyojakProdWeb
         public String DataUpdatedTimeStampStr { get; set; }
         public Boolean? IsPravaasiKaaryakartaa { get; set; }
         public Boolean? otpuser { get; set; }
+        public Boolean? CanUseApp { get; set; }
         public Boolean? can_edit { get; set; }
     }
 
@@ -187,6 +190,7 @@ namespace NiyojakProdWeb
         public String MobileNumber { get; set; }
         public String Email { get; set; }
         public Boolean? CanUseApp { get; set; }
+        public Boolean? can_edit { get; set; }
         public Int32? PreferredLanguageID { get; set; }
         public String PreferredLanguageCode { get; set; }
         public Int32? SwayamsevakDaayitvaID { get; set; }
@@ -199,7 +203,7 @@ namespace NiyojakProdWeb
         public Int32? DaayitvaStartYear { get; set; }
         public String GatividhiName { get; set; }
         public String AayaamName { get; set; }
-        public Boolean? can_edit { get; set; }
+
         public double percentage { get; set; }
 
         public List<pendindpoints> pendindpoints { get; set; }
@@ -211,7 +215,7 @@ namespace NiyojakProdWeb
         public List<string> pkeys { get; set; }
 
     }
-    
+
 
 
     public class tempdto
@@ -327,113 +331,113 @@ namespace NiyojakProdWeb
 
 
         public string CanUseNiyojakApp { get; set; }
-    public string DaayitvaGeoUnitName { get; set; }
-    public string LevelName { get; set; }
-    public string DaayitvaStartYear { get; set; }
-    public string AayaamName { get; set; }
-    public string GatividhiName { get; set; }
-    public string CurrentAddressLine1 { get; set; }
-    public string CurrentAddressLine2 { get; set; }
-    public string CurrentGraamName { get; set; }
-    public string CurrentPostOffice { get; set; }
-    public string CurrentCity { get; set; }
-    public string CurrentPinCode { get; set; }
-    public string CurrentDistrict { get; set; }
-    public string CurrentState { get; set; }
-    public string PermanentAddressLine1 { get; set; }
-    public string PermanentAddressLine2 { get; set; }
-    public string PermanentGraamName { get; set; }
-    public string PermanentPostOffice { get; set; }
-    public string PermanentCity { get; set; }
-    public string permanttDistrict { get; set; }
-    public string PermanentState { get; set; }
-    public string PermanentPinCode { get; set; }
-    public string SecondaryMobileNumber { get; set; }
-    public string OfficephoneNumber { get; set; }
-    public string HomePhoneNumber { get; set; }
-    public string WhatsAppNumber { get; set; }
-    public string SecondaryEmail { get; set; }
-    public string TwitterHandle { get; set; }
-    public string InstagramHandle { get; set; }
-    public string KooHandle { get; set; }
-    public string IsPratidnyit { get; set; }
-    public string PratidnyaYear { get; set; }
-    public string GanaveshComplete { get; set; }
-    public string HasCap { get; set; }
-    public string HasShirt { get; set; }
-    public string HasPant { get; set; }
-    public string HasBelt { get; set; }
-    public string HasShoes { get; set; }
-    public string HasSocks { get; set; }
-    public string HasDanda { get; set; }
-    public string Has2WVehicle { get; set; }
-    public string Has3WVehicle { get; set; }
-    public string Has4WVehicle { get; set; }
-    public string HasVehicleDriver { get; set; }
-    public string BloodGroup { get; set; }
-    public string MotherTongue { get; set; }
-    public string BirthDate { get; set; }
-    public string SanghaPraveshYear { get; set; }
-    public string FacebookUsage { get; set; }
-    public string KooUsage { get; set; }
-    public string InstagramUsage { get; set; }
-    public string Education { get; set; }
-    public string ShaakhaaSanchaalanExperience { get; set; }
-    public string SanghaPreritSansthaaName { get; set; }
-    public string SanghaPreritSansthaaDesignation { get; set; }
-    public string Remark { get; set; }
-    public string OtherSocialOrganizationName { get; set; }
-    public string OtherSocialOrganizationRemark { get; set; }
-    public string PraathamikYear { get; set; }
-    public string PrathamVarshaYear { get; set; }
-    public string DwitiyaVarshaYear { get; set; }
-    public string TrutiyaVarshaYear { get; set; }
-    public string YearsAsPraathamikShikshak { get; set; }
-    public string vanshi { get; set; }
-    public string vanshiRachanaaCount { get; set; }
-    public string vanshiLipi { get; set; }
-    public string venu { get; set; }
-    public string venuRachanaaCount { get; set; }
-    public string venuLipi { get; set; }
-    public string aanak { get; set; }
-    public string aanakRachanaaCount { get; set; }
-    public string aanakLipi { get; set; }
-    public string shanka { get; set; }
-    public string shankaRachanaaCount { get; set; }
-    public string shankaLipi { get; set; }
-    public string nagganga { get; set; }
-    public string naggangaRachanaaCount { get; set; }
-    public string naggangaLipi { get; set; }
-    public string turya { get; set; }
-    public string turyaVaadyaRachanaaCount { get; set; }
-    public string turyaLipi { get; set; }
-    public string swarada { get; set; }
-    public string swaradaRachanaaCount { get; set; }
-    public string swaradaLipi { get; set; }
-    public string gomukha { get; set; }
-    public string gomukhaRachanaaCount { get; set; }
-    public string gomukhaLipi { get; set; }
-    public string EducationUniversityName { get; set; }
-    public string EducationInstitutionName { get; set; }
-    public string EducationStandardName { get; set; }
-    public string EducationProgramName { get; set; }
-    public string EducationCourseName { get; set; }
-    public string EducationExpectedCompletionYear { get; set; }
-    public string GovernmentDepartment { get; set; }
-    public string OrganizationName { get; set; }
-    public string IndustryVertical { get; set; }
-    public string Designation { get; set; }
-    public string OfficeLocation { get; set; }
-    public string WeeklyOffDayIDs { get; set; }
-    public string OfficeTimingFrom { get; set; }
-    public string OfficeTimingTo { get; set; }
-    public string OrganizationAtRetirement { get; set; }
-    public string DepartmentAtRetirement { get; set; }
+        public string DaayitvaGeoUnitName { get; set; }
+        public string LevelName { get; set; }
+        public string DaayitvaStartYear { get; set; }
+        public string AayaamName { get; set; }
+        public string GatividhiName { get; set; }
+        public string CurrentAddressLine1 { get; set; }
+        public string CurrentAddressLine2 { get; set; }
+        public string CurrentGraamName { get; set; }
+        public string CurrentPostOffice { get; set; }
+        public string CurrentCity { get; set; }
+        public string CurrentPinCode { get; set; }
+        public string CurrentDistrict { get; set; }
+        public string CurrentState { get; set; }
+        public string PermanentAddressLine1 { get; set; }
+        public string PermanentAddressLine2 { get; set; }
+        public string PermanentGraamName { get; set; }
+        public string PermanentPostOffice { get; set; }
+        public string PermanentCity { get; set; }
+        public string permanttDistrict { get; set; }
+        public string PermanentState { get; set; }
+        public string PermanentPinCode { get; set; }
+        public string SecondaryMobileNumber { get; set; }
+        public string OfficephoneNumber { get; set; }
+        public string HomePhoneNumber { get; set; }
+        public string WhatsAppNumber { get; set; }
+        public string SecondaryEmail { get; set; }
+        public string TwitterHandle { get; set; }
+        public string InstagramHandle { get; set; }
+        public string KooHandle { get; set; }
+        public string IsPratidnyit { get; set; }
+        public string PratidnyaYear { get; set; }
+        public string GanaveshComplete { get; set; }
+        public string HasCap { get; set; }
+        public string HasShirt { get; set; }
+        public string HasPant { get; set; }
+        public string HasBelt { get; set; }
+        public string HasShoes { get; set; }
+        public string HasSocks { get; set; }
+        public string HasDanda { get; set; }
+        public string Has2WVehicle { get; set; }
+        public string Has3WVehicle { get; set; }
+        public string Has4WVehicle { get; set; }
+        public string HasVehicleDriver { get; set; }
+        public string BloodGroup { get; set; }
+        public string MotherTongue { get; set; }
+        public string BirthDate { get; set; }
+        public string SanghaPraveshYear { get; set; }
+        public string FacebookUsage { get; set; }
+        public string KooUsage { get; set; }
+        public string InstagramUsage { get; set; }
+        public string Education { get; set; }
+        public string ShaakhaaSanchaalanExperience { get; set; }
+        public string SanghaPreritSansthaaName { get; set; }
+        public string SanghaPreritSansthaaDesignation { get; set; }
+        public string Remark { get; set; }
+        public string OtherSocialOrganizationName { get; set; }
+        public string OtherSocialOrganizationRemark { get; set; }
+        public string PraathamikYear { get; set; }
+        public string PrathamVarshaYear { get; set; }
+        public string DwitiyaVarshaYear { get; set; }
+        public string TrutiyaVarshaYear { get; set; }
+        public string YearsAsPraathamikShikshak { get; set; }
+        public string vanshi { get; set; }
+        public string vanshiRachanaaCount { get; set; }
+        public string vanshiLipi { get; set; }
+        public string venu { get; set; }
+        public string venuRachanaaCount { get; set; }
+        public string venuLipi { get; set; }
+        public string aanak { get; set; }
+        public string aanakRachanaaCount { get; set; }
+        public string aanakLipi { get; set; }
+        public string shanka { get; set; }
+        public string shankaRachanaaCount { get; set; }
+        public string shankaLipi { get; set; }
+        public string nagganga { get; set; }
+        public string naggangaRachanaaCount { get; set; }
+        public string naggangaLipi { get; set; }
+        public string turya { get; set; }
+        public string turyaVaadyaRachanaaCount { get; set; }
+        public string turyaLipi { get; set; }
+        public string swarada { get; set; }
+        public string swaradaRachanaaCount { get; set; }
+        public string swaradaLipi { get; set; }
+        public string gomukha { get; set; }
+        public string gomukhaRachanaaCount { get; set; }
+        public string gomukhaLipi { get; set; }
+        public string EducationUniversityName { get; set; }
+        public string EducationInstitutionName { get; set; }
+        public string EducationStandardName { get; set; }
+        public string EducationProgramName { get; set; }
+        public string EducationCourseName { get; set; }
+        public string EducationExpectedCompletionYear { get; set; }
+        public string GovernmentDepartment { get; set; }
+        public string OrganizationName { get; set; }
+        public string IndustryVertical { get; set; }
+        public string Designation { get; set; }
+        public string OfficeLocation { get; set; }
+        public string WeeklyOffDayIDs { get; set; }
+        public string OfficeTimingFrom { get; set; }
+        public string OfficeTimingTo { get; set; }
+        public string OrganizationAtRetirement { get; set; }
+        public string DepartmentAtRetirement { get; set; }
 
     }
 
 
-    
+
     public class SwayamsevakOtherInfoBALwcf
     {
         public Int32? SwayamsevakOtherInfoID { get; set; }
@@ -507,7 +511,7 @@ namespace NiyojakProdWeb
         public String TwitterHandle { get; set; }
         public String InstagramHandle { get; set; }
         public String KooHandle { get; set; }
-        public String MaxDaayitva { get; set; } 
+        public String MaxDaayitva { get; set; }
         public Boolean? HasBeenVistaarak { get; set; }
         public Boolean? HasBeenPrachaarak { get; set; }
         public Int32? VistaarakWeekCount { get; set; }
@@ -630,8 +634,8 @@ namespace NiyojakProdWeb
         public String Designation { get; set; }
         public String OfficeLocation { get; set; }
         public String WeeklyOffDayIDs { get; set; }
-		public Int32? WeeklyOffCycleID { get; set; }
-		public Boolean? IsShiftDuty { get; set; }
+        public Int32? WeeklyOffCycleID { get; set; }
+        public Boolean? IsShiftDuty { get; set; }
         public String OfficeTimingFrom { get; set; }
         public String OfficeTimingTo { get; set; }
         public String IndustryVertical { get; set; }
@@ -644,7 +648,7 @@ namespace NiyojakProdWeb
 
     public class SwayamsevakFullDetailBALwcf
     {
-        
+
         public SwayamsevakBasicInfoBALwcf BasicInfo { get; set; }
         public SwayamsevakOtherInfoBALwcf OtherInfo { get; set; }
         public SwayamsevakSanghaShikshanBALwcf SanghaShikshan { get; set; }
@@ -754,6 +758,8 @@ namespace NiyojakProdWeb
     {
         public Int32 ShaakhaaID { get; set; }
         public Int32? PraantID { get; set; }
+        public Int32? isnew { get; set; }
+        public Int32? pkid { get; set; }
         public Int32? GeoUnitID { get; set; }
         public String GeoUnitName { get; set; }
         public String GeoUnitNameDevNaagari { get; set; }
@@ -793,6 +799,8 @@ namespace NiyojakProdWeb
         public Int32? ParentShaharID { get; set; }
         public Int32? ParentNagarID { get; set; }
         public Int32? ParentBhaagID { get; set; }
+
+       
 
         //public String Sankalp1Aadhaar { get; set; }
         //public Int32? Sankalp1AadhaarSwayamsevakID { get; set; }
@@ -846,6 +854,24 @@ namespace NiyojakProdWeb
         public Boolean? IsOptionalShaaririk { get; set; }
         public Boolean? IsOptionalOther { get; set; }
         public String Remark { get; set; }
+
+        public Int32? NewShishuCount { get; set; }
+        public Int32? NewBaalVidyaarthiCount { get; set; }
+        public Int32? NewTarunVidyaarthiCount { get; set; }
+        public Int32? NewTarunVyavasaayeeCount { get; set; }
+        public Int32? NewProudhaVyavasaayeeCount { get; set; }
+        public Int32? PravasiKaryakartaCount { get; set; }
+        public Int32? AnyaPravasiKaryakartaCount { get; set; }
+        public Int32? matruskatiCount { get; set; }
+        public Int32? newmatruskatiCount { get; set; }
+        public Int32? BoudhikDaysId { get; set; }
+        public String AnyaBoudhikDays { get; set; }
+        public String SewaDaysId { get; set; }
+
+        public Boolean? IsDoneUrdhvapad { get; set; }
+        public Boolean? IsDoneBoodhKatha { get; set; }
+        public Boolean? IsDoneBoudhikDays { get; set; }
+        public Boolean? IsDoneSewaDays { get; set; }
     }
 
     public class ShaakhaaSewaVastiLinkBALwcf
@@ -1390,8 +1416,8 @@ namespace NiyojakProdWeb
         public Int32? PreritSansthaaSangathanDaayitvawaanSwCount { get; set; }
         public Int32? GatividhiDaayitvawaanSwCount { get; set; }
         public Int32? AayaamDaayitvawaanSwCount { get; set; }
-        public Int32? SociallyActiveSwCount { get; set; }        
-        public Boolean? IsVaarshikNiyojanDone { get; set; }         
+        public Int32? SociallyActiveSwCount { get; set; }
+        public Boolean? IsVaarshikNiyojanDone { get; set; }
         public Int32? VaartaapatraCount { get; set; }
 
 
@@ -1630,10 +1656,10 @@ namespace NiyojakProdWeb
         public Int32? SewaVastiSamparkOnes { get; set; }
         public Int32? MahaanagarMin2ShaakhaaYuktaNagarCount { get; set; }
         public Int32? AnyaNagarMin2ShaakhaaYuktaNagarCount { get; set; }
-        public Int32?  MahaanagarMaasikYuktaNagarCount { get; set; }
-        public Int32?  MahaanagarMaasikYuktaVastiCount { get; set; }
-        public Int32?  AnyaNagarMaasikYuktaNagarCount { get; set; }
-        public Int32?  AnyaNagarMaasikYuktaVastiCount { get; set; }
+        public Int32? MahaanagarMaasikYuktaNagarCount { get; set; }
+        public Int32? MahaanagarMaasikYuktaVastiCount { get; set; }
+        public Int32? AnyaNagarMaasikYuktaNagarCount { get; set; }
+        public Int32? AnyaNagarMaasikYuktaVastiCount { get; set; }
         public Int32? GraaminMandaliYuktaGraamCount { get; set; }
         public Int32? GraamVikasCount { get; set; }
         public Int32? UdayGraamCount { get; set; }
@@ -1643,7 +1669,7 @@ namespace NiyojakProdWeb
         public Int32? GraamCountWithPastShaakhaa { get; set; }
         public Int32? GraamCountWithPastSaaptaahik { get; set; }
         public Int32? ShaakhaaYuktaGraamCount { get; set; }
-        public Int32? TotalShaakhaaYuktaSthaanCount { get; set; }      
+        public Int32? TotalShaakhaaYuktaSthaanCount { get; set; }
         public Int32? VaartaapatraGraamCount { get; set; }
         public Int32? VaartaapatraCountInGraam { get; set; }
         public Int32? VaartaapatraVastiCount { get; set; }
@@ -1734,7 +1760,7 @@ namespace NiyojakProdWeb
         public Int32? varshikmahotsavProudhShaakhaaToliYuktaCount { get; set; }
         public Int32? varshikmahotsavTotalShaakhaaToliYuktaCount { get; set; }
 
-        public Int32? varshikmahotsavsankalpitBaalShaakhaaToliYuktaCount     { get; set; }
+        public Int32? varshikmahotsavsankalpitBaalShaakhaaToliYuktaCount { get; set; }
         public Int32? varshikmahotsavsankalpitTarunVidyaarthiShaakhaaToliYuktaCount { get; set; }
         public Int32? varshikmahotsavsankalpitTarunVyavasaayeeShaakhaaToliYuktaCount { get; set; }
         public Int32? varshikmahotsavsankalpitProudhShaakhaaToliYuktaCount { get; set; }
@@ -1861,10 +1887,10 @@ namespace NiyojakProdWeb
     }
 
 
-    
 
 
-    
+
+
 
 
 }
