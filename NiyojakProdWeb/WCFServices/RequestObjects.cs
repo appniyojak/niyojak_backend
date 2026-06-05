@@ -556,6 +556,8 @@ namespace NiyojakProdWeb
         public String Location { get; set; }
         public String StartTimeStr { get; set; }
         public String EndTimeStr { get; set; }
+        public String SankalpSwayamsevakname { get; set; }
+        public String SankalpAadhaarShaakhaaName { get; set; }
         public String Remark { get; set; }
         public Boolean? IsSankalpit { get; set; }
         public String SankalpAadhaar { get; set; }
@@ -2467,86 +2469,55 @@ namespace NiyojakProdWeb
     {
         public Int32? ShaakhaaID { get; set; }
         public Int32? pkid { get; set; }
-        public Int32? date { get; set; }
+        public string date { get; set; }
         public Int32? appuserid { get; set; }
     }
     public class SavevistarShaakhaaVruttaForAppRequest
     {
         public Int32? pkid { get; set; }
-
         public string date { get; set; }
-
         public Int32? ShishuCount { get; set; }
-
         public Int32? NewShishuCount { get; set; }
-
         public Int32? BaalVidyaarthiCount { get; set; }
-
         public Int32? NewBaalVidyaarthiCount { get; set; }
-
         public Int32? TarunVidyaarthiCount { get; set; }
-
         public Int32? NewTarunVidyaarthiCount { get; set; }
-
         public Int32? TarunVyavasaayeeCount { get; set; }
-
         public Int32? NewTarunVyavasaayeeCount { get; set; }
-
         public Int32? ProudhaVyavasaayeeCount { get; set; }
-
         public Int32? NewProudhaVyavasaayeeCount { get; set; }
-
         public Int32? matruskatiCount { get; set; }
-
         public Int32? newmatruskatiCount { get; set; }
-
         public Int32? totalCount { get; set; }
-
         public Int32? newtotalCount { get; set; }
-
         public Int32? AbhyaagatCount { get; set; }
-
         public bool? IsOptionalShaaririk { get; set; }
-
         public bool? IsOptionalOther { get; set; }
-
         public string Remark { get; set; }
-
         public bool? IsDoneDeepBreathing { get; set; }
-
         public bool? IsDoneDandaPrahaar { get; set; }
-
         public bool? IsDoneSooryaNamaskaar { get; set; }
-
         public bool? IsDoneSanchalanAbhyaas { get; set; }
-
         public bool? IsDoneSaanghikGeet { get; set; }
-
         public bool? IsDoneAmrutaVachan { get; set; }
-
         public bool? IsDoneSubhaashit { get; set; }
-
         public Int32? BoudhikDaysId { get; set; }
-
         public string SewaDaysId { get; set; }
-
         public bool? IsDoneUrdhvapad { get; set; }
-
         public bool? IsDoneBoodhKatha { get; set; }
-
         public bool? IsDoneBoudhikDays { get; set; }
-
         public bool? IsDoneSewaDays { get; set; }
-
         public string AnyaBoudhikDays { get; set; }
-
         public Int32? appuserid { get; set; }
+        public Int32? PravasiKaryakartaCount { get; set; }
+        public Int32? AnyaPravasiKaryakartaCount { get; set; }
     }
 
     public class getreq
     { 
         public Int32? Geounitid { get; set; }
         public Int32? appuserid { get; set; }
+        public Int32? isnew { get; set; }
     }
 
     #endregion

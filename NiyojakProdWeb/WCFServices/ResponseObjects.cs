@@ -3348,6 +3348,7 @@ namespace NiyojakProdWeb
     public class vistarShaakhaaVrutta
     {
         public Int32? ShaakhaaVruttaID { get; set; }
+        public Int32? pkid { get; set; }
 
         public Int32? PraantID { get; set; }
 
@@ -3355,7 +3356,7 @@ namespace NiyojakProdWeb
 
         public string ShaakhaaName { get; set; }
 
-        public DateTime? VruttaDate { get; set; }
+        public string VruttaDate { get; set; }
 
         public string VruttaDateStr { get; set; }
 
@@ -3445,7 +3446,57 @@ namespace NiyojakProdWeb
         public Int32? ThisWeekNewTotalCnt { get; set; }
         public Int32? LastWeekTotalCnt { get; set; }
         public Int32? LastWeekNewTotalCnt { get; set; }
+ 
         public Int32? Mid { get; set; }
 
+        public Int32? TodayShakhaa { get; set; }
+        public Int32? YesterdayShakhaa { get; set; }
+        public Int32? ThisWeekShakhaa { get; set; }
+        public Int32? PreviousWeekShakhaa { get; set; }
+        public Int32? Totalshakhaa { get; set; }
+
     }
+
+    public class vistarshakhageolistmain
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<vistarshakhageolist> geodata { get; set; }
+    }
+
+
+    public class vistarshakhageolist
+    {
+        public Int32? DisplaySequence { get; set; }
+        public Int32? ParentKshetraID { get; set; }
+        public Int32? ParentPraantID { get; set; }
+        public Int32? ParentMahaanagarID { get; set; }
+        public Int32? ParentVibhaagID { get; set; }
+        public Int32? ParentBhaagID { get; set; }
+        public Int32? ParentNagarID { get; set; }
+        public Int32? ParentShaharID { get; set; }
+        public Int32? ParentMandalID { get; set; }
+        public Int32? ParentGraamID { get; set; }
+        public Int32? ParentVastiID { get; set; }
+        public Int32? HasGraaminKshetra { get; set; }
+        public Int32? ParentUpaNagarID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? LevelID { get; set; }
+        public string name { get; set; }
+        public string fullName { get; set; }
+        public string levelName { get; set; }
+        public string geoUnitName { get; set; }
+        public Int32? isnew { get; set; }
+    }
+
+    public class spgetskhaavistarbyidResp
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public SaveShaakhaaAppDataRequest obj { get; set; }
+    }
+
+
+
 }

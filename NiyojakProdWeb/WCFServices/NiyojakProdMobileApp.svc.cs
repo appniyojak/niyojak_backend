@@ -5384,6 +5384,48 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public vistarshakhageolistmain getshakhaforvistarreport(getreq reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            vistarshakhageolistmain respObj = new vistarshakhageolistmain();
+            try
+            {
+                respObj = DALwcf.getshakhaforvistarreport(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public spgetskhaavistarbyidResp getskhaavistarbyid(GetShaakhaaDetailsForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            spgetskhaavistarbyidResp respObj = new spgetskhaavistarbyidResp();
+            try
+            {
+                respObj= DALwcf.getskhaavistarbyid(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
         #endregion
 
 
