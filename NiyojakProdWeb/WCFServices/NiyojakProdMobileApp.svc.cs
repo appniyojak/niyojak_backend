@@ -5426,8 +5426,29 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+
         #endregion
 
+        public yestardayShaakhaaVruttaResponse yestardayShaakhaaVrutta(RefreshHomeScreenForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            yestardayShaakhaaVruttaResponse respObj = new yestardayShaakhaaVruttaResponse();
+            try
+            {
+                respObj = DALwcf.yestardayShaakhaaVrutta(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
 
     }
 }

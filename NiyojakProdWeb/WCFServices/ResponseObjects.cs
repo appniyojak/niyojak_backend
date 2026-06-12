@@ -3437,7 +3437,7 @@ namespace NiyojakProdWeb
     }
 
     public class GetVistarShaakhaaVruttaReport
-    { 
+    {
         public Int32? TodayTotalCnt { get; set; }
         public Int32? TodayNewTotalCnt { get; set; }
         public Int32? YesterdayTotalCnt { get; set; }
@@ -3446,7 +3446,7 @@ namespace NiyojakProdWeb
         public Int32? ThisWeekNewTotalCnt { get; set; }
         public Int32? LastWeekTotalCnt { get; set; }
         public Int32? LastWeekNewTotalCnt { get; set; }
- 
+
         public Int32? Mid { get; set; }
 
         public Int32? TodayShakhaa { get; set; }
@@ -3497,6 +3497,99 @@ namespace NiyojakProdWeb
         public SaveShaakhaaAppDataRequest obj { get; set; }
     }
 
+    public class yestardayShaakhaaVruttaResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public String usertype { get; set; }
+        public shakhadata shaakhadata { get; set; }
+        public anyadata otherdata { get; set; }
 
+    }
 
+    public class shakhadata
+    {
+        public sdata daily { get; set; }
+        public sdata weekly { get; set; }
+        public sdata monthly { get; set; }
+        public sdata tmonthly { get; set; }
+    }
+
+    public class sdata
+    {
+        public Int32 TodayCount { get; set; }
+        public Int32 YesterdayCount { get; set; }
+        public Int32 TodayNewCount { get; set; }
+        public Int32 YesterdayNewCount { get; set; }
+         
+    }
+
+    public class anyadata
+    {
+        public shaakhaobj shaobj { get; set; }
+        public sapthahikaobj weekobj { get; set; }
+        public maanobj monthobj { get; set; }
+        public yearrobj yearobj { get; set; }
+    }
+
+    public class shaakhaobj
+    {
+        public Int32 ShaakhaaCount { get; set; }
+        public Int32 TodayShaakhaaCount { get; set; }
+        public Int32 YesterdayShaakhaaCount { get; set; }
+
+    }
+
+    public class sapthahikaobj
+    {
+        public Int32 ShaakhaaCount { get; set; }
+        public Int32 ThisWeekShaakhaaCount { get; set; }
+        public Int32 LastWeekShaakhaaCount { get; set; }
+
+        public Int32 ShaapthahikCount { get; set; }
+        public Int32 ThisWeekShaapthahikCount { get; set; }
+        public Int32 LastWeekShaapthahikCount { get; set; }
+    }
+
+    public class maanobj
+    {
+        public Int32 ShaakhaaCount { get; set; }
+        public Int32 ThisMonthShaakhaaCount { get; set; }
+        public Int32 LastMonthShaakhaaCount { get; set; }
+
+        public Int32 ShaapthahikCount { get; set; }
+        public Int32 ThisMonthShaapthahikCount { get; set; }
+        public Int32 LastMonthShaapthahikCount { get; set; }
+
+        public Int32 MandaliCount { get; set; }
+        public Int32 ThisMonthMandaliCount { get; set; }
+        public Int32 LastMonthMandaliCount { get; set; }
+
+        public Int32 MasikCount { get; set; }
+        public Int32 ThisMonthMasikCount { get; set; }
+        public Int32 LastMonthMasikCount { get; set; }
+        public Int32 prevMonthCount { get; set; }
+        public Int32 PrevofprevMonthCount { get; set; }
+    }
+
+    public class yearrobj
+    {
+        public Int32 ShaakhaaCount { get; set; }
+        public Int32 ThisYearShaakhaaCount { get; set; }
+        public Int32 LastYearShaakhaaCount { get; set; }
+
+        public Int32 ShaapthahikCount { get; set; }
+        public Int32 ThisYearShaapthahikCount { get; set; }
+        public Int32 LastYearShaapthahikCount { get; set; }
+
+        public Int32 MandaliCount { get; set; }
+        public Int32 ThisYearMandaliCount { get; set; }
+        public Int32 LastYearMandaliCount { get; set; }
+
+        public Int32 MasikCount { get; set; }
+        public Int32 ThisYearMasikCount { get; set; }
+        public Int32 LastYearMasikCount { get; set; }
+        public Int32 ThisYearCount { get; set; }
+        public Int32 PrevYearCount { get; set; }
+    }
 }

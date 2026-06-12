@@ -19802,6 +19802,201 @@ namespace NiyojakProdWeb
 
         }
         #endregion
+        public static yestardayShaakhaaVruttaResponse yestardayShaakhaaVrutta(RefreshHomeScreenForAppRequest reqObj)
+        {
+            yestardayShaakhaaVruttaResponse abc = new yestardayShaakhaaVruttaResponse();
+            anyadata anyadata = new anyadata();
+            shakhadata shakhadata = new shakhadata();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spyestardayShaakhaaVrutta";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@iAppUserID", reqObj.AppUserID);
+                    cmd.Parameters.AddWithValue("@iTargetGeoUnitID", reqObj.TargetGeoUnitID);
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        // Result Set 1 - Shaakha
+                        shaakhaobj shaObj = new shaakhaobj();
+
+                        while (drReader.Read())
+                        {
+                            shaObj.ShaakhaaCount = drReader["ShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["ShaakhaaCount"]) : 0;
+                            shaObj.TodayShaakhaaCount = drReader["TodayShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["TodayShaakhaaCount"]) : 0;
+                            shaObj.YesterdayShaakhaaCount = drReader["YesterdayShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["YesterdayShaakhaaCount"]) : 0;
+                        }
+
+                        anyadata.shaobj = shaObj;
+
+                        // Result Set 2 - Weekly
+                        drReader.NextResult();
+
+                        sapthahikaobj weekObj = new sapthahikaobj();
+
+                        while (drReader.Read())
+                        {
+                            weekObj.ShaakhaaCount = drReader["ShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["ShaakhaaCount"]) : 0;
+                            weekObj.ThisWeekShaakhaaCount = drReader["ThisWeekShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisWeekShaakhaaCount"]) : 0;
+                            weekObj.LastWeekShaakhaaCount = drReader["LastWeekShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["LastWeekShaakhaaCount"]) : 0;
+                            weekObj.ShaapthahikCount = drReader["ShaapthahikCount"] != DBNull.Value ? Convert.ToInt32(drReader["ShaapthahikCount"]) : 0;
+                            weekObj.ThisWeekShaapthahikCount = drReader["ThisWeekShaapthahikCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisWeekShaapthahikCount"]) : 0;
+                            weekObj.LastWeekShaapthahikCount = drReader["LastWeekShaapthahikCount"] != DBNull.Value ? Convert.ToInt32(drReader["LastWeekShaapthahikCount"]) : 0;
+                        }
+
+                        anyadata.weekobj = weekObj;
+
+                        // Result Set 3 - Monthly
+                        drReader.NextResult();
+
+                        maanobj monthObj = new maanobj();
+
+                        while (drReader.Read())
+                        {
+                            monthObj.ShaakhaaCount = drReader["ShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["ShaakhaaCount"]) : 0;
+                            monthObj.ThisMonthShaakhaaCount = drReader["ThisMonthShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisMonthShaakhaaCount"]) : 0;
+                            monthObj.LastMonthShaakhaaCount = drReader["LastMonthShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["LastMonthShaakhaaCount"]) : 0;
+
+                            monthObj.ShaapthahikCount = drReader["ShaapthahikCount"] != DBNull.Value ? Convert.ToInt32(drReader["ShaapthahikCount"]) : 0;
+                            monthObj.ThisMonthShaapthahikCount = drReader["ThisMonthShaapthahikCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisMonthShaapthahikCount"]) : 0;
+                            monthObj.LastMonthShaapthahikCount = drReader["LastMonthShaapthahikCount"] != DBNull.Value ? Convert.ToInt32(drReader["LastMonthShaapthahikCount"]) : 0;
+
+                            monthObj.MandaliCount = drReader["MandaliCount"] != DBNull.Value ? Convert.ToInt32(drReader["MandaliCount"]) : 0;
+                            monthObj.ThisMonthMandaliCount = drReader["ThisMonthMandaliCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisMonthMandaliCount"]) : 0;
+                            monthObj.LastMonthMandaliCount = drReader["LastMonthMandaliCount"] != DBNull.Value ? Convert.ToInt32(drReader["LastMonthMandaliCount"]) : 0;
+
+                            monthObj.MasikCount = drReader["MasikCount"] != DBNull.Value ? Convert.ToInt32(drReader["MasikCount"]) : 0;
+                            monthObj.ThisMonthMasikCount = drReader["ThisMonthMasikCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisMonthMasikCount"]) : 0;
+                            monthObj.LastMonthMasikCount = drReader["LastMonthMasikCount"] != DBNull.Value ? Convert.ToInt32(drReader["LastMonthMasikCount"]) : 0;
+
+                            monthObj.prevMonthCount = drReader["prevMonthCount"] != DBNull.Value ? Convert.ToInt32(drReader["prevMonthCount"]) : 0;
+                            monthObj.PrevofprevMonthCount = drReader["PrevofprevMonthCount"] != DBNull.Value ? Convert.ToInt32(drReader["PrevofprevMonthCount"]) : 0;
+                        }
+
+                        anyadata.monthobj = monthObj;
+
+                        // Result Set 4 - Yearly
+                        drReader.NextResult();
+
+                        yearrobj yearObj = new yearrobj();
+
+                        while (drReader.Read())
+                        {
+                            yearObj.ShaakhaaCount = drReader["ShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["ShaakhaaCount"]) : 0;
+                            yearObj.ThisYearShaakhaaCount = drReader["ThisYearShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisYearShaakhaaCount"]) : 0;
+                            yearObj.LastYearShaakhaaCount = drReader["LastYearShaakhaaCount"] != DBNull.Value ? Convert.ToInt32(drReader["LastYearShaakhaaCount"]) : 0;
+
+                            yearObj.ShaapthahikCount = drReader["ShaapthahikCount"] != DBNull.Value ? Convert.ToInt32(drReader["ShaapthahikCount"]) : 0;
+                            yearObj.ThisYearShaapthahikCount = drReader["ThisYearShaapthahikCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisYearShaapthahikCount"]) : 0;
+                            yearObj.LastYearShaapthahikCount = drReader["LastYearShaapthahikCount"] != DBNull.Value ? Convert.ToInt32(drReader["LastYearShaapthahikCount"]) : 0;
+
+                            yearObj.MandaliCount = drReader["MandaliCount"] != DBNull.Value ? Convert.ToInt32(drReader["MandaliCount"]) : 0;
+                            yearObj.ThisYearMandaliCount = drReader["ThisYearMandaliCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisYearMandaliCount"]) : 0;
+                            yearObj.LastYearMandaliCount = drReader["LastYearMandaliCount"] != DBNull.Value ? Convert.ToInt32(drReader["LastYearMandaliCount"]) : 0;
+
+                            yearObj.MasikCount = drReader["MasikCount"] != DBNull.Value ? Convert.ToInt32(drReader["MasikCount"]) : 0;
+                            yearObj.ThisYearMasikCount = drReader["ThisYearMasikCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisYearMasikCount"]) : 0;
+                            yearObj.LastYearMasikCount = drReader["LastYearMasikCount"] != DBNull.Value ? Convert.ToInt32(drReader["LastYearMasikCount"]) : 0;
+
+                            yearObj.ThisYearCount = drReader["ThisYearCount"] != DBNull.Value ? Convert.ToInt32(drReader["ThisYearCount"]) : 0;
+                            yearObj.PrevYearCount = drReader["PrevYearCount"] != DBNull.Value ? Convert.ToInt32(drReader["PrevYearCount"]) : 0;
+                        }
+
+                        anyadata.yearobj = yearObj;
+
+                        //shaakhadata
+                        // Result Set 4 - Yearly
+                        drReader.NextResult();
+
+                        sdata s1 = new sdata();
+
+                        while (drReader.Read())
+                        {
+                            s1.TodayCount = drReader["TodayCount"] != DBNull.Value ? Convert.ToInt32(drReader["TodayCount"]) : 0;
+                            s1.YesterdayCount = drReader["YesterdayCount"] != DBNull.Value ? Convert.ToInt32(drReader["YesterdayCount"]) : 0;
+                            s1.TodayNewCount = drReader["TodayNewCount"] != DBNull.Value ? Convert.ToInt32(drReader["TodayNewCount"]) : 0;
+                            s1.YesterdayNewCount = drReader["YesterdayNewCount"] != DBNull.Value ? Convert.ToInt32(drReader["YesterdayNewCount"]) : 0;                           
+                        }
+
+                        shakhadata.daily = s1;
+
+                        drReader.NextResult();
+
+                        sdata s2 = new sdata();
+
+                        while (drReader.Read())
+                        {
+                            s2.TodayCount = drReader["TodayCount"] != DBNull.Value ? Convert.ToInt32(drReader["TodayCount"]) : 0;
+                            s2.YesterdayCount = drReader["YesterdayCount"] != DBNull.Value ? Convert.ToInt32(drReader["YesterdayCount"]) : 0;
+                            s2.TodayNewCount = drReader["TodayNewCount"] != DBNull.Value ? Convert.ToInt32(drReader["TodayNewCount"]) : 0;
+                            s2.YesterdayNewCount = drReader["YesterdayNewCount"] != DBNull.Value ? Convert.ToInt32(drReader["YesterdayNewCount"]) : 0;
+                        }
+
+                        shakhadata.weekly = s2;
+
+                        drReader.NextResult();
+
+                        sdata s3 = new sdata();
+
+                        while (drReader.Read())
+                        {
+                            s3.TodayCount = drReader["TodayCount"] != DBNull.Value ? Convert.ToInt32(drReader["TodayCount"]) : 0;
+                            s3.YesterdayCount = drReader["YesterdayCount"] != DBNull.Value ? Convert.ToInt32(drReader["YesterdayCount"]) : 0;
+                            s3.TodayNewCount = drReader["TodayNewCount"] != DBNull.Value ? Convert.ToInt32(drReader["TodayNewCount"]) : 0;
+                            s3.YesterdayNewCount = drReader["YesterdayNewCount"] != DBNull.Value ? Convert.ToInt32(drReader["YesterdayNewCount"]) : 0;
+                        }
+
+                        shakhadata.monthly = s3;
+
+                        drReader.NextResult();
+
+                        sdata s4 = new sdata();
+
+                        while (drReader.Read())
+                        {
+                            s4.TodayCount = drReader["TodayCount"] != DBNull.Value ? Convert.ToInt32(drReader["TodayCount"]) : 0;
+                            s4.YesterdayCount = drReader["YesterdayCount"] != DBNull.Value ? Convert.ToInt32(drReader["YesterdayCount"]) : 0;
+                            s4.TodayNewCount = drReader["TodayNewCount"] != DBNull.Value ? Convert.ToInt32(drReader["TodayNewCount"]) : 0;
+                            s4.YesterdayNewCount = drReader["YesterdayNewCount"] != DBNull.Value ? Convert.ToInt32(drReader["YesterdayNewCount"]) : 0;
+                        }
+
+                        shakhadata.tmonthly = s4;
+
+                        drReader.NextResult();
+
+                        
+
+                        while (drReader.Read())
+                        {
+                            abc.usertype = drReader["freqname"] != DBNull.Value ? drReader["freqname"].ToString() : "";
+                        }
+
+
+                        abc.otherdata = anyadata;
+                        abc.shaakhadata = shakhadata;
+                    }
+
+
+                    return abc;
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+        }
+
 
     }
 

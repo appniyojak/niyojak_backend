@@ -735,6 +735,9 @@ namespace NiyojakProdWeb
         spgetskhaavistarbyidResp getskhaavistarbyid(GetShaakhaaDetailsForAppRequest reqObj);
 
         #endregion
+
+        [WebInvoke(UriTemplate = "yestardayShaakhaaVrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        yestardayShaakhaaVruttaResponse yestardayShaakhaaVrutta(RefreshHomeScreenForAppRequest reqObj);
     }
 }
 
