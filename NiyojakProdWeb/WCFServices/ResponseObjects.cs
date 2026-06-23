@@ -3502,6 +3502,13 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public String usertype { get; set; }
+        public String PrevMonthName { get; set; }
+        public String PrevofPrevMonthName { get; set; }
+        public String ThisYearName { get; set; }
+        public String PrevYearName { get; set; }
+        public String laststarttoendname { get; set; }
+        public String thisstartoendname { get; set; }
+        public String ThisMonthName { get; set; }
         public shakhadata shaakhadata { get; set; }
         public anyadata otherdata { get; set; }
 
@@ -3521,7 +3528,7 @@ namespace NiyojakProdWeb
         public Int32 YesterdayCount { get; set; }
         public Int32 TodayNewCount { get; set; }
         public Int32 YesterdayNewCount { get; set; }
-         
+
     }
 
     public class anyadata
@@ -3570,6 +3577,15 @@ namespace NiyojakProdWeb
         public Int32 LastMonthMasikCount { get; set; }
         public Int32 prevMonthCount { get; set; }
         public Int32 PrevofprevMonthCount { get; set; }
+
+        public Int32 prevmonthshakha { get; set; }
+        public Int32 prevmonthmilan { get; set; }
+        public Int32 prevmonthsanga { get; set; }
+        public Int32 prevmonthmaansik { get; set; }
+        public Int32 prevofprevmonthshakha { get; set; }
+        public Int32 prevofprevmonthmilan { get; set; }
+        public Int32 prevofprevmonthsanga { get; set; }
+        public Int32 prevofprevmonthmaansik { get; set; }
     }
 
     public class yearrobj
@@ -3591,5 +3607,23 @@ namespace NiyojakProdWeb
         public Int32 LastYearMasikCount { get; set; }
         public Int32 ThisYearCount { get; set; }
         public Int32 PrevYearCount { get; set; }
+
+        public Int32 prevyearshakha { get; set; }
+        public Int32 prevyearmilan { get; set; }
+        public Int32 prevyearsanga { get; set; }
+        public Int32 prevyearmaansik { get; set; }
+        public Int32 prevofprevyearshakha { get; set; }
+        public Int32 prevofprevyearmilan { get; set; }
+        public Int32 prevofprevyearsanga { get; set; }
+        public Int32 prevofprevyearmaansik { get; set; }
+
     }
+
+    public class GetShaakhaaVruttabydateResp
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public ShaakhaaVruttaBALwcf ShaakhaaVruttaList { get; set; }
+    }
+
 }

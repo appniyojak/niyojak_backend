@@ -800,7 +800,7 @@ namespace NiyojakProdWeb
         public Int32? ParentNagarID { get; set; }
         public Int32? ParentBhaagID { get; set; }
 
-       
+         
 
         //public String Sankalp1Aadhaar { get; set; }
         //public Int32? Sankalp1AadhaarSwayamsevakID { get; set; }

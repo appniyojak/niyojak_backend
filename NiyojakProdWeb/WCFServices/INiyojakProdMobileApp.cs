@@ -738,6 +738,9 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "yestardayShaakhaaVrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         yestardayShaakhaaVruttaResponse yestardayShaakhaaVrutta(RefreshHomeScreenForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetShaakhaaVruttabydate", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetShaakhaaVruttabydateResp GetShaakhaaVruttabydate(GetShaakhaaVruttaListFortAppRequest reqObj);
     }
 }
 

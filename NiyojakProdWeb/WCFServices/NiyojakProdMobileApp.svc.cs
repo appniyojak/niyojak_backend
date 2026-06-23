@@ -5450,6 +5450,28 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public GetShaakhaaVruttabydateResp GetShaakhaaVruttabydate(GetShaakhaaVruttaListFortAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetShaakhaaVruttabydateResp respObj = new GetShaakhaaVruttabydateResp();
+            try
+            {
+                respObj = DALwcf.GetShaakhaaVruttabydate(reqObj.ShaakhaaID, reqObj.Vruttadate);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.ShaakhaaVruttaList = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
     }
 }
  

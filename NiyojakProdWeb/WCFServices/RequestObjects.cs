@@ -571,6 +571,12 @@ namespace NiyojakProdWeb
         public Int32? OptionalShaaririkVishayID { get; set; }
         public Int32 ModifiedBy { get; set; }
 
+        public String aadhar1 { get; set; } = string.Empty;
+        public String aadhar2 { get; set; } = string.Empty;
+        public String aadhar3 { get; set; } = string.Empty;
+        public String aadhar4 { get; set; } = string.Empty;
+        public String aadhar5 { get; set; } = string.Empty;
+
 
 
         //public String Sankalp1Aadhaar { get; set; }
@@ -619,8 +625,14 @@ namespace NiyojakProdWeb
 
     public class GetShaakhaaVruttaListForAppRequest
     {
-        public Int32? ShaakhaaID { get; set; }
+        public Int32? ShaakhaaID { get; set; } 
         public Int32? ShaakhaaVruttaID { get; set; }
+    }
+
+    public class GetShaakhaaVruttaListFortAppRequest
+    {
+        public Int32? ShaakhaaID { get; set; }
+        public string Vruttadate { get; set; }
     }
 
     public class SaveShaakhaaVruttaForAppRequest
