@@ -5472,6 +5472,211 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+
+        #region ShaakhaaVruttaReport
+
+        public shakhaadailyResponse shakhaavruttareport_shakhaadaily(shakhaadailyRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            shakhaadailyResponse respObj = new shakhaadailyResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_shakhaadaily(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Data = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public shakhaadailyResponse shakhaavruttareport_shakhaaweekly(shakhaadailyRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            shakhaadailyResponse respObj = new shakhaadailyResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_shakhaaweekly(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Data = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+       
+
+        public shakhaamonthlyResponse shakhaavruttareport_shakhaamonthly(shakhaadailyRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            shakhaamonthlyResponse respObj = new shakhaamonthlyResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_shakhaamonthly(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.MData = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public shakhaamultimonthlyResponse shakhaavruttareport_shakhaamultimonthly(shakhaadailyRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            shakhaamultimonthlyResponse respObj = new shakhaamultimonthlyResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_shakhaamultimonthly(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            { 
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public alldailyResponse shakhaavruttareport_alldaily(shakhaadailyRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            alldailyResponse respObj = new alldailyResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_alldaily(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.pData = null;
+                respObj.aData = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public allweeklyResponse shakhaavruttareport_allweekly(shakhaadailyRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            allweeklyResponse respObj = new allweeklyResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_allweekly(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.pData = null;
+                respObj.aData = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public allmonthlyResponse shakhaavruttareport_allmonthly(shakhaadailyRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            allmonthlyResponse respObj = new allmonthlyResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_allmonthly(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.pData = null;
+                respObj.aData = null;
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public allmultimonthlyResponse shakhaavruttareport_allmultimonthly(shakhaadailyRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            allmultimonthlyResponse respObj = new allmultimonthlyResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_allmultimonthly(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public karyakramResponse shakhaavruttareport_karyakram(karyakramRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            karyakramResponse respObj = new karyakramResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_karyakram(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            { 
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        #endregion
+
     }
 }
  

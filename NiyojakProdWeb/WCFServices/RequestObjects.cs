@@ -2532,6 +2532,25 @@ namespace NiyojakProdWeb
         public Int32? isnew { get; set; }
     }
 
+
+    public class shakhaadailyRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? Geounitid { get; set; }
+        public Int32? vayogat { get; set; }
+        public Int32? days { get; set; }
+    }
+
+    public class karyakramRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? Geounitid { get; set; }
+        public Int32? vayogat { get; set; }
+        public Int32? days { get; set; }
+        public Int32? isshakha { get; set; }
+        public string kname { get; set; } 
+    }
+
     #endregion
 
 

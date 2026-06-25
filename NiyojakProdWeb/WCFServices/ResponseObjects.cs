@@ -3626,4 +3626,190 @@ namespace NiyojakProdWeb
         public ShaakhaaVruttaBALwcf ShaakhaaVruttaList { get; set; }
     }
 
+    public class shakhaadailyResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public int totalpresent { get; set; }
+        public int totalnewpresent { get; set; }
+        public List<Activitydata> Data { get; set; }
+    }
+
+    public class Activitydata
+    {
+        public string Activity { get; set; }
+        public string Percentage { get; set; }
+        public int Value { get; set; }
+    }
+
+    public class shakhaamonthlyResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public int totalpresent { get; set; }
+        public int totalnewpresent { get; set; }
+        public List<Activitydatamonthly> MData { get; set; }
+    }
+
+    public class Activitydatamonthly
+    {
+        public string Activity { get; set; }
+        public int Week1 { get; set; }
+        public string Week1Percent { get; set; }
+        public string Week1Range { get; set; }
+        public int Week2 { get; set; }
+        public string Week2Percent { get; set; }
+        public string Week2Range { get; set; }
+        public int Week3 { get; set; }
+        public string Week3Percent { get; set; }
+        public string Week3Range { get; set; }
+        public int Week4 { get; set; }
+        public string Week4Percent { get; set; }
+        public string Week4Range { get; set; }
+        public int Total28Days { get; set; }
+        public string Percentage28Days { get; set; }
+    }
+
+    public class alldailyResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public List<presentList> pData { get; set; }
+        public List<Activitydata> aData { get; set; }
+    }
+
+    public class presentList
+    {
+        public int totalpresent { get; set; }
+        public int totalnewpresent { get; set; }
+        public String vagogatname { get; set; }
+    }
+
+    public class allweeklyResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<presentList> pData { get; set; }
+        public List<allweekly> aData { get; set; }
+
+        public List<totalcountshakha> shaakhatotalcount { get; set; }
+        public List<totalcountshakha> shaakhanewcount { get; set; }
+        public List<totalcountshakha> sapthahiktotalcount { get; set; }
+        public List<totalcountshakha> sapthahiknewcount { get; set; }
+    }
+
+    public class allweekly
+    {
+        public string Activity { get; set; }
+        public int TimesDone { get; set; }
+        public int ShaakhaCount { get; set; }
+    }
+
+    public class totalcountshakha
+    {
+        public int GeoUnitID { get; set; }
+        public string shaakhaname { get; set; }
+        public string vagogatname { get; set; }
+        public string trailname { get; set; }
+        public int totalpresent { get; set; }
+    }
+    public class totalmewcountshakha
+    {
+        public int GeoUnitID { get; set; }
+        public string shaakhaname { get; set; }
+        public string vagogatname { get; set; }
+        public string trailname { get; set; }
+        public int totalpresent { get; set; }
+    }
+    public class totalcountsapthahik
+    {
+        public int GeoUnitID { get; set; }
+        public string shaakhaname { get; set; }
+        public string vagogatname { get; set; }
+        public string trailname { get; set; }
+        public int totalpresent { get; set; }
+    }
+    public class totalmewcountsapthahik
+    {
+        public int GeoUnitID { get; set; }
+        public string shaakhaname { get; set; }
+        public string vagogatname { get; set; }
+        public string trailname { get; set; }
+        public int totalpresent { get; set; }
+    }
+
+
+    public class allmonthlyResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public List<presentList> pData { get; set; }
+        public List<allmonth> aData { get; set; }
+        public List<totalcountshakha> shaakhatotalcount { get; set; }
+        public List<totalcountshakha> shaakhanewcount { get; set; }
+        public List<totalcountshakha> sapthahiktotalcount { get; set; }
+        public List<totalcountshakha> sapthahiknewcount { get; set; }
+    }
+
+    public class allmonth
+    {
+        public string Activity { get; set; }
+        public string weekcolumn { get; set; }
+        public string WeekRange { get; set; }
+        public int ShaakhaCount { get; set; }
+    }
+
+    public class shakhaamultimonthlyResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+
+        public int totalpresent { get; set; }
+        public int totalnewpresent { get; set; }
+
+        public List<ActivityMonthlyData> Data { get; set; }
+
+    }
+
+    public class ActivityMonthlyData
+    {
+        public string Activity { get; set; }
+
+        public List<MonthData> Months { get; set; }
+
+    }
+
+    public class MonthData
+    {
+        public int MonthNo { get; set; }
+        public int Value { get; set; }
+        public decimal Percentage { get; set; }
+        public string Range { get; set; }
+    }
+
+    public class allmultimonthlyResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+
+        public List<presentList> pData { get; set; }
+        public List<ActivityMonthlyData> aData { get; set; }
+        public List<totalcountshakha> shaakhatotalcount { get; set; }
+        public List<totalcountshakha> shaakhanewcount { get; set; }
+        public List<totalcountshakha> sapthahiktotalcount { get; set; }
+        public List<totalcountshakha> sapthahiknewcount { get; set; }
+
+
+    }
+
+
+    public class karyakramResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; } 
+        public List<totalcountshakha> mdata { get; set; }
+         
+    }
+
 }

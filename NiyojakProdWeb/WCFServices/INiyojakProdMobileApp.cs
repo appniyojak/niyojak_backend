@@ -741,6 +741,39 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "GetShaakhaaVruttabydate", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         GetShaakhaaVruttabydateResp GetShaakhaaVruttabydate(GetShaakhaaVruttaListFortAppRequest reqObj);
+
+
+
+        #region ShaakhaaVruttaReport
+
+        [WebInvoke(UriTemplate = "shakhaavruttareport_shakhaadaily", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        shakhaadailyResponse shakhaavruttareport_shakhaadaily(shakhaadailyRequest reqObj);
+
+        [WebInvoke(UriTemplate = "shakhaavruttareport_shakhaaweekly", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        shakhaadailyResponse shakhaavruttareport_shakhaaweekly(shakhaadailyRequest reqObj);
+
+        [WebInvoke(UriTemplate = "shakhaavruttareport_shakhaamonthly", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        shakhaamonthlyResponse shakhaavruttareport_shakhaamonthly(shakhaadailyRequest reqObj);
+
+        [WebInvoke(UriTemplate = "shakhaavruttareport_shakhaamultimonthly", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        shakhaamultimonthlyResponse shakhaavruttareport_shakhaamultimonthly(shakhaadailyRequest reqObj);
+
+        [WebInvoke(UriTemplate = "shakhaavruttareport_alldaily", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        alldailyResponse shakhaavruttareport_alldaily(shakhaadailyRequest reqObj);
+
+        [WebInvoke(UriTemplate = "shakhaavruttareport_allweekly", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        allweeklyResponse shakhaavruttareport_allweekly(shakhaadailyRequest reqObj);
+
+        [WebInvoke(UriTemplate = "shakhaavruttareport_allmonthly", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        allmonthlyResponse shakhaavruttareport_allmonthly(shakhaadailyRequest reqObj);
+
+        [WebInvoke(UriTemplate = "shakhaavruttareport_allmultimonthly", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        allmultimonthlyResponse shakhaavruttareport_allmultimonthly(shakhaadailyRequest reqObj);
+
+        [WebInvoke(UriTemplate = "shakhaavruttareport_karyakram", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        karyakramResponse shakhaavruttareport_karyakram(karyakramRequest reqObj);
+         
+        #endregion
     }
 }
 
