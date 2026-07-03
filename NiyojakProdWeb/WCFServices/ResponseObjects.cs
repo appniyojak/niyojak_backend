@@ -3586,6 +3586,11 @@ namespace NiyojakProdWeb
         public Int32 prevofprevmonthmilan { get; set; }
         public Int32 prevofprevmonthsanga { get; set; }
         public Int32 prevofprevmonthmaansik { get; set; }
+
+        public Int32 prevofprevmonthshakhaplusone { get; set; }
+        public Int32 prevofprevmonthmilanplusone { get; set; }
+        public Int32 prevmonthshakhaplusone { get; set; }
+        public Int32 prevmonthmilanplusone { get; set; }
     }
 
     public class yearrobj
@@ -3617,6 +3622,10 @@ namespace NiyojakProdWeb
         public Int32 prevofprevyearsanga { get; set; }
         public Int32 prevofprevyearmaansik { get; set; }
 
+        public Int32 prevyearshakhaplusone { get; set; }
+        public Int32 prevyearmilanplusone { get; set; }
+        public Int32 prevofprevyearshakhaplusone { get; set; }
+        public Int32 prevofprevyearmilanplusone { get; set; }
     }
 
     public class GetShaakhaaVruttabydateResp
@@ -3674,7 +3683,10 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
-
+        public int shaakhaacount { get; set; } //added
+        public int milancount { get; set; } //added
+        public int mansikcount { get; set; } //added
+        public int sangacount { get; set; } //added
         public List<presentList> pData { get; set; }
         public List<Activitydata> aData { get; set; }
     }
@@ -3690,6 +3702,10 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
+        public int shaakhaacount { get; set; } //added
+        public int milancount { get; set; } //added
+        public int mansikcount { get; set; } //added
+        public int sangacount { get; set; } //added
         public List<presentList> pData { get; set; }
         public List<allweekly> aData { get; set; }
 
@@ -3744,6 +3760,10 @@ namespace NiyojakProdWeb
     {
         public String Status { get; set; }
         public String Message { get; set; }
+        public int shaakhaacount { get; set; } //added
+        public int milancount { get; set; } //added
+        public int mansikcount { get; set; } //added
+        public int sangacount { get; set; } //added
         public List<presentList> pData { get; set; }
         public List<allmonth> aData { get; set; }
         public List<totalcountshakha> shaakhatotalcount { get; set; }
@@ -3792,7 +3812,10 @@ namespace NiyojakProdWeb
     {
         public string Status { get; set; }
         public string Message { get; set; }
-
+        public int shaakhaacount { get; set; } //added
+        public int milancount { get; set; } //added
+        public int mansikcount { get; set; } //added
+        public int sangacount { get; set; } //added
         public List<presentList> pData { get; set; }
         public List<ActivityMonthlyData> aData { get; set; }
         public List<totalcountshakha> shaakhatotalcount { get; set; }
@@ -3807,9 +3830,53 @@ namespace NiyojakProdWeb
     public class karyakramResponse
     {
         public string Status { get; set; }
-        public string Message { get; set; } 
+        public string Message { get; set; }
         public List<totalcountshakha> mdata { get; set; }
-         
+
     }
+
+    public class tulnatmakResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public String TotalGrowth { get; set; }
+        public String NewGrowth { get; set; }
+        public int shaakhaacount { get; set; } //added
+        public int milancount { get; set; } //added
+        public int mansikcount { get; set; } //added
+        public int sangacount { get; set; } //added
+        public List<vgraph> vData { get; set; }
+        public List<hgraph> hData { get; set; }
+    }
+
+    public class vgraph
+    {
+        public int Year { get; set; }
+        public String Code { get; set; }
+        public int TotalPresent { get; set; }
+    }
+
+    public class hgraph
+    {
+        public String Year { get; set; }
+        public String Activity { get; set; }
+        public int SCount { get; set; }
+        public int Month { get; set; }
+    }
+
+
+    public class RefreshHomeScreenForAppNamesResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<detaildata> data { get; set; }
+    }
+
+    public class detaildata
+    {
+        public string Value { get; set; }
+        public string Type { get; set; }
+    }
+
 
 }

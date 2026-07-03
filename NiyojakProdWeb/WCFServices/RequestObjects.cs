@@ -2539,6 +2539,8 @@ namespace NiyojakProdWeb
         public Int32? Geounitid { get; set; }
         public Int32? vayogat { get; set; }
         public Int32? days { get; set; }
+        public Int32? startyear { get; set; }
+        public Int32? endyear { get; set; }
     }
 
     public class karyakramRequest
@@ -2552,7 +2554,12 @@ namespace NiyojakProdWeb
     }
 
     #endregion
-
+    public class RefreshHomeScreenNamesForAppRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? TargetGeoUnitID { get; set; }
+        public string type { get; set; }
+    }
 
 
 }

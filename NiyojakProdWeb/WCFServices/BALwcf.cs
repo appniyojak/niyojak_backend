@@ -30,11 +30,16 @@ namespace NiyojakProdWeb
         public String EntityType { get; set; }
         public String Code { get; set; }
         public String CodeForDisplay { get; set; }
+       
         public String showAnnualBaithak { get; set; }
         public String myear { get; set; }
         public Int32? DisplaySequence { get; set; }
 
         public Int32? ViewOnly { get; set; }
+
+        public String CodeForDisplayEnglish { get; set; }
+        public String CodeForDisplayMarathi { get; set; }
+        public String CodeForDisplayHindi { get; set; }
 
     }
 
@@ -44,6 +49,10 @@ namespace NiyojakProdWeb
         public String GSTStateCode { get; set; }
         public String Code { get; set; }
         public String StateName { get; set; }
+
+        public String StateNameEnglish { get; set; }
+        public String StateNameMarathi { get; set; }
+        public String StateNameHindi { get; set; }
     }
 
     public class DistrictMasterBALwcf
@@ -62,12 +71,17 @@ namespace NiyojakProdWeb
         public String LevelName { get; set; }
         public Int32? Hierarchy { get; set; }
         public String NameForDisplay { get; set; }
+
+        public String LevelEnglish { get; set; }
+        public String LevelMarathi { get; set; }
+        public String LevelHindi { get; set; }
     }
 
     public class GeoUnitMasterBALwcf
     {
         public Int32 GeoUnitID { get; set; }
         public Int32? PraantID { get; set; }
+        public Int32? issankalpit { get; set; }
         public String GeoUnitName { get; set; }
         public Int32? LevelID { get; set; }
         public String LevelName { get; set; }
@@ -85,6 +99,11 @@ namespace NiyojakProdWeb
         public Int32? canEdit { get; set; }
         public Int32? ParentUpaNagarID { get; set; }
         public Boolean? HasGraaminKshetra { get; set; }
+
+        public String GeoUnitNameEnglish { get; set; }
+        public String GeoUnitNameMarathi { get; set; }
+        public String GeoUnitNameHindi { get; set; }
+
     }
 
     public class GatividhiMasterBALwcf
@@ -92,6 +111,9 @@ namespace NiyojakProdWeb
         public Int32 GatividhiID { get; set; }
         public Int32 PraantID { get; set; }
         public String GatividhiName { get; set; }
+        public String GatividhiNameHindi { get; set; }
+        public String GatividhiNameMarathi { get; set; }
+        public String GatividhiNameEnglish { get; set; }
     }
 
     public class AayaamMasterBALwcf
@@ -99,6 +121,9 @@ namespace NiyojakProdWeb
         public Int32 AayaamID { get; set; }
         public Int32 PraantID { get; set; }
         public String AayaamName { get; set; }
+        public String AayaamNameHindi { get; set; }
+        public String AayaamNameMarathi { get; set; }
+        public String AayaamNameEnglish { get; set; }
     }
 
     public class DaayitvaMasterBALwcf
@@ -110,6 +135,9 @@ namespace NiyojakProdWeb
         public String DaayitvaForCode { get; set; }
         public Int32? levelid { get; set; }
         public String trail { get; set; }
+        public String DaayitvaNameHindi { get; set; }
+        public String DaayitvaNameMarathi { get; set; }
+        public String DaayitvaNameEnglish { get; set; }
     }
 
     public class EducationUniversityBALwcf

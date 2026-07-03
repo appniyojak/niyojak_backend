@@ -5675,8 +5675,87 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public tulnatmakResponse shakhaavruttareport_tulnatmak(shakhaadailyRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            tulnatmakResponse respObj = new tulnatmakResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_tulnatmak(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
         #endregion
 
+        public DeleteSwayamsevakDataForAppResponse sendnotificationforvruttaShakhaa()
+        {
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                DALwcf dal = new DALwcf();
+                dal.sendnotificationforvruttaShakhaa();
+               
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+            return respObj;
+        }
+        public DeleteSwayamsevakDataForAppResponse sendnotificationforvruttaNagar()
+        {
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                DALwcf dal = new DALwcf();
+                dal.sendnotificationforvruttaNagar();
+               
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+            return respObj;
+        }
+
+
+        public RefreshHomeScreenForAppNamesResponse RefreshHomeScreenForAppNames(RefreshHomeScreenNamesForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            RefreshHomeScreenForAppNamesResponse respObj = new RefreshHomeScreenForAppNamesResponse();
+            try
+            {
+                respObj = DALwcf.RefreshHomeScreenForAppNames(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
     }
 }
  

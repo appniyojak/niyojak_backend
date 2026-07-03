@@ -772,8 +772,19 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "shakhaavruttareport_karyakram", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         karyakramResponse shakhaavruttareport_karyakram(karyakramRequest reqObj);
-         
+
+        [WebInvoke(UriTemplate = "shakhaavruttareport_tulnatmak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        tulnatmakResponse shakhaavruttareport_tulnatmak(shakhaadailyRequest reqObj);
         #endregion
+
+        [WebInvoke(UriTemplate = "sendnotificationforvrutta", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
+        DeleteSwayamsevakDataForAppResponse sendnotificationforvruttaShakhaa();
+
+        [WebInvoke(UriTemplate = "sendnotificationforvruttaNagar", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
+        DeleteSwayamsevakDataForAppResponse sendnotificationforvruttaNagar();
+
+        [WebInvoke(UriTemplate = "RefreshHomeScreenForAppNames", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        RefreshHomeScreenForAppNamesResponse RefreshHomeScreenForAppNames(RefreshHomeScreenNamesForAppRequest reqObj);
     }
 }
 
