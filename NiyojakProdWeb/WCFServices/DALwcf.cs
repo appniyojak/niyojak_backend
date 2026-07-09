@@ -20224,6 +20224,7 @@ namespace NiyojakProdWeb
 
                             objname.Value = drReader["Value"] != DBNull.Value ? Convert.ToInt32(drReader["Value"]) : 0;
                             objname.Activity = drReader["Activity"] != DBNull.Value ? drReader["Activity"].ToString() : "";
+                            objname.ParentActivity = drReader["ParentActivity"] != DBNull.Value ? drReader["ParentActivity"].ToString() : "";
 
                             objlistrespe.Add(objname);
                         }
@@ -20277,6 +20278,7 @@ namespace NiyojakProdWeb
                             objname.Value = drReader["Value"] != DBNull.Value ? Convert.ToInt32(drReader["Value"]) : 0;
                             objname.Activity = drReader["Activity"] != DBNull.Value ? drReader["Activity"].ToString() : "";
                             objname.Percentage = drReader["Percentage"] != DBNull.Value ? drReader["Percentage"].ToString() : "";
+                            objname.ParentActivity = drReader["ParentActivity"] != DBNull.Value ? drReader["ParentActivity"].ToString() : "";
 
                             objlistrespe.Add(objname);
                         }
@@ -20342,7 +20344,7 @@ namespace NiyojakProdWeb
                             objname.Week3Range = drReader["Week3Range"] != DBNull.Value ? drReader["Week3Range"].ToString() : "";
                             objname.Week4Range = drReader["Week4Range"] != DBNull.Value ? drReader["Week4Range"].ToString() : "";
                             objname.Percentage28Days = drReader["Percentage28Days"] != DBNull.Value ? drReader["Percentage28Days"].ToString() : "";
-
+                            objname.ParentActivity = drReader["ParentActivity"] != DBNull.Value ? drReader["ParentActivity"].ToString() : "";
                             objlistrespe.Add(objname);
                         }
                         abc.MData = objlistrespe;
@@ -20400,7 +20402,7 @@ namespace NiyojakProdWeb
                                 new ActivityMonthlyData();
 
                             activity.Activity = dr["Activity"] != DBNull.Value ? dr["Activity"].ToString() : "";
-
+                            activity.ParentActivity = dr["ParentActivity"] != DBNull.Value ? dr["ParentActivity"].ToString() : ""; 
                             activity.Months = new List<MonthData>();
 
                             int monthCount = Day < 30? 1: (int)Math.Ceiling(Day / 30.0);
@@ -21070,6 +21072,107 @@ namespace NiyojakProdWeb
 
         }
 
+
+        public static MylvlResponse shakhaavruttareport_myshakhaa(mylvlRequest reqObj)
+        {
+            MylvlResponse abc = new MylvlResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spshakhaavruttareport_myshakhaa";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@appuserid", reqObj.AppUserID);
+                    cmd.Parameters.AddWithValue("@geounitid", reqObj.Geounitid);
+                    cmd.Parameters.AddWithValue("@vayogat", reqObj.vayogat);
+                    cmd.Parameters.AddWithValue("@day", reqObj.day);
+                    cmd.Parameters.AddWithValue("@level", reqObj.level);
+                    cmd.Parameters.AddWithValue("@istotal", reqObj.istotal);
+                    cmd.Parameters.AddWithValue("@kname", reqObj.kname);
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+
+
+                        List<mynearby> objlistrespe = new List<mynearby>();
+                        while (drReader.Read())
+                        {
+                            mynearby objname = new mynearby();
+
+                            objname.Presentcnt = drReader["Presentcnt"] != DBNull.Value ? Convert.ToInt32(drReader["Presentcnt"]) : 0;
+                            objname.RankNo = drReader["RankNo"] != DBNull.Value ? Convert.ToInt32(drReader["RankNo"]) : 0;
+                            objname.ismyshaakha = drReader["ismyshaakha"] != DBNull.Value ? Convert.ToInt32(drReader["ismyshaakha"]) : 0;
+                            objname.GeoUnitName = drReader["GeoUnitName"] != DBNull.Value ? drReader["GeoUnitName"].ToString() : "";
+
+                            objlistrespe.Add(objname);
+                        }
+                        abc.myData = objlistrespe;
+
+                        drReader.NextResult();
+
+                        myperformance a = new myperformance();
+
+                        while (drReader.Read())
+                        {
+                            a.Movement = drReader["Movement"] != DBNull.Value ? drReader["Movement"].ToString() : ""; 
+                            a.RankStayedDays = drReader["RankStayedDays"] != DBNull.Value ? Convert.ToInt32(drReader["RankStayedDays"]) : 0;
+                            a.CurrentRank = drReader["CurrentRank"] != DBNull.Value ? Convert.ToInt32(drReader["CurrentRank"]) : 0;
+                            a.PreviousRank = drReader["PreviousRank"] != DBNull.Value ? Convert.ToInt32(drReader["PreviousRank"]) : 0;
+                            a.RankMovement = drReader["RankMovement"] != DBNull.Value ? Convert.ToInt32(drReader["RankMovement"]) : 0;
+                            a.totalshaakha = drReader["totalshaakha"] != DBNull.Value ? Convert.ToInt32(drReader["totalshaakha"]) : 0; 
+                        }
+                        abc.myperformancedata = a; 
+                        drReader.NextResult();
+                        List<mylvlgraph> ab = new List<mylvlgraph>();
+                        while (drReader.Read())
+                        {
+                            mylvlgraph objname = new mylvlgraph();
+
+                            objname.RankNo = drReader["RankNo"] != DBNull.Value ? Convert.ToInt32(drReader["RankNo"]) : 0;
+                            objname.PresentCnt = drReader["PresentCnt"] != DBNull.Value ? Convert.ToInt32(drReader["PresentCnt"]) : 0;
+                            objname.PeriodNo = drReader["PeriodNo"] != DBNull.Value ? Convert.ToInt32(drReader["PeriodNo"]) : 0;
+                            objname.DateRange = drReader["DateRange"] != DBNull.Value ? drReader["DateRange"].ToString() : "";
+                            objname.PeriodType = drReader["PeriodType"] != DBNull.Value ? drReader["PeriodType"].ToString() : "";
+
+                            ab.Add(objname);
+                        }
+                        abc.GData = ab;
+
+                        if (abc.myperformancedata.totalshaakha == 0)
+                        {
+                            int total = 0;
+                            drReader.NextResult();
+                            while (drReader.Read())
+                            {
+                                total = drReader["shacnt"] != DBNull.Value ? Convert.ToInt32(drReader["shacnt"]) : 0;   
+                            }
+
+                            abc.myperformancedata.totalshaakha = total;
+                            abc.myperformancedata.CurrentRank = total;
+                            abc.myperformancedata.Movement = "";
+
+                        }
+
+                        return abc;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+        }
+
         #endregion
 
 
@@ -21203,6 +21306,55 @@ namespace NiyojakProdWeb
 
         }
 
+        public static yestardayShaakhaaVruttanamesResponse yestardayShaakhaaVruttanames(RefreshHomeScreenNamesForAppRequest reqObj)
+        {
+            yestardayShaakhaaVruttanamesResponse abc = new yestardayShaakhaaVruttanamesResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spyestardayShaakhaaVruttanames";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@iAppUserID", reqObj.AppUserID);
+                    cmd.Parameters.AddWithValue("@iTargetGeoUnitID", reqObj.TargetGeoUnitID);
+                    cmd.Parameters.AddWithValue("@type", reqObj.type);
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    { 
+                        List<yestardaydetaildata> objlistrespe = new List<yestardaydetaildata>();
+                        while (drReader.Read())
+                        {
+                            yestardaydetaildata objname = new yestardaydetaildata();
+                            objname.Value = drReader["Value"] != DBNull.Value ? drReader["Value"].ToString() : "";
+                            objname.Type = drReader["Type"] != DBNull.Value ? drReader["Type"].ToString() : "";
+                            objname.vdate = drReader["vdate"] != DBNull.Value ? drReader["vdate"].ToString() : "";
+                            objname.id = drReader["id"] != DBNull.Value ? Convert.ToInt32(drReader["id"]) : 0;
+                            objlistrespe.Add(objname);
+                        }
+                        abc.data = objlistrespe;
+                        return abc;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+        }
+
     }
 
 }
+
+
+ 

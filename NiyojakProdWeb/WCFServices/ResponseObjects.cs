@@ -3648,6 +3648,7 @@ namespace NiyojakProdWeb
     {
         public string Activity { get; set; }
         public string Percentage { get; set; }
+        public string ParentActivity { get; set; }
         public int Value { get; set; }
     }
 
@@ -3663,6 +3664,7 @@ namespace NiyojakProdWeb
     public class Activitydatamonthly
     {
         public string Activity { get; set; }
+        public string ParentActivity { get; set; }
         public int Week1 { get; set; }
         public string Week1Percent { get; set; }
         public string Week1Range { get; set; }
@@ -3795,6 +3797,7 @@ namespace NiyojakProdWeb
     public class ActivityMonthlyData
     {
         public string Activity { get; set; }
+        public string ParentActivity { get; set; }
 
         public List<MonthData> Months { get; set; }
 
@@ -3878,5 +3881,58 @@ namespace NiyojakProdWeb
         public string Type { get; set; }
     }
 
+    public class MylvlResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public myperformance myperformancedata { get; set; }
+        public List<mynearby> myData { get; set; }
+        public List<mylvlgraph> GData { get; set; }
+    }
 
+    public class mynearby
+    {
+        public String GeoUnitName { get; set; }
+        public int Presentcnt { get; set; }
+        public int RankNo { get; set; }
+        public int ismyshaakha { get; set; }
+    }
+
+    public class myperformance
+    {
+        public String Movement { get; set; }
+        public int RankStayedDays { get; set; }
+        public int CurrentRank { get; set; }
+        public int PreviousRank { get; set; }
+        public int RankMovement { get; set; }
+        public int totalshaakha { get; set; }
+    }
+               
+
+
+    public class mylvlgraph
+    {
+        public String PeriodType { get; set; }
+        public String DateRange { get; set; }
+        public int PeriodNo { get; set; }
+        public int RankNo { get; set; }
+        public int PresentCnt { get; set; }
+    }
+
+    public class yestardayShaakhaaVruttanamesResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<yestardaydetaildata> data { get; set; }
+    }
+
+    public class yestardaydetaildata
+    {
+        public string Value { get; set; }
+        public int id { get; set; }
+        public string vdate { get; set; }
+        public string Type { get; set; }
+    }
 }
+
+       

@@ -2553,6 +2553,17 @@ namespace NiyojakProdWeb
         public string kname { get; set; } 
     }
 
+    public class mylvlRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? Geounitid { get; set; }
+        public Int32? day { get; set; }
+        public Int32? level { get; set; }
+        public Int32? vayogat { get; set; }
+        public Int32? istotal { get; set; }
+        public string kname { get; set; }
+    }
+
     #endregion
     public class RefreshHomeScreenNamesForAppRequest
     {

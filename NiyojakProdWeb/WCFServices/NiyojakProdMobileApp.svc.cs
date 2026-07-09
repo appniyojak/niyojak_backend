@@ -5696,8 +5696,31 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+
+        public MylvlResponse shakhaavruttareport_myshakhaa(mylvlRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            MylvlResponse respObj = new MylvlResponse();
+            try
+            {
+                respObj = DALwcf.shakhaavruttareport_myshakhaa(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
         #endregion
 
+        #region Notification
         public DeleteSwayamsevakDataForAppResponse sendnotificationforvruttaShakhaa()
         {
             DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
@@ -5734,7 +5757,7 @@ namespace NiyojakProdWeb
             }
             return respObj;
         }
-
+        #endregion
 
         public RefreshHomeScreenForAppNamesResponse RefreshHomeScreenForAppNames(RefreshHomeScreenNamesForAppRequest reqObj)
         {
@@ -5744,6 +5767,27 @@ namespace NiyojakProdWeb
             try
             {
                 respObj = DALwcf.RefreshHomeScreenForAppNames(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public yestardayShaakhaaVruttanamesResponse yestardayShaakhaaVruttanames(RefreshHomeScreenNamesForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            yestardayShaakhaaVruttanamesResponse respObj = new yestardayShaakhaaVruttanamesResponse();
+            try
+            {
+                respObj = DALwcf.yestardayShaakhaaVruttanames(reqObj);
 
                 respObj.Message = "Shaakhaa Vrutta List Returned ";
                 respObj.Status = "Success";
