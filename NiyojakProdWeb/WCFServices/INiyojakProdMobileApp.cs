@@ -779,6 +779,7 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "shakhaavruttareport_myshakhaa", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         MylvlResponse shakhaavruttareport_myshakhaa(mylvlRequest reqObj);
         #endregion
+
         #region Notification
         [WebInvoke(UriTemplate = "sendnotificationforvrutta", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
         DeleteSwayamsevakDataForAppResponse sendnotificationforvruttaShakhaa();
@@ -786,11 +787,15 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "sendnotificationforvruttaNagar", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
         DeleteSwayamsevakDataForAppResponse sendnotificationforvruttaNagar();
         #endregion
+
         [WebInvoke(UriTemplate = "RefreshHomeScreenForAppNames", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         RefreshHomeScreenForAppNamesResponse RefreshHomeScreenForAppNames(RefreshHomeScreenNamesForAppRequest reqObj);
 
         [WebInvoke(UriTemplate = "yestardayShaakhaaVruttanames", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         yestardayShaakhaaVruttanamesResponse yestardayShaakhaaVruttanames(RefreshHomeScreenNamesForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "SearchSwayamsevak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SearchSwayamsevakResponse SearchSwayamsevak(SearchSwayamsevak reqObj);
     }
 }
 

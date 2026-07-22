@@ -1732,6 +1732,8 @@ namespace NiyojakProdWeb
         public Int32? balShaakhaaEQ30 { get; set; }
         public Int32? balSaaptaahikEQ0 { get; set; }
         public Int32? balSaaptaahik1To3 { get; set; }
+        public Int32? balSaaptaahik1To2 { get; set; }
+        public Int32? balSaaptaahik3 { get; set; }
         public Int32? balSaaptaahikGTE4 { get; set; }
         public Int32? balMaasikEQ0 { get; set; }
         public Int32? balMaasikEQ1 { get; set; }
@@ -1743,6 +1745,8 @@ namespace NiyojakProdWeb
         public Int32? TarunShaakhaaEQ30 { get; set; }
         public Int32? TarunSaaptaahikEQ0 { get; set; }
         public Int32? TarunSaaptaahik1To3 { get; set; }
+        public Int32? TarunSaaptaahik1To2 { get; set; }
+        public Int32? TarunSaaptaahik3 { get; set; }
         public Int32? TarunSaaptaahikGTE4 { get; set; }
         public Int32? TarunMaasikEQ0 { get; set; }
         public Int32? TarunMaasikEQ1 { get; set; }
@@ -1754,6 +1758,8 @@ namespace NiyojakProdWeb
         public Int32? MahavidyaShaakhaaEQ30 { get; set; }
         public Int32? MahavidyataahikEQ0 { get; set; }
         public Int32? MahavidyaSaaptaahik1To3 { get; set; }
+        public Int32? MahavidyaSaaptaahik1To2 { get; set; }
+        public Int32? MahavidyaSaaptaahik3 { get; set; }
         public Int32? MahavidyaSaaptaahikGTE4 { get; set; }
         public Int32? MahavidyaMaasikEQ0 { get; set; }
         public Int32? MahavidyaMaasikEQ1 { get; set; }
@@ -1764,6 +1770,8 @@ namespace NiyojakProdWeb
         public Int32? ProudhShaakhaaEQ30 { get; set; }
         public Int32? ProudhSaaptaahikEQ0 { get; set; }
         public Int32? ProudhSaaptaahik1To3 { get; set; }
+        public Int32? ProudhSaaptaahik1To2 { get; set; }
+        public Int32? ProudhSaaptaahik3 { get; set; }
         public Int32? ProudhSaaptaahikGTE4 { get; set; }
         public Int32? ProudhMaasikEQ0 { get; set; }
         public Int32? ProudhMaasikEQ1 { get; set; }

@@ -1390,10 +1390,10 @@ namespace NiyojakProdWeb
                         reqObj.AbhyaagatCount, reqObj.IsDoneDeepBreathing, reqObj.IsDoneDandaPrahaar,
                         reqObj.IsDoneSooryaNamaskaar, reqObj.IsDoneSanchalanAbhyaas, reqObj.IsDoneSaanghikGeet,
                         reqObj.IsDoneAmrutaVachan, reqObj.IsDoneSubhaashit, reqObj.IsOptionalShaaririk,
-                        reqObj.IsOptionalOther, reqObj.Remark, reqObj.ModifiedBy, reqObj.NewShishuCount,reqObj.NewBaalVidyaarthiCount,
-                        reqObj.NewTarunVidyaarthiCount,reqObj.NewTarunVyavasaayeeCount,reqObj.NewProudhaVyavasaayeeCount,reqObj.PravasiKaryakartaCount,
-                        reqObj.AnyaPravasiKaryakartaCount,reqObj.matruskatiCount,reqObj.newmatruskatiCount, reqObj.BoudhikDaysId,reqObj.AnyaBoudhikDays,reqObj.SewaDaysId,
-                        reqObj.IsDoneUrdhvapad,reqObj.IsDoneBoodhKatha,reqObj.IsDoneBoudhikDays,reqObj.IsDoneSewaDays
+                        reqObj.IsOptionalOther, reqObj.Remark, reqObj.ModifiedBy, reqObj.NewShishuCount, reqObj.NewBaalVidyaarthiCount,
+                        reqObj.NewTarunVidyaarthiCount, reqObj.NewTarunVyavasaayeeCount, reqObj.NewProudhaVyavasaayeeCount, reqObj.PravasiKaryakartaCount,
+                        reqObj.AnyaPravasiKaryakartaCount, reqObj.matruskatiCount, reqObj.newmatruskatiCount, reqObj.BoudhikDaysId, reqObj.AnyaBoudhikDays, reqObj.SewaDaysId,
+                        reqObj.IsDoneUrdhvapad, reqObj.IsDoneBoodhKatha, reqObj.IsDoneBoudhikDays, reqObj.IsDoneSewaDays
                         );
 
                 respObj.OutputShaakhaaVruttaID = oShaakhaakVruttaID;
@@ -5284,7 +5284,7 @@ namespace NiyojakProdWeb
             try
             {
                 respObj = DALwcf.saveshakhaavistar(reqObj);
-                 
+
             }
             catch (Exception e)
             {
@@ -5303,7 +5303,7 @@ namespace NiyojakProdWeb
             GetShaakhaasForAppGridResponse respObj = new GetShaakhaasForAppGridResponse();
             try
             {
-                List<ShaakhaaMasterBALwcf> skList = DALwcf.GetvistarShaakhaasForAppGrid(reqObj.AppUserID, reqObj.GeoUnitID,reqObj.ShaakhaaName);
+                List<ShaakhaaMasterBALwcf> skList = DALwcf.GetvistarShaakhaasForAppGrid(reqObj.AppUserID, reqObj.GeoUnitID, reqObj.ShaakhaaName);
 
                 respObj.ShaakhaaList = skList;
                 respObj.Message = "Shaakhaa List Returned ";
@@ -5328,7 +5328,7 @@ namespace NiyojakProdWeb
             try
             {
                 respObj = DALwcf.GetVistarShaakhaaVruttaListForApp(reqObj);
-                 
+
                 respObj.Message = "Shaakhaa Vrutta List Returned ";
                 respObj.Status = "Success";
             }
@@ -5349,13 +5349,13 @@ namespace NiyojakProdWeb
             saveabhiyaan respObj = new saveabhiyaan();
             try
             {
-                 DALwcf.SaveVistarShaakhaaVrutta(reqObj);
-                 
+                DALwcf.SaveVistarShaakhaaVrutta(reqObj);
+
                 respObj.Message = "Shaakhaa Vrutta Saved Successfully ";
                 respObj.Status = "Success";
             }
             catch (Exception e)
-            { 
+            {
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "Success";
             }
@@ -5412,7 +5412,7 @@ namespace NiyojakProdWeb
             spgetskhaavistarbyidResp respObj = new spgetskhaavistarbyidResp();
             try
             {
-                respObj= DALwcf.getskhaavistarbyid(reqObj);
+                respObj = DALwcf.getskhaavistarbyid(reqObj);
 
                 respObj.Message = "Shaakhaa Vrutta Saved Successfully ";
                 respObj.Status = "Success";
@@ -5457,7 +5457,7 @@ namespace NiyojakProdWeb
             GetShaakhaaVruttabydateResp respObj = new GetShaakhaaVruttabydateResp();
             try
             {
-                respObj = DALwcf.GetShaakhaaVruttabydate(reqObj.ShaakhaaID, reqObj.Vruttadate);
+                respObj = DALwcf.GetShaakhaaVruttabydate(reqObj.ShaakhaaID, reqObj.Vruttadate, reqObj.AppUserID ?? 0);
 
                 respObj.Message = "Shaakhaa Vrutta List Returned ";
                 respObj.Status = "Success";
@@ -5519,7 +5519,7 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-       
+
 
         public shakhaamonthlyResponse shakhaavruttareport_shakhaamonthly(shakhaadailyRequest reqObj)
         {
@@ -5556,7 +5556,7 @@ namespace NiyojakProdWeb
                 respObj.Status = "Success";
             }
             catch (Exception e)
-            { 
+            {
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "Success";
             }
@@ -5667,7 +5667,7 @@ namespace NiyojakProdWeb
                 respObj.Status = "Success";
             }
             catch (Exception e)
-            { 
+            {
                 respObj.Message = "Operation failed - " + e.Message;
                 respObj.Status = "Success";
             }
@@ -5728,7 +5728,7 @@ namespace NiyojakProdWeb
             {
                 DALwcf dal = new DALwcf();
                 dal.sendnotificationforvruttaShakhaa();
-               
+
                 respObj.Message = "Success";
                 respObj.Status = "200";
             }
@@ -5746,7 +5746,7 @@ namespace NiyojakProdWeb
             {
                 DALwcf dal = new DALwcf();
                 dal.sendnotificationforvruttaNagar();
-               
+
                 respObj.Message = "Success";
                 respObj.Status = "200";
             }
@@ -5800,6 +5800,26 @@ namespace NiyojakProdWeb
 
             return respObj;
         }
+
+        public SearchSwayamsevakResponse SearchSwayamsevak(SearchSwayamsevak reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SearchSwayamsevakResponse respObj = new SearchSwayamsevakResponse();
+            try
+            {
+                respObj = DALwcf.SearchSwayamsevak(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
     }
 }
- 

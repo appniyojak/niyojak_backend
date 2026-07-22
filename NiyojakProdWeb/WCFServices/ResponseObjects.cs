@@ -3490,11 +3490,22 @@ namespace NiyojakProdWeb
         public Int32? isnew { get; set; }
     }
 
+    public class ShaakhaaVistarAadhaarModel
+    {
+        public int SwayamsevakID { get; set; }
+        public string FullName { get; set; }
+        public string MobileNumber { get; set; }
+        public string DaayitvaName { get; set; }
+        public int? LevelID { get; set; }
+        public string LevelName { get; set; }
+    }
+
     public class spgetskhaavistarbyidResp
     {
         public String Status { get; set; }
         public String Message { get; set; }
         public SaveShaakhaaAppDataRequest obj { get; set; }
+        public List<ShaakhaaVistarAadhaarModel> shaakhaaVistarAadharList { get; set; }
     }
 
     public class yestardayShaakhaaVruttaResponse
@@ -3633,6 +3644,23 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public ShaakhaaVruttaBALwcf ShaakhaaVruttaList { get; set; }
+        public List<staticdetail> Data { get; set; }
+    }
+
+    public class staticdetail
+    {
+        public Int32 GroupId { get; set; }
+        public Int32 StaticID { get; set; }
+        public String name { get; set; }
+    }
+
+    public class ShakhaRankResponse
+    {
+        public int geounitid { get; set; }
+        public string geounitname { get; set; }
+        public int Score { get; set; }
+        public int RankNo { get; set; }
+
     }
 
     public class shakhaadailyResponse
@@ -3642,6 +3670,7 @@ namespace NiyojakProdWeb
         public int totalpresent { get; set; }
         public int totalnewpresent { get; set; }
         public List<Activitydata> Data { get; set; }
+        public ShakhaRankResponse shaakhaaresponse { get; set; }
     }
 
     public class Activitydata
@@ -3652,6 +3681,7 @@ namespace NiyojakProdWeb
         public int Value { get; set; }
     }
 
+
     public class shakhaamonthlyResponse
     {
         public String Status { get; set; }
@@ -3659,6 +3689,7 @@ namespace NiyojakProdWeb
         public int totalpresent { get; set; }
         public int totalnewpresent { get; set; }
         public List<Activitydatamonthly> MData { get; set; }
+        public ShakhaRankResponse shaakhaaresponse { get; set; }
     }
 
     public class Activitydatamonthly
@@ -3689,8 +3720,18 @@ namespace NiyojakProdWeb
         public int milancount { get; set; } //added
         public int mansikcount { get; set; } //added
         public int sangacount { get; set; } //added
+        public int PravasiKaryakartaCount { get; set; } //added
+        public int ShaakhaPravasiCount { get; set; } //added
         public List<presentList> pData { get; set; }
         public List<Activitydata> aData { get; set; }
+        public List<yestardayshaakhaadetaildata> sdetail { get; set; }
+    }
+
+    public class yestardayshaakhaadetaildata
+    {
+        public string sname { get; set; }
+        public int value { get; set; }
+        public int kittedin { get; set; }
     }
 
     public class presentList
@@ -3708,6 +3749,9 @@ namespace NiyojakProdWeb
         public int milancount { get; set; } //added
         public int mansikcount { get; set; } //added
         public int sangacount { get; set; } //added
+        public int PravasiKaryakartaCount { get; set; } //added
+        public int ShaakhaPravasiCount { get; set; } //added
+        public int kittedin { get; set; } //added
         public List<presentList> pData { get; set; }
         public List<allweekly> aData { get; set; }
 
@@ -3715,11 +3759,13 @@ namespace NiyojakProdWeb
         public List<totalcountshakha> shaakhanewcount { get; set; }
         public List<totalcountshakha> sapthahiktotalcount { get; set; }
         public List<totalcountshakha> sapthahiknewcount { get; set; }
+        public List<yestardayshaakhaadetaildata> sdetail { get; set; }
     }
 
     public class allweekly
     {
         public string Activity { get; set; }
+        public string ParentActivity { get; set; }
         public int TimesDone { get; set; }
         public int ShaakhaCount { get; set; }
     }
@@ -3766,6 +3812,12 @@ namespace NiyojakProdWeb
         public int milancount { get; set; } //added
         public int mansikcount { get; set; } //added
         public int sangacount { get; set; } //added
+
+        public int PravasiKaryakartaCount { get; set; } //added
+        public int ShaakhaPravasiCount { get; set; } //added
+        public int kittedin { get; set; } //added
+        public List<yestardayshaakhaadetaildata> sdetail { get; set; }
+
         public List<presentList> pData { get; set; }
         public List<allmonth> aData { get; set; }
         public List<totalcountshakha> shaakhatotalcount { get; set; }
@@ -3791,6 +3843,7 @@ namespace NiyojakProdWeb
         public int totalnewpresent { get; set; }
 
         public List<ActivityMonthlyData> Data { get; set; }
+        public ShakhaRankResponse shaakhaaresponse { get; set; }
 
     }
 
@@ -3826,6 +3879,10 @@ namespace NiyojakProdWeb
         public List<totalcountshakha> sapthahiktotalcount { get; set; }
         public List<totalcountshakha> sapthahiknewcount { get; set; }
 
+        public int PravasiKaryakartaCount { get; set; } //added
+        public int ShaakhaPravasiCount { get; set; } //added
+        public int kittedin { get; set; } //added
+        public List<yestardayshaakhaadetaildata> sdetail { get; set; }
 
     }
 
@@ -3879,6 +3936,7 @@ namespace NiyojakProdWeb
     {
         public string Value { get; set; }
         public string Type { get; set; }
+        public int id { get; set; }//added
     }
 
     public class MylvlResponse
@@ -3907,7 +3965,7 @@ namespace NiyojakProdWeb
         public int RankMovement { get; set; }
         public int totalshaakha { get; set; }
     }
-               
+
 
 
     public class mylvlgraph
@@ -3933,6 +3991,24 @@ namespace NiyojakProdWeb
         public string vdate { get; set; }
         public string Type { get; set; }
     }
+
+    public class SearchSwayamsevakResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<SearchSwayamsevakdata> data { get; set; }
+    }
+
+    public class SearchSwayamsevakdata
+    {
+        public int swayamSevakID { get; set; }
+        public int levelID { get; set; }
+        public int isanya { get; set; }
+        public string fullName { get; set; }
+        public string mobileNumber { get; set; }
+        public string daayitvaName { get; set; }
+        public string levelName { get; set; }
+    }
+
 }
 
-       

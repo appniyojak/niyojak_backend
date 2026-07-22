@@ -576,7 +576,7 @@ namespace NiyojakProdWeb
         public String aadhar3 { get; set; } = string.Empty;
         public String aadhar4 { get; set; } = string.Empty;
         public String aadhar5 { get; set; } = string.Empty;
-
+        public String adhaarList { get; set; } = string.Empty;
 
 
         //public String Sankalp1Aadhaar { get; set; }
@@ -633,6 +633,7 @@ namespace NiyojakProdWeb
     {
         public Int32? ShaakhaaID { get; set; }
         public string Vruttadate { get; set; }
+        public Int32? AppUserID { get; set; }
     }
 
     public class SaveShaakhaaVruttaForAppRequest
@@ -2541,6 +2542,7 @@ namespace NiyojakProdWeb
         public Int32? days { get; set; }
         public Int32? startyear { get; set; }
         public Int32? endyear { get; set; }
+        public String date { get; set; } = string.Empty;
     }
 
     public class karyakramRequest
@@ -2571,6 +2573,12 @@ namespace NiyojakProdWeb
         public Int32? TargetGeoUnitID { get; set; }
         public string type { get; set; }
     }
-
+    public class SearchSwayamsevak
+    {
+        public int AppUserID { get; set; }
+        public int? GeounitId { get; set; }
+        public string SearchText { get; set; }
+        public string From { get; set; } = string.Empty;
+    }
 
 }
