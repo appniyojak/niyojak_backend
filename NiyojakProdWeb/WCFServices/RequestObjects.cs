@@ -534,6 +534,7 @@ namespace NiyojakProdWeb
     public class GetShaakhaaDetailsForAppRequest
     {
         public Int32 ShaakhaaID { get; set; }
+        public Int32 AppUserID { get; set; }
     }
 
     public class SaveShaakhaaAppDataRequest
@@ -571,12 +572,16 @@ namespace NiyojakProdWeb
         public Int32? OptionalShaaririkVishayID { get; set; }
         public Int32 ModifiedBy { get; set; }
 
-        public String aadhar1 { get; set; } = string.Empty;
-        public String aadhar2 { get; set; } = string.Empty;
-        public String aadhar3 { get; set; } = string.Empty;
-        public String aadhar4 { get; set; } = string.Empty;
-        public String aadhar5 { get; set; } = string.Empty;
-        public String adhaarList { get; set; } = string.Empty;
+        public List<VistarAadhar> aadhardata { get; set; }
+        public List<ShaakhaaVistarAadhaarModel> shaakhaaVistarAadharList { get; set; }
+
+
+        //public String aadhar1 { get; set; } = string.Empty;
+        //public String aadhar2 { get; set; } = string.Empty;
+        //public String aadhar3 { get; set; } = string.Empty;
+        //public String aadhar4 { get; set; } = string.Empty;
+        //public String aadhar5 { get; set; } = string.Empty;
+        //public String adhaarList { get; set; } = string.Empty;
 
 
         //public String Sankalp1Aadhaar { get; set; }
@@ -602,6 +607,12 @@ namespace NiyojakProdWeb
         //public Int32? Sankalp3CompletionMonth { get; set; }
         //public Int32? Sankalp3CompletionYear { get; set; }
     }
+
+    public class VistarAadhar
+        {
+            public int SwayamsevakID { get; set; }
+            public int IsAnya { get; set; }
+        }
 
     public class SaveShaakhaaCoordinatesForAppRequest
     {
@@ -2580,5 +2591,21 @@ namespace NiyojakProdWeb
         public string SearchText { get; set; }
         public string From { get; set; } = string.Empty;
     }
+
+    public static class ShaakhaaVruttaFileType
+    {
+        public const string SajjanShakti = "SajjanShakti";   // marker text written in Sheet1!A1 of the Sajjan Shakti template
+        public const string AnyaPrabhavi = "AnyaPrabhavi";   // marker text written in Sheet1!A1 of the AnyaPrabhavi template
+    }
+
+    public class ImportShaakhaaVruttaExcelRequest
+    {
+        public int AppUserID { get; set; }
+        public int TargetGeoUnitID { get; set; }
+        public string type { get; set; }         // "SajjanShakti" or "AnyaPrabhavi"
+        public string ExcelBase64 { get; set; }  // base64 content of the uploaded .xlsx
+        public string FileName { get; set; }
+    }
+
 
 }

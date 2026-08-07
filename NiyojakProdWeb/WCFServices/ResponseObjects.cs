@@ -2255,6 +2255,8 @@ namespace NiyojakProdWeb
         public String description { get; set; }
     }
 
+    
+
 
     public class VijayadashamiUtsavReportResponse
     {
@@ -3493,6 +3495,7 @@ namespace NiyojakProdWeb
     public class ShaakhaaVistarAadhaarModel
     {
         public int SwayamsevakID { get; set; }
+        public int IsAnya { get; set; }
         public string FullName { get; set; }
         public string MobileNumber { get; set; }
         public string DaayitvaName { get; set; }
@@ -3505,7 +3508,6 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public SaveShaakhaaAppDataRequest obj { get; set; }
-        public List<ShaakhaaVistarAadhaarModel> shaakhaaVistarAadharList { get; set; }
     }
 
     public class yestardayShaakhaaVruttaResponse
@@ -3907,6 +3909,10 @@ namespace NiyojakProdWeb
         public int sangacount { get; set; } //added
         public List<vgraph> vData { get; set; }
         public List<hgraph> hData { get; set; }
+        public List<fgraph> shaakhaData { get; set; }
+        public List<fgraph> saptahikData { get; set; }
+        public List<fgraph> manshikData { get; set; }
+        public List<fgraph> sangaData { get; set; }
     }
 
     public class vgraph
@@ -3923,6 +3929,23 @@ namespace NiyojakProdWeb
         public int SCount { get; set; }
         public int Month { get; set; }
     }
+
+    public class fgraph
+    { 
+        public String freqname { get; set; } 
+        public int Year { get; set; }
+        public int Month { get; set; }
+        public int FrequencyID { get; set; }
+        public int ShakhaCount1plus { get; set; }
+        public int ShakhaCount15plus { get; set; }
+        public int saphathikCount1plus { get; set; }
+        public int saphathikCount3plus { get; set; }
+        public int manshikCount1plus { get; set; }
+        public int sangaCount1plus { get; set; }
+    }
+ 
+ 
+    
 
 
     public class RefreshHomeScreenForAppNamesResponse
@@ -4008,7 +4031,86 @@ namespace NiyojakProdWeb
         public string mobileNumber { get; set; }
         public string daayitvaName { get; set; }
         public string levelName { get; set; }
+        public string daayitvaGeoUnitName { get; set; }
     }
 
+    
+
+
+    public class MasterDataItem
+    {
+        public int id { get; set; }
+        public string data { get; set; }
+    }
+
+    public class SajjanShaktiMasterData
+    {
+        public List<MasterDataItem> ShreniList { get; set; }          // सज्जन शक्ति श्रेणी
+        public List<MasterDataItem> SamparkSthitiList { get; set; }   // सज्जन शक्ति संपर्क स्थिति
+        public List<MasterDataItem> VisheshList { get; set; }         // सज्जन शक्ति विशेष
+        public List<MasterDataItem> PrabhavKshetraList { get; set; }  // सज्जन शक्ति प्रभाव क्षेत्र
+    }
+
+    public class AnyaPrabhaviMasterData
+    {
+        public List<MasterDataItem> ShreniList { get; set; }          // श्रेणी
+        public List<MasterDataItem> UpshreniList { get; set; }        // उपश्रेणी (see NOTE in ExcelHelper about shreni->upshreni mapping)
+        public List<MasterDataItem> VisheshList { get; set; }         // अन्यप्रभावीलोकंविशेष
+        public List<MasterDataItem> PrabhavKshetraList { get; set; }  // अन्यप्रभावीलोकंप्रभावक्षेत्र
+        public List<MasterDataItem> SamparkSthitiList { get; set; }   // अन्यप्रभावीलोकंसंपर्कस्थिति
+    }
+
+
+    public class ShaakhaaVruttaExcelRow
+    {
+        public int ExcelRowNumber { get; set; }   // actual row number in the sheet, used later for error reporting
+
+        // ---- Common columns (both formats) ----
+        public string Naav { get; set; }                    // नाव
+        public string Patta { get; set; }                   // पत्ता
+        public string Doorbhash { get; set; }                // दूरभाष
+        public string Ling { get; set; }                     // लिंग
+        public int IsFemale { get; set; }                     // लिंग
+
+        // ---- AnyaPrabhavi specific ----
+        public string Shreni { get; set; }                   // श्रेणी  (sajjan: direct column | anya: left part of "श्रेणी / उपश्रेणी")
+        public int Shreniid { get; set; }                   // श्रेणी  (sajjan: direct column | anya: left part of "श्रेणी / उपश्रेणी") ddl value id 
+        public string Upshreni { get; set; }                 // उपश्रेणी (anya only)
+        public int Upshreniid { get; set; }                 // उपश्रेणी (anya only) ddl value id 
+        public string AnyaVishesh { get; set; }               // विशेष (anya)
+        public int AnyaVisheshid { get; set; }               // विशेष (anya) ddl value id 
+        public string AnyaPrabhavKshetra { get; set; }        // प्रभाव क्षेत्र (anya)
+        public int AnyaPrabhavKshetraid { get; set; }        // प्रभाव क्षेत्र (anya) ddl value id 
+        public string AnyaVisheshMahiti { get; set; }         // अन्य विशेष माहिती (anya only)
+        public string AnyaSamparkSthiti { get; set; }         // संपर्क स्थिति (anya)
+        public int AnyaSamparkSthitiid { get; set; }         // संपर्क स्थिति ddl value id 
+
+        // ---- SajjanShakti specific ----
+        public string SansthaNaav { get; set; }                // संस्थेचे नाव (sajjan)
+        public string SansthaPadavi { get; set; }               // संस्थेत कुठल्या पदावर (sajjan)
+        public string SajjanSamparkSthiti { get; set; }         // संपर्क स्थिति (sajjan)
+        public int SajjanSamparkSthitiid { get; set; }         // संपर्क स्थिति (sajjan) ddl value id 
+        public string SajjanVishesh { get; set; }               // विशेष (sajjan)
+        public int SajjanVisheshid { get; set; }               // विशेष (sajjan) ddl value id 
+        public string SajjanPrabhavKshetra { get; set; }        // प्रभाव क्षेत्र (sajjan)
+        public int SajjanPrabhavKshetraid { get; set; }        // प्रभाव क्षेत्र (sajjan) ddl value id 
+
+        // ---- Common trailing columns ----
+        public string SamparkSutraNaav { get; set; }            // संपर्क सूत्र नाव
+        public string SamparkSutraDoorbhash { get; set; }       // संपर्क सूत्रांचे दूरभाष
+
+        // ---- Bookkeeping filled in the NEXT step (validation) ----
+        public string RowStatus { get; set; }                   // Valid / Invalid / Duplicate
+        public List<string> ErrorMessages { get; set; } = new List<string>();
+    }
+
+    public class ImportShaakhaaVruttaExcelResponse
+    {
+         public string Status { get; set; }
+         public string Message { get; set; }
+         public List<ShaakhaaVruttaExcelRow> Valid { get; set; }
+         public List<ShaakhaaVruttaExcelRow> Invalid { get; set; }
+         public List<ShaakhaaVruttaExcelRow> Duplicate { get; set; }
+    }
 }
 

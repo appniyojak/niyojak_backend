@@ -98,6 +98,8 @@ namespace NiyojakProdWeb
         public Int32? ParentVastiID { get; set; }
         public Int32? canEdit { get; set; }
         public Int32? ParentUpaNagarID { get; set; }
+        public Int32? isnew { get; set; }
+        public Int32? anya { get; set; }
         public Boolean? HasGraaminKshetra { get; set; }
 
         public String GeoUnitNameEnglish { get; set; }
@@ -787,6 +789,7 @@ namespace NiyojakProdWeb
         public Int32 ShaakhaaID { get; set; }
         public Int32? PraantID { get; set; }
         public Int32? isnew { get; set; }
+        public Int32? IsAnya { get; set; }
         public Int32? pkid { get; set; }
         public Int32? GeoUnitID { get; set; }
         public String GeoUnitName { get; set; }
@@ -821,6 +824,7 @@ namespace NiyojakProdWeb
         public String KaaryavaahMobileNumber { get; set; }
         public String SahaKaaryavaahName { get; set; }
         public String SahaKaaryavaahMobileNumber { get; set; }
+        public String trail { get; set; }
         public Int32? ParentVastiID { get; set; }
         public Int32? ParentGraamID { get; set; }
         public Int32? ParentMandalID { get; set; }

@@ -8,6 +8,8 @@ using System.Net;
 using System.IO;
 using System.Text;
 using System.Data;
+using NiyojakProdWeb.WCFServices;
+using System.Web; 
 
 namespace NiyojakProdWeb
 {
@@ -5426,6 +5428,26 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        public getgeounitdataforabhiyaanResponse getgeounitdataforvistar(DeleteSwayamsevakDataForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getgeounitdataforabhiyaanResponse respObj = new getgeounitdataforabhiyaanResponse();
+            try
+            {
+                getgeounitdataforabhiyaanResponse abc = DALwcf.getgeounitdataforvistar(reqObj);
+                respObj.GeoUnitListforAbhiyaan = abc.GeoUnitListforAbhiyaan;
+                respObj.Message = "Data Get Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
 
         #endregion
 
@@ -5720,7 +5742,7 @@ namespace NiyojakProdWeb
 
         #endregion
 
-        #region Notification
+        #region Notification and SMS
         public DeleteSwayamsevakDataForAppResponse sendnotificationforvruttaShakhaa()
         {
             DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
@@ -5746,6 +5768,25 @@ namespace NiyojakProdWeb
             {
                 DALwcf dal = new DALwcf();
                 dal.sendnotificationforvruttaNagar();
+
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+            return respObj;
+        }
+
+        public DeleteSwayamsevakDataForAppResponse chksmscount()
+        {
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                DALwcf dal = new DALwcf();
+                dal.chksmscount();
 
                 respObj.Message = "Success";
                 respObj.Status = "200";
@@ -5819,6 +5860,126 @@ namespace NiyojakProdWeb
                 respObj.Status = "Success";
             }
 
+            return respObj;
+        }
+
+        public ImportShaakhaaVruttaExcelResponse ExcelUploadsajjananya(ImportShaakhaaVruttaExcelRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            ImportShaakhaaVruttaExcelResponse respObj = new ImportShaakhaaVruttaExcelResponse();
+            try
+            {
+
+                
+
+                // ---- 1) type must be one of the two known types ----
+                if (reqObj.type != ShaakhaaVruttaFileType.SajjanShakti &&
+                    reqObj.type != ShaakhaaVruttaFileType.AnyaPrabhavi)
+                {
+                    respObj.Status = "Failed";
+                    respObj.Message = "Invalid type. type must be 'SajjanShakti' or 'AnyaPrabhavi'.";
+                    return respObj;
+                }
+
+                if (string.IsNullOrWhiteSpace(reqObj.ExcelBase64))
+                {
+                    respObj.Status = "Failed";
+                    respObj.Message = "Excel file is required.";
+                    return respObj;
+                }
+
+                byte[] fileBytes = Convert.FromBase64String(reqObj.ExcelBase64);
+
+
+                // ---- 2) file must belong to the requested type ----
+                // Sheet1!A1 holds a marker ("SajjanShakti"/"AnyaPrabhavi") baked into each template.
+                // If type=SajjanShakti but an AnyaPrabhavi file (or vice versa) was uploaded, reject here.
+                string markerValue = ExcelHelper.GetMarkerValue(fileBytes);
+                if (!string.Equals(markerValue, reqObj.type, StringComparison.OrdinalIgnoreCase))
+                {
+                    respObj.Status = "Failed";
+                    respObj.Message = reqObj.type == ShaakhaaVruttaFileType.SajjanShakti
+                        ? "Uploaded file is not a valid Sajjan Shakti format excel."
+                        : "Uploaded file is not a valid Anya Prabhavi format excel.";
+                    return respObj;
+                }
+
+                // ---- 3) load master data for this type (used by the NEXT step to validate rows) ----
+                object masterData = DALwcf.GetBulkExcelUploadsajjananya(reqObj.type);
+                // type == SajjanShakti -> masterData is SajjanShaktiMasterData
+                // type == AnyaPrabhavi -> masterData is AnyaPrabhaviMasterData
+
+                // ---- 4) load every data row from the excel into alldata (no validation yet) ----
+                List<ShaakhaaVruttaExcelRow> alldata = ExcelHelper.ReadExcelToAllData(fileBytes, reqObj.type);
+
+                // ---- 5) map master-data text values on each row to their ddl ids ----
+                ExcelHelper.MapMasterDataIds(alldata, reqObj.type, masterData);
+
+                // buckets to be filled in the NEXT step
+                List<ShaakhaaVruttaExcelRow> validdata = new List<ShaakhaaVruttaExcelRow>();
+                List<ShaakhaaVruttaExcelRow> invaliddata = new List<ShaakhaaVruttaExcelRow>();
+                List<ShaakhaaVruttaExcelRow> duplicatedata = new List<ShaakhaaVruttaExcelRow>();
+
+                var excelDuplicateDoorbhash = alldata
+                                            .Where(x => !string.IsNullOrWhiteSpace(x.Doorbhash))
+                                            .GroupBy(x => x.Doorbhash.Trim())
+                                            .Where(g => g.Count() > 1)
+                                            .Select(g => g.Key)
+                                            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+                for (int i = alldata.Count - 1; i >= 0; i--)
+                {
+                    var row = alldata[i];
+
+                    if (!string.IsNullOrWhiteSpace(row.Doorbhash) &&
+                        excelDuplicateDoorbhash.Contains(row.Doorbhash.Trim()))
+                    {
+                        row.RowStatus = "Duplicate";
+                        duplicatedata.Add(row);
+                        alldata.RemoveAt(i);
+                    }
+                }
+
+                // ---- 6) duplicate check on Doorbhash against the DB (Vastisarsajjanshakti / VastisarAnyaprabhavilokam) ----
+                List<string> allDoorbhashValues = new List<string>();
+                foreach (var row in alldata)
+                    allDoorbhashValues.Add(row.Doorbhash);
+
+                HashSet<string> existingDoorbhashSet = DALwcf.GetExistingDoorbhashSet(reqObj.type, allDoorbhashValues);
+
+                for (int i = alldata.Count - 1; i >= 0; i--)
+                {
+                    var row = alldata[i];
+                    if (!string.IsNullOrWhiteSpace(row.Doorbhash) && existingDoorbhashSet.Contains(row.Doorbhash))
+                    {
+                        row.RowStatus = "Duplicate";
+                        duplicatedata.Add(row);
+                        alldata.RemoveAt(i);
+                    }
+                }
+
+                // ---- 7) required-field check; incomplete rows move to invaliddata ----
+                    invaliddata = ExcelHelper.ExtractInvalidRows(alldata, reqObj.type);
+                    validdata = alldata;
+                // whatever is left in alldata is valid
+                foreach (var row in alldata)
+                    row.RowStatus = "Valid";
+
+
+                // TODO next step: validate each row in alldata against masterData
+                // (and against the AppUserID / TargetGeoUnitID scope), splitting rows into
+                // validdata / invaliddata / duplicatedata.
+                respObj.Duplicate = duplicatedata;
+                respObj.Valid = validdata;
+                respObj.Invalid = invaliddata;
+                respObj.Status = "Success";
+                respObj.Message = alldata.Count + " rows read from excel.";
+            }
+            catch (Exception e)
+            {
+                respObj.Status = "Failed";
+                respObj.Message = "Operation failed - " + e.Message;
+            }
             return respObj;
         }
     }
