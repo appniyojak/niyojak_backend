@@ -5031,7 +5031,7 @@ namespace NiyojakProdWeb
 
         #region Events
         public static List<EventMasterBALwcf> GetEventListForApp(Int32? eventID, Int32? appUserID,
-            String eventName, String fromDateStr, String toDateStr)
+            String eventName, String fromDateStr, String toDateStr,Int32? isfuture)
         {
             List<EventMasterBALwcf> lstEvent = new List<EventMasterBALwcf>();
             String connectionString = CommonUtils.ConnectionString;
@@ -5055,6 +5055,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iEventName", eventName);
                     cmd.Parameters.AddWithValue("@iFromDateStr", fromDateStr);
                     cmd.Parameters.AddWithValue("@iToDateStr", toDateStr);
+                    cmd.Parameters.AddWithValue("@isfuture", isfuture);
 
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
@@ -5082,7 +5083,13 @@ namespace NiyojakProdWeb
                             objEvent.Venue = drReader["Venue"].ToString();
                             objEvent.PreparationDetail = drReader["PreparationDetail"].ToString();
                             objEvent.Description = drReader["Description"].ToString();
+                            objEvent.apekshitCnt = Convert.ToInt32(drReader["apekshitCnt"]);
+                            objEvent.presentCnt = Convert.ToInt32(drReader["presentCnt"]);
+                            objEvent.absentCnt = Convert.ToInt32(drReader["absentCnt"]);
+                            objEvent.pStatus = drReader["pStatus"] == DBNull.Value ? (int?)null : Convert.ToInt32(drReader["pStatus"]);
+                            objEvent.reason = drReader["reason"].ToString();
 
+                            objEvent.isfuture = Convert.ToInt32(drReader["isfuture"]);
                             lstEvent.Add(objEvent);
                         }
 
@@ -5267,6 +5274,8 @@ namespace NiyojakProdWeb
             String connectionString = CommonUtils.ConnectionString;
             try
             {
+                Common cs = new Common();
+
                 //using (MySqlConnection con = new MySqlConnection(connectionString))
                 using (SqlConnection con = new SqlConnection(connectionString))
                 {
@@ -5290,8 +5299,23 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@oEventID", 0);
                     cmd.Parameters["@oEventID"].Direction = ParameterDirection.Output;
 
-                    cmd.ExecuteNonQuery();
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        while (drReader.Read())
+                        {
+                            string DeviceID = drReader["devicekey"] != DBNull.Value ? drReader["devicekey"].ToString() : "";
+                            string MsgTitle = drReader["msgtitle"] != DBNull.Value ? drReader["msgtitle"].ToString() : "";
+                            string msgtxt = drReader["msgtext"] != DBNull.Value ? drReader["msgtext"].ToString() : "";
+                            string refid = drReader["refid"] != DBNull.Value ? drReader["refid"].ToString() : "";
+                            string activity = drReader["activity"] != DBNull.Value ? drReader["activity"].ToString() : "";
+                            string MsgID = drReader["msgid"] != DBNull.Value ? drReader["msgid"].ToString() : "";
+
+                            cs.PushAndroidNotification(DeviceID, MsgTitle, msgtxt, refid, activity, MsgID);
+                        }
+                    }
+
                     oEventID = Convert.ToInt32(cmd.Parameters["@oEventID"].Value.ToString());
+
                 }
             }
             catch (Exception e)
@@ -21901,6 +21925,235 @@ namespace NiyojakProdWeb
 
             return existing;
         }
+
+
+        public static bool ChangeEventStatusForSwayamsevak(ChangeEventStatusForSwayamsevakRequest abc)
+        {
+
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spChangeEventStatusForSwayamsevak";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@iEventID", abc.EventID);
+                    cmd.Parameters.AddWithValue("@Status", abc.Status);
+                    cmd.Parameters.AddWithValue("@SwayamsevakID", abc.SwayamsevakID);
+                    cmd.Parameters.AddWithValue("@iAppUserID", abc.AppUserID);
+                    cmd.Parameters.AddWithValue("@Remark", abc.Remark); 
+
+                    int total = cmd.ExecuteNonQuery();
+                    return true;
+
+                }
+            }
+
+            catch (Exception e)
+            {
+                throw e;
+                return false;
+            }
+
+        }
+
+
+
+        public static GetEventStatusForAllSwayamsevakResponse GetEventStatusForAllSwayamsevak(GetEventStatusForAllSwayamsevakRequest reqObj)
+        {
+            GetEventStatusForAllSwayamsevakResponse abc = new GetEventStatusForAllSwayamsevakResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandText = "spGetEventStatusForAllSwayamsevak";
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+                    cmd.Parameters.AddWithValue("@iEventID", reqObj.EventID);
+                    cmd.Parameters.AddWithValue("@iAppUserID", reqObj.AppUserID);  
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+
+                         
+                        while (drReader.Read())
+                        {
+
+                            abc.totalExpected = drReader["totalExpected"] != DBNull.Value ? Convert.ToInt32(drReader["totalExpected"]) : 0;
+                            abc.totalPresentCnt = drReader["totalPresentCnt"] != DBNull.Value ? Convert.ToInt32(drReader["totalPresentCnt"]) : 0;
+                            abc.totalHalfpresentCnt = drReader["totalHalfpresentCnt"] != DBNull.Value ? Convert.ToInt32(drReader["totalHalfpresentCnt"]) : 0; 
+                            abc.totalAbsentCnt = drReader["totalAbsentCnt"] != DBNull.Value ? Convert.ToInt32(drReader["totalAbsentCnt"]) : 0; 
+                            abc.noResponseCnt = drReader["noResponseCnt"] != DBNull.Value ? Convert.ToInt32(drReader["noResponseCnt"]) : 0; 
+                             
+                        } 
+
+                        drReader.NextResult();
+
+                        List<data> aa = new List<data>();
+
+                        while (drReader.Read())
+                        {
+                            data a = new data();
+                            a.SwayamsevakID = drReader["SwayamsevakID"] != DBNull.Value ? Convert.ToInt32(drReader["SwayamsevakID"]) : 0;
+                            a.FullName = drReader["FullName"] != DBNull.Value ? drReader["FullName"].ToString() : "";
+                            a.MobileNumber = drReader["MobileNumber"] != DBNull.Value ? drReader["MobileNumber"].ToString() : "";
+                            a.dname = drReader["dname"] != DBNull.Value ? drReader["dname"].ToString() : "";
+                            a.reason = drReader["reason"] != DBNull.Value ? drReader["reason"].ToString() : "";
+
+                            aa.Add(a);
+                        }
+                        abc.noResponse = aa;
+                        drReader.NextResult();
+                        List<data> ab = new List<data>();
+
+                        while (drReader.Read())
+                        {
+                            data a = new data();
+                            a.SwayamsevakID = drReader["SwayamsevakID"] != DBNull.Value ? Convert.ToInt32(drReader["SwayamsevakID"]) : 0;
+                            a.FullName = drReader["FullName"] != DBNull.Value ? drReader["FullName"].ToString() : "";
+                            a.MobileNumber = drReader["MobileNumber"] != DBNull.Value ? drReader["MobileNumber"].ToString() : "";
+                            a.dname = drReader["dname"] != DBNull.Value ? drReader["dname"].ToString() : "";
+                            a.reason = drReader["reason"] != DBNull.Value ? drReader["reason"].ToString() : "";
+
+                            ab.Add(a);
+                        }
+                        abc.Absent = ab;
+                        drReader.NextResult();
+                        List<data> ac = new List<data>();
+
+                        while (drReader.Read())
+                        {
+                            data a = new data();
+                            a.SwayamsevakID = drReader["SwayamsevakID"] != DBNull.Value ? Convert.ToInt32(drReader["SwayamsevakID"]) : 0;
+                            a.FullName = drReader["FullName"] != DBNull.Value ? drReader["FullName"].ToString() : "";
+                            a.MobileNumber = drReader["MobileNumber"] != DBNull.Value ? drReader["MobileNumber"].ToString() : "";
+                            a.dname = drReader["dname"] != DBNull.Value ? drReader["dname"].ToString() : "";
+                            a.reason = drReader["reason"] != DBNull.Value ? drReader["reason"].ToString() : "";
+
+                            ac.Add(a);
+                        }
+                        abc.Present = ac;
+                        drReader.NextResult();
+                        List<data> ad = new List<data>();
+
+                        while (drReader.Read())
+                        {
+                            data a = new data();
+                            a.SwayamsevakID = drReader["SwayamsevakID"] != DBNull.Value ? Convert.ToInt32(drReader["SwayamsevakID"]) : 0;
+                            a.FullName = drReader["FullName"] != DBNull.Value ? drReader["FullName"].ToString() : "";
+                            a.MobileNumber = drReader["MobileNumber"] != DBNull.Value ? drReader["MobileNumber"].ToString() : "";
+                            a.dname = drReader["dname"] != DBNull.Value ? drReader["dname"].ToString() : "";
+                            a.reason = drReader["reason"] != DBNull.Value ? drReader["reason"].ToString() : "";
+
+                            ad.Add(a);
+                        }
+                        abc.Halfpresent = ad;
+
+
+
+                        return abc;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+        }
+
+
+        public static DeleteSwayamsevakDataForAppResponse DublicateEvent(DublicateEventRequest jrObj)
+        {
+            DeleteSwayamsevakDataForAppResponse abc = new DeleteSwayamsevakDataForAppResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                Common cs = new Common();
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spDublicateEvent";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@iEventID", jrObj.EventID);
+                    cmd.Parameters.AddWithValue("@iModifiedBy", jrObj.ModifiedBy);
+                    cmd.Parameters.AddWithValue("@iToDateStr", jrObj.ToDateStr);
+                    cmd.Parameters.AddWithValue("@iFromDateStr", jrObj.FromDateStr);
+                    cmd.Parameters.AddWithValue("@iFromTimeStr", jrObj.FromTimeStr);
+                    cmd.Parameters.AddWithValue("@iToTimeStr", jrObj.ToTimeStr); 
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+
+                        while (drReader.Read())
+                        {
+                            abc.Status = drReader["statuscode"] != DBNull.Value ? drReader["statuscode"].ToString() : "";
+                            abc.Message = drReader["msg"] != DBNull.Value ? drReader["msg"].ToString() : "";                            
+                        }
+
+                        drReader.NextResult();
+
+                        while (drReader.Read())
+                        {
+                            string DeviceID = drReader["devicekey"] != DBNull.Value ? drReader["devicekey"].ToString() : "";
+                            string MsgTitle = drReader["msgtitle"] != DBNull.Value ? drReader["msgtitle"].ToString() : "";
+                            string msgtxt = drReader["msgtext"] != DBNull.Value ? drReader["msgtext"].ToString() : "";
+                            string refid = drReader["refid"] != DBNull.Value ? drReader["refid"].ToString() : "";
+                            string activity = drReader["activity"] != DBNull.Value ? drReader["activity"].ToString() : "";
+                            string MsgID = drReader["msgid"] != DBNull.Value ? drReader["msgid"].ToString() : "";
+
+                            //cs.PushAndroidNotification(DeviceID, MsgTitle, msgtxt, refid, activity, MsgID);
+
+                            _ = Task.Run(() => cs.PushAndroidNotification(DeviceID, MsgTitle, msgtxt, refid, activity, MsgID));
+
+                            //_ = Task.Run(() =>
+                            //{
+                            //    try
+                            //    {
+                            //        cs.PushAndroidNotification(DeviceID, MsgTitle, msgtxt, refid, activity, MsgID);
+                            //    }
+                            //    catch (Exception ex)
+                            //    {
+                            //        // Log exception
+                            //    }
+                            //});
+
+
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            return abc;
+        }
+
     }
 
 }

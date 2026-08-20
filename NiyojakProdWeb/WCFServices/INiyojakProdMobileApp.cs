@@ -805,6 +805,17 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "ExcelUploadsajjananya", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         ImportShaakhaaVruttaExcelResponse ExcelUploadsajjananya(ImportShaakhaaVruttaExcelRequest reqObj);
+
+
+
+        [WebInvoke(UriTemplate = "ChangeEventStatusForSwayamsevak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveSwayamsevakAppPagesResponse ChangeEventStatusForSwayamsevak(ChangeEventStatusForSwayamsevakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "GetEventStatusForAllSwayamsevak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        GetEventStatusForAllSwayamsevakResponse GetEventStatusForAllSwayamsevak(GetEventStatusForAllSwayamsevakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DublicateEvent", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSwayamsevakDataForAppResponse DublicateEvent(DublicateEventRequest reqObj);
     }
 }
 

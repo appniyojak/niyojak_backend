@@ -1795,7 +1795,7 @@ namespace NiyojakProdWeb
             try
             {
                 List<EventMasterBALwcf> emList = DALwcf.GetEventListForApp(reqObj.EventID, reqObj.AppUserID,
-                        reqObj.EventName, reqObj.FromDateStr, reqObj.ToDateStr);
+                        reqObj.EventName, reqObj.FromDateStr, reqObj.ToDateStr, reqObj.isfuture);
 
                 respObj.ListEventMaster = emList;
                 respObj.Message = "Event List Returned ";
@@ -5980,6 +5980,69 @@ namespace NiyojakProdWeb
                 respObj.Status = "Failed";
                 respObj.Message = "Operation failed - " + e.Message;
             }
+            return respObj;
+        }
+
+
+
+        public SaveSwayamsevakAppPagesResponse ChangeEventStatusForSwayamsevak(ChangeEventStatusForSwayamsevakRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveSwayamsevakAppPagesResponse respObj = new SaveSwayamsevakAppPagesResponse();
+            try
+            {
+                DALwcf.ChangeEventStatusForSwayamsevak(reqObj);
+
+                respObj.Message = "Saved Successfully";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+
+            return respObj;
+        }
+
+
+        public GetEventStatusForAllSwayamsevakResponse GetEventStatusForAllSwayamsevak(GetEventStatusForAllSwayamsevakRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            GetEventStatusForAllSwayamsevakResponse respObj = new GetEventStatusForAllSwayamsevakResponse();
+            try
+            {
+                respObj = DALwcf.GetEventStatusForAllSwayamsevak(reqObj);
+
+                respObj.Message = "Shaakhaa Vrutta List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public DeleteSwayamsevakDataForAppResponse DublicateEvent(DublicateEventRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                respObj = DALwcf.DublicateEvent(reqObj);                 
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
             return respObj;
         }
     }

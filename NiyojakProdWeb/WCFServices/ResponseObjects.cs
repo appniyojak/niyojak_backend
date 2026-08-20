@@ -4112,5 +4112,36 @@ namespace NiyojakProdWeb
          public List<ShaakhaaVruttaExcelRow> Invalid { get; set; }
          public List<ShaakhaaVruttaExcelRow> Duplicate { get; set; }
     }
+
+
+
+
+    public class GetEventStatusForAllSwayamsevakResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public int totalExpected { get; set; }
+        public int totalPresentCnt { get; set; }
+        public int totalHalfpresentCnt { get; set; }
+        public int totalAbsentCnt { get; set; }
+        public int noResponseCnt { get; set; } 
+        public List<data> noResponse{ get; set; }
+        public List<data> Absent { get; set; }
+        public List<data> Present { get; set; }
+        public List<data> Halfpresent { get; set; }
+    }
+
+    public class data
+    {
+        public int SwayamsevakID { get; set; }
+        public String FullName { get; set; }
+        public String MobileNumber { get; set; }
+        public String dname { get; set; }
+        public String reason { get; set; }
+    }
+
+
+
+
 }
 

@@ -806,6 +806,7 @@ namespace NiyojakProdWeb
     public class GetEventListForAppRequest
     {
         public Int32? EventID { get; set; }
+        public Int32? isfuture { get; set; }
         public Int32? AppUserID { get; set; }
         public String EventName { get; set; }
         public String FromDateStr { get; set; }     // Should be in DD-MM-YYYY
@@ -889,6 +890,36 @@ namespace NiyojakProdWeb
         public Int32? EventVruttaID { get; set; }
         public Int32? ModifiedBy { get; set; }
     }
+
+
+
+    public class ChangeEventStatusForSwayamsevakRequest
+    {
+        public Int32? EventID { get; set; }
+        public Int32? AppUserID { get; set; }
+        public Int32? Status { get; set; }
+        public Int32? SwayamsevakID { get; set; }
+        public String Remark { get; set; } 
+    }
+
+    public class GetEventStatusForAllSwayamsevakRequest
+    {
+        public Int32 AppUserID { get; set; }
+        public Int32? EventID { get; set; } 
+    }
+
+
+    public class DublicateEventRequest
+    {
+        public Int32? EventID { get; set; }
+        public Int32? ModifiedBy { get; set; }
+        public String FromDateStr { get; set; }      
+        public String ToDateStr { get; set; }     
+        public String FromTimeStr { get; set; }
+        public String ToTimeStr { get; set; }     
+    }
+
+
     #endregion
 
     #region Abhiyaan

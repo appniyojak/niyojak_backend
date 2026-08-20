@@ -1008,6 +1008,12 @@ namespace NiyojakProdWeb
         public String Venue { get; set; }
         public String PreparationDetail { get; set; }
         public String Description { get; set; }
+        public Int32? apekshitCnt { get; set; }
+        public Int32? presentCnt { get; set; }
+        public Int32? absentCnt { get; set; }
+        public Int32? pStatus { get; set; }
+        public Int32? isfuture { get; set; }
+        public String reason { get; set; } = string.Empty;
     }
 
     public class SwayamsevakCalendarBALwcf
