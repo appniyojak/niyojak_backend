@@ -548,6 +548,11 @@ namespace NiyojakProdWeb
         public Int32? VistaarakMonthCount { get; set; }
         public Int32? VistaarakYearCount { get; set; }
         public Int32? PrachaarakYearCount { get; set; }
+        public Int32? swayamsevakShaakhaaFreq { get; set; }
+        public String jagaranPatrikaTypes { get; set; }
+        public String anyaAreasOfInterest { get; set; }
+        public String anyaAreasOfExpertise { get; set; }
+        public String Email { get; set; }
     }
 
     public class SwayamsevakSanghaShikshanBALwcf
@@ -1014,6 +1019,7 @@ namespace NiyojakProdWeb
         public Int32? pStatus { get; set; }
         public Int32? isfuture { get; set; }
         public String reason { get; set; } = string.Empty;
+        public Int32 isSharing { get; set; }
     }
 
     public class SwayamsevakCalendarBALwcf

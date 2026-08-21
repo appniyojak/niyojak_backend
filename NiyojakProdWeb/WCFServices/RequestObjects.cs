@@ -31,6 +31,7 @@ namespace NiyojakProdWeb
     public class GetSwayamsevaksForAppGridRequest
     {
         public Int32? AppUserID { get; set; }
+        public Int32? GatividhiForID { get; set; }
         public String SearchCriteria { get; set; } = null;
         public Int32? BloodGroupID { get; set; }
         public Int32? MotherTongueID { get; set; }

@@ -428,6 +428,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@proudhvyavsai", reqObj.proudhvyavsai);
                     cmd.Parameters.AddWithValue("@notavaiable", reqObj.notavaiable);
 
+                    cmd.Parameters.AddWithValue("@GatividhiForID", reqObj.GatividhiForID);
 
                     #endregion
 
@@ -1872,7 +1873,7 @@ namespace NiyojakProdWeb
                             swOther.SwayamsevakOtherInfoID = Convert.ToInt32(drReader["SwayamsevakOtherInfoID"]);
                             swOther.SwayamsevakID = Convert.ToInt32(drReader["SwayamsevakID"]);
                             swOther.PraantID = Convert.ToInt32(drReader["PraantID"]);
-                            swOther.BloodGroupID = (drReader["BloodGroupID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BloodGroupID"]));
+                            swOther.BloodGroupID = (drReader["BloodGroupID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BloodGroupID"]));    
                             swOther.BloodGroupCode = drReader["BloodGroupCode"].ToString();
                             swOther.MotherTongueID = (drReader["MotherTongueID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["MotherTongueID"]));
                             swOther.MotherTongueCode = drReader["MotherTongueCode"].ToString();
@@ -1950,6 +1951,14 @@ namespace NiyojakProdWeb
                             swOther.PermanentPinCode = drReader["PermanentPinCode"].ToString();
                             swOther.PermanentStateID = (drReader["PermanentStateID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["PermanentStateID"]));
                             swOther.PermanentStateName = drReader["PermanentStateName"].ToString();
+
+
+                            swOther.anyaAreasOfInterest = drReader["anyaAreasOfInterest"].ToString();
+                            swOther.anyaAreasOfExpertise = drReader["anyaAreasOfExpertise"].ToString();
+                            swOther.jagaranPatrikaTypes = drReader["jagaranPatrikaTypes"].ToString();
+                            swOther.swayamsevakShaakhaaFreq = (drReader["swayamsevakShaakhaaFreq"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["swayamsevakShaakhaaFreq"]));
+
+                            swOther.Email = drReader["Email"] != DBNull.Value ? drReader["Email"].ToString() : "";
                         }
                     }
                 }
@@ -2513,7 +2522,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iPraantID", basicInfo.PraantID);
                     cmd.Parameters.AddWithValue("@iFullName", basicInfo.FullName);
                     cmd.Parameters.AddWithValue("@iMobileNumber", basicInfo.MobileNumber);
-                    cmd.Parameters.AddWithValue("@iEmail", basicInfo.Email);
+                   // cmd.Parameters.AddWithValue("@iEmail", basicInfo.Email);
                     cmd.Parameters.AddWithValue("@iBirthDate", basicInfo.BirthDateStr);
                     cmd.Parameters.AddWithValue("@iLinkedGeoUnitID", basicInfo.LinkedGeoUnitID);
                     cmd.Parameters.AddWithValue("@iLinkedShaakhaaID", basicInfo.LinkedShaakhaaID);
@@ -2623,6 +2632,12 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iVistaarakMonthCount", otherInfo.VistaarakMonthCount);
                     cmd.Parameters.AddWithValue("@iVistaarakYearCount", otherInfo.VistaarakYearCount);
                     cmd.Parameters.AddWithValue("@iPrachaarakYearCount", otherInfo.PrachaarakYearCount);
+
+                    cmd.Parameters.AddWithValue("@anyaAreasOfInterest", otherInfo.anyaAreasOfInterest);
+                    cmd.Parameters.AddWithValue("@anyaAreasOfExpertise", otherInfo.anyaAreasOfExpertise);
+                    cmd.Parameters.AddWithValue("@swayamsevakShaakhaaFreq", otherInfo.swayamsevakShaakhaaFreq);
+                    cmd.Parameters.AddWithValue("@jagaranPatrikaTypes", otherInfo.jagaranPatrikaTypes);
+                    cmd.Parameters.AddWithValue("@iEmail", otherInfo.Email);
 
                     cmd.Parameters.AddWithValue("@iModifiedBy", modifiedBy);
 
@@ -5090,6 +5105,7 @@ namespace NiyojakProdWeb
                             objEvent.reason = drReader["reason"].ToString();
 
                             objEvent.isfuture = Convert.ToInt32(drReader["isfuture"]);
+                            objEvent.isSharing = Convert.ToInt32(drReader["isSharing"]);
                             lstEvent.Add(objEvent);
                         }
 
