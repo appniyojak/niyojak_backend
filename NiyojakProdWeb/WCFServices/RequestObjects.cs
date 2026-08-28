@@ -610,10 +610,10 @@ namespace NiyojakProdWeb
     }
 
     public class VistarAadhar
-        {
-            public int SwayamsevakID { get; set; }
-            public int IsAnya { get; set; }
-        }
+    {
+        public int SwayamsevakID { get; set; }
+        public int IsAnya { get; set; }
+    }
 
     public class SaveShaakhaaCoordinatesForAppRequest
     {
@@ -637,7 +637,7 @@ namespace NiyojakProdWeb
 
     public class GetShaakhaaVruttaListForAppRequest
     {
-        public Int32? ShaakhaaID { get; set; } 
+        public Int32? ShaakhaaID { get; set; }
         public Int32? ShaakhaaVruttaID { get; set; }
     }
 
@@ -900,13 +900,13 @@ namespace NiyojakProdWeb
         public Int32? AppUserID { get; set; }
         public Int32? Status { get; set; }
         public Int32? SwayamsevakID { get; set; }
-        public String Remark { get; set; } 
+        public String Remark { get; set; }
     }
 
     public class GetEventStatusForAllSwayamsevakRequest
     {
         public Int32 AppUserID { get; set; }
-        public Int32? EventID { get; set; } 
+        public Int32? EventID { get; set; }
     }
 
 
@@ -914,10 +914,10 @@ namespace NiyojakProdWeb
     {
         public Int32? EventID { get; set; }
         public Int32? ModifiedBy { get; set; }
-        public String FromDateStr { get; set; }      
-        public String ToDateStr { get; set; }     
+        public String FromDateStr { get; set; }
+        public String ToDateStr { get; set; }
         public String FromTimeStr { get; set; }
-        public String ToTimeStr { get; set; }     
+        public String ToTimeStr { get; set; }
     }
 
 
@@ -2570,7 +2570,7 @@ namespace NiyojakProdWeb
     }
 
     public class getreq
-    { 
+    {
         public Int32? Geounitid { get; set; }
         public Int32? appuserid { get; set; }
         public Int32? isnew { get; set; }
@@ -2595,7 +2595,7 @@ namespace NiyojakProdWeb
         public Int32? vayogat { get; set; }
         public Int32? days { get; set; }
         public Int32? isshakha { get; set; }
-        public string kname { get; set; } 
+        public string kname { get; set; }
     }
 
     public class mylvlRequest
@@ -2639,5 +2639,37 @@ namespace NiyojakProdWeb
         public string FileName { get; set; }
     }
 
+    #region shaakha pustika
+
+        public class createupdateshaakhapustikaRequest
+        {
+            public int pkid { get; set; }
+            public int karyakramid { get; set; }
+            public int monthno { get; set; }
+            public int yearno { get; set; }
+            public int cuserid { get; set; }
+            public string vayogatid { get; set; }         
+            public string subjecttext { get; set; }  
+            public string filepath { get; set; } 
+            public string urllink { get; set; } //text
+            public string filebase64 { get; set; } 
+        }
+
+        public class getshaakhapustikalistRequest
+        {
+            public int cuserid { get; set; }
+            public int geounitid { get; set; }
+            public int karyakramid { get; set; }
+            public int monthno { get; set; }
+            public int yearno { get; set; }
+            public int vayogatid { get; set; }              
+        }
+
+        public class offlineshaakhapustikaRequest
+        {
+            public int cuserid { get; set; } 
+            public string date { get; set; } 
+        }
+    #endregion
 
 }

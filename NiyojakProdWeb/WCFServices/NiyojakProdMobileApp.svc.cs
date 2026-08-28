@@ -6045,5 +6045,129 @@ namespace NiyojakProdWeb
 
             return respObj;
         }
+
+
+        #region shaakha pustika
+
+        public DeleteSwayamsevakDataForAppResponse createupdateshaakhapustika(createupdateshaakhapustikaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                string savedFileName = "";
+                string uploadsFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Files", "shaakhapustika");
+                 
+                if (!Directory.Exists(uploadsFolder))
+                    Directory.CreateDirectory(uploadsFolder);
+
+                if (!string.IsNullOrEmpty(reqObj.filebase64))
+                {
+                    string base64Data = reqObj.filebase64;
+
+                    // If UI sends:
+                    // data:video/mp4;base64,AAAA....
+                    if (base64Data.Contains(","))
+                    {
+                        base64Data = base64Data.Substring(base64Data.IndexOf(",") + 1);
+                    }
+
+                    byte[] fileBytes = Convert.FromBase64String(base64Data);
+
+                    // Don't blindly trust filename from UI
+                    string extension = ".mp4";
+
+                    savedFileName = Guid.NewGuid().ToString("N") + extension;
+
+                    string filePath = Path.Combine(uploadsFolder,savedFileName);
+
+                    File.WriteAllBytes(filePath, fileBytes);
+
+                    // Store this path in DB
+                    reqObj.filepath = "Files/shaakhapustika/" + savedFileName;
+                }
+
+
+
+                respObj = DALwcf.createupdateshaakhapustika(reqObj);
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+
+        public getshaakhapustikaResponse getshaakhapustikalist(getshaakhapustikalistRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getshaakhapustikaResponse respObj = new getshaakhapustikaResponse();
+            try
+            {
+                respObj = DALwcf.getshaakhapustikalist(reqObj);
+                respObj.Message = "List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+
+        public getshaakhapustikabyidlistResponse getshaakhapustikabyid(abc reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getshaakhapustikabyidlistResponse respObj = new getshaakhapustikabyidlistResponse();
+            try
+            {
+                respObj = DALwcf.getshaakhapustikabyid(reqObj);
+                respObj.Message = "List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        #endregion
+
+
+        #region Offlinedata
+
+        public offlineshaakhapustikaResponse offlineshaakhapustika(offlineshaakhapustikaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            offlineshaakhapustikaResponse respObj = new offlineshaakhapustikaResponse();
+            try
+            {
+                respObj = DALwcf.offlineshaakhapustika(reqObj);
+                respObj.Message = "List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        #endregion
     }
 }

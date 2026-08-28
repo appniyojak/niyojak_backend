@@ -816,6 +816,27 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "DublicateEvent", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         DeleteSwayamsevakDataForAppResponse DublicateEvent(DublicateEventRequest reqObj);
+
+        #region shaakha pustika
+
+        [WebInvoke(UriTemplate = "createupdateshaakhapustika", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteSwayamsevakDataForAppResponse createupdateshaakhapustika(createupdateshaakhapustikaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "getshaakhapustikalist", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getshaakhapustikaResponse getshaakhapustikalist(getshaakhapustikalistRequest reqObj);
+
+        [WebInvoke(UriTemplate = "getshaakhapustikabyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getshaakhapustikabyidlistResponse getshaakhapustikabyid(abc reqObj);
+
+        #endregion
+
+
+        #region Offlinedata
+
+        [WebInvoke(UriTemplate = "offlineshaakhapustika", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        offlineshaakhapustikaResponse offlineshaakhapustika(offlineshaakhapustikaRequest reqObj);
+
+        #endregion
     }
 }
 

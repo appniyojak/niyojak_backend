@@ -209,6 +209,8 @@ namespace NiyojakProdWeb
         public Boolean? otpuser { get; set; }
         public Boolean? CanUseApp { get; set; }
         public Boolean? can_edit { get; set; }
+        public Int32? isvistaruser { get; set; }
+        public Int32? showpustika { get; set; }
     }
 
     public class SwayamsevakForAppGridBALwcf

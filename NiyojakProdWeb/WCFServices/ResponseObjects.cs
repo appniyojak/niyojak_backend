@@ -23,6 +23,7 @@ namespace NiyojakProdWeb
         public List<GeoUnitMasterBALwcf> GeoUnitList { get; set; }
         public UserDetailBALwcf UserData { get; set; }
         public List<AbhiyanSwayamsevakBALwcf> AbhiyanSwayamsevakData { get; set; }
+        public List<offlineconfig> offlineconfiglist { get; set; }
 
         public ddl ddldata { get; set; }
         //public List<AbhiyaanParticipantBALwcf> AbhiyaanParticipantList { get; set; }
@@ -930,6 +931,7 @@ namespace NiyojakProdWeb
         public List<getcount> AreaOfExpertise { get; set; }
         public List<getcount> sangaayu { get; set; }
         public List<getcount> goshwad { get; set; }
+        public List<offlineconfig> offlineconfiglist { get; set; }
         public Ganavesh GanaveshData { get; set; }
         public Vehicle VehicleData { get; set; }
     }
@@ -938,6 +940,13 @@ namespace NiyojakProdWeb
     {
         public String CodeForDisplay { get; set; }
         public int cnt { get; set; }
+    }
+
+    public class offlineconfig
+    {
+        public int SyncVersion { get; set; }
+        public String tablename { get; set; }
+        public String apiname { get; set; }
     }
 
     public class Ganavesh
@@ -2255,7 +2264,7 @@ namespace NiyojakProdWeb
         public String description { get; set; }
     }
 
-    
+
 
 
     public class VijayadashamiUtsavReportResponse
@@ -3931,8 +3940,8 @@ namespace NiyojakProdWeb
     }
 
     public class fgraph
-    { 
-        public String freqname { get; set; } 
+    {
+        public String freqname { get; set; }
         public int Year { get; set; }
         public int Month { get; set; }
         public int FrequencyID { get; set; }
@@ -3943,9 +3952,9 @@ namespace NiyojakProdWeb
         public int manshikCount1plus { get; set; }
         public int sangaCount1plus { get; set; }
     }
- 
- 
-    
+
+
+
 
 
     public class RefreshHomeScreenForAppNamesResponse
@@ -4034,7 +4043,7 @@ namespace NiyojakProdWeb
         public string daayitvaGeoUnitName { get; set; }
     }
 
-    
+
 
 
     public class MasterDataItem
@@ -4106,11 +4115,11 @@ namespace NiyojakProdWeb
 
     public class ImportShaakhaaVruttaExcelResponse
     {
-         public string Status { get; set; }
-         public string Message { get; set; }
-         public List<ShaakhaaVruttaExcelRow> Valid { get; set; }
-         public List<ShaakhaaVruttaExcelRow> Invalid { get; set; }
-         public List<ShaakhaaVruttaExcelRow> Duplicate { get; set; }
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<ShaakhaaVruttaExcelRow> Valid { get; set; }
+        public List<ShaakhaaVruttaExcelRow> Invalid { get; set; }
+        public List<ShaakhaaVruttaExcelRow> Duplicate { get; set; }
     }
 
 
@@ -4124,8 +4133,8 @@ namespace NiyojakProdWeb
         public int totalPresentCnt { get; set; }
         public int totalHalfpresentCnt { get; set; }
         public int totalAbsentCnt { get; set; }
-        public int noResponseCnt { get; set; } 
-        public List<data> noResponse{ get; set; }
+        public int noResponseCnt { get; set; }
+        public List<data> noResponse { get; set; }
         public List<data> Absent { get; set; }
         public List<data> Present { get; set; }
         public List<data> Halfpresent { get; set; }
@@ -4141,7 +4150,62 @@ namespace NiyojakProdWeb
     }
 
 
+    #region shaakha pustika 
 
+    public class getshaakhapustikaResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<getshaakhapustikalistResponse> list { get; set; }
+    }
+
+    public class getshaakhapustikalistResponse
+    {
+        public int pkid { get; set; }
+        public int yearno { get; set; }
+        public int monthno { get; set; }
+        public int canupdate { get; set; }
+        public String karyakramname { get; set; }
+        public String vayogatname { get; set; }
+        public String subjecttext { get; set; }
+        public String filepath { get; set; }
+
+        public int karyakramid { get; set; } = 0;
+        public String urllink { get; set; } = "";
+        public String vayogatid { get; set; } = string.Empty;
+        public String mdate { get; set; } = "";
+    }
+
+    public class getshaakhapustikabyidlistResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public getshaakhapustikabyidlist data { get; set; }
+    }
+
+
+    public class getshaakhapustikabyidlist 
+    {
+        public int pkid { get; set; }
+        public int karyakramid { get; set; }
+        public int yearno { get; set; }
+        public int monthno { get; set; } 
+        public String subjecttext { get; set; }
+        public String filepath { get; set; }
+        public String urllink { get; set; }
+        public String vayogatid { get; set; }
+    }
+
+    #endregion
+
+    #region Offlinedata 
+    public class offlineshaakhapustikaResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<getshaakhapustikalistResponse> list { get; set; }
+    }
+    #endregion
 
 }
 
