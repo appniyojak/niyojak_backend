@@ -836,6 +836,12 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "offlineshaakhapustika", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         offlineshaakhapustikaResponse offlineshaakhapustika(offlineshaakhapustikaRequest reqObj);
 
+        [WebInvoke(UriTemplate = "offlineshaakhamasterandvistar", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        offlineshaakhamaster offlineshaakhamasterandvistar(offlineshaakhapustikaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "offlineshaakhaandvistarvrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        offlineshaakhavrutta offlineshaakhaandvistarvrutta(offlineshaakhapustikaRequest reqObj);
+
         #endregion
     }
 }

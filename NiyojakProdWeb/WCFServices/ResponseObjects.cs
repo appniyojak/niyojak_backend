@@ -26,6 +26,14 @@ namespace NiyojakProdWeb
         public List<offlineconfig> offlineconfiglist { get; set; }
 
         public ddl ddldata { get; set; }
+
+        public List<getshaakhapustikalistResponse> list { get; set; }
+        public List<OfflineShaakhaaMasterBALwcf> vistarlist { get; set; }
+        public List<OfflineShaakhaaMasterBALwcf> shaakhalist { get; set; }
+        public List<ShaakhaaVrutta> vistarvruttalist { get; set; }
+        public List<ShaakhaaVrutta> shaakhavruttalist { get; set; }
+        public List<staticdetail> Data { get; set; }
+        public List<mediaList> mediaList { get; set; }
         //public List<AbhiyaanParticipantBALwcf> AbhiyaanParticipantList { get; set; }
         //public List<AbhiyaanParticipantCountBALwcf> AbhiyaanParticipantCountList { get; set; }
         //public List<AbhiyaanAttendanceBALwcf> AbhiyaanAttendanceList { get; set; }
@@ -4205,6 +4213,108 @@ namespace NiyojakProdWeb
         public string Message { get; set; }
         public List<getshaakhapustikalistResponse> list { get; set; }
     }
+
+
+    public class offlineshaakhamaster
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<OfflineShaakhaaMasterBALwcf> vistarlist { get; set; }
+        public List<OfflineShaakhaaMasterBALwcf> shaakhalist { get; set; }
+    }
+
+    public class OfflineShaakhaaMasterBALwcf
+    {
+        public Int32? pkid { get; set; }
+        public Int32? isnew { get; set; }
+        public Int32? IsAnya { get; set; }
+        public String trail { get; set; }
+
+        public Int32 ShaakhaaID { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public String GeoUnitName { get; set; } 
+        public Int32? FrequencyID { get; set; }
+        public String FrequencyCode { get; set; }
+        public Int32? VayogatID { get; set; }
+        public String VayogatCode { get; set; }
+        public Boolean? IsSankalpit { get; set; }
+        public Int32? ParentVastiID { get; set; }
+        public Int32? ParentGraamID { get; set; }
+        public Int32? ParentMandalID { get; set; } 
+        public Int32? ParentNagarID { get; set; }
+        public Int32? ParentUpaNagarID { get; set; }
+        public Int32? ParentBhaagID { get; set; }
+        public String DayNamesOfWeek { get; set; }
+        public String ModifiedDate { get; set; }
+
+
+        public String DaysOfWeek { get; set; }
+        public String DayOfMonth { get; set; }
+        public String Location { get; set; }
+        public String StartTimeStr { get; set; }
+        public String EndTimeStr { get; set; }   
+ 
+    }
+
+
+    public class offlineshaakhavrutta
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<ShaakhaaVrutta> vistarvruttalist { get; set; }
+        public List<ShaakhaaVrutta> shaakhavruttalist { get; set; }
+        public List<staticdetail> Data { get; set; }
+    }
+
+    public class ShaakhaaVrutta
+    {
+        public Int32 pkid { get; set; } 
+        public Int32? ShaakhaaID { get; set; } 
+        public String VruttaDate { get; set; }
+        public Int32? ShishuCount { get; set; }
+        public Int32? NewShishuCount { get; set; }
+        public Int32? BaalVidyaarthiCount { get; set; }
+        public Int32? NewBaalVidyaarthiCount { get; set; }
+        public Int32? TarunVidyaarthiCount { get; set; }
+        public Int32? NewTarunVidyaarthiCount { get; set; }
+        public Int32? TarunVyavasaayeeCount { get; set; }
+        public Int32? NewTarunVyavasaayeeCount { get; set; }
+        public Int32? ProudhaVyavasaayeeCount { get; set; }
+        public Int32? NewProudhaVyavasaayeeCount { get; set; }
+        public Int32? matruskatiCount { get; set; }
+        public Int32? newmatruskatiCount { get; set; }
+        public Int32? totalCount { get; set; }
+        public Int32? newtotalCount { get; set; }  //not in second list
+        public Int32? AbhyaagatCount { get; set; } //not in second list
+        public Boolean? IsOptionalShaaririk { get; set; }
+        public Boolean? IsOptionalOther { get; set; }
+        public String Remark { get; set; }
+        public Boolean? IsDoneDeepBreathing { get; set; }
+        public Boolean? IsDoneDandaPrahaar { get; set; }
+        public Boolean? IsDoneSooryaNamaskaar { get; set; }
+        public Boolean? IsDoneSanchalanAbhyaas { get; set; }
+        public Boolean? IsDoneSaanghikGeet { get; set; }
+        public Boolean? IsDoneAmrutaVachan { get; set; }
+        public Boolean? IsDoneSubhaashit { get; set; }
+        public Int32? BoudhikDaysId { get; set; }
+        public String SewaDaysId { get; set; }
+        public Boolean? IsDoneUrdhvapad { get; set; }
+        public Boolean? IsDoneBoodhKatha { get; set; }
+        public Boolean? IsDoneBoudhikDays { get; set; }
+        public Boolean? IsDoneSewaDays { get; set; }
+        public String AnyaBoudhikDays { get; set; }
+        public Int32? PravasiKaryakartaCount { get; set; }
+        public Int32? AnyaPravasiKaryakartaCount { get; set; }
+    }
+
+    public class mediaList
+    {
+        public Int32 pkid { get; set; }
+        public String filepath { get; set; }
+        public String tablename { get; set; }
+    }
+
     #endregion
 
 }

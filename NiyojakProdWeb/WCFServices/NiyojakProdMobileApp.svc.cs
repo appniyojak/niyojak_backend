@@ -5744,7 +5744,7 @@ namespace NiyojakProdWeb
 
         #region Notification and SMS
         public DeleteSwayamsevakDataForAppResponse sendnotificationforvruttaShakhaa()
-        {
+        { 
             DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
             try
             {
@@ -6156,6 +6156,46 @@ namespace NiyojakProdWeb
             try
             {
                 respObj = DALwcf.offlineshaakhapustika(reqObj);
+                respObj.Message = "List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public offlineshaakhamaster offlineshaakhamasterandvistar(offlineshaakhapustikaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            offlineshaakhamaster respObj = new offlineshaakhamaster();
+            try
+            {
+                respObj = DALwcf.offlineshaakhamasterandvistar(reqObj);
+                respObj.Message = "List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public offlineshaakhavrutta offlineshaakhaandvistarvrutta(offlineshaakhapustikaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            offlineshaakhavrutta respObj = new offlineshaakhavrutta();
+            try
+            {
+                respObj = DALwcf.offlineshaakhaandvistarvrutta(reqObj);
                 respObj.Message = "List Returned ";
                 respObj.Status = "Success";
             }
