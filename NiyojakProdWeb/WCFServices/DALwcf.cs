@@ -18,6 +18,8 @@ using Google.Apis.Auth.OAuth2;
 using Newtonsoft.Json;
 using System.Net.Http;
 using System.Threading.Tasks;
+using System.Globalization;
+using System.Threading;
 //using MySql.Data.MySqlClient;
 
 namespace NiyojakProdWeb
@@ -320,9 +322,9 @@ namespace NiyojakProdWeb
                         logInData.offlineconfiglist = offlineconfig;
                         #endregion
 
+                        drReader.NextResult();
                         #region offlinetables
                         List<mediaList> media = new List<mediaList>();
-                        drReader.NextResult();
                         List<getshaakhapustikalistResponse> aa = new List<getshaakhapustikalistResponse>();
                         while (drReader.Read())
                         {
@@ -348,7 +350,7 @@ namespace NiyojakProdWeb
                                 {
                                     pkid = a.pkid,
                                     filepath = a.filepath,
-                                    tablename = "shaakhapustika"
+                                    tablename = "OfflineShaakhaPustika"
                                 });
                             }
 
@@ -22598,7 +22600,7 @@ namespace NiyojakProdWeb
 
         #region Offlinedata
 
-        public static offlineshaakhapustikaResponse offlineshaakhapustika(offlineshaakhapustikaRequest jrObj)
+        public static offlineshaakhapustikaResponse offlineuserdatasync(offlineshaakhapustikaRequest jrObj)
         {
             offlineshaakhapustikaResponse abc = new offlineshaakhapustikaResponse();
             String connectionString = CommonUtils.ConnectionString;
@@ -22614,7 +22616,7 @@ namespace NiyojakProdWeb
                     SqlCommand cmd = new SqlCommand();
 
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.CommandText = "spofflineshaakhapustika";
+                    cmd.CommandText = "spofflineuserdatasync";
                     cmd.Connection = con;
                     cmd.CommandTimeout = 0;
 
@@ -22623,6 +22625,7 @@ namespace NiyojakProdWeb
 
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
+                        List<mediaList> media = new List<mediaList>();
                         List<getshaakhapustikalistResponse> aa = new List<getshaakhapustikalistResponse>();
                         while (drReader.Read())
                         {
@@ -22641,48 +22644,22 @@ namespace NiyojakProdWeb
                             a.karyakramname = drReader["karyakramname"] != DBNull.Value ? drReader["karyakramname"].ToString() : "";
                             a.mdate = drReader["mdate"] != DBNull.Value ? drReader["mdate"].ToString() : "";
                             aa.Add(a);
+
+                            if (!string.IsNullOrEmpty(a.filepath))
+                            {
+                                media.Add(new mediaList
+                                {
+                                    pkid = a.pkid,
+                                    filepath = a.filepath,
+                                    tablename = "OfflineShaakhaPustika"
+                                });
+                            }
+
                         }
                         abc.list = aa;
 
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                throw e;
-            }
-
-
-
-            return abc;
-        }
-
-        public static offlineshaakhamaster offlineshaakhamasterandvistar(offlineshaakhapustikaRequest jrObj)
-        {
-            offlineshaakhamaster abc = new offlineshaakhamaster();
-            String connectionString = CommonUtils.ConnectionString;
-            try
-            {
-                Common cs = new Common();
-                //using (MySqlConnection con = new MySqlConnection(connectionString))
-                using (SqlConnection con = new SqlConnection(connectionString))
-                {
-                    con.Open();
-
-                    //MySqlCommand cmd = new MySqlCommand();
-                    SqlCommand cmd = new SqlCommand();
-
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.CommandText = "spofflineshaakhamasterandvistar";
-                    cmd.Connection = con;
-                    cmd.CommandTimeout = 0;
-
-                    cmd.Parameters.AddWithValue("@iAppUserID", jrObj.cuserid);
-                    cmd.Parameters.AddWithValue("@date", jrObj.date);
-
-                    using (IDataReader drReader = cmd.ExecuteReader())
-                    {
-                        List<OfflineShaakhaaMasterBALwcf> aa = new List<OfflineShaakhaaMasterBALwcf>();
+                        drReader.NextResult();
+                        List<OfflineShaakhaaMasterBALwcf> ac = new List<OfflineShaakhaaMasterBALwcf>();
                         while (drReader.Read())
                         {
                             OfflineShaakhaaMasterBALwcf a = new OfflineShaakhaaMasterBALwcf();
@@ -22706,17 +22683,18 @@ namespace NiyojakProdWeb
                             a.ParentUpaNagarID = drReader["ParentUpaNagarID"] != DBNull.Value ? Convert.ToInt32(drReader["ParentUpaNagarID"]) : (int?)null;
                             a.ParentBhaagID = drReader["ParentBhaagID"] != DBNull.Value ? Convert.ToInt32(drReader["ParentBhaagID"]) : (int?)null;
                             a.DayNamesOfWeek = drReader["DayNamesOfWeek"] != DBNull.Value ? drReader["DayNamesOfWeek"].ToString() : "";
-                            a.ModifiedDate = drReader["ModifiedDate"] != DBNull.Value ? drReader["ModifiedDate"].ToString() : ""; 
+                            a.ModifiedDate = drReader["ModifiedDate"] != DBNull.Value ? drReader["ModifiedDate"].ToString() : "";
 
-                            aa.Add(a);
+                            ac.Add(a);
                         }
-                        abc.vistarlist = aa;
+                        abc.vistarlist = ac;
+
                         drReader.NextResult();
                         List<OfflineShaakhaaMasterBALwcf> ab = new List<OfflineShaakhaaMasterBALwcf>();
                         while (drReader.Read())
-                        { 
+                        {
                             OfflineShaakhaaMasterBALwcf a = new OfflineShaakhaaMasterBALwcf();
-                      
+
                             a.ShaakhaaID = drReader["ShaakhaaID"] != DBNull.Value ? Convert.ToInt32(drReader["ShaakhaaID"]) : 0;
                             a.PraantID = drReader["PraantID"] != DBNull.Value ? Convert.ToInt32(drReader["PraantID"]) : (int?)null;
                             a.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(drReader["GeoUnitID"]) : (int?)null;
@@ -22743,52 +22721,14 @@ namespace NiyojakProdWeb
                             ab.Add(a);
                         }
                         abc.shaakhalist = ab;
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                throw e;
-            }
-
-
-
-            return abc;
-        }
-
-
-        public static offlineshaakhavrutta offlineshaakhaandvistarvrutta(offlineshaakhapustikaRequest jrObj)
-        {
-            offlineshaakhavrutta abc = new offlineshaakhavrutta();
-            String connectionString = CommonUtils.ConnectionString;
-            try
-            {
-                Common cs = new Common();
-                //using (MySqlConnection con = new MySqlConnection(connectionString))
-                using (SqlConnection con = new SqlConnection(connectionString))
-                {
-                    con.Open();
-
-                    //MySqlCommand cmd = new MySqlCommand();
-                    SqlCommand cmd = new SqlCommand();
-
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.CommandText = "spofflineshaakhaandvistarvrutta";
-                    cmd.Connection = con;
-                    cmd.CommandTimeout = 0;
-
-                    cmd.Parameters.AddWithValue("@iAppUserID", jrObj.cuserid);
-                    cmd.Parameters.AddWithValue("@date", jrObj.date);
-
-                    using (IDataReader drReader = cmd.ExecuteReader())
-                    {
-                        List<ShaakhaaVrutta> aa = new List<ShaakhaaVrutta>();
+                        drReader.NextResult();
+                        List<ShaakhaaVrutta> ad = new List<ShaakhaaVrutta>();
                         while (drReader.Read())
                         {
                             ShaakhaaVrutta svObject = new ShaakhaaVrutta();
-                            svObject.pkid = Convert.ToInt32(drReader["pkid"]); 
+                            svObject.pkid = Convert.ToInt32(drReader["pkid"]);
                             svObject.ShaakhaaID = Convert.ToInt32(drReader["ShaakhaaID"]);
-                            svObject.VruttaDate = drReader["VruttaDate"] != DBNull.Value ? drReader["VruttaDate"].ToString() : ""; 
+                            svObject.VruttaDate = drReader["VruttaDate"] != DBNull.Value ? drReader["VruttaDate"].ToString() : "";
                             svObject.ShishuCount = (drReader["ShishuCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShishuCount"]));
                             svObject.BaalVidyaarthiCount = (drReader["BaalVidyaarthiCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BaalVidyaarthiCount"]));
                             svObject.TarunVidyaarthiCount = (drReader["TarunVidyaarthiCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVidyaarthiCount"]));
@@ -22841,12 +22781,12 @@ namespace NiyojakProdWeb
                             svObject.IsDoneBoudhikDays = (drReader["IsDoneBoudhikDays"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["IsDoneBoudhikDays"]));
                             svObject.IsDoneSewaDays = (drReader["IsDoneSewaDays"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["IsDoneSewaDays"]));
 
-                            aa.Add(svObject);
+                            ad.Add(svObject);
                         }
-                        abc.vistarvruttalist = aa;
+                        abc.vistarvruttalist = ad;
 
                         drReader.NextResult();
-                        List<ShaakhaaVrutta> ab = new List<ShaakhaaVrutta>();
+                        List<ShaakhaaVrutta> ae = new List<ShaakhaaVrutta>();
                         while (drReader.Read())
                         {
                             ShaakhaaVrutta svObject = new ShaakhaaVrutta();
@@ -22904,9 +22844,9 @@ namespace NiyojakProdWeb
                             svObject.IsDoneBoudhikDays = (drReader["IsDoneBoudhikDays"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["IsDoneBoudhikDays"]));
                             svObject.IsDoneSewaDays = (drReader["IsDoneSewaDays"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["IsDoneSewaDays"]));
 
-                            ab.Add(svObject);
+                            ae.Add(svObject);
                         }
-                        abc.shaakhavruttalist = ab;
+                        abc.shaakhavruttalist = ae;
                         drReader.NextResult();
                         List<staticdetail> objlistrespe = new List<staticdetail>();
                         while (drReader.Read())
@@ -22920,6 +22860,53 @@ namespace NiyojakProdWeb
                             objlistrespe.Add(objname);
                         }
                         abc.Data = objlistrespe;
+
+                        #region GeoUnits accessible to the user
+                        List<GeoUnitMasterBALwcf> guList = new List<GeoUnitMasterBALwcf>();
+                        drReader.NextResult();
+                        while (drReader.Read())
+                        {
+                            GeoUnitMasterBALwcf guObj = new GeoUnitMasterBALwcf();
+                            guObj.GeoUnitID = Convert.ToInt32(drReader["GeoUnitID"]);
+                            guObj.PraantID = Convert.ToInt32(drReader["PraantID"]);
+                            guObj.issankalpit = Convert.ToInt32(drReader["issankalpit"]);
+                            guObj.GeoUnitName = drReader["GeoUnitName"].ToString();
+                            guObj.LevelID = (drReader["LevelID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["LevelID"]));
+                            guObj.DisplaySequence = (drReader["DisplaySequence"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["DisplaySequence"]));
+                            guObj.HasGraaminKshetra = (drReader["HasGraaminKshetra"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["HasGraaminKshetra"]));
+                            guObj.ParentKshetraID = (drReader["ParentKshetraID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentKshetraID"]));
+                            guObj.ParentPraantID = (drReader["ParentPraantID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentPraantID"]));
+                            guObj.ParentMahaanagarID = (drReader["ParentMahaanagarID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentMahaanagarID"]));
+                            guObj.ParentVibhaagID = (drReader["ParentVibhaagID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentVibhaagID"]));
+                            guObj.ParentBhaagID = (drReader["ParentBhaagID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentBhaagID"]));
+                            guObj.ParentNagarID = (drReader["ParentNagarID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentNagarID"]));
+                            guObj.ParentShaharID = (drReader["ParentShaharID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentShaharID"]));
+                            guObj.ParentMandalID = (drReader["ParentMandalID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentMandalID"]));
+                            guObj.ParentGraamID = (drReader["ParentGraamID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentGraamID"]));
+                            guObj.ParentVastiID = (drReader["ParentVastiID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentVastiID"]));
+                            guObj.ParentUpaNagarID = (drReader["ParentUpaNagarID"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ParentUpaNagarID"]));
+
+                            guObj.GeoUnitNameHindi = drReader["GeoUnitNameHindi"].ToString();
+                            guObj.GeoUnitNameMarathi = drReader["GeoUnitNameMarathi"].ToString();
+                            guObj.GeoUnitNameEnglish = drReader["GeoUnitNameEnglish"].ToString();
+
+                            guList.Add(guObj);
+                        }
+                        abc.GeoUnitList = guList;
+                        #endregion
+
+                        drReader.NextResult();
+
+                        while (drReader.Read())
+                        {
+                            abc.deleteGeoUnitID = drReader["deleteGeoUnitID"] != DBNull.Value ? drReader["deleteGeoUnitID"].ToString() : "";
+                        }
+
+
+                        abc.mediaList = media;
+
+
+
                     }
                 }
             }
@@ -22932,6 +22919,811 @@ namespace NiyojakProdWeb
 
             return abc;
         }
+
+
+        public static getofflineshaakhapustikathismonthResponse getofflineshaakhapustikathismonth(offlineshaakhapustikaRequest jrObj)
+        {
+            getofflineshaakhapustikathismonthResponse abc = new getofflineshaakhapustikathismonthResponse();
+            String connectionString = CommonUtils.ConnectionString;
+            try
+            {
+                Common cs = new Common();
+                //using (MySqlConnection con = new MySqlConnection(connectionString))
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    //MySqlCommand cmd = new MySqlCommand();
+                    SqlCommand cmd = new SqlCommand();
+
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandText = "spgetofflineshaakhapustikathismonth";
+                    cmd.Connection = con;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@cuserid", jrObj.cuserid);
+                    cmd.Parameters.AddWithValue("@date", jrObj.date);
+
+                    using (IDataReader drReader = cmd.ExecuteReader())
+                    {
+                        List<mediaList> media = new List<mediaList>();
+                        List<getshaakhapustikalistResponse> aa = new List<getshaakhapustikalistResponse>();
+                        while (drReader.Read())
+                        {
+                            getshaakhapustikalistResponse a = new getshaakhapustikalistResponse();
+                            a.pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
+                            a.karyakramid = drReader["karyakramid"] != DBNull.Value ? Convert.ToInt32(drReader["karyakramid"]) : 0;
+                            a.yearno = drReader["yearno"] != DBNull.Value ? Convert.ToInt32(drReader["yearno"]) : 0;
+                            a.monthno = drReader["monthno"] != DBNull.Value ? Convert.ToInt32(drReader["monthno"]) : 0;
+                            a.subjecttext = drReader["subjecttext"] != DBNull.Value ? drReader["subjecttext"].ToString() : "";
+                            a.filepath = drReader["filepath"] != DBNull.Value ? drReader["filepath"].ToString() : "";
+                            a.urllink = drReader["urllink"] != DBNull.Value ? drReader["urllink"].ToString() : "";
+                            a.vayogatid = drReader["vayogatid"] != DBNull.Value ? drReader["vayogatid"].ToString() : "";
+
+                            a.canupdate = drReader["canupdate"] != DBNull.Value ? Convert.ToInt32(drReader["canupdate"]) : 0;
+                            a.vayogatname = drReader["vayogatname"] != DBNull.Value ? drReader["vayogatname"].ToString() : "";
+                            a.karyakramname = drReader["karyakramname"] != DBNull.Value ? drReader["karyakramname"].ToString() : "";
+                            a.mdate = drReader["mdate"] != DBNull.Value ? drReader["mdate"].ToString() : "";
+                            aa.Add(a);
+
+                            if (!string.IsNullOrEmpty(a.filepath))
+                            {
+                                media.Add(new mediaList
+                                {
+                                    pkid = a.pkid,
+                                    filepath = a.filepath,
+                                    tablename = "OfflineShaakhaPustika"
+                                });
+                            }
+
+                        }
+                        abc.list = aa;
+
+
+                        abc.mediaList = media;
+
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+
+
+
+            return abc;
+        }
+
+
+        public static syncshaaandvistarvruttadataResponse syncshaaandvistarvruttadata(syncshaaandvistarvruttadataRequest jrObj)
+        { 
+            syncshaaandvistarvruttadataResponse abc = new syncshaaandvistarvruttadataResponse();
+
+            string connectionString = CommonUtils.ConnectionString;
+
+            try
+            {
+                abc.shaakhavistarvruttaList = "";
+                abc.shaakhavruttaList = "";
+
+                // ============================================================
+                // Maximum number of SAVE operations running at same time
+                // ============================================================
+                int maxParallelSave = 5;
+
+                using (SqlConnection con = new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    // ============================================================
+                    // All background save tasks
+                    // ============================================================
+                    List<Task> saveTasks = new List<Task>();
+
+                    // ============================================================
+                    // Semaphore - controls maximum parallel saves
+                    // ============================================================
+                    SemaphoreSlim semaphore = new SemaphoreSlim(maxParallelSave, maxParallelSave);
+
+                    // ============================================================
+                    // VISTAR SHAAKHAA VRUTTA
+                    // ============================================================
+
+                    if (jrObj.shaakhavistarvruttaList != null && jrObj.shaakhavistarvruttaList.Count > 0)
+                    {
+                        foreach (vrutta item in jrObj.shaakhavistarvruttaList)
+                        {
+                            int pkid = 0;
+                            bool isPresent = false;
+
+                            // ----------------------------------------------------
+                            // CHECK EXISTING RECORD
+                            // ----------------------------------------------------
+
+                            using (SqlCommand cmd = new SqlCommand("spGetVistarShaakhaaVruttaListForApp", con))
+                            {
+                                cmd.CommandType = CommandType.StoredProcedure;
+                                cmd.CommandTimeout = 0;
+                                cmd.Parameters.AddWithValue("@iShaakhaaID",(object)item.ShaakhaaID ?? DBNull.Value);
+                                cmd.Parameters.AddWithValue("@pkid",(object)item.pkid ?? DBNull.Value);
+                                cmd.Parameters.AddWithValue("@date",(object)item.VruttaDate ?? DBNull.Value);
+                                cmd.Parameters.AddWithValue("@appuserid",item.ModifiedBy);
+                                using (IDataReader reader = cmd.ExecuteReader())
+                                {
+                                    if (reader.Read())
+                                    {
+                                        isPresent = reader["isPresent"] != DBNull.Value && Convert.ToInt32(reader["isPresent"]) == 1;
+                                        if (reader["pkid"] != DBNull.Value)
+                                        {
+                                            pkid = Convert.ToInt32(reader["pkid"]);
+                                        }
+                                    }
+                                }
+                            }
+
+                            // ----------------------------------------------------
+                            // RECORD ALREADY EXISTS
+                            // ----------------------------------------------------
+
+                            if (isPresent)
+                            {
+                                abc.shaakhavistarvruttaList = AddUniqueKey(abc.shaakhavistarvruttaList, item.UniqueKey);
+                            }
+                            else
+                            {
+                                // ------------------------------------------------
+                                // START SAVE IN BACKGROUND
+                                // ------------------------------------------------
+
+                                int savePkid = pkid;
+                                vrutta saveItem = item;
+
+                                Task task = Task.Run(async () =>
+                                {
+                                    await semaphore.WaitAsync();
+
+                                    try
+                                    {
+                                        SaveVistarShaakhaaVrutta(connectionString,saveItem,savePkid);
+                                    }
+                                    finally
+                                    {
+                                        semaphore.Release();
+                                    }
+                                });
+
+                                saveTasks.Add(task);
+                            }
+                        }
+                    }
+
+                    // ============================================================
+                    // SHAAKHAA VRUTTA
+                    // ============================================================
+
+                    if (jrObj.shaakhavruttaList != null && jrObj.shaakhavruttaList.Count > 0)
+                    {
+                        foreach (vrutta item in jrObj.shaakhavruttaList)
+                        {
+                            bool isPresent = false;
+
+                            // ----------------------------------------------------
+                            // DATE
+                            // Input  : dd/MM/yyyy
+                            // newdate: dd-MM-yyyy
+                            // custom : yyyy-MM-dd
+                            // ----------------------------------------------------
+
+                            DateTime date = DateTime.ParseExact(item.VruttaDate,"dd/MM/yyyy",CultureInfo.InvariantCulture);
+
+                            string newdate = date.ToString("dd-MM-yyyy");
+
+                            string newcustomdate = date.ToString("yyyy-MM-dd");
+
+                            // ----------------------------------------------------
+                            // CHECK EXISTING RECORD
+                            // ----------------------------------------------------
+
+                            string checkSql = @"SELECT COUNT(1) FROM ShaakhaaVruttaWHERE ShaakhaaID = @ShaakhaaID AND CONVERT(date, VruttaDate) = @VruttaDate";
+
+                            using (SqlCommand cmd = new SqlCommand(checkSql, con))
+                            {
+                                cmd.Parameters.AddWithValue("@ShaakhaaID",(object)item.ShaakhaaID ?? DBNull.Value);
+
+                                cmd.Parameters.AddWithValue("@VruttaDate",newcustomdate);
+
+                                int count = Convert.ToInt32(cmd.ExecuteScalar());
+
+                                isPresent = count > 0;
+                            }
+
+                            // ----------------------------------------------------
+                            // RECORD ALREADY EXISTS
+                            // ----------------------------------------------------
+
+                            if (isPresent)
+                            { 
+                                abc.shaakhavruttaList = AddUniqueKey(abc.shaakhavruttaList, item.UniqueKey);
+                            }
+                            else
+                            {
+                                // ------------------------------------------------
+                                // START SAVE IN BACKGROUND
+                                // ------------------------------------------------
+
+                                vrutta saveItem = item;
+                                string saveDate = newdate;
+
+                                Task task = Task.Run(async () =>
+                                {
+                                    await semaphore.WaitAsync();
+
+                                    try
+                                    {
+                                        SaveShaakhaaVrutta(connectionString,saveItem,saveDate);
+                                    }
+                                    finally
+                                    {
+                                        semaphore.Release();
+                                    }
+                                });
+
+                                saveTasks.Add(task);
+                            }
+                        }
+                    }
+
+                    // ============================================================
+                    // WAIT FOR ALL SAVE OPERATIONS
+                    // ============================================================
+
+                    try
+                    {
+                        Task.WaitAll(saveTasks.ToArray());
+                    }
+                    catch (AggregateException ex)
+                    {
+                        throw ex.Flatten().InnerException;
+                    }
+                    finally
+                    {
+                        semaphore.Dispose();
+                    }
+                }
+
+                abc.Status = "1";
+                abc.Message = "Data sync successfully.";
+            }
+            catch (Exception e)
+            {
+                abc.Status = "0";
+                abc.Message = e.Message;
+            }
+
+            return abc;
+        }
+
+
+        // ====================================================================
+        // VISTAR SAVE
+        // ====================================================================
+
+        private static void SaveVistarShaakhaaVrutta(string connectionString,vrutta item,int pkid)
+        {
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                con.Open();
+
+                using (SqlCommand saveCmd = new SqlCommand("spSaveVistarShaakhaaVrutta",con))
+                {
+                    saveCmd.CommandType = CommandType.StoredProcedure;
+                    saveCmd.CommandTimeout = 0;
+
+                    saveCmd.Parameters.AddWithValue("@pkid",pkid); saveCmd.Parameters.AddWithValue("@date",(object)item.VruttaDate ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@ShishuCount",(object)item.ShishuCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@NewShishuCount",(object)item.NewShishuCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@BaalVidyaarthiCount",(object)item.BaalVidyaarthiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@NewBaalVidyaarthiCount",(object)item.NewBaalVidyaarthiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@TarunVidyaarthiCount",(object)item.TarunVidyaarthiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@NewTarunVidyaarthiCount",(object)item.NewTarunVidyaarthiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@TarunVyavasaayeeCount",(object)item.TarunVyavasaayeeCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@NewTarunVyavasaayeeCount",(object)item.NewTarunVyavasaayeeCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@ProudhaVyavasaayeeCount",(object)item.ProudhaVyavasaayeeCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@NewProudhaVyavasaayeeCount",(object)item.NewProudhaVyavasaayeeCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@matruskatiCount",(object)item.matruskatiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@newmatruskatiCount",(object)item.newmatruskatiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@AbhyaagatCount",(object)item.AbhyaagatCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsOptionalShaaririk",(object)item.IsOptionalShaaririk ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsOptionalOther",(object)item.IsOptionalOther ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@Remark",(object)item.Remark ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneDeepBreathing",(object)item.IsDoneDeepBreathing ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneDandaPrahaar",(object)item.IsDoneDandaPrahaar ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneSooryaNamaskaar",(object)item.IsDoneSooryaNamaskaar ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneSanchalanAbhyaas",(object)item.IsDoneSanchalanAbhyaas ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneSaanghikGeet",(object)item.IsDoneSaanghikGeet ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneAmrutaVachan",(object)item.IsDoneAmrutaVachan ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneSubhaashit",(object)item.IsDoneSubhaashit ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@BoudhikDaysId",(object)item.BoudhikDaysId ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@SewaDaysId",(object)item.SewaDaysId ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneUrdhvapad",(object)item.IsDoneUrdhvapad ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneBoodhKatha",(object)item.IsDoneBoodhKatha ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneBoudhikDays",(object)item.IsDoneBoudhikDays ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneSewaDays",(object)item.IsDoneSewaDays ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@AnyaBoudhikDays",(object)item.AnyaBoudhikDays ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@appuserid",item.ModifiedBy);
+                    saveCmd.Parameters.AddWithValue("@PravasiKaryakartaCount",(object)item.PravasiKaryakartaCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@AnyaPravasiKaryakartaCount",(object)item.AnyaPravasiKaryakartaCount ?? DBNull.Value);
+                    saveCmd.ExecuteNonQuery();
+                }
+            }
+        }
+
+
+        // ====================================================================
+        // SHAAKHAA SAVE
+        // ====================================================================
+
+        private static void SaveShaakhaaVrutta(string connectionString,vrutta item,string newdate)
+        {
+            using (SqlConnection con = new SqlConnection(connectionString))
+            {
+                con.Open();
+
+                using (SqlCommand saveCmd = new SqlCommand("spSaveShaakhaaVrutta",con))
+                {
+                    saveCmd.CommandType =CommandType.StoredProcedure;
+                    saveCmd.CommandTimeout = 0;
+
+                    saveCmd.Parameters.AddWithValue("@iShaakhaaVruttaID",DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iPraantID",(object)item.PraantID ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iShaakhaaID",(object)item.ShaakhaaID ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iVruttaDateStr",newdate);
+                    saveCmd.Parameters.AddWithValue("@iShishuCount",(object)item.ShishuCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iBaalVidyaarthiCount",(object)item.BaalVidyaarthiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iTarunVidyaarthiCount",(object)item.TarunVidyaarthiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iTarunVyavasaayeeCount",(object)item.TarunVyavasaayeeCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iProudhaVyavasaayeeCount",(object)item.ProudhaVyavasaayeeCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iAbhyaagatCount",(object)item.AbhyaagatCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iIsDoneDeepBreathing",(object)item.IsDoneDeepBreathing ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iIsDoneDandaPrahaar",(object)item.IsDoneDandaPrahaar ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iIsDoneSooryaNamaskaar",(object)item.IsDoneSooryaNamaskaar ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iIsDoneSanchalanAbhyaas",(object)item.IsDoneSanchalanAbhyaas ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iIsDoneSaanghikGeet",(object)item.IsDoneSaanghikGeet ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iIsDoneAmrutaVachan",(object)item.IsDoneAmrutaVachan ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iIsDoneSubhaashit",(object)item.IsDoneSubhaashit ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iIsOptionalShaaririk",(object)item.IsOptionalShaaririk ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iIsOptionalOther",(object)item.IsOptionalOther ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iRemark",(object)item.Remark ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@iModifiedBy",item.ModifiedBy);
+                    saveCmd.Parameters.AddWithValue("@NewShishuCount",(object)item.NewShishuCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@NewBaalVidyaarthiCount",(object)item.NewBaalVidyaarthiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@NewTarunVidyaarthiCount",(object)item.NewTarunVidyaarthiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@NewTarunVyavasaayeeCount",(object)item.NewTarunVyavasaayeeCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@NewProudhaVyavasaayeeCount",(object)item.NewProudhaVyavasaayeeCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@PravasiKaryakartaCount",(object)item.PravasiKaryakartaCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@AnyaPravasiKaryakartaCount",(object)item.AnyaPravasiKaryakartaCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@matruskatiCount",(object)item.matruskatiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@newmatruskatiCount",(object)item.newmatruskatiCount ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@BoudhikDaysId",(object)item.BoudhikDaysId ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@AnyaBoudhikDays",(object)item.AnyaBoudhikDays ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@SewaDaysId",(object)item.SewaDaysId ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneUrdhvapad",(object)item.IsDoneUrdhvapad ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneBoodhKatha",(object)item.IsDoneBoodhKatha ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneBoudhikDays",(object)item.IsDoneBoudhikDays ?? DBNull.Value);
+                    saveCmd.Parameters.AddWithValue("@IsDoneSewaDays",(object)item.IsDoneSewaDays ?? DBNull.Value);
+                    // ------------------------------------------------------------
+                    // OUTPUT PARAMETER
+                    // ------------------------------------------------------------
+
+                    saveCmd.Parameters.AddWithValue("@oShaakhaaVruttaID",0);
+                    saveCmd.Parameters["@oShaakhaaVruttaID"].Direction =ParameterDirection.Output;
+
+                    saveCmd.ExecuteNonQuery();
+
+                    int oShaakhaaVruttaID = 0;
+
+                    if (saveCmd.Parameters["@oShaakhaaVruttaID"].Value != DBNull.Value)
+                    {
+                        oShaakhaaVruttaID = Convert.ToInt32(saveCmd.Parameters["@oShaakhaaVruttaID"].Value);
+                    }
+                }
+            }
+        }
+
+
+        // ====================================================================
+        // ADD UNIQUE KEY TO RESPONSE
+        // ====================================================================
+
+        private static string AddUniqueKey(string list, int? uniqueKey)
+        {
+            if (!uniqueKey.HasValue)
+                return list;
+
+            if (!string.IsNullOrEmpty(list))
+            {
+                list += ",";
+            }
+
+            list += uniqueKey.Value.ToString();
+
+            return list;
+        }
+
+
+
+
+
+
+        //public static syncshaaandvistarvruttadataResponse Donesyncshaaandvistarvruttadata(syncshaaandvistarvruttadataRequest jrObj)
+        //{
+        //    syncshaaandvistarvruttadataResponse abc = new syncshaaandvistarvruttadataResponse();
+
+        //    string connectionString = CommonUtils.ConnectionString;
+
+        //    try
+        //    {
+        //        // Initialize response strings
+        //        abc.shaakhavistarvruttaList = "";
+        //        abc.shaakhavruttaList = "";
+
+        //        // =========================================================
+        //        // VISTAR SHAAKHAA VRUTTA
+        //        // =========================================================
+        //        if (jrObj.shaakhavistarvruttaList != null && jrObj.shaakhavistarvruttaList.Count > 0)
+        //        {
+        //            for (int i = 0; i < jrObj.shaakhavistarvruttaList.Count; i++)
+        //            {
+        //                vrutta item = jrObj.shaakhavistarvruttaList[i];
+
+        //                using (SqlConnection con = new SqlConnection(connectionString))
+        //                {
+        //                    con.Open();
+
+        //                    using (SqlCommand cmd = new SqlCommand("spGetVistarShaakhaaVruttaListForApp", con))
+        //                    {
+        //                        cmd.CommandType = CommandType.StoredProcedure;
+        //                        cmd.CommandTimeout = 0;
+
+        //                        cmd.Parameters.AddWithValue("@iShaakhaaID",(object)item.ShaakhaaID ?? DBNull.Value);
+        //                        cmd.Parameters.AddWithValue("@pkid",(object)item.pkid ?? DBNull.Value);
+        //                        cmd.Parameters.AddWithValue("@date",(object)item.VruttaDate ?? DBNull.Value);
+        //                        cmd.Parameters.AddWithValue("@appuserid",item.ModifiedBy);
+
+        //                        using (IDataReader drReader = cmd.ExecuteReader())
+        //                        {
+        //                            int pkid = 0;
+
+        //                            while (drReader.Read())
+        //                            {
+        //                                int isPresent = drReader["isPresent"] != DBNull.Value ? Convert.ToInt32(drReader["isPresent"]) : 0;
+        //                                pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
+
+        //                                if (isPresent == 1)
+        //                                {
+        //                                    if (!string.IsNullOrEmpty(abc.shaakhavistarvruttaList))
+        //                                    {
+        //                                        abc.shaakhavistarvruttaList += ",";
+        //                                    }
+
+        //                                    abc.shaakhavistarvruttaList += item.UniqueKey;
+        //                                }
+        //                                else
+        //                                {
+        //                                    // Save new record
+        //                                    using (SqlConnection saveCon =new SqlConnection(connectionString))
+        //                                    {
+        //                                        saveCon.Open();
+
+        //                                        using (SqlCommand saveCmd = new SqlCommand("spSaveVistarShaakhaaVrutta",saveCon))
+        //                                        {
+        //                                            saveCmd.CommandType =CommandType.StoredProcedure;
+        //                                            saveCmd.CommandTimeout = 0;
+        //                                            saveCmd.Parameters.AddWithValue("@pkid", pkid);
+        //                                            saveCmd.Parameters.AddWithValue("@date",(object)item.VruttaDate ??DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@ShishuCount",(object)item.ShishuCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@NewShishuCount",(object)item.NewShishuCount ??DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@BaalVidyaarthiCount",(object)item.BaalVidyaarthiCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@NewBaalVidyaarthiCount",(object)item.NewBaalVidyaarthiCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@TarunVidyaarthiCount",(object)item.TarunVidyaarthiCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@NewTarunVidyaarthiCount",(object)item.NewTarunVidyaarthiCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@TarunVyavasaayeeCount",(object)item.TarunVyavasaayeeCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@NewTarunVyavasaayeeCount",(object)item.NewTarunVyavasaayeeCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@ProudhaVyavasaayeeCount",(object)item.ProudhaVyavasaayeeCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@NewProudhaVyavasaayeeCount",(object)item.NewProudhaVyavasaayeeCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@matruskatiCount",(object)item.matruskatiCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@newmatruskatiCount",(object)item.newmatruskatiCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@AbhyaagatCount",(object)item.AbhyaagatCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsOptionalShaaririk",(object)item.IsOptionalShaaririk ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsOptionalOther",(object)item.IsOptionalOther ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@Remark",(object)item.Remark ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneDeepBreathing",(object)item.IsDoneDeepBreathing ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneDandaPrahaar",(object)item.IsDoneDandaPrahaar ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneSooryaNamaskaar",(object)item.IsDoneSooryaNamaskaar ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneSanchalanAbhyaas",(object)item.IsDoneSanchalanAbhyaas ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneSaanghikGeet",(object)item.IsDoneSaanghikGeet ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneAmrutaVachan",(object)item.IsDoneAmrutaVachan ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneSubhaashit",(object)item.IsDoneSubhaashit ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@BoudhikDaysId",(object)item.BoudhikDaysId ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@SewaDaysId",(object)item.SewaDaysId ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneUrdhvapad",(object)item.IsDoneUrdhvapad ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneBoodhKatha",(object)item.IsDoneBoodhKatha ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneBoudhikDays",(object)item.IsDoneBoudhikDays ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@IsDoneSewaDays",(object)item.IsDoneSewaDays ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@AnyaBoudhikDays",(object)item.AnyaBoudhikDays ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@appuserid",item.ModifiedBy);
+        //                                            saveCmd.Parameters.AddWithValue("@PravasiKaryakartaCount",(object)item.PravasiKaryakartaCount ?? DBNull.Value);
+        //                                            saveCmd.Parameters.AddWithValue("@AnyaPravasiKaryakartaCount",(object)item.AnyaPravasiKaryakartaCount ?? DBNull.Value);
+        //                                            saveCmd.ExecuteNonQuery();
+        //                                        }
+        //                                    }
+        //                                }
+        //                            }
+        //                        }
+        //                    }
+        //                }
+        //            }
+        //        }
+
+        //        // =========================================================
+        //        // SHAAKHAA VRUTTA
+        //        // =========================================================
+        //        if (jrObj.shaakhavruttaList != null && jrObj.shaakhavruttaList.Count > 0)
+        //        {
+        //            for (int i = 0; i < jrObj.shaakhavruttaList.Count; i++)
+        //            {
+        //                vrutta item = jrObj.shaakhavruttaList[i];
+
+        //                // Input: dd/MM/yyyy
+        //                string newdate = item.VruttaDate.Replace("/", "-");
+
+        //                // Output: yyyy-MM-dd
+        //                DateTime date = DateTime.ParseExact(item.VruttaDate,"dd/MM/yyyy",CultureInfo.InvariantCulture);
+
+        //                string newcustomdate = date.ToString("yyyy-MM-dd");
+
+        //                using (SqlConnection con = new SqlConnection(connectionString))
+        //                {
+        //                    con.Open();
+
+        //                    // Check whether record already exists
+        //                    string checkSql = @"SELECT ShaakhaaVruttaID FROM ShaakhaaVrutta WHERE ShaakhaaID = @ShaakhaaID AND CONVERT(date, VruttaDate) = @VruttaDate";
+
+        //                    int existingId = 0;
+
+        //                    using (SqlCommand cmd = new SqlCommand(checkSql, con))
+        //                    {
+        //                        cmd.Parameters.AddWithValue("@ShaakhaaID",(object)item.ShaakhaaID ?? DBNull.Value);
+        //                        cmd.Parameters.AddWithValue("@VruttaDate",newcustomdate);
+
+        //                        object result = cmd.ExecuteScalar();
+
+        //                        if (result != null && result != DBNull.Value)
+        //                        {
+        //                            existingId = Convert.ToInt32(result);
+        //                        }
+        //                    }
+
+        //                    // =====================================================
+        //                    // RECORD EXISTS
+        //                    // =====================================================
+        //                    if (existingId > 0)
+        //                    {
+        //                        if (!string.IsNullOrEmpty(abc.shaakhavruttaList))
+        //                        {
+        //                            abc.shaakhavruttaList += ",";
+        //                        }
+
+        //                        abc.shaakhavruttaList += item.UniqueKey;
+        //                    }
+        //                    else
+        //                    {
+        //                        // =================================================
+        //                        // RECORD DOES NOT EXIST - SAVE
+        //                        // =================================================
+
+        //                        using (SqlCommand saveCmd = new SqlCommand("spSaveShaakhaaVrutta", con))
+        //                        {
+        //                            saveCmd.CommandType = CommandType.StoredProcedure;
+        //                            saveCmd.CommandTimeout = 0;
+
+        //                            saveCmd.Parameters.AddWithValue("@iShaakhaaVruttaID",DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iPraantID",(object)item.PraantID ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iShaakhaaID",(object)item.ShaakhaaID ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iVruttaDateStr",newdate );
+        //                            saveCmd.Parameters.AddWithValue("@iShishuCount",(object)item.ShishuCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iBaalVidyaarthiCount",(object)item.BaalVidyaarthiCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iTarunVidyaarthiCount",(object)item.TarunVidyaarthiCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iTarunVyavasaayeeCount",(object)item.TarunVyavasaayeeCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iProudhaVyavasaayeeCount",(object)item.ProudhaVyavasaayeeCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iAbhyaagatCount",(object)item.AbhyaagatCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iIsDoneDeepBreathing",(object)item.IsDoneDeepBreathing ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iIsDoneDandaPrahaar",(object)item.IsDoneDandaPrahaar ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iIsDoneSooryaNamaskaar",(object)item.IsDoneSooryaNamaskaar ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iIsDoneSanchalanAbhyaas",(object)item.IsDoneSanchalanAbhyaas ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iIsDoneSaanghikGeet",(object)item.IsDoneSaanghikGeet ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iIsDoneAmrutaVachan",(object)item.IsDoneAmrutaVachan ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iIsDoneSubhaashit",(object)item.IsDoneSubhaashit ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iIsOptionalShaaririk",(object)item.IsOptionalShaaririk ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iIsOptionalOther",(object)item.IsOptionalOther ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iRemark",(object)item.Remark ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@iModifiedBy",item.ModifiedBy );
+        //                            saveCmd.Parameters.AddWithValue("@NewShishuCount",(object)item.NewShishuCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@NewBaalVidyaarthiCount",(object)item.NewBaalVidyaarthiCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@NewTarunVidyaarthiCount",(object)item.NewTarunVidyaarthiCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@NewTarunVyavasaayeeCount",(object)item.NewTarunVyavasaayeeCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@NewProudhaVyavasaayeeCount",(object)item.NewProudhaVyavasaayeeCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@PravasiKaryakartaCount",(object)item.PravasiKaryakartaCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@AnyaPravasiKaryakartaCount",(object)item.AnyaPravasiKaryakartaCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@matruskatiCount",(object)item.matruskatiCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@newmatruskatiCount",(object)item.newmatruskatiCount ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@BoudhikDaysId",(object)item.BoudhikDaysId ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@AnyaBoudhikDays",(object)item.AnyaBoudhikDays ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@SewaDaysId",(object)item.SewaDaysId ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@IsDoneUrdhvapad",(object)item.IsDoneUrdhvapad ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@IsDoneBoodhKatha",(object)item.IsDoneBoodhKatha ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@IsDoneBoudhikDays",(object)item.IsDoneBoudhikDays ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@IsDoneSewaDays",(object)item.IsDoneSewaDays ?? DBNull.Value );
+        //                            saveCmd.Parameters.AddWithValue("@oShaakhaaVruttaID",0 );
+        //                            saveCmd.Parameters["@oShaakhaaVruttaID"].Direction =ParameterDirection.Output;
+
+        //                            saveCmd.ExecuteNonQuery();
+
+        //                            int oShaakhaaVruttaID = Convert.ToInt32(saveCmd.Parameters["@oShaakhaaVruttaID"].Value.ToString());
+        //                        }
+        //                    }
+        //                }
+        //            }
+        //        }
+
+
+
+
+
+        //        abc.Status = "1";
+        //        abc.Message = "Data sync successfully.";
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        abc.Status = "0";
+        //        abc.Message = e.Message;
+        //    }
+
+        //    return abc;
+        //}
+
+
+        //public static syncshaaandvistarvruttadataResponse syncshaaandvistarvruttadata(syncshaaandvistarvruttadataRequest jrObj)
+        //{
+        //    syncshaaandvistarvruttadataResponse abc = new syncshaaandvistarvruttadataResponse();
+        //    String connectionString = CommonUtils.ConnectionString;
+        //    try
+        //    {
+        //        if(jrObj.shaakhavistarvruttaList.Count > 0)
+        //        {
+        //            for (i = 0;if< jrObj.shaakhavistarvruttaList.Count; if++)
+        //            {
+        //                using (SqlConnection con = new SqlConnection(connectionString))
+        //                {
+        //                    con.Open();
+
+        //                    //MySqlCommand cmd = new MySqlCommand();
+        //                    SqlCommand cmd = new SqlCommand();
+
+        //                    cmd.CommandText = "spGetVistarShaakhaaVruttaListForApp";
+        //                    cmd.CommandType = CommandType.StoredProcedure;
+        //                    cmd.Connection = con;
+        //                    cmd.CommandTimeout = 0;
+
+        //                    cmd.Parameters.AddWithValue("@iShaakhaaID", jrObj.shaakhavistarvruttaList[i].ShaakhaaID);
+        //                    cmd.Parameters.AddWithValue("@pkid", jrObj.shaakhavistarvruttaList[i].pkid);
+        //                    cmd.Parameters.AddWithValue("@date", jrObj.shaakhavistarvruttaList[i].date);
+        //                    cmd.Parameters.AddWithValue("@appuserid", jrObj.shaakhavistarvruttaList[i].ModifiedBy);
+
+
+        //                    using (IDataReader drReader = cmd.ExecuteReader())
+        //                    {
+
+        //                        int pkid = 0;
+        //                        while (drReader.Read())
+        //                        {
+        //                           int isPresent = drReader["isPresent"] != DBNull.Value ? Convert.ToInt32(drReader["isPresent"]) : 0;
+        //                           pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
+
+        //                            if (isPresent == 1)
+        //                            {
+        //                                abc.shaakhavistarvruttaList = abc.shaakhavistarvruttaList + "," jrObj.shaakhavistarvruttaList[i].UniqueKey;
+        //                            }
+        //                            else
+        //                            {
+        //                                using (SqlConnection con = new SqlConnection(connectionString))
+        //                                {
+        //                                    con.Open();
+
+        //                                    SqlCommand cmd = new SqlCommand();
+
+        //                                    cmd.CommandText = "spSaveVistarShaakhaaVrutta";
+        //                                    cmd.CommandType = CommandType.StoredProcedure;
+        //                                    cmd.Connection = con;
+        //                                    cmd.CommandTimeout = 0;
+
+        //                                    cmd.Parameters.AddWithValue("@pkid", pkid);
+        //                                    cmd.Parameters.AddWithValue("@date", jrObj.shaakhavistarvruttaList[i].date);
+        //                                    cmd.Parameters.AddWithValue("@ShishuCount", jrObj.shaakhavistarvruttaList[i].ShishuCount);
+        //                                    cmd.Parameters.AddWithValue("@NewShishuCount", jrObj.shaakhavistarvruttaList[i].NewShishuCount);
+        //                                    cmd.Parameters.AddWithValue("@BaalVidyaarthiCount", jrObj.shaakhavistarvruttaList[i].BaalVidyaarthiCount);
+        //                                    cmd.Parameters.AddWithValue("@NewBaalVidyaarthiCount", jrObj.shaakhavistarvruttaList[i].NewBaalVidyaarthiCount);
+        //                                    cmd.Parameters.AddWithValue("@TarunVidyaarthiCount", jrObj.shaakhavistarvruttaList[i].TarunVidyaarthiCount);
+        //                                    cmd.Parameters.AddWithValue("@NewTarunVidyaarthiCount", jrObj.shaakhavistarvruttaList[i].NewTarunVidyaarthiCount);
+        //                                    cmd.Parameters.AddWithValue("@TarunVyavasaayeeCount", jrObj.shaakhavistarvruttaList[i].TarunVyavasaayeeCount);
+        //                                    cmd.Parameters.AddWithValue("@NewTarunVyavasaayeeCount", jrObj.shaakhavistarvruttaList[i].NewTarunVyavasaayeeCount);
+        //                                    cmd.Parameters.AddWithValue("@ProudhaVyavasaayeeCount", jrObj.shaakhavistarvruttaList[i].ProudhaVyavasaayeeCount);
+        //                                    cmd.Parameters.AddWithValue("@NewProudhaVyavasaayeeCount", jrObj.shaakhavistarvruttaList[i].NewProudhaVyavasaayeeCount);
+        //                                    cmd.Parameters.AddWithValue("@matruskatiCount", jrObj.shaakhavistarvruttaList[i].matruskatiCount);
+        //                                    cmd.Parameters.AddWithValue("@newmatruskatiCount", jrObj.shaakhavistarvruttaList[i].newmatruskatiCount);
+        //                                    cmd.Parameters.AddWithValue("@totalCount", jrObj.shaakhavistarvruttaList[i].totalCount);
+        //                                    cmd.Parameters.AddWithValue("@newtotalCount", jrObj.shaakhavistarvruttaList[i].newtotalCount);
+        //                                    cmd.Parameters.AddWithValue("@AbhyaagatCount", jrObj.shaakhavistarvruttaList[i].AbhyaagatCount);
+        //                                    cmd.Parameters.AddWithValue("@IsOptionalShaaririk", jrObj.shaakhavistarvruttaList[i].IsOptionalShaaririk);
+        //                                    cmd.Parameters.AddWithValue("@IsOptionalOther", jrObj.shaakhavistarvruttaList[i].IsOptionalOther);
+        //                                    cmd.Parameters.AddWithValue("@Remark", jrObj.shaakhavistarvruttaList[i].Remark);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneDeepBreathing", jrObj.shaakhavistarvruttaList[i].IsDoneDeepBreathing);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneDandaPrahaar", jrObj.shaakhavistarvruttaList[i].IsDoneDandaPrahaar);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneSooryaNamaskaar", jrObj.shaakhavistarvruttaList[i].IsDoneSooryaNamaskaar);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneSanchalanAbhyaas", jrObj.shaakhavistarvruttaList[i].IsDoneSanchalanAbhyaas);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneSaanghikGeet", jrObj.shaakhavistarvruttaList[i].IsDoneSaanghikGeet);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneAmrutaVachan", jrObj.shaakhavistarvruttaList[i].IsDoneAmrutaVachan);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneSubhaashit", jrObj.shaakhavistarvruttaList[i].IsDoneSubhaashit);
+        //                                    cmd.Parameters.AddWithValue("@BoudhikDaysId", jrObj.shaakhavistarvruttaList[i].BoudhikDaysId);
+        //                                    cmd.Parameters.AddWithValue("@SewaDaysId", jrObj.shaakhavistarvruttaList[i].SewaDaysId);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneUrdhvapad", jrObj.shaakhavistarvruttaList[i].IsDoneUrdhvapad);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneBoodhKatha", jrObj.shaakhavistarvruttaList[i].IsDoneBoodhKatha);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneBoudhikDays", jrObj.shaakhavistarvruttaList[i].IsDoneBoudhikDays);
+        //                                    cmd.Parameters.AddWithValue("@IsDoneSewaDays", jrObj.shaakhavistarvruttaList[i].IsDoneSewaDays);
+        //                                    cmd.Parameters.AddWithValue("@AnyaBoudhikDays", jrObj.shaakhavistarvruttaList[i].AnyaBoudhikDays);
+        //                                    cmd.Parameters.AddWithValue("@appuserid", jrObj.shaakhavistarvruttaList[i].appuserid);
+        //                                    cmd.Parameters.AddWithValue("@PravasiKaryakartaCount", jrObj.shaakhavistarvruttaList[i].PravasiKaryakartaCount);
+        //                                    cmd.Parameters.AddWithValue("@AnyaPravasiKaryakartaCount", jrObj.shaakhavistarvruttaList[i].AnyaPravasiKaryakartaCount);
+
+        //                                    cmd.ExecuteNonQuery();
+        //                                }
+        //                            }
+
+        //                        }
+
+        //                    }
+        //                }
+        //            }
+        //        }
+
+
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        throw e;
+        //    }
+
+
+
+        //    return abc;
+        //}
+
+
+        //private static DataTable CreateVistarAadharTable(List<VistarAadhar> list)
+        //{
+        //    var dt = new DataTable();
+
+        //    dt.Columns.Add("SwayamsevakID", typeof(int));
+        //    dt.Columns.Add("IsAnya", typeof(int));
+
+        //    foreach (var item in list)
+        //    {
+        //        dt.Rows.Add(item.SwayamsevakID, item.IsAnya);
+        //    }
+
+        //    return dt;
+        //}
 
         #endregion
 

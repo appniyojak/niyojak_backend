@@ -4211,17 +4211,19 @@ namespace NiyojakProdWeb
     {
         public string Status { get; set; }
         public string Message { get; set; }
+        public string deleteGeoUnitID { get; set; }
         public List<getshaakhapustikalistResponse> list { get; set; }
-    }
-
-
-    public class offlineshaakhamaster
-    {
-        public string Status { get; set; }
-        public string Message { get; set; }
         public List<OfflineShaakhaaMasterBALwcf> vistarlist { get; set; }
         public List<OfflineShaakhaaMasterBALwcf> shaakhalist { get; set; }
+        public List<ShaakhaaVrutta> vistarvruttalist { get; set; }
+        public List<ShaakhaaVrutta> shaakhavruttalist { get; set; }
+        public List<staticdetail> Data { get; set; }
+        public List<mediaList> mediaList { get; set; }
+        public List<GeoUnitMasterBALwcf> GeoUnitList { get; set; }
     }
+
+
+   
 
     public class OfflineShaakhaaMasterBALwcf
     {
@@ -4258,14 +4260,7 @@ namespace NiyojakProdWeb
     }
 
 
-    public class offlineshaakhavrutta
-    {
-        public string Status { get; set; }
-        public string Message { get; set; }
-        public List<ShaakhaaVrutta> vistarvruttalist { get; set; }
-        public List<ShaakhaaVrutta> shaakhavruttalist { get; set; }
-        public List<staticdetail> Data { get; set; }
-    }
+    
 
     public class ShaakhaaVrutta
     {
@@ -4313,6 +4308,23 @@ namespace NiyojakProdWeb
         public Int32 pkid { get; set; }
         public String filepath { get; set; }
         public String tablename { get; set; }
+    }
+
+
+    public class getofflineshaakhapustikathismonthResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<getshaakhapustikalistResponse> list { get; set; }
+        public List<mediaList> mediaList { get; set; }
+    }
+
+    public class syncshaaandvistarvruttadataResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public string shaakhavistarvruttaList { get; set; }
+        public string shaakhavruttaList { get; set; }
     }
 
     #endregion

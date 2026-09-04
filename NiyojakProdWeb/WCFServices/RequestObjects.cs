@@ -2641,35 +2641,91 @@ namespace NiyojakProdWeb
 
     #region shaakha pustika
 
-        public class createupdateshaakhapustikaRequest
-        {
-            public int pkid { get; set; }
-            public int karyakramid { get; set; }
-            public int monthno { get; set; }
-            public int yearno { get; set; }
-            public int cuserid { get; set; }
-            public string vayogatid { get; set; }         
-            public string subjecttext { get; set; }  
-            public string filepath { get; set; } 
-            public string urllink { get; set; } //text
-            public string filebase64 { get; set; } 
-        }
+    public class createupdateshaakhapustikaRequest
+    {
+        public int pkid { get; set; }
+        public int karyakramid { get; set; }
+        public int monthno { get; set; }
+        public int yearno { get; set; }
+        public int cuserid { get; set; }
+        public string vayogatid { get; set; }
+        public string subjecttext { get; set; }
+        public string filepath { get; set; }
+        public string urllink { get; set; } //text
+        public string filebase64 { get; set; }
+    }
 
-        public class getshaakhapustikalistRequest
-        {
-            public int cuserid { get; set; }
-            public int geounitid { get; set; }
-            public int karyakramid { get; set; }
-            public int monthno { get; set; }
-            public int yearno { get; set; }
-            public int vayogatid { get; set; }              
-        }
+    public class getshaakhapustikalistRequest
+    {
+        public int cuserid { get; set; }
+        public int geounitid { get; set; }
+        public int karyakramid { get; set; }
+        public int monthno { get; set; }
+        public int yearno { get; set; }
+        public int vayogatid { get; set; }
+    }
 
-        public class offlineshaakhapustikaRequest
-        {
-            public int cuserid { get; set; } 
-            public string date { get; set; } 
-        }
+    public class offlineshaakhapustikaRequest
+    {
+        public int cuserid { get; set; }
+        public string date { get; set; }
+    }
+
+    public class syncshaaandvistarvruttadataRequest
+    { 
+        public List<vrutta> shaakhavistarvruttaList { get; set; } = new List<vrutta>();
+        public List<vrutta> shaakhavruttaList { get; set; } = new List<vrutta>();
+    }
+
+    public class vrutta
+    {
+        public Int32? UniqueKey { get; set; }
+        public Int32? PraantID { get; set; }
+        public Int32? ShaakhaaID { get; set; }
+        public Int32? pkid { get; set; } //vistarshaakhaid
+        public string VruttaDate { get; set; }
+
+        public Int32? ShishuCount { get; set; }
+        public Int32? NewShishuCount { get; set; }
+        public Int32? BaalVidyaarthiCount { get; set; }
+        public Int32? NewBaalVidyaarthiCount { get; set; }
+        public Int32? TarunVidyaarthiCount { get; set; }
+        public Int32? NewTarunVidyaarthiCount { get; set; }
+        public Int32? TarunVyavasaayeeCount { get; set; }
+        public Int32? NewTarunVyavasaayeeCount { get; set; }
+        public Int32? ProudhaVyavasaayeeCount { get; set; }
+        public Int32? NewProudhaVyavasaayeeCount { get; set; }
+        public Int32? matruskatiCount { get; set; }
+        public Int32? newmatruskatiCount { get; set; }
+        public Int32? AbhyaagatCount { get; set; }
+
+        public Boolean? IsDoneDeepBreathing { get; set; }
+        public Boolean? IsDoneDandaPrahaar { get; set; }
+        public Boolean? IsDoneSooryaNamaskaar { get; set; }
+        public Boolean? IsDoneSanchalanAbhyaas { get; set; }
+        public Boolean? IsDoneSaanghikGeet { get; set; }
+        public Boolean? IsDoneAmrutaVachan { get; set; }
+        public Boolean? IsDoneSubhaashit { get; set; }
+
+        public Boolean? IsOptionalShaaririk { get; set; }
+        public Boolean? IsOptionalOther { get; set; }
+        public string Remark { get; set; }
+
+        public int ModifiedBy { get; set; }
+
+        public Int32? PravasiKaryakartaCount { get; set; }
+        public Int32? AnyaPravasiKaryakartaCount { get; set; }
+
+        public Int32? BoudhikDaysId { get; set; }
+        public string SewaDaysId { get; set; }
+        public string AnyaBoudhikDays { get; set; }
+
+        public Boolean? IsDoneUrdhvapad { get; set; }
+        public Boolean? IsDoneBoodhKatha { get; set; }
+        public Boolean? IsDoneBoudhikDays { get; set; }
+        public Boolean? IsDoneSewaDays { get; set; }
+    }
+
     #endregion
 
 }

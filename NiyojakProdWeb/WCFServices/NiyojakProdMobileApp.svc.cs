@@ -6148,14 +6148,14 @@ namespace NiyojakProdWeb
 
         #region Offlinedata
 
-        public offlineshaakhapustikaResponse offlineshaakhapustika(offlineshaakhapustikaRequest reqObj)
+        public offlineshaakhapustikaResponse offlineuserdatasync(offlineshaakhapustikaRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
             offlineshaakhapustikaResponse respObj = new offlineshaakhapustikaResponse();
             try
             {
-                respObj = DALwcf.offlineshaakhapustika(reqObj);
+                respObj = DALwcf.offlineuserdatasync(reqObj);
                 respObj.Message = "List Returned ";
                 respObj.Status = "Success";
             }
@@ -6168,14 +6168,14 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public offlineshaakhamaster offlineshaakhamasterandvistar(offlineshaakhapustikaRequest reqObj)
+        public getofflineshaakhapustikathismonthResponse getofflineshaakhapustikathismonth(offlineshaakhapustikaRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-            offlineshaakhamaster respObj = new offlineshaakhamaster();
+            getofflineshaakhapustikathismonthResponse respObj = new getofflineshaakhapustikathismonthResponse();
             try
             {
-                respObj = DALwcf.offlineshaakhamasterandvistar(reqObj);
+                respObj = DALwcf.getofflineshaakhapustikathismonth(reqObj);
                 respObj.Message = "List Returned ";
                 respObj.Status = "Success";
             }
@@ -6188,14 +6188,14 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public offlineshaakhavrutta offlineshaakhaandvistarvrutta(offlineshaakhapustikaRequest reqObj)
+        public syncshaaandvistarvruttadataResponse syncshaaandvistarvruttadata(syncshaaandvistarvruttadataRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-            offlineshaakhavrutta respObj = new offlineshaakhavrutta();
+            syncshaaandvistarvruttadataResponse respObj = new syncshaaandvistarvruttadataResponse();
             try
             {
-                respObj = DALwcf.offlineshaakhaandvistarvrutta(reqObj);
+                respObj = DALwcf.syncshaaandvistarvruttadata(reqObj);
                 respObj.Message = "List Returned ";
                 respObj.Status = "Success";
             }

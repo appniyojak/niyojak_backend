@@ -833,14 +833,14 @@ namespace NiyojakProdWeb
 
         #region Offlinedata
 
-        [WebInvoke(UriTemplate = "offlineshaakhapustika", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        offlineshaakhapustikaResponse offlineshaakhapustika(offlineshaakhapustikaRequest reqObj);
+        [WebInvoke(UriTemplate = "offlineuserdatasync", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        offlineshaakhapustikaResponse offlineuserdatasync(offlineshaakhapustikaRequest reqObj);
 
-        [WebInvoke(UriTemplate = "offlineshaakhamasterandvistar", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        offlineshaakhamaster offlineshaakhamasterandvistar(offlineshaakhapustikaRequest reqObj);
+        [WebInvoke(UriTemplate = "getofflineshaakhapustikathismonth", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getofflineshaakhapustikathismonthResponse getofflineshaakhapustikathismonth(offlineshaakhapustikaRequest reqObj);
 
-        [WebInvoke(UriTemplate = "offlineshaakhaandvistarvrutta", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        offlineshaakhavrutta offlineshaakhaandvistarvrutta(offlineshaakhapustikaRequest reqObj);
+        [WebInvoke(UriTemplate = "syncshaaandvistarvruttadata", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        syncshaaandvistarvruttadataResponse syncshaaandvistarvruttadata(syncshaaandvistarvruttadataRequest reqObj);
 
         #endregion
     }
