@@ -5798,6 +5798,25 @@ namespace NiyojakProdWeb
             }
             return respObj;
         }
+
+        public DeleteSwayamsevakDataForAppResponse deleteshaakha()
+        {
+            DeleteSwayamsevakDataForAppResponse respObj = new DeleteSwayamsevakDataForAppResponse();
+            try
+            {
+                DALwcf dal = new DALwcf();
+                dal.deleteshaakha();
+
+                respObj.Message = "Success";
+                respObj.Status = "200";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "403";
+            }
+            return respObj;
+        }
         #endregion
 
         public RefreshHomeScreenForAppNamesResponse RefreshHomeScreenForAppNames(RefreshHomeScreenNamesForAppRequest reqObj)
@@ -6208,6 +6227,28 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
+        #endregion
+
+        #region downloadexcel
+        public edownloadResponse sevavastiexceldownload(edownloadRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            edownloadResponse respObj = new edownloadResponse();
+            try
+            {
+                respObj = DALwcf.sevavastiexceldownload(reqObj);
+                respObj.Message = "List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
         #endregion
     }
 }

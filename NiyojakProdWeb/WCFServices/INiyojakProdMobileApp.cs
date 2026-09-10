@@ -783,7 +783,7 @@ namespace NiyojakProdWeb
         MylvlResponse shakhaavruttareport_myshakhaa(mylvlRequest reqObj);
         #endregion
 
-        #region Notification and SMS
+        #region Notification and SMS and delete shaakha
         [WebInvoke(UriTemplate = "sendnotificationforvrutta", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
         DeleteSwayamsevakDataForAppResponse sendnotificationforvruttaShakhaa();
 
@@ -792,6 +792,9 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "chksmscount", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
         DeleteSwayamsevakDataForAppResponse chksmscount();
+
+        [WebInvoke(UriTemplate = "deleteshaakha", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
+        DeleteSwayamsevakDataForAppResponse deleteshaakha();
         #endregion
 
         [WebInvoke(UriTemplate = "RefreshHomeScreenForAppNames", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
@@ -843,6 +846,12 @@ namespace NiyojakProdWeb
         syncshaaandvistarvruttadataResponse syncshaaandvistarvruttadata(syncshaaandvistarvruttadataRequest reqObj);
 
         #endregion
+
+        #region downloadexcel
+        [WebInvoke(UriTemplate = "sevavastiexceldownload", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        edownloadResponse sevavastiexceldownload(edownloadRequest reqObj);
+        #endregion
+
     }
 }
 

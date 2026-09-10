@@ -3574,6 +3574,7 @@ namespace NiyojakProdWeb
         public Int32 ShaakhaaCount { get; set; }
         public Int32 TodayShaakhaaCount { get; set; }
         public Int32 YesterdayShaakhaaCount { get; set; }
+        public Int32 EreyesterdayShaakhaaCount { get; set; }
 
     }
 
@@ -3586,6 +3587,13 @@ namespace NiyojakProdWeb
         public Int32 ShaapthahikCount { get; set; }
         public Int32 ThisWeekShaapthahikCount { get; set; }
         public Int32 LastWeekShaapthahikCount { get; set; }
+
+        public Int32 LastofLastWeekShaakhaaCount { get; set; } //added 
+        public Int32 LastofLastWeekShaapthahikCount { get; set; } //added 
+        public string ThisWeekRange { get; set; } //added 
+        public string LastWeekRange { get; set; } //added 
+        public string LastOfLastWeekRange { get; set; } //added 
+
     }
 
     public class maanobj
@@ -3621,6 +3629,13 @@ namespace NiyojakProdWeb
         public Int32 prevofprevmonthmilanplusone { get; set; }
         public Int32 prevmonthshakhaplusone { get; set; }
         public Int32 prevmonthmilanplusone { get; set; }
+
+
+        public Int32 LastOfLastMonthShaakhaaCount { get; set; } //added
+        public Int32 LastOfLastMonthShaapthahikCount { get; set; } //added
+        public Int32 LastOfLastMonthmandaliCount { get; set; } //added
+        public Int32 LastOfLastMonthmasikCount { get; set; } //added
+
     }
 
     public class yearrobj
@@ -4173,6 +4188,7 @@ namespace NiyojakProdWeb
         public int yearno { get; set; }
         public int monthno { get; set; }
         public int canupdate { get; set; }
+        public int orderby { get; set; }
         public String karyakramname { get; set; }
         public String vayogatname { get; set; }
         public String subjecttext { get; set; }
@@ -4192,12 +4208,12 @@ namespace NiyojakProdWeb
     }
 
 
-    public class getshaakhapustikabyidlist 
+    public class getshaakhapustikabyidlist
     {
         public int pkid { get; set; }
         public int karyakramid { get; set; }
         public int yearno { get; set; }
-        public int monthno { get; set; } 
+        public int monthno { get; set; }
         public String subjecttext { get; set; }
         public String filepath { get; set; }
         public String urllink { get; set; }
@@ -4223,7 +4239,7 @@ namespace NiyojakProdWeb
     }
 
 
-   
+
 
     public class OfflineShaakhaaMasterBALwcf
     {
@@ -4235,7 +4251,7 @@ namespace NiyojakProdWeb
         public Int32 ShaakhaaID { get; set; }
         public Int32? PraantID { get; set; }
         public Int32? GeoUnitID { get; set; }
-        public String GeoUnitName { get; set; } 
+        public String GeoUnitName { get; set; }
         public Int32? FrequencyID { get; set; }
         public String FrequencyCode { get; set; }
         public Int32? VayogatID { get; set; }
@@ -4243,7 +4259,7 @@ namespace NiyojakProdWeb
         public Boolean? IsSankalpit { get; set; }
         public Int32? ParentVastiID { get; set; }
         public Int32? ParentGraamID { get; set; }
-        public Int32? ParentMandalID { get; set; } 
+        public Int32? ParentMandalID { get; set; }
         public Int32? ParentNagarID { get; set; }
         public Int32? ParentUpaNagarID { get; set; }
         public Int32? ParentBhaagID { get; set; }
@@ -4255,17 +4271,17 @@ namespace NiyojakProdWeb
         public String DayOfMonth { get; set; }
         public String Location { get; set; }
         public String StartTimeStr { get; set; }
-        public String EndTimeStr { get; set; }   
- 
+        public String EndTimeStr { get; set; }
+
     }
 
 
-    
+
 
     public class ShaakhaaVrutta
     {
-        public Int32 pkid { get; set; } 
-        public Int32? ShaakhaaID { get; set; } 
+        public Int32 pkid { get; set; }
+        public Int32? ShaakhaaID { get; set; }
         public String VruttaDate { get; set; }
         public Int32? ShishuCount { get; set; }
         public Int32? NewShishuCount { get; set; }
@@ -4329,5 +4345,28 @@ namespace NiyojakProdWeb
 
     #endregion
 
+    public class edownloadResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<edata> elist { get; set; }
+    }
+
+    public class edata
+    {
+        public string mahanagar { get; set; }
+        public string vibhag { get; set; }
+        public string bhag { get; set; }
+        public string nagar { get; set; }
+        public string upnagar { get; set; }
+        public string vasti { get; set; }
+        public string mandal { get; set; }
+        public string gram { get; set; }
+        public string createdname { get; set; }
+        public string SewaVastiName { get; set; }
+        public string Population { get; set; }
+        public string Remark { get; set; }
+        public string garaj { get; set; }
+    }
 }
 

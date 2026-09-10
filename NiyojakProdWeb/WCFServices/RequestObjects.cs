@@ -2697,6 +2697,8 @@ namespace NiyojakProdWeb
         public Int32? NewProudhaVyavasaayeeCount { get; set; }
         public Int32? matruskatiCount { get; set; }
         public Int32? newmatruskatiCount { get; set; }
+        public Int32? totalCount { get; set; }
+        public Int32? newtotalCount { get; set; }
         public Int32? AbhyaagatCount { get; set; }
 
         public Boolean? IsDoneDeepBreathing { get; set; }
@@ -2727,5 +2729,11 @@ namespace NiyojakProdWeb
     }
 
     #endregion
+
+    public class edownloadRequest
+    {
+        public int cuserid { get; set; }
+        public int geounitid { get; set; } 
+    }
 
 }

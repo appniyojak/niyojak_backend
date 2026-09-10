@@ -894,6 +894,7 @@ namespace NiyojakProdWeb
         public Boolean? IsOptionalOther { get; set; }
         public String Remark { get; set; }
 
+        public Int32? FrequencyID { get; set; }
         public Int32? NewShishuCount { get; set; }
         public Int32? NewBaalVidyaarthiCount { get; set; }
         public Int32? NewTarunVidyaarthiCount { get; set; }
