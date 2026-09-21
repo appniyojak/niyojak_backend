@@ -211,6 +211,8 @@ namespace NiyojakProdWeb
         public Boolean? can_edit { get; set; }
         public Int32? isvistaruser { get; set; }
         public Int32? showpustika { get; set; }
+        public String vayogatame { get; set; }
+        public Int32? vayogatid { get; set; }
     }
 
     public class SwayamsevakForAppGridBALwcf
@@ -527,6 +529,7 @@ namespace NiyojakProdWeb
         public Boolean? HasTarunVidyaarthiShaakhaaOpeningExperience { get; set; }
         public Boolean? HasTarunVyavasaayeeShaakhaaOpeningExperience { get; set; }
         public Boolean? HasProudhaVyavasaayeeShaakhaaOpeningExperience { get; set; }
+        public Boolean? haveDesiGai { get; set; }
 
         public Boolean? Has2WVehicle { get; set; }
         public Boolean? Has3WVehicle { get; set; }
@@ -551,10 +554,12 @@ namespace NiyojakProdWeb
         public Int32? VistaarakYearCount { get; set; }
         public Int32? PrachaarakYearCount { get; set; }
         public Int32? swayamsevakShaakhaaFreq { get; set; }
+        public Int32? desiGaiCount { get; set; }
         public String jagaranPatrikaTypes { get; set; }
         public String anyaAreasOfInterest { get; set; }
         public String anyaAreasOfExpertise { get; set; }
         public String Email { get; set; }
+        public String otherInfoDesc { get; set; }
     }
 
     public class SwayamsevakSanghaShikshanBALwcf

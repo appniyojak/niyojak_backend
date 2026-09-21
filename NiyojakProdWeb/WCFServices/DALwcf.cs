@@ -257,6 +257,10 @@ namespace NiyojakProdWeb
                             udObject.can_edit = drReader["can_edit"] != DBNull.Value && Convert.ToBoolean(drReader["can_edit"]);
                             udObject.isvistaruser = Convert.ToInt32(drReader["isvistaruser"]);
                             udObject.showpustika = Convert.ToInt32(drReader["showpustika"]);
+
+                            udObject.vayogatid = drReader["vayogatid"] != DBNull.Value ? Convert.ToInt32(drReader["vayogatid"]) : 0;
+                            udObject.vayogatame = drReader["vayogatame"] != DBNull.Value ? drReader["vayogatame"].ToString() : "";
+
                         }
                         logInData.UserData = udObject;
 
@@ -2151,6 +2155,7 @@ namespace NiyojakProdWeb
                             swOther.HasShoes = (drReader["HasShoes"] == DBNull.Value ? false : (Boolean?)Convert.ToBoolean(drReader["HasShoes"]));
                             swOther.HasSocks = (drReader["HasSocks"] == DBNull.Value ? false : (Boolean?)Convert.ToBoolean(drReader["HasSocks"]));
                             swOther.HasDanda = (drReader["HasDanda"] == DBNull.Value ? false : (Boolean?)Convert.ToBoolean(drReader["HasDanda"]));
+                           
 
                             swOther.HasShaakhaaSanchaalanExperience = (drReader["HasShaakhaaSanchaalanExperience"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["HasShaakhaaSanchaalanExperience"]));
                             swOther.HasBaalShaakhaaExperience = (drReader["HasBaalShaakhaaExperience"] == DBNull.Value ? null : (Boolean?)Convert.ToBoolean(drReader["HasBaalShaakhaaExperience"]));
@@ -2216,6 +2221,10 @@ namespace NiyojakProdWeb
                             swOther.swayamsevakShaakhaaFreq = (drReader["swayamsevakShaakhaaFreq"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["swayamsevakShaakhaaFreq"]));
 
                             swOther.Email = drReader["Email"] != DBNull.Value ? drReader["Email"].ToString() : "";
+                            swOther.otherInfoDesc = drReader["otherInfoDesc"] != DBNull.Value ? drReader["otherInfoDesc"].ToString() : "";
+
+                            swOther.desiGaiCount = Convert.ToInt32(drReader["desiGaiCount"]);
+                            swOther.haveDesiGai = (drReader["haveDesiGai"] == DBNull.Value ? false : (Boolean?)Convert.ToBoolean(drReader["haveDesiGai"]));
                         }
                     }
                 }
@@ -2897,6 +2906,11 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iEmail", otherInfo.Email);
 
                     cmd.Parameters.AddWithValue("@iModifiedBy", modifiedBy);
+                    cmd.Parameters.AddWithValue("@otherInfoDesc", otherInfo.otherInfoDesc);
+                    cmd.Parameters.AddWithValue("@desiGaiCount", otherInfo.desiGaiCount);
+                    cmd.Parameters.AddWithValue("@haveDesiGai", otherInfo.haveDesiGai);
+
+
 
                     cmd.Parameters.AddWithValue("@oSwayamsevakID", 0);
                     cmd.Parameters["@oSwayamsevakID"].Direction = ParameterDirection.Output;
