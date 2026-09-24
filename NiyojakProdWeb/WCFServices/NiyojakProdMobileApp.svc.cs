@@ -6099,12 +6099,54 @@ namespace NiyojakProdWeb
 
                     savedFileName = Guid.NewGuid().ToString("N") + extension;
 
-                    string filePath = Path.Combine(uploadsFolder,savedFileName);
+                    string filePath = Path.Combine(uploadsFolder, savedFileName);
 
                     File.WriteAllBytes(filePath, fileBytes);
 
                     // Store this path in DB
                     reqObj.filepath = "Files/shaakhapustika/" + savedFileName;
+                }
+
+                if (!string.IsNullOrEmpty(reqObj.anyabase64))
+                {
+                    string base64Data = reqObj.anyabase64;
+                    string extension = ".dat"; // Safe fallback default if no prefix is found
+
+                    // Check for the Data URL prefix (e.g., "data:video/mp4;base64,")
+                    if (base64Data.Contains(","))
+                    {
+                        // 1. Extract the mime type part (e.g., "video/mp4")
+                        string header = base64Data.Substring(0, base64Data.IndexOf(","));
+
+                        // 2. Clean the string to isolate the mime type
+                        if (header.Contains("/") && header.Contains(";"))
+                        {
+                            int startIdx = header.IndexOf("/") + 1;
+                            int endIdx = header.IndexOf(";");
+
+                            if (endIdx > startIdx)
+                            {
+                                // Extracts "mp4", "png", "pdf", etc.
+                                string detectedType = header.Substring(startIdx, endIdx - startIdx);
+                                extension = "." + detectedType;
+                            }
+                        }
+
+                        // 3. Strip the prefix to get pure Base64 data
+                        base64Data = base64Data.Substring(base64Data.IndexOf(",") + 1);
+                    }
+
+                    byte[] fileBytes = Convert.FromBase64String(base64Data);
+
+                    // Generate unique name with the dynamically detected extension
+                    savedFileName = Guid.NewGuid().ToString("N") + extension;
+
+                    string filePath = Path.Combine(uploadsFolder, savedFileName);
+
+                    File.WriteAllBytes(filePath, fileBytes);
+
+                    // Store this path in DB
+                    reqObj.anyapath = "Files/shaakhapustika/" + savedFileName;
                 }
 
 

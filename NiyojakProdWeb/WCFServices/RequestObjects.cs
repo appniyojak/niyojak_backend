@@ -2653,6 +2653,8 @@ namespace NiyojakProdWeb
         public string filepath { get; set; }
         public string urllink { get; set; } //text
         public string filebase64 { get; set; }
+        public string anyapath { get; set; }
+        public string anyabase64 { get; set; }
     }
 
     public class getshaakhapustikalistRequest

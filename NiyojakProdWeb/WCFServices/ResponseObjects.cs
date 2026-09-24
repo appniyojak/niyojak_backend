@@ -44,7 +44,7 @@ namespace NiyojakProdWeb
         public int LevelID { get; set; }
         public int ismandal { get; set; }
         public int isvasti { get; set; }
-        public int? GeoUnitID { get; set; }
+        public int GeoUnitID { get; set; } = 0;
         public int? ParentMahaanagarID { get; set; }
         public int? ParentVibhaagID { get; set; }
         public int? ParentBhaagID { get; set; }
@@ -4193,6 +4193,7 @@ namespace NiyojakProdWeb
         public String vayogatname { get; set; }
         public String subjecttext { get; set; }
         public String filepath { get; set; }
+        public String anyapath { get; set; }
 
         public int karyakramid { get; set; } = 0;
         public String urllink { get; set; } = "";
@@ -4215,6 +4216,7 @@ namespace NiyojakProdWeb
         public int yearno { get; set; }
         public int monthno { get; set; }
         public String subjecttext { get; set; }
+        public String anyapath { get; set; }
         public String filepath { get; set; }
         public String urllink { get; set; }
         public String vayogatid { get; set; }

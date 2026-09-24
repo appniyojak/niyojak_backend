@@ -296,7 +296,8 @@ namespace NiyojakProdWeb
                         while (drReader.Read())
                         {
                             ddlObject.LevelID = drReader["LevelID"] != DBNull.Value ? Convert.ToInt32(drReader["LevelID"]) : 0;
-                            ddlObject.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value && Convert.ToInt32(drReader["GeoUnitID"]) != 0 ? Convert.ToInt32(drReader["GeoUnitID"]) : (int?)null;
+                            ddlObject.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value ? Convert.ToInt32(drReader["GeoUnitID"]) : 0;
+                            //ddlObject.GeoUnitID = drReader["GeoUnitID"] != DBNull.Value && Convert.ToInt32(drReader["GeoUnitID"]) != 0 ? Convert.ToInt32(drReader["GeoUnitID"]) : (int?)null;
                             ddlObject.ParentMahaanagarID = drReader["ParentMahaanagarID"] != DBNull.Value && Convert.ToInt32(drReader["ParentMahaanagarID"]) != 0 ? Convert.ToInt32(drReader["ParentMahaanagarID"]) : (int?)null;
                             ddlObject.ParentVibhaagID = drReader["ParentVibhaagID"] != DBNull.Value && Convert.ToInt32(drReader["ParentVibhaagID"]) != 0 ? Convert.ToInt32(drReader["ParentVibhaagID"]) : (int?)null;
                             ddlObject.ParentBhaagID = drReader["ParentBhaagID"] != DBNull.Value && Convert.ToInt32(drReader["ParentBhaagID"]) != 0 ? Convert.ToInt32(drReader["ParentBhaagID"]) : (int?)null;
@@ -345,6 +346,7 @@ namespace NiyojakProdWeb
                             a.canupdate = drReader["canupdate"] != DBNull.Value ? Convert.ToInt32(drReader["canupdate"]) : 0;
                             a.vayogatname = drReader["vayogatname"] != DBNull.Value ? drReader["vayogatname"].ToString() : "";
                             a.karyakramname = drReader["karyakramname"] != DBNull.Value ? drReader["karyakramname"].ToString() : "";
+                            a.anyapath = drReader["anyapath"] != DBNull.Value ? drReader["anyapath"].ToString() : "";
                             a.mdate = drReader["mdate"] != DBNull.Value ? drReader["mdate"].ToString() : "";
                             aa.Add(a);
 
@@ -22532,6 +22534,7 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@urllink", jrObj.urllink);
                     cmd.Parameters.AddWithValue("@cuserid", jrObj.cuserid);
                     cmd.Parameters.AddWithValue("@filepath", jrObj.filepath);
+                    cmd.Parameters.AddWithValue("@anyapath", jrObj.anyapath);
 
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
@@ -22588,9 +22591,10 @@ namespace NiyojakProdWeb
                         {
                             getshaakhapustikalistResponse a = new getshaakhapustikalistResponse();
 
-                            a.karyakramname = drReader["karyakramname"] != DBNull.Value ? drReader["karyakramname"].ToString() : "";
+                            a.karyakramname = drReader["karyakramname"] != DBNull.Value ? drReader["karyakramname"].ToString() : ""; 
                             a.vayogatname = drReader["vayogatname"] != DBNull.Value ? drReader["vayogatname"].ToString() : "";
                             a.subjecttext = drReader["subjecttext"] != DBNull.Value ? drReader["subjecttext"].ToString() : "";
+                            a.anyapath = drReader["anyapath"] != DBNull.Value ? drReader["anyapath"].ToString() : "";
                             a.filepath = drReader["filepath"] != DBNull.Value ? drReader["filepath"].ToString() : "";
                             a.urllink = drReader["urllink"] != DBNull.Value ? drReader["urllink"].ToString() : "";
                             a.karyakramid = drReader["karyakramid"] != DBNull.Value ? Convert.ToInt32(drReader["karyakramid"]) : 0;
@@ -22645,6 +22649,7 @@ namespace NiyojakProdWeb
                             a.yearno = drReader["yearno"] != DBNull.Value ? Convert.ToInt32(drReader["yearno"]) : 0;
                             a.monthno = drReader["monthno"] != DBNull.Value ? Convert.ToInt32(drReader["monthno"]) : 0;
                             a.subjecttext = drReader["subjecttext"] != DBNull.Value ? drReader["subjecttext"].ToString() : "";
+                            a.anyapath = drReader["anyapath"] != DBNull.Value ? drReader["anyapath"].ToString() : "";
                             a.filepath = drReader["filepath"] != DBNull.Value ? drReader["filepath"].ToString() : "";
                             a.urllink = drReader["urllink"] != DBNull.Value ? drReader["urllink"].ToString() : "";
                             a.vayogatid = drReader["vayogatid"] != DBNull.Value ? drReader["vayogatid"].ToString() : "";
@@ -22694,6 +22699,7 @@ namespace NiyojakProdWeb
                         while (drReader.Read())
                         {
                             getshaakhapustikalistResponse a = new getshaakhapustikalistResponse();
+                            a.anyapath = drReader["anyapath"] != DBNull.Value ? drReader["anyapath"].ToString() : "";
                             a.pkid = drReader["pkid"] != DBNull.Value ? Convert.ToInt32(drReader["pkid"]) : 0;
                             a.karyakramid = drReader["karyakramid"] != DBNull.Value ? Convert.ToInt32(drReader["karyakramid"]) : 0;
                             a.yearno = drReader["yearno"] != DBNull.Value ? Convert.ToInt32(drReader["yearno"]) : 0;
@@ -23028,6 +23034,7 @@ namespace NiyojakProdWeb
                             a.canupdate = drReader["canupdate"] != DBNull.Value ? Convert.ToInt32(drReader["canupdate"]) : 0;
                             a.vayogatname = drReader["vayogatname"] != DBNull.Value ? drReader["vayogatname"].ToString() : "";
                             a.karyakramname = drReader["karyakramname"] != DBNull.Value ? drReader["karyakramname"].ToString() : "";
+                            a.anyapath = drReader["anyapath"] != DBNull.Value ? drReader["anyapath"].ToString() : "";
                             a.mdate = drReader["mdate"] != DBNull.Value ? drReader["mdate"].ToString() : "";
                             aa.Add(a);
 
