@@ -48,6 +48,12 @@ namespace NiyojakProdWeb
             return "First things first ->" + connectionString;
         }
 
+        public String health()
+        {
+            return "First things first -> health";
+        }
+
+
         public ValidateAppUserResponse ValidateAppUser(ValidateAppUserRequest reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");

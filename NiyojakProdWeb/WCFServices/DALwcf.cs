@@ -389,6 +389,7 @@ namespace NiyojakProdWeb
                             a.ParentBhaagID = drReader["ParentBhaagID"] != DBNull.Value ? Convert.ToInt32(drReader["ParentBhaagID"]) : (int?)null;
                             a.DayNamesOfWeek = drReader["DayNamesOfWeek"] != DBNull.Value ? drReader["DayNamesOfWeek"].ToString() : "";
                             a.ModifiedDate = drReader["ModifiedDate"] != DBNull.Value ? drReader["ModifiedDate"].ToString() : "";
+                            a.mapShaakhaaID = drReader["mapShaakhaaID"] != DBNull.Value ? Convert.ToInt32(drReader["mapShaakhaaID"]) : 0;
 
                             ac.Add(a);
                         }
@@ -4475,8 +4476,10 @@ namespace NiyojakProdWeb
                             svObject.PraantID = Convert.ToInt32(drReader["PraantID"]);
                             svObject.ShaakhaaID = Convert.ToInt32(drReader["ShaakhaaID"]);
                             svObject.ShaakhaaName = drReader["ShaakhaaName"].ToString();
-                            svObject.VruttaDate = (drReader["VruttaDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["VruttaDate"]));
-                            svObject.VruttaDateStr = (drReader["VruttaDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["VruttaDate"]).ToString("yyyy/MM/dd"));
+                            //svObject.VruttaDate = (drReader["VruttaDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["VruttaDate"]));
+                            //svObject.VruttaDateStr = (drReader["VruttaDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["VruttaDate"]).ToString("yyyy/MM/dd"));
+                            svObject.VruttaDate = drReader["VruttaDate"] != DBNull.Value ? drReader["VruttaDate"].ToString() : "";
+                            svObject.VruttaDateStr = drReader["VruttaDateStr"] != DBNull.Value ? drReader["VruttaDateStr"].ToString() : "";
                             svObject.ShishuCount = (drReader["ShishuCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShishuCount"]));
                             svObject.BaalVidyaarthiCount = (drReader["BaalVidyaarthiCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BaalVidyaarthiCount"]));
                             svObject.TarunVidyaarthiCount = (drReader["TarunVidyaarthiCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVidyaarthiCount"]));
@@ -20575,8 +20578,10 @@ namespace NiyojakProdWeb
                             svObject.PraantID = Convert.ToInt32(drReader["PraantID"]);
                             svObject.ShaakhaaID = Convert.ToInt32(drReader["ShaakhaaID"]);
                             svObject.ShaakhaaName = drReader["ShaakhaaName"].ToString();
-                            svObject.VruttaDate = (drReader["VruttaDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["VruttaDate"]));
-                            svObject.VruttaDateStr = (drReader["VruttaDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["VruttaDate"]).ToString("yyyy/MM/dd"));
+                            //svObject.VruttaDate = (drReader["VruttaDate"] == DBNull.Value ? null : (DateTime?)Convert.ToDateTime(drReader["VruttaDate"]));
+                            //svObject.VruttaDateStr = (drReader["VruttaDate"] == DBNull.Value ? "" : Convert.ToDateTime(drReader["VruttaDate"]).ToString("yyyy/MM/dd"));
+                            svObject.VruttaDate = drReader["VruttaDate"] != DBNull.Value ? drReader["VruttaDate"].ToString() : "";
+                            svObject.VruttaDateStr = drReader["VruttaDateStr"] != DBNull.Value ? drReader["VruttaDateStr"].ToString() : "";
                             svObject.ShishuCount = (drReader["ShishuCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["ShishuCount"]));
                             svObject.BaalVidyaarthiCount = (drReader["BaalVidyaarthiCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["BaalVidyaarthiCount"]));
                             svObject.TarunVidyaarthiCount = (drReader["TarunVidyaarthiCount"] == DBNull.Value ? null : (Int32?)Convert.ToInt32(drReader["TarunVidyaarthiCount"]));
@@ -22087,6 +22092,7 @@ namespace NiyojakProdWeb
                             objname.Type = drReader["Type"] != DBNull.Value ? drReader["Type"].ToString() : "";
                             objname.vdate = drReader["vdate"] != DBNull.Value ? drReader["vdate"].ToString() : "";
                             objname.id = drReader["id"] != DBNull.Value ? Convert.ToInt32(drReader["id"]) : 0;
+                            objname.isnew = drReader["isnew"] != DBNull.Value ? Convert.ToInt32(drReader["isnew"]) : 0;
                             objlistrespe.Add(objname);
                         }
                         abc.data = objlistrespe;
@@ -22755,7 +22761,7 @@ namespace NiyojakProdWeb
                             a.ParentBhaagID = drReader["ParentBhaagID"] != DBNull.Value ? Convert.ToInt32(drReader["ParentBhaagID"]) : (int?)null;
                             a.DayNamesOfWeek = drReader["DayNamesOfWeek"] != DBNull.Value ? drReader["DayNamesOfWeek"].ToString() : "";
                             a.ModifiedDate = drReader["ModifiedDate"] != DBNull.Value ? drReader["ModifiedDate"].ToString() : "";
-
+                            a.mapShaakhaaID = drReader["mapShaakhaaID"] != DBNull.Value ? Convert.ToInt32(drReader["mapShaakhaaID"]) : 0;
                             ac.Add(a);
                         }
                         abc.vistarlist = ac;
@@ -23197,7 +23203,7 @@ namespace NiyojakProdWeb
                             // CHECK EXISTING RECORD
                             // ----------------------------------------------------
 
-                            string checkSql = @"SELECT COUNT(1) FROM ShaakhaaVruttaWHERE ShaakhaaID = @ShaakhaaID AND CONVERT(date, VruttaDate) = @VruttaDate";
+                            string checkSql = @"SELECT COUNT(1) FROM ShaakhaaVrutta WHERE ShaakhaaID = @ShaakhaaID AND CONVERT(date, VruttaDate) = @VruttaDate";
 
                             using (SqlCommand cmd = new SqlCommand(checkSql, con))
                             {
@@ -23345,7 +23351,7 @@ namespace NiyojakProdWeb
             {
                 con.Open();
 
-                using (SqlCommand saveCmd = new SqlCommand("spSaveShaakhaaVrutta", con))
+                using (SqlCommand saveCmd = new SqlCommand("spSaveShaakhaaVruttaForApp", con))
                 {
                     saveCmd.CommandType = CommandType.StoredProcedure;
                     saveCmd.CommandTimeout = 0;

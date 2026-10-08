@@ -4043,6 +4043,7 @@ namespace NiyojakProdWeb
     {
         public string Value { get; set; }
         public int id { get; set; }
+        public int isnew { get; set; }
         public string vdate { get; set; }
         public string Type { get; set; }
     }
@@ -4251,6 +4252,7 @@ namespace NiyojakProdWeb
         public String trail { get; set; }
 
         public Int32 ShaakhaaID { get; set; }
+        public Int32 mapShaakhaaID { get; set; }
         public Int32? PraantID { get; set; }
         public Int32? GeoUnitID { get; set; }
         public String GeoUnitName { get; set; }

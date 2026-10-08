@@ -16,6 +16,9 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "FirstThing", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
         String FirstThing();
 
+        [WebInvoke(UriTemplate = "health", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
+        String health();
+
         [WebInvoke(UriTemplate = "ValidateAppUser", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         ValidateAppUserResponse ValidateAppUser(ValidateAppUserRequest reqObj);
 

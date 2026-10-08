@@ -880,7 +880,7 @@ namespace NiyojakProdWeb
         public Int32? PraantID { get; set; }
         public Int32? ShaakhaaID { get; set; }
         public String ShaakhaaName { get; set; }
-        public DateTime? VruttaDate { get; set; }
+        public String VruttaDate { get; set; }
         public String VruttaDateStr { get; set; }
         public Int32? ShishuCount { get; set; }
         public Int32? BaalVidyaarthiCount { get; set; }
