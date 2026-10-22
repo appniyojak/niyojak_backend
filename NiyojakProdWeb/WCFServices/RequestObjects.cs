@@ -2684,7 +2684,7 @@ namespace NiyojakProdWeb
         public Int32? UniqueKey { get; set; }
         public Int32? PraantID { get; set; }
         public Int32? ShaakhaaID { get; set; }
-        public Int32? pkid { get; set; } //vistarshaakhaid
+        public Int32 pkid { get; set; } //vistarshaakhaid
         public string VruttaDate { get; set; }
 
         public Int32? ShishuCount { get; set; }
@@ -2736,6 +2736,72 @@ namespace NiyojakProdWeb
     {
         public int cuserid { get; set; }
         public int geounitid { get; set; } 
+        public int status { get; set; } 
+    }
+
+    public class deletesajjanshaktiAnyaprabhavilokamRequest
+    {
+        public string sajjanshaktiID { get; set; }
+        public string anyaprabhavilokamid { get; set; }
+    }
+
+
+    public class updatesajjan
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public string name { get; set; }
+        public string address { get; set; }
+        public string doorabhaash { get; set; }
+        public int? shreneeid { get; set; }
+        public int? samparksthitiid { get; set; }
+        public int? prabhaavkshetrid { get; set; }  
+        public string Samparkasutranava { get; set; }
+        public int? isactive { get; set; }
+
+        public string sanstheCheNaav { get; set; }
+        public string sansthechaKuthalaPadavar { get; set; }
+       
+        public int? visheshId { get; set; }
+        public int? isfemale { get; set; }
+        public string samparkasutraMobileNumber { get; set; }
+    }
+
+    public class updateAnyaprabhavilokam
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public string name { get; set; }
+        public string address { get; set; }
+        public string doorabhaash { get; set; }
+        public int? shreneeid { get; set; }
+        public int? upshreneeid { get; set; }
+        public int? NagarID { get; set; }
+        public int? upshreneeid2 { get; set; }
+        public int? visheshid { get; set; }
+        public int? prabhaavkshetrid { get; set; }
+        public string Anyavisesamahiti { get; set; }
+        public int? samparksthitiid { get; set; }
+        public string Samparkasutranav { get; set; }
+        public string otherupshrenee { get; set; }
+        public string otherupshrenee2 { get; set; }
+        public string othervishesh { get; set; }
+        public string selectedDropdownValueName { get; set; }
+        public string selectedDropdownValueName1 { get; set; }
+        public string selectedDropdownValueName2 { get; set; }
+        public string selectedDropdownValueName3 { get; set; }
+        public string selectedDropdownValueName4 { get; set; }
+        public string selectedDropdownValueName5 { get; set; }
+        public int? isactive { get; set; }
+        public string samparkaSutraDoorbhash { get; set; }
+        public int? isfemale { get; set; }
+    }
+
+
+    public class checkuserstatusRequest
+    {
+        public String MobileNumber { get; set; }
+        public String Password { get; set; }       
     }
 
 }

@@ -6298,5 +6298,105 @@ namespace NiyojakProdWeb
             return respObj;
         }
         #endregion
+
+
+        #region sajjanshaktiAnyaprabhavilokam
+        public getsajjanshaktiAnyaprabhavilokamResponse getsajjanshaktiAnyaprabhavilokam(edownloadRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getsajjanshaktiAnyaprabhavilokamResponse respObj = new getsajjanshaktiAnyaprabhavilokamResponse();
+            try
+            {
+                respObj = DALwcf.getsajjanshaktiAnyaprabhavilokam(reqObj);
+                respObj.Message = "List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+
+        public SaveMyProfileAppDataResponse deletesajjanshaktiAnyaprabhavilokam(deletesajjanshaktiAnyaprabhavilokamRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveMyProfileAppDataResponse respObj = new SaveMyProfileAppDataResponse();
+            try
+            {
+                respObj = DALwcf.deletesajjanshaktiAnyaprabhavilokam(reqObj);
+                respObj.Message = "List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+
+        public saveabhiyaan updatesajjanshaktibyid(updatesajjan reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                respObj = DALwcf.updatesajjanshaktibyid(reqObj); 
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+
+        public saveabhiyaan updateAnyaprabhavilokambyid(updateAnyaprabhavilokam reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            saveabhiyaan respObj = new saveabhiyaan();
+            try
+            {
+                respObj = DALwcf.updateAnyaprabhavilokambyid(reqObj); 
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+        #endregion
+
+        public checkuserstatusresp checkuserstatus(checkuserstatusRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            checkuserstatusresp respObj = new checkuserstatusresp();
+            try
+            {
+                respObj = DALwcf.checkuserstatus(reqObj);
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
     }
 }

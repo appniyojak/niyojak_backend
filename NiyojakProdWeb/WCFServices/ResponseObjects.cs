@@ -53,6 +53,7 @@ namespace NiyojakProdWeb
         public int? ParentMandalID { get; set; }
         public int? ParentGraamID { get; set; }
         public int? ParentVastiID { get; set; }
+        public int? shaakhaid { get; set; }
     }
 
     public class ValidateAppUserResponse
@@ -4231,6 +4232,7 @@ namespace NiyojakProdWeb
         public string Status { get; set; }
         public string Message { get; set; }
         public string deleteGeoUnitID { get; set; }
+        public string deletedvruttapkID { get; set; }
         public List<getshaakhapustikalistResponse> list { get; set; }
         public List<OfflineShaakhaaMasterBALwcf> vistarlist { get; set; }
         public List<OfflineShaakhaaMasterBALwcf> shaakhalist { get; set; }
@@ -4371,6 +4373,96 @@ namespace NiyojakProdWeb
         public string Population { get; set; }
         public string Remark { get; set; }
         public string garaj { get; set; }
+    }
+
+    public class getsajjanshaktiAnyaprabhavilokamResponse
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public List<newVastisarsajjanshakti> sajjanlist { get; set; }
+        public List<newVastisarAnyaprabhavilokam> annyalist { get; set; }
+    }
+
+
+    public class newVastisarsajjanshakti
+    {
+        public int pkid { get; set; }
+        public int vastiid { get; set; }
+        public string name { get; set; }
+        public string address { get; set; }
+        public string doorabhaash { get; set; }
+        public int? shreneeid { get; set; }
+        public int? samparksthitiid { get; set; }
+        public int? prabhaavkshetrid { get; set; }  
+        public string Samparkasutranava { get; set; }
+        public int? isactive { get; set; }
+        public string sanstheCheNaav { get; set; }
+        public string sansthechaKuthalaPadavar { get; set; }
+        public int? visheshId { get; set; }
+        public string samparkasutraMobileNumber { get; set; }
+        public int isfemale { get; set; }
+
+        public string selectedName { get; set; }
+        public string selectedName1 { get; set; }
+        public string selectedName2 { get; set; }
+        public string selectedName3 { get; set; }
+
+        public string vastigram { get; set; }
+        public string mandal { get; set; }
+        public string upnagar { get; set; }
+        public string nagar { get; set; }
+        public string bhaag { get; set; }
+        public string vibhag { get; set; }
+        public string mahanagar { get; set; }
+    }
+
+
+    public class newVastisarAnyaprabhavilokam
+    {
+        public int? pkid { get; set; }
+        public int? vastiid { get; set; }
+        public string name { get; set; }
+        public string address { get; set; }
+        public string doorabhaash { get; set; }
+        public int? shreneeid { get; set; }
+        public int? upshreneeid { get; set; } 
+        public int? upshreneeid2 { get; set; }
+        public int? visheshid { get; set; }
+        public int? prabhaavkshetrid { get; set; }
+        public string Anyavisesamahiti { get; set; }
+        public int? samparksthitiid { get; set; }
+        public string Samparkasutranav { get; set; }
+        public int? isfemale { get; set; }
+
+        public string otherupshrenee { get; set; }
+        public string otherupshrenee2 { get; set; }
+        public string othervishesh { get; set; }
+        public string samparkaSutraDoorbhash { get; set; }
+
+        public string selectedName { get; set; }
+        public string selectedName1 { get; set; }
+        public string selectedName2 { get; set; }
+        public string selectedName3 { get; set; }
+        public string selectedName4 { get; set; }
+        public string selectedName5 { get; set; }
+        public int? isactive { get; set; }
+
+        public string vastigram { get; set; }
+        public string mandal { get; set; }
+        public string upnagar { get; set; }
+        public string nagar { get; set; }
+        public string bhaag { get; set; }
+        public string vibhag { get; set; }
+        public string mahanagar { get; set; }
+    }
+
+    public class checkuserstatusresp
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public int IsFirstLogin { get; set; }
+        public int hasDaayitva { get; set; }
+        public int userid { get; set; }
     }
 }
 

@@ -855,6 +855,26 @@ namespace NiyojakProdWeb
         edownloadResponse sevavastiexceldownload(edownloadRequest reqObj);
         #endregion
 
+
+        #region sajjanshaktiAnyaprabhavilokam
+
+        [WebInvoke(UriTemplate = "getsajjanshaktiAnyaprabhavilokam", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getsajjanshaktiAnyaprabhavilokamResponse getsajjanshaktiAnyaprabhavilokam(edownloadRequest reqObj);
+
+        [WebInvoke(UriTemplate = "deletesajjanshaktiAnyaprabhavilokam", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveMyProfileAppDataResponse deletesajjanshaktiAnyaprabhavilokam(deletesajjanshaktiAnyaprabhavilokamRequest reqObj);
+
+        [WebInvoke(UriTemplate = "updatesajjanshaktibyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan updatesajjanshaktibyid(updatesajjan reqObj);
+
+        [WebInvoke(UriTemplate = "updateAnyaprabhavilokambyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        saveabhiyaan updateAnyaprabhavilokambyid(updateAnyaprabhavilokam reqObj);
+
+        #endregion
+
+        [WebInvoke(UriTemplate = "checkuserstatus", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        checkuserstatusresp checkuserstatus(checkuserstatusRequest reqObj);
+
     }
 }
 

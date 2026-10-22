@@ -227,6 +227,7 @@ namespace NiyojakProdWeb
         public Boolean? can_edit { get; set; }
         public Int32? PreferredLanguageID { get; set; }
         public String PreferredLanguageCode { get; set; }
+        public String SansthaaName { get; set; }
         public Int32? SwayamsevakDaayitvaID { get; set; }
         public Int32? DaayitvaGeoUnitID { get; set; }
         public String DaayitvaGeoUnitName { get; set; }
@@ -686,6 +687,8 @@ namespace NiyojakProdWeb
         public String DesignationAtRetirement { get; set; }
         public String DepartmentAtRetirement { get; set; }
         public String Education { get; set; }
+        public Int32? pracharakYear { get; set; }
+        public String currentCenter { get; set; }
     }
 
     public class SwayamsevakFullDetailBALwcf
