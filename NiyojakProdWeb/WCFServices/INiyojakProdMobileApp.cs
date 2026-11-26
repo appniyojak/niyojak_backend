@@ -265,13 +265,26 @@ namespace NiyojakProdWeb
         ChangeEventOwnerForAppResponse ChangeEventOwnerForApp(ChangeEventOwnerForAppRequest reqObj);
 
         [WebInvoke(UriTemplate = "GetEventVruttaListForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        GetEventVruttaListForAppResponse GetEventVruttaListForApp(GetEventVruttaListForAppRequest reqObj);
+        EventrvruttaResp GetEventVruttaListForApp(GetEventVruttaListForAppRequest reqObj);
 
         [WebInvoke(UriTemplate = "SaveEventVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        SaveEventVruttaForAppResponse SaveEventVruttaForApp(SaveEventVruttaForAppRequest reqObj);
+        SaveEventVruttaForAppResponse SaveEventVruttaForApp(SaveEventVruttaRequest reqObj);
 
         [WebInvoke(UriTemplate = "DeleteEventVruttaForApp", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         DeleteEventVruttaForAppResponse DeleteEventVruttaForApp(DeleteEventVruttaForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "DeleteEvent", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteEventVruttaForAppResponse DeleteEvent(DeleteEventForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "sendeventnotitoswayamsevak", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteEventVruttaForAppResponse sendeventnotitoswayamsevak(sendeventnotitoswayamsevakRequest reqObj);
+
+        [WebInvoke(UriTemplate = "checkeventstatus", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        checkeventstatusResponse checkeventstatus(checkeventstatusRequest reqObj);
+
+        [WebInvoke(UriTemplate = "deleteeventvruttamedia", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteEventVruttaForAppResponse deleteeventvruttamedia(DeleteEventfilesrAppRequest reqObj);
+
         #endregion
 
         #region Swayamsevak Transfer
@@ -798,6 +811,9 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "deleteshaakha", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
         DeleteSwayamsevakDataForAppResponse deleteshaakha();
+
+        [WebInvoke(UriTemplate = "sendnotificationforevent", ResponseFormat = WebMessageFormat.Json, Method = "GET")]
+        DeleteSwayamsevakDataForAppResponse sendnotificationforevent();
         #endregion
 
         [WebInvoke(UriTemplate = "RefreshHomeScreenForAppNames", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
@@ -874,6 +890,9 @@ namespace NiyojakProdWeb
 
         [WebInvoke(UriTemplate = "checkuserstatus", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         checkuserstatusresp checkuserstatus(checkuserstatusRequest reqObj);
+
+        [WebInvoke(UriTemplate = "changeGeoForSajjanAnya", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteJoinRSSForAppResponse changeGeoForSajjanAnya(changeGeoForSajjanAnyaRequest reqObj);
 
     }
 }

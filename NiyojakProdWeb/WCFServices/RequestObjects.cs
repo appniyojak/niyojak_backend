@@ -197,6 +197,7 @@ namespace NiyojakProdWeb
         public String DepartmentAtRetirement { get; set; }
         public Int32? DaayitvaForID { get; set; }
         public Int32? DaayitvaID { get; set; }
+        public Int32? GatividhiForID { get; set; }
         public Int32? DaayitvaLevelID { get; set; }
         public Int32? DaayitvaGeoUnitID { get; set; }
         public Boolean? IsNoDaayitva { get; set; }
@@ -205,6 +206,32 @@ namespace NiyojakProdWeb
         public String SocialOrganizationName { get; set; }
         public String SortOrder { get; set; }
         public Int32? pageno { get; set; }
+
+        public bool? HasBeenVistaarak { get; set; }
+        public bool? HasBeenPrachaarak { get; set; }
+
+        public bool? HasShaakhaaSanchaalanExperience { get; set; }
+        public bool? HasBaalShaakhaaExperience { get; set; }
+        public bool? HasTarunVidyaarthiShaakhaaExperience { get; set; }
+        public bool? HasTarunVyavasaayeeShaakhaaExperience { get; set; }
+        public bool? HasProudhaVyavasaayeeShaakhaaExperience { get; set; }
+
+        public bool? HasFacebook { get; set; }
+        public bool? HasInstagram { get; set; }
+        public bool? HasTwitter { get; set; }
+        public string FacebookUsage { get; set; } = null;
+        public string InstagramUsage { get; set; } = null;
+        public string TwitterUsage { get; set; } = null;
+        public string AreaOfInterestIDs { get; set; } = null;
+        public string AreaOfExpertiseIDs { get; set; } = null;
+
+
+        public bool? shishu { get; set; }
+        public bool? baal { get; set; }
+        public bool? vidhyarthi { get; set; }
+        public bool? vyavsai { get; set; }
+        public bool? proudhvyavsai { get; set; }
+        public bool? notavaiable { get; set; }
     }
 
     public class GetSwayamsevakDetailsForAppRequest
@@ -400,6 +427,9 @@ namespace NiyojakProdWeb
         public String AreaOfOperationIDs { get; set; }
         public Int32? MainAreaOfOperationID { get; set; }
         public Int32 ModifiedBy { get; set; }
+        public Int32? Daayitvashreeni { get; set; }
+        public Int32? DaayitvaVayogat { get; set; }
+
     }
 
     public class DeleteSwayamsevakDaayitvaRequest
@@ -633,6 +663,7 @@ namespace NiyojakProdWeb
     public class GetShaakhaaPatForAppRequest
     {
         public Int32 ShaakhaaID { get; set; }
+        public Int32? AppUserID { get; set; }
     }
 
     public class GetShaakhaaVruttaListForAppRequest
@@ -726,11 +757,13 @@ namespace NiyojakProdWeb
     public class GetSoochiDetailsForAppRequest
     {
         public Int32 SoochiID { get; set; }
+        public Int32 AppUserID { get; set; }
     }
 
     public class GetSoochiMembersForAppRequest
     {
         public Int32 SoochiID { get; set; }
+        public Int32 AppUserID { get; set; }
     }
 
     public class GetSoochiSharingsForAppRequest
@@ -747,6 +780,7 @@ namespace NiyojakProdWeb
         public String Remark { get; set; }
         public Int32 StatusID { get; set; }
         public Int32 ModifiedBy { get; set; }
+        public Int32 ispublish { get; set; }
     }
 
     public class GetSoochiSharingSwayamsevaksForAppRequest
@@ -809,6 +843,9 @@ namespace NiyojakProdWeb
         public Int32? EventID { get; set; }
         public Int32? isfuture { get; set; }
         public Int32? AppUserID { get; set; }
+        public Int32? isanya { get; set; } 
+        public Int32? eventtype { get; set; } 
+        public Int32? geounitid { get; set; }
         public String EventName { get; set; }
         public String FromDateStr { get; set; }     // Should be in DD-MM-YYYY
         public String ToDateStr { get; set; }       // Should be in DD-MM-YYYY
@@ -857,7 +894,22 @@ namespace NiyojakProdWeb
         public Int32? SoochiID { get; set; }
         public String ApekshitOrSharing { get; set; }
         public Int32? ModifiedBy { get; set; }
+        public Int32? IsUpasthit { get; set; }
     }
+    public class sendeventnotitoswayamsevakRequest
+    {
+        public Int32 modifiedBy { get; set; }
+        public String swayamsevakids { get; set; }
+        public String text { get; set; }
+        public Int32 eventID { get; set; } 
+    }
+
+        public class checkeventstatusRequest
+        {
+            public Int32? EventID { get; set; }
+            public Int32? SwayamsevakID { get; set; }
+        }
+
 
     public class DeleteEventApekshitSwayamsevakForAppRequest
     {
@@ -877,7 +929,7 @@ namespace NiyojakProdWeb
     public class GetEventVruttaListForAppRequest
     {
         public Int32? EventID { get; set; }
-        public Int32? EventVruttaID { get; set; }
+        public Int32? AppUserID { get; set; }
     }
 
     public class SaveEventVruttaForAppRequest
@@ -886,9 +938,31 @@ namespace NiyojakProdWeb
         public Int32? ModifiedBy { get; set; }
     }
 
+    public class SaveEventVruttaRequest
+    {        
+        public Int32 EventID { get; set; }
+        public Int32? ModifiedBy { get; set; }
+        public String mahiti { get; set; }
+        public String base64 { get; set; }
+        public String filepath { get; set; }
+    }
+
+
+    public class DeleteEventfilesrAppRequest
+    {
+        public Int32? EventID { get; set; }
+        public Int32? MediaPkId { get; set; }
+    }
+
     public class DeleteEventVruttaForAppRequest
     {
         public Int32? EventVruttaID { get; set; }
+        public Int32? ModifiedBy { get; set; }
+    }
+
+    public class DeleteEventForAppRequest
+    {
+        public Int32? EventID { get; set; }
         public Int32? ModifiedBy { get; set; }
     }
 
@@ -2802,6 +2876,15 @@ namespace NiyojakProdWeb
     {
         public String MobileNumber { get; set; }
         public String Password { get; set; }       
+    }
+
+
+    public class changeGeoForSajjanAnyaRequest
+    {
+        public int AppUserID { get; set; }
+        public String selectedSajjanIds { get; set; }
+        public String selectedAnyaIds { get; set; }
+        public int vastiGramId { get; set; }
     }
 
 }

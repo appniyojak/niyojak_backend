@@ -30,7 +30,7 @@ namespace NiyojakProdWeb
         public String EntityType { get; set; }
         public String Code { get; set; }
         public String CodeForDisplay { get; set; }
-       
+
         public String showAnnualBaithak { get; set; }
         public String myear { get; set; }
         public Int32? DisplaySequence { get; set; }
@@ -238,6 +238,8 @@ namespace NiyojakProdWeb
         public Int32? DaayitvaStartYear { get; set; }
         public String GatividhiName { get; set; }
         public String AayaamName { get; set; }
+        public String vastigram { get; set; }
+        public String shaakha { get; set; }
 
         public double percentage { get; set; }
 
@@ -266,7 +268,9 @@ namespace NiyojakProdWeb
     {
         public Int32? DaayitvaForID { get; set; }
         public String DaayitvaForCode { get; set; }
+        public String DaayitvaForCodeDisplay { get; set; }
         public Int32? DaayitvaDataID { get; set; }
+        public Int32? iscurrent { get; set; }
         public String StringValue { get; set; }
     }
 
@@ -303,6 +307,8 @@ namespace NiyojakProdWeb
         public String AayaamName { get; set; }
         public Int32? StartYear { get; set; }
         public Int32? EndYear { get; set; }
+        public Int32? Daayitvashreeni { get; set; }
+        public Int32? DaayitvaVayogat { get; set; }
         public Boolean? IsCurrent { get; set; }
     }
 
@@ -689,6 +695,12 @@ namespace NiyojakProdWeb
         public String Education { get; set; }
         public Int32? pracharakYear { get; set; }
         public String currentCenter { get; set; }
+        public Int32? fulltimeYear { get; set; }
+        public String fulltimeCurrentCenter { get; set; }
+        public Int32? vistarakYear { get; set; }
+        public String vistarakCurrentCenter { get; set; }
+
+
     }
 
     public class SwayamsevakFullDetailBALwcf
@@ -769,6 +781,7 @@ namespace NiyojakProdWeb
         public String StatusDateStr { get; set; }  // yyyy-MM-dd format
         public String StatusRemark { get; set; }
         public String JRSRemark { get; set; }
+        public Int32? isSwayamsevak { get; set; }
         public List<JoinRSSStatusHistoryBALwcf> ListStatusHistory { get; set; }
     }
 
@@ -846,8 +859,9 @@ namespace NiyojakProdWeb
         public Int32? ParentShaharID { get; set; }
         public Int32? ParentNagarID { get; set; }
         public Int32? ParentBhaagID { get; set; }
+        public Int32? parentVibhaagID { get; set; }
 
-         
+
 
         //public String Sankalp1Aadhaar { get; set; }
         //public Int32? Sankalp1AadhaarSwayamsevakID { get; set; }
@@ -981,6 +995,7 @@ namespace NiyojakProdWeb
     public class SoochiMasterBALwcf
     {
         public Int32 SoochiID { get; set; }
+        public Int32 ispublish { get; set; }
         public Int32? PraantID { get; set; }
         public String SoochiName { get; set; }
         public Int32? OwnerSwayamsevakID { get; set; }
@@ -1028,9 +1043,24 @@ namespace NiyojakProdWeb
         public Int32? presentCnt { get; set; }
         public Int32? absentCnt { get; set; }
         public Int32? pStatus { get; set; }
+        public Int32? aStatus { get; set; }
         public Int32? isfuture { get; set; }
         public String reason { get; set; } = string.Empty;
+        public String areason { get; set; } = string.Empty;
+        public String MonthYear { get; set; } = string.Empty;
+        public String DisplayMonthYear { get; set; } = string.Empty;
         public Int32 isSharing { get; set; }
+        public Int32 enableattendence { get; set; }
+        public Int32 ViewOnly { get; set; }
+        public Int32 viewattend { get; set; }
+        public Int32 isanya { get; set; }
+        public Int32 uppresentCnt { get; set; }
+        public Int32 upabscentCnt { get; set; }
+        public Int32 uphalftimeCnt { get; set; }
+        public Int32 upisneewCnt { get; set; }
+        public Int32 halfCnt { get; set; }
+        public Int32 noResponseCnt { get; set; }
+
     }
 
     public class SwayamsevakCalendarBALwcf
@@ -1067,6 +1097,7 @@ namespace NiyojakProdWeb
         public Boolean? IsApekshit { get; set; }
         public Boolean? IsPresent { get; set; }
     }
+
 
     public class EventVruttaBALwcf
     {

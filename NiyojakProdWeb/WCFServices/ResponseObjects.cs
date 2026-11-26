@@ -623,6 +623,13 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
     }
+
+    public class checkeventstatusResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public int isfuture { get; set; }
+    }
     #endregion
 
     #region Abhiyaan
@@ -1931,14 +1938,13 @@ namespace NiyojakProdWeb
         public List<mainsubtypemodel> talukamandaldurjanshakkati { get; set; }
         public List<mainsubtypemodel> talukamandalSewaPrakalpa { get; set; }
         public List<valueCountformandal> talukamandalvividhSampradhaySatsangKendra { get; set; }
-
-
         public List<KaaryakartaaCountByGatividhi> talukamandalListKaaryakartaaCountByGatividhi { get; set; }
         public List<KaaryakartaaCountByAayaam> talukamandalListKaaryakartaaCountByAayaam { get; set; }
         public List<SanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation> talukamandalListSanghaPreritSansthaaKaaryakartaaCountByAreaOfOperation { get; set; }
         public List<SocialOrganizationKaaryakartaaCountByAreaOfOperation> talukamandalListSocialOrganizationKaaryakartaaCountByAreaOfOperation { get; set; }
         public List<SwayamsevakCountByStudentCategory> talukamandalListSwayamsevakCountByStudentCategory { get; set; }
         public List<SwayamsevakCountByVyavasaayeeCategory> talukamandalListSwayamsevakCountByVyavasaayeeCategory { get; set; }
+        public List<sajjanShakkati> anyaprabhavidata { get; set; }
 
     }
 
@@ -2867,6 +2873,10 @@ namespace NiyojakProdWeb
         public string SamparkSthiti { get; set; }
         public string Prabhaavkshetr { get; set; }
         public string Gender { get; set; }
+        public string Samparkasutranava { get; set; }
+        public string samparkasutraMobileNumber { get; set; }
+        public string sanstheCheNaav { get; set; }
+        public string sansthechaKuthalaPadavar { get; set; }
     }
 
     public class AnyaModel
@@ -4155,19 +4165,25 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public int totalExpected { get; set; }
+        public int totalisnewCnt { get; set; }
+        public int totalCnt { get; set; }
         public int totalPresentCnt { get; set; }
         public int totalHalfpresentCnt { get; set; }
         public int totalAbsentCnt { get; set; }
         public int noResponseCnt { get; set; }
+        public int isUpasthit { get; set; }
         public List<data> noResponse { get; set; }
         public List<data> Absent { get; set; }
         public List<data> Present { get; set; }
         public List<data> Halfpresent { get; set; }
+        public List<data> notinterested { get; set; }
     }
 
     public class data
     {
         public int SwayamsevakID { get; set; }
+        public int isnew { get; set; }
+        public int? ExpectedIsPresent { get; set; }
         public String FullName { get; set; }
         public String MobileNumber { get; set; }
         public String dname { get; set; }
@@ -4393,7 +4409,7 @@ namespace NiyojakProdWeb
         public string doorabhaash { get; set; }
         public int? shreneeid { get; set; }
         public int? samparksthitiid { get; set; }
-        public int? prabhaavkshetrid { get; set; }  
+        public int? prabhaavkshetrid { get; set; }
         public string Samparkasutranava { get; set; }
         public int? isactive { get; set; }
         public string sanstheCheNaav { get; set; }
@@ -4425,7 +4441,7 @@ namespace NiyojakProdWeb
         public string address { get; set; }
         public string doorabhaash { get; set; }
         public int? shreneeid { get; set; }
-        public int? upshreneeid { get; set; } 
+        public int? upshreneeid { get; set; }
         public int? upshreneeid2 { get; set; }
         public int? visheshid { get; set; }
         public int? prabhaavkshetrid { get; set; }
@@ -4464,5 +4480,87 @@ namespace NiyojakProdWeb
         public int hasDaayitva { get; set; }
         public int userid { get; set; }
     }
+
+    public class EventrvruttaResp
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public eventdetail eventdetail { get; set; }
+        public vruttadetail vruttadetail { get; set; }
+        public apekshitcount apekshitcount { get; set; }
+        public upasitcount upasitcount { get; set; }
+
+        public List<data> apekshitnoResponse { get; set; }
+        public List<data> apekshitAbsent { get; set; }
+        public List<data> apekshitPresent { get; set; }
+        public List<data> apekshitHalfpresent { get; set; }
+        public List<data> apekshitnotintrested { get; set; }
+        
+        public List<data> upasitnoResponse { get; set; }
+        public List<data> upasitAbsent { get; set; }
+        public List<data> upasitPresent { get; set; }
+        public List<data> upasitHalfpresent { get; set; } 
+        public List<data> upasitnotintrested { get; set; }
+    }
+
+    public class eventdetail
+    {
+        public int EventID { get; set; }
+        public int PraantID { get; set; }
+        public String EventName { get; set; }
+        public int OwnerSwayamsevakID { get; set; }
+        public String OwnerSwayamsevakName { get; set; }
+        public String OwnerSwayamsevakMobileNumber { get; set; }
+        public String EventType { get; set; }
+        public String Trail { get; set; }
+        public String FromDate { get; set; }
+        public String ToDate { get; set; }
+        public String FromTimeStr { get; set; }
+        public String ToTimeStr { get; set; }
+        public String Venue { get; set; }
+        public String PreparationDetail { get; set; }
+        public String Description { get; set; }
+        public String eventdate { get; set; }
+
+    }
+
+    public class vruttadetail
+    {
+        public String mahiti { get; set; }
+        public List<fpath> filepath { get; set; }
+    }
+
+    public class fpath
+    {
+        public int pkid { get; set; }
+        public String filepath { get; set; }
+    }
+
+    public class apekshitcount
+    {
+        public int totalExpected { get; set; }
+        public int totalPresentCnt { get; set; }
+        public int totalHalfpresentCnt { get; set; }
+        public int totalAbsentCnt { get; set; }
+        public int noResponseCnt { get; set; }
+        public int isUpasthit { get; set; }
+        public int totalnotintrestedCnt { get; set; }
+       
+    }
+
+    public class upasitcount
+    {
+        public int totalExpected { get; set; }
+        public int totalPresentCnt { get; set; }
+        public int totalHalfpresentCnt { get; set; }
+        public int totalAbsentCnt { get; set; }
+        public int noResponseCnt { get; set; }
+        public int isUpasthit { get; set; }
+        public int totalnotintrestedCnt { get; set; }
+    }
+
+
+
 }
 
