@@ -726,7 +726,7 @@ namespace NiyojakProdWeb
                 Int32 swID = DALwcf.SaveSwayamsevakDaayitva(reqObj.SwayamsevakID, reqObj.DaayitvaForID, reqObj.LevelID,
                         reqObj.GeoUnitID, reqObj.DaayitvaID, reqObj.StartYear, reqObj.EndYear, reqObj.GatividhiID,
                         reqObj.AayaamID, reqObj.SanghaPreritSansthaaID, reqObj.SocialOrganizationName, reqObj.OtherDesignation,
-                        reqObj.OtherRemark, reqObj.IsCurrent, reqObj.AreaOfOperationIDs, reqObj.MainAreaOfOperationID, reqObj.Daayitvashreeni, reqObj.DaayitvaVayogat,reqObj.ModifiedBy);
+                        reqObj.OtherRemark, reqObj.IsCurrent, reqObj.AreaOfOperationIDs, reqObj.MainAreaOfOperationID, reqObj.Daayitvashreeni, reqObj.DaayitvaVayogat,reqObj.ModifiedBy,reqObj.anyamahiti);
 
                 respObj.OutputSwayamsevakID = swID;
                 respObj.Message = "Swayamsevak Daayitva / Other Daayitva Saved Successfully ";
@@ -1800,10 +1800,10 @@ namespace NiyojakProdWeb
             GetEventListForAppResponse respObj = new GetEventListForAppResponse();
             try
             {
-                List<EventMasterBALwcf> emList = DALwcf.GetEventListForApp(reqObj.EventID, reqObj.AppUserID,
+                respObj = DALwcf.GetEventListForApp(reqObj.EventID, reqObj.AppUserID,
                         reqObj.EventName, reqObj.FromDateStr, reqObj.ToDateStr, reqObj.isfuture, reqObj.isanya, reqObj.geounitid, reqObj.eventtype);
 
-                respObj.ListEventMaster = emList;
+                //respObj.ListEventMaster = emList;
                 respObj.Message = "Event List Returned ";
                 respObj.Status = "Success";
             }
@@ -1828,7 +1828,7 @@ namespace NiyojakProdWeb
                         reqObj.OwnerSwayamsevakID, reqObj.EventTypeID, reqObj.GeoUnitID,
                         reqObj.FromDateStr, reqObj.ToDateStr,
                         reqObj.FromTimeStr, reqObj.ToTimeStr, reqObj.Venue, reqObj.PreparationDetail,
-                        reqObj.Description, reqObj.ModifiedBy);
+                        reqObj.Description, reqObj.ModifiedBy, reqObj.lat, reqObj.lng);
 
                 respObj.OutputEventID = oEventID;
                 respObj.Message = "Event Master Saved Successfully ";
@@ -2143,6 +2143,121 @@ namespace NiyojakProdWeb
                 DALwcf.deleteeventvruttamedia(reqObj.EventID, reqObj.MediaPkId);
 
                 respObj.Message = "Event Vrutta Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+
+        public SaveEventVruttaForAppResponse SaveEventFiles(SaveEventVruttaRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            SaveEventVruttaForAppResponse respObj = new SaveEventVruttaForAppResponse();
+            try
+            {
+
+                string savedFileName = "";
+                string uploadsFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Files", "Event");
+
+                if (!Directory.Exists(uploadsFolder))
+                    Directory.CreateDirectory(uploadsFolder);
+
+                if (!string.IsNullOrEmpty(reqObj.base64))
+                {
+                    string base64Data = reqObj.base64;
+                    string extension = ".dat"; // Safe fallback default if no prefix is found
+
+                    // Check for the Data URL prefix (e.g., "data:video/mp4;base64,")
+                    if (base64Data.Contains(","))
+                    {
+                        // 1. Extract the mime type part (e.g., "video/mp4")
+                        string header = base64Data.Substring(0, base64Data.IndexOf(","));
+
+                        // 2. Clean the string to isolate the mime type
+                        if (header.Contains("/") && header.Contains(";"))
+                        {
+                            int startIdx = header.IndexOf("/") + 1;
+                            int endIdx = header.IndexOf(";");
+
+                            if (endIdx > startIdx)
+                            {
+                                // Extracts "mp4", "png", "pdf", etc.
+                                string detectedType = header.Substring(startIdx, endIdx - startIdx);
+                                extension = "." + detectedType;
+                            }
+                        }
+
+                        // 3. Strip the prefix to get pure Base64 data
+                        base64Data = base64Data.Substring(base64Data.IndexOf(",") + 1);
+                    }
+
+                    byte[] fileBytes = Convert.FromBase64String(base64Data);
+
+                    // Generate unique name with the dynamically detected extension
+                    savedFileName = Guid.NewGuid().ToString("N") + extension;
+
+                    string filePath = Path.Combine(uploadsFolder, savedFileName);
+
+                    File.WriteAllBytes(filePath, fileBytes);
+
+                    // Store this path in DB
+                    reqObj.filepath = "Files/Event/" + savedFileName;
+                }
+
+                DALwcf.SaveEventFiles(reqObj);
+
+                respObj.Message = "Event Vrutta Saved Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+
+        public DeleteEventVruttaForAppResponse deleteeventmedia(DeleteEventfilesrAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            DeleteEventVruttaForAppResponse respObj = new DeleteEventVruttaForAppResponse();
+            try
+            {
+                DALwcf.deleteeventmedia(reqObj.EventID, reqObj.MediaPkId);
+
+                respObj.Message = "Event Vrutta Deleted Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+
+        public getupastitreportResponse getupastitreport(upastitreportRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getupastitreportResponse respObj = new getupastitreportResponse();
+            try
+            {
+                respObj=DALwcf.getupastitreport(reqObj);
+
+                respObj.Message = "Event  Successfully ";
                 respObj.Status = "Success";
             }
             catch (Exception e)
@@ -2573,7 +2688,7 @@ namespace NiyojakProdWeb
             {
                 SetResponseHttpStatus(HttpStatusCode.OK, "Success");
                 //Boolean retVal = DALwcf.IsVersionCompatibleForApp(reqObj.ClientAppVersionNumber);
-                VersionCompatibilityReturnValue retVal = DALwcf.IsVersionCompatibleForApp(reqObj.AppUserID, reqObj.devicetype, reqObj.ClientAppVersionNumber);
+                VersionCompatibilityReturnValue retVal = DALwcf.IsVersionCompatibleForApp(reqObj.AppUserID, reqObj.devicetype, reqObj.ClientAppVersionNumber, reqObj.buildnumber);
 
                 respObj.IsVersionCompatible = retVal.IsVersionCompatible;
                 respObj.IsDataSyncRequired = retVal.IsDataSyncRequired;
@@ -3370,7 +3485,7 @@ namespace NiyojakProdWeb
             return respObj;
         }
 
-        public chkdate logoutappuser(chkdates obj)
+        public chkdate logoutappuser(chklogout obj)
         {
             chkdate respObj = new chkdate();
             try
@@ -3917,17 +4032,15 @@ namespace NiyojakProdWeb
         }
 
 
-        public saveabhiyaan savesajjanskhatianyapravbhavilok(pravbhavilokreq reqObj)
+        public savesajjananya savesajjanskhatianyapravbhavilok(pravbhavilokreq reqObj)
         {
             SetResponseHttpStatus(HttpStatusCode.OK, "Success");
 
-            saveabhiyaan respObj = new saveabhiyaan();
+            savesajjananya respObj = new savesajjananya();
             try
             {
 
-                DALwcf.savesajjanskhatianyapravbhavilok(reqObj);
-                respObj.Message = "";
-                respObj.Status = "200";
+                respObj = DALwcf.savesajjanskhatianyapravbhavilok(reqObj);
             }
             catch (Exception e)
             {
@@ -6560,6 +6673,85 @@ namespace NiyojakProdWeb
                 DALwcf.changegeoforsajjananya(reqObj);
 
                 respObj.Message = "Updated Successfully ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public checkmobilenoexitsResponse checkmobilenoexits(checkmobilenoexitsRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            checkmobilenoexitsResponse respObj = new checkmobilenoexitsResponse();
+            try
+            {
+                respObj = DALwcf.checkmobilenoexits(reqObj);
+                respObj.Message = "List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+        public swayamsevaknivissthancountResponse swayamsevaknivissthancount(RefreshHomeScreenForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            swayamsevaknivissthancountResponse respObj = new swayamsevaknivissthancountResponse();
+            try
+            {
+                respObj = DALwcf.swayamsevaknivissthancount(reqObj);
+                respObj.Message = "List Returned ";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            {
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+
+            return respObj;
+        }
+
+
+        public RefreshHomeScreenForAppNamesResponse swayamsevaknivissthannames(RefreshHomeScreenNamesForAppRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+            RefreshHomeScreenForAppNamesResponse respObj = new RefreshHomeScreenForAppNamesResponse();
+            try
+            {
+                respObj = DALwcf.swayamsevaknivissthannames(reqObj); 
+                respObj.Message = "Vasti Sarvekshan Report Returned";
+                respObj.Status = "Success";
+            }
+            catch (Exception e)
+            { 
+                respObj.Message = "Operation failed - " + e.Message;
+                respObj.Status = "Success";
+            }
+            return respObj;
+        }
+
+        public getsajjanshaktiAnyaprabhavilokamResponsebyid getsajjanshaktiAnyaprabhavilokambyid(efdownloadRequest reqObj)
+        {
+            SetResponseHttpStatus(HttpStatusCode.OK, "Success");
+
+            getsajjanshaktiAnyaprabhavilokamResponsebyid respObj = new getsajjanshaktiAnyaprabhavilokamResponsebyid();
+            try
+            {
+                respObj = DALwcf.getsajjanshaktiAnyaprabhavilokambyid(reqObj);
+                respObj.Message = "List Returned ";
                 respObj.Status = "Success";
             }
             catch (Exception e)

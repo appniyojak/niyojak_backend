@@ -562,6 +562,14 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public List<EventMasterBALwcf> ListEventMaster { get; set; }
+        public List<datafiles> EventFiles { get; set; }
+    }
+
+    public class datafiles
+    {
+        public String filepath { get; set; }
+        public Int32 Eventid { get; set; }
+        public Int32 Pkid { get; set; }
     }
 
     public class SaveEventDataForAppResponse
@@ -630,6 +638,30 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
         public int isfuture { get; set; }
     }
+
+    public class getupastitreportResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public upasitcount upasitcount { get; set; }
+        public List<upasitcountDetail> dlevel { get; set; }
+        public List<upasitcountDetail> slevel { get; set; }
+    }
+
+
+    public class upasitcountDetail
+    {
+        public String Label { get; set; }
+        public int totalUpasthitCnt { get; set; }
+        public int totalPresentCnt { get; set; }
+        public int totalHalfpresentCnt { get; set; }
+        public int totalAbsentCnt { get; set; }
+        public int totalNewJoinedCnt { get; set; }
+        public int totalApekshitCnt { get; set; }
+        public int totalPercent { get; set; }
+
+    }
+
     #endregion
 
     #region Abhiyaan
@@ -883,6 +915,13 @@ namespace NiyojakProdWeb
         public Int32? SaaptaahikYuktaVastiCount { get; set; }
         public Int32? MandaliYuktaVastiCount { get; set; }
         public Int32? GatividhiYuktaVastiCount { get; set; }
+
+
+        public Int32? TotalUpNagarCount { get; set; }
+        public Int32? ShaakhaaYuktaUpNagarCount { get; set; }
+        public Int32? SaaptaahikYuktaUpNagarCount { get; set; }
+        public Int32? MandaliYuktaUpNagarCount { get; set; }
+        public Int32? GatividhiYuktaUpNagarCount { get; set; }
     }
     public class HomeScreenDataForApp
     {
@@ -1273,6 +1312,14 @@ namespace NiyojakProdWeb
         public String Message { get; set; }
     }
 
+    public class savesajjananya
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public String dublicateanyanumber { get; set; }
+        public String dublicatesajjannumber { get; set; }
+    }
+
     public class getbaithakvarshikResponse
     {
         public String Status { get; set; }
@@ -1406,6 +1453,12 @@ namespace NiyojakProdWeb
     public class chkdates
     {
         public Int32? swayamsevakid { get; set; }
+    }
+
+    public class chklogout
+    {
+        public Int32? swayamsevakid { get; set; }
+        public String deviceToken { get; set; }
     }
 
     public class tulnatmakEkatritVruttaForAppResponse
@@ -4003,6 +4056,13 @@ namespace NiyojakProdWeb
         public string Value { get; set; }
         public string Type { get; set; }
         public int id { get; set; }//added
+
+        public string name { get; set; }
+        public string mobile { get; set; }
+        public string DaayitvaName { get; set; }
+        public string Daayitvalevel { get; set; }
+        public string sthar { get; set; }
+
     }
 
     public class MylvlResponse
@@ -4177,6 +4237,7 @@ namespace NiyojakProdWeb
         public List<data> Present { get; set; }
         public List<data> Halfpresent { get; set; }
         public List<data> notinterested { get; set; }
+        public List<data> isnew { get; set; }
     }
 
     public class data
@@ -4188,6 +4249,7 @@ namespace NiyojakProdWeb
         public String MobileNumber { get; set; }
         public String dname { get; set; }
         public String reason { get; set; }
+        public String sthar { get; set; }
     }
 
 
@@ -4399,6 +4461,14 @@ namespace NiyojakProdWeb
         public List<newVastisarAnyaprabhavilokam> annyalist { get; set; }
     }
 
+    public class getsajjanshaktiAnyaprabhavilokamResponsebyid
+    {
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public newVastisarsajjanshakti sajjan { get; set; }
+        public newVastisarAnyaprabhavilokam annya { get; set; }
+    }
+
 
     public class newVastisarsajjanshakti
     {
@@ -4496,12 +4566,16 @@ namespace NiyojakProdWeb
         public List<data> apekshitPresent { get; set; }
         public List<data> apekshitHalfpresent { get; set; }
         public List<data> apekshitnotintrested { get; set; }
-        
+
         public List<data> upasitnoResponse { get; set; }
         public List<data> upasitAbsent { get; set; }
         public List<data> upasitPresent { get; set; }
-        public List<data> upasitHalfpresent { get; set; } 
+        public List<data> upasitHalfpresent { get; set; }
         public List<data> upasitnotintrested { get; set; }
+        public List<data> upasitNew { get; set; }
+        public List<data> totalUpasthitname { get; set; }
+        public List<data> upasitExpected { get; set; }
+
     }
 
     public class eventdetail
@@ -4546,7 +4620,7 @@ namespace NiyojakProdWeb
         public int noResponseCnt { get; set; }
         public int isUpasthit { get; set; }
         public int totalnotintrestedCnt { get; set; }
-       
+
     }
 
     public class upasitcount
@@ -4558,9 +4632,49 @@ namespace NiyojakProdWeb
         public int noResponseCnt { get; set; }
         public int isUpasthit { get; set; }
         public int totalnotintrestedCnt { get; set; }
+        public int totalNewJoinedCnt { get; set; }
+        public int totalUpasthitCnt { get; set; }
     }
 
+    public class checkmobilenoexitsResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+        public int issajjan { get; set; }
+        public int isanya { get; set; }
+        public int isswayamsevak { get; set; }
+        public int isdublicate { get; set; }
+        public Int32 isoutside { get; set; }
 
+        public newVastisarsajjanshakti sajjan { get; set; }
+        public newVastisarAnyaprabhavilokam annya { get; set; }
+        public SwayamsevakBasicInfoBALwcf SwayamsevakBasicInfo { get; set; }
+    }
+
+    public class swayamsevaknivissthancountResponse
+    {
+        public String Status { get; set; }
+        public String Message { get; set; }
+
+        public int profile { get; set; }
+        public int sarveyavg { get; set; }
+        public int totalSwayamsevaks { get; set; }
+        public int NoDaayitva { get; set; }
+        public int HasDaayitva { get; set; }
+        public int sangatan { get; set; }
+        public int jagran { get; set; }
+        public int GatividhiandAayaam { get; set; }
+        public int restall { get; set; }
+        public int totaljoinrss { get; set; }
+        public int SwayamsevakCnt { get; set; }
+        public int RecordCreated { get; set; }
+        public int Restall { get; set; }
+        public int total { get; set; }
+        public int sanstha { get; set; }
+        public int vaytkigat { get; set; }
+        public int anya { get; set; }
+
+    }
 
 }
 

@@ -429,6 +429,7 @@ namespace NiyojakProdWeb
         public Int32 ModifiedBy { get; set; }
         public Int32? Daayitvashreeni { get; set; }
         public Int32? DaayitvaVayogat { get; set; }
+        public String anyamahiti { get; set; }
 
     }
 
@@ -868,6 +869,8 @@ namespace NiyojakProdWeb
         public String Venue { get; set; }
         public String PreparationDetail { get; set; }
         public String Description { get; set; }
+        public String lat { get; set; }
+        public String lng { get; set; }
         public Int32? ModifiedBy { get; set; }
     }
 
@@ -952,6 +955,13 @@ namespace NiyojakProdWeb
     {
         public Int32? EventID { get; set; }
         public Int32? MediaPkId { get; set; }
+    }
+
+    public class upastitreportRequest
+    {
+        public Int32? EventID { get; set; }
+        public Int32? GeoUnitID { get; set; }
+        public Int32? AppUserID { get; set; }
     }
 
     public class DeleteEventVruttaForAppRequest
@@ -1146,6 +1156,7 @@ namespace NiyojakProdWeb
         public Int32? AppUserID { get; set; }
         public Int32? devicetype { get; set; }
         public String ClientAppVersionNumber { get; set; }
+        public Int32? buildnumber { get; set; }
         //public String ClientAppBuildNumber { get; set; }
     }
 
@@ -2813,6 +2824,13 @@ namespace NiyojakProdWeb
         public int status { get; set; } 
     }
 
+    public class efdownloadRequest
+    {
+        public int cuserid { get; set; }
+        public int sajjanAnyaId { get; set; }
+        public int sajjanAnyaType { get; set; }
+    }
+
     public class deletesajjanshaktiAnyaprabhavilokamRequest
     {
         public string sajjanshaktiID { get; set; }
@@ -2885,6 +2903,13 @@ namespace NiyojakProdWeb
         public String selectedSajjanIds { get; set; }
         public String selectedAnyaIds { get; set; }
         public int vastiGramId { get; set; }
+    }
+
+    public class checkmobilenoexitsRequest
+    {
+        public int AppUserID { get; set; }
+        public String mobilno { get; set; } 
+        public Int32? geoid { get; set; }
     }
 
 }

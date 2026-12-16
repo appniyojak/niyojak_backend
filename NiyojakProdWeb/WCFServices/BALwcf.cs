@@ -240,6 +240,7 @@ namespace NiyojakProdWeb
         public String AayaamName { get; set; }
         public String vastigram { get; set; }
         public String shaakha { get; set; }
+        public String DaayitvaCode { get; set; }
 
         public double percentage { get; set; }
 
@@ -310,6 +311,7 @@ namespace NiyojakProdWeb
         public Int32? Daayitvashreeni { get; set; }
         public Int32? DaayitvaVayogat { get; set; }
         public Boolean? IsCurrent { get; set; }
+        public String anyamahiti { get; set; }
     }
 
     public class SwayamsevakOtherDaayitvaBALwcf
@@ -327,12 +329,14 @@ namespace NiyojakProdWeb
         public Boolean? IsCurrent { get; set; }
         public String AreaOfOperationIDs { get; set; }
         public Int32? MainAreaOfOperationID { get; set; }
+        public String anyamahiti { get; set; }
     }
 
     public class SwayamsevakMasterBALwcf
     {
         public Int32 SwayamsevakID { get; set; }
         public Int32 PraantID { get; set; }
+
         public String FullName { get; set; }
         public String MobileNumber { get; set; }
         public String Email { get; set; }
@@ -364,8 +368,7 @@ namespace NiyojakProdWeb
         public String LinkedShaakhaaName { get; set; }
         public Int32? PreferredLanguageID { get; set; }
         public String PreferredLanguageCode { get; set; }
-        public Boolean? CanUseApp { get; set; }
-
+        public Boolean? CanUseApp { get; set; } 
         public String DaayitvaName { get; set; }
         public String occupation { get; set; }
         public String sanghashikshan { get; set; }
@@ -748,6 +751,9 @@ namespace NiyojakProdWeb
         public String StatusRemark { get; set; }
         public DateTime? StatusDate { get; set; }
         public String StatusDateStr { get; set; }
+        public String FullName { get; set; }
+        public String MobileNumber { get; set; }
+
     }
 
     public class JoinRSSBALwcf
@@ -1038,12 +1044,15 @@ namespace NiyojakProdWeb
         public String ToTimeStr { get; set; }
         public String Venue { get; set; }
         public String PreparationDetail { get; set; }
+        public String lat { get; set; }
+        public String lng { get; set; }
         public String Description { get; set; }
         public Int32? apekshitCnt { get; set; }
         public Int32? presentCnt { get; set; }
         public Int32? absentCnt { get; set; }
         public Int32? pStatus { get; set; }
         public Int32? aStatus { get; set; }
+        public Int32? isowneralsopresent { get; set; }
         public Int32? isfuture { get; set; }
         public String reason { get; set; } = string.Empty;
         public String areason { get; set; } = string.Empty;
@@ -1060,6 +1069,13 @@ namespace NiyojakProdWeb
         public Int32 upisneewCnt { get; set; }
         public Int32 halfCnt { get; set; }
         public Int32 noResponseCnt { get; set; }
+        public Int32 notSureCnt { get; set; }
+
+        public Int32 isowner { get; set; }
+        public Int32 issharing { get; set; }
+        public Int32 isapekshit { get; set; }
+        public Int32 isnew { get; set; }
+
 
     }
 

@@ -285,6 +285,15 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "deleteeventvruttamedia", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         DeleteEventVruttaForAppResponse deleteeventvruttamedia(DeleteEventfilesrAppRequest reqObj);
 
+        [WebInvoke(UriTemplate = "SaveEventFiles", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        SaveEventVruttaForAppResponse SaveEventFiles(SaveEventVruttaRequest reqObj);
+
+        [WebInvoke(UriTemplate = "deleteeventmedia", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        DeleteEventVruttaForAppResponse deleteeventmedia(DeleteEventfilesrAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "getupastitreport", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getupastitreportResponse getupastitreport(upastitreportRequest reqObj);
+
         #endregion
 
         #region Swayamsevak Transfer
@@ -463,7 +472,7 @@ namespace NiyojakProdWeb
         GetAnnualBaithakShaakhaaVruttaForAppResponse GetAnnualBaithakShaakhaaVruttaForAppbyid(GetAnnualBaithakShaakhaaVruttaForAppbyidRequest reqObj);
 
         [WebInvoke(UriTemplate = "logoutappuser", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        chkdate logoutappuser(chkdates reqobj);
+        chkdate logoutappuser(chklogout reqobj);
 
         [WebInvoke(UriTemplate = "getofflinenotificationlist", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         offlinenotificationlistForAppResponse getofflinenotificationlist(SwayamsevakRequest reqobj);
@@ -523,7 +532,7 @@ namespace NiyojakProdWeb
         etDataWhileAddUpdateUPLevelresponse GetDataWhileAddUpdateUPLevel(getvijayadashamiutsavbyidRequest reqObj);
 
         [WebInvoke(UriTemplate = "savesajjanskhatianyapravbhavilok", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
-        saveabhiyaan savesajjanskhatianyapravbhavilok(pravbhavilokreq reqObj);
+        savesajjananya savesajjanskhatianyapravbhavilok(pravbhavilokreq reqObj);
 
         [WebInvoke(UriTemplate = "Getsajjanskhatianyapravbhavilok", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         Getsajjanskhatianyapravbhavilokresponse Getsajjanskhatianyapravbhavilok(mandalVastisarvekshanReportRequest reqObj);
@@ -894,6 +903,17 @@ namespace NiyojakProdWeb
         [WebInvoke(UriTemplate = "changeGeoForSajjanAnya", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
         DeleteJoinRSSForAppResponse changeGeoForSajjanAnya(changeGeoForSajjanAnyaRequest reqObj);
 
+        [WebInvoke(UriTemplate = "checkmobilenoexits", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        checkmobilenoexitsResponse checkmobilenoexits(checkmobilenoexitsRequest reqObj);
+
+        [WebInvoke(UriTemplate = "swayamsevaknivissthancount", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        swayamsevaknivissthancountResponse swayamsevaknivissthancount(RefreshHomeScreenForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "swayamsevaknivissthannames", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        RefreshHomeScreenForAppNamesResponse swayamsevaknivissthannames(RefreshHomeScreenNamesForAppRequest reqObj);
+
+        [WebInvoke(UriTemplate = "getsajjanshaktiAnyaprabhavilokambyid", ResponseFormat = WebMessageFormat.Json, Method = "POST")]
+        getsajjanshaktiAnyaprabhavilokamResponsebyid getsajjanshaktiAnyaprabhavilokambyid(efdownloadRequest reqObj);
     }
 }
 
