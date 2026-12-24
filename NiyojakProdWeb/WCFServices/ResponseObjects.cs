@@ -599,6 +599,7 @@ namespace NiyojakProdWeb
         public String Status { get; set; }
         public String Message { get; set; }
         public Int32 OutputEventID { get; set; }
+        public Int32 Statuscode { get; set; }
     }
 
     public class DeleteEventApekshitSwayamsevakForAppResponse
@@ -4673,6 +4674,7 @@ namespace NiyojakProdWeb
         public int sanstha { get; set; }
         public int vaytkigat { get; set; }
         public int anya { get; set; }
+        public int noshreeni { get; set; }
 
     }
 

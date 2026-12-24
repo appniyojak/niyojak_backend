@@ -5699,10 +5699,10 @@ namespace NiyojakProdWeb
             }
         }
 
-        public static Int32 SaveEventApekshitSwayamsevakForApp(Int32? praantID, Int32? eventID, Int32? swayamsevakID, Int32? soochiID,
+        public static SaveEventApekshitSwayamsevakForAppResponse SaveEventApekshitSwayamsevakForApp(Int32? praantID, Int32? eventID, Int32? swayamsevakID, Int32? soochiID,
             String apekshitOrSharing, Int32? modifiedBy, Int32? IsUpasthit)
         {
-            Int32 oEventID = (Int32)eventID;
+            SaveEventApekshitSwayamsevakForAppResponse oEventID = new SaveEventApekshitSwayamsevakForAppResponse();
             String connectionString = CommonUtils.ConnectionString;
             try
             {
@@ -5730,7 +5730,9 @@ namespace NiyojakProdWeb
                     cmd.Parameters.AddWithValue("@iModifiedBy", modifiedBy);
 
                     cmd.Parameters.AddWithValue("@oEventID", 0);
+                    cmd.Parameters.AddWithValue("@status", 0);
                     cmd.Parameters["@oEventID"].Direction = ParameterDirection.Output;
+                    cmd.Parameters["@status"].Direction = ParameterDirection.Output;
 
                     using (IDataReader drReader = cmd.ExecuteReader())
                     {
@@ -5747,7 +5749,8 @@ namespace NiyojakProdWeb
                         }
                     }
 
-                    oEventID = Convert.ToInt32(cmd.Parameters["@oEventID"].Value.ToString());
+                    oEventID.OutputEventID = Convert.ToInt32(cmd.Parameters["@oEventID"].Value.ToString());
+                    oEventID.Statuscode = Convert.ToInt32(cmd.Parameters["@status"].Value.ToString());
 
                 }
             }
@@ -25272,6 +25275,7 @@ namespace NiyojakProdWeb
                             abcd.jagran = drReader["jagran"] != DBNull.Value ? Convert.ToInt32(drReader["jagran"]) : 0;
                             abcd.GatividhiandAayaam = drReader["GatividhiandAayaam"] != DBNull.Value ? Convert.ToInt32(drReader["GatividhiandAayaam"]) : 0;
                             abcd.restall = drReader["restall"] != DBNull.Value ? Convert.ToInt32(drReader["restall"]) : 0;
+                            abcd.noshreeni = drReader["noshreeni"] != DBNull.Value ? Convert.ToInt32(drReader["noshreeni"]) : 0;
                         }
 
                         drReader.NextResult();

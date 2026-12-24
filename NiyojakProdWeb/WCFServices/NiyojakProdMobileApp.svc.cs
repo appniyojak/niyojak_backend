@@ -1899,10 +1899,11 @@ namespace NiyojakProdWeb
             SaveEventApekshitSwayamsevakForAppResponse respObj = new SaveEventApekshitSwayamsevakForAppResponse();
             try
             {
-                Int32 oEventID = DALwcf.SaveEventApekshitSwayamsevakForApp(reqObj.PraantID, reqObj.EventID,
+                respObj = DALwcf.SaveEventApekshitSwayamsevakForApp(reqObj.PraantID, reqObj.EventID,
                         reqObj.SwayamsevakID, reqObj.SoochiID, reqObj.ApekshitOrSharing, reqObj.ModifiedBy, reqObj.IsUpasthit);
 
-                respObj.OutputEventID = oEventID;
+                //  respObj.OutputEventID = oEventID;
+                //  respObj.Statuscode = oEventID;
                 respObj.Message = "Event Apekshit/Sharing Swayamsevak Saved Successfully ";
                 respObj.Status = "Success";
             }
