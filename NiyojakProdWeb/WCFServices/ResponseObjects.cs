@@ -4251,6 +4251,19 @@ namespace NiyojakProdWeb
         public String dname { get; set; }
         public String reason { get; set; }
         public String sthar { get; set; }
+
+        public String Daayitvaname { get; set; }
+        public String levelname { get; set; }
+        public String Mahaanagar { get; set; }
+        public String Vibhaag { get; set; }
+        public String Bhaag { get; set; }
+        public String Nagar { get; set; }
+        public String UpaNagar { get; set; }
+        public String Mandal { get; set; }
+        public String Graam { get; set; }
+        public String Vasti { get; set; }
+       
+
     }
 
 

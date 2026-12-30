@@ -1259,7 +1259,7 @@ namespace NiyojakProdWeb
             GetShaakhaaToliSadasyaForAppResponse respObj = new GetShaakhaaToliSadasyaForAppResponse();
             try
             {
-                List<ShaakhaaToliSadasya> listSadasya = DALwcf.GetShaakhaaToliSadasyaForApp(reqObj.ShaakhaaID);
+                List<ShaakhaaToliSadasya> listSadasya = DALwcf.GetShaakhaaToliSadasyaForApp(reqObj.ShaakhaaID,reqObj.AppUserID);
 
                 respObj.ListToliSadasya = listSadasya;
                 respObj.Message = "Shaakhaa Toli Data Returned ";
@@ -1876,7 +1876,7 @@ namespace NiyojakProdWeb
             try
             {
                 List<EventApekshitSwayamsevakBALwcf> eaList = DALwcf.GetEventApekshitListForApp(reqObj.EventID,
-                        reqObj.SwayamsevakID, reqObj.ApekshitOrSharing);
+                        reqObj.SwayamsevakID, reqObj.ApekshitOrSharing, reqObj.appuserId);
 
                 respObj.ListEventApekshitSwayamsevak = eaList;
                 respObj.Message = "Event Apekshit/Sharing List Returned ";

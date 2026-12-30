@@ -808,8 +808,8 @@ namespace NiyojakProdWeb
 
         public Int32? MahaanagarID { get; set; }
         public Int32? VibhaagID { get; set; }
-        public Int32? MandalID { get; set; }
-        public Int32? GraamID { get; set; }
+        public String MandalID { get; set; }
+        public String GraamID { get; set; }
         public Int32? VastiID { get; set; }
         public String MahaanagarName { get; set; }
         public String VibhaagName { get; set; }
@@ -1032,7 +1032,7 @@ namespace NiyojakProdWeb
         public String OwnerSwayamsevakMobileNumber { get; set; }
         public Int32? EventTypeID { get; set; }
         public String EventTypeCode { get; set; }
-        public Int32? GeoUnitID { get; set; }
+        public string GeoUnitID { get; set; }
         public String GeoUnitName { get; set; }
         public DateTime? EventDate { get; set; }
         public String EventDateStr { get; set; }
@@ -1112,6 +1112,17 @@ namespace NiyojakProdWeb
         public Boolean? IsSharing { get; set; }
         public Boolean? IsApekshit { get; set; }
         public Boolean? IsPresent { get; set; }
+
+        public String Daayitvaname { get; set; }
+        public String levelname { get; set; }
+        public String Mahaanagar { get; set; }
+        public String Vibhaag { get; set; }
+        public String Bhaag { get; set; }
+        public String Nagar { get; set; }
+        public String UpaNagar { get; set; }
+        public String Mandal { get; set; }
+        public String Graam { get; set; }
+        public String Vasti { get; set; }
     }
 
 

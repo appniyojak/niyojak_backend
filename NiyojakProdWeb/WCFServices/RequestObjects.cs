@@ -126,6 +126,7 @@ namespace NiyojakProdWeb
         public bool? vyavsai { get; set; }
         public bool? proudhvyavsai { get; set; }
         public bool? notavaiable { get; set; }
+        public Int32? AayamForID { get; set; }
 
     }
 
@@ -658,7 +659,7 @@ namespace NiyojakProdWeb
     public class GetShaakhaaToliSadasyaForAppRequest
     {
         public Int32 ShaakhaaID { get; set; }
-
+        public Int32? AppUserID { get; set; }
     }
 
     public class GetShaakhaaPatForAppRequest
@@ -859,7 +860,7 @@ namespace NiyojakProdWeb
         public String EventName { get; set; }
         public Int32? OwnerSwayamsevakID { get; set; }
         public Int32? EventTypeID { get; set; }
-        public Int32? GeoUnitID { get; set; }
+        public String GeoUnitID { get; set; }
 
         public String FromDateStr { get; set; }     // dd-MM-yyyy
         public String ToDateStr { get; set; }     // dd-MM-yyyy
@@ -886,6 +887,7 @@ namespace NiyojakProdWeb
     {
         public Int32? EventID { get; set; }
         public Int32? SwayamsevakID { get; set; }
+        public Int32? appuserId { get; set; }
         public String ApekshitOrSharing { get; set; }
     }
 
